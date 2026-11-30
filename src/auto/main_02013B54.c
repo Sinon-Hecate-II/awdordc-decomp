@@ -305,7 +305,7 @@ if(a==17){void (*cb)(s32,s32,s32)=M2C_FIELD(gMbWork,void (**)(s32,s32,s32),0x14e
 #pragma opt_scheduling on
 #pragma opt_common_subs on
 void MultiBoot_HandlePlayerPacket(void *arg0,u16 n) {
-void *MultiBoot_DecodePacket(); void MI_CpuCopy8(); u16 func_02015204(); extern s32 gMbWork; extern s32 gGroupChunkPendingMask;
+void *MultiBoot_DecodePacket(); void MI_CpuCopy8(); u16 Mb_MaxChunk(); extern s32 gMbWork; extern s32 gGroupChunkPendingMask;
 s32 state; u8 *p; u32 group; u8 count,i; u8 header[20]; u8 packet[32];
 if(!n)return; if(n>15)return;
 p=MultiBoot_DecodePacket((u8 *)arg0+10,header,n);
@@ -353,7 +353,7 @@ M2C_FIELD(gMbWork+(n-1)*2,u16 *,0x1754)=0;Mb_SetPlayerState(n,6,0);break;
 case 9:
 if(state!=6)return;
 group=M2C_FIELD(gMbWork+n-1,u8 *,0x1526);if(group==255)return;
-M2C_FIELD(gMbWork+group*0x5d4,u16 *,0x1d4a)=func_02015204(M2C_FIELD(gMbWork+group*0x5d4,u16 *,0x1d4a),*(u16 *)(header+2));
+M2C_FIELD(gMbWork+group*0x5d4,u16 *,0x1d4a)=Mb_MaxChunk(M2C_FIELD(gMbWork+group*0x5d4,u16 *,0x1d4a),*(u16 *)(header+2));
 gGroupChunkPendingMask|=1<<group;break;
 case 10:
 if(state==6){group=M2C_FIELD(gMbWork+n-1,u8 *,0x1526);if(group==255)return;M2C_FIELD(gMbWork+group*0x5d4,u16 *,0x1d4c)&=~(1<<n);Mb_SetPlayerState(n,7,0);return;}

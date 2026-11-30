@@ -254,9 +254,11 @@ M2C_UNK DrawSizedOamSprite(s32 screenX, s32 screenY, s32 width, s32 height, s32 
     return AppendSpriteDescToOam((u16)objX, (u8)screenY, (u16)attributes, spriteTemplate);
 }
 
-M2C_UNK *GetSaveRecordBuffer(void) {
-    extern M2C_UNK gGameSettingsSaveBuffer;
-    return &gGameSettingsSaveBuffer;
+/* Return the shared save-record staging buffer: a record is serialised into it
+ * before being written, or loaded into it before being restored. */
+void *GetSaveRecordBuffer(void) {
+    extern u8 gSaveRecordBuffer[];
+    return gSaveRecordBuffer;
 }
 
 void func_020be12c(void) {

@@ -19,14 +19,18 @@ void Ov010StartRequest_Submit(void *request) {
     Ov010Online_SubmitStartRecord(request + OV010_START_REQUEST_RECORD, M2C_FIELD(request, s32 *, OV010_START_REQUEST_ID));
 }
 
-void func_ov010_02229d34(s32 arg0) {
+/* Online match-start request node: report whether every peer has acknowledged
+ * the node's start record. */
+void Ov010StartRequest_IsAcknowledged(s32 request) {
     M2C_UNK Ov010Online_IsStartAcknowledged(s32);
-    Ov010Online_IsStartAcknowledged(arg0 + 0x38);
+    Ov010Online_IsStartAcknowledged(request + OV010_START_REQUEST_RECORD);
 }
 
-void func_ov010_02229d44(s32 arg0) {
+/* Online match-start request node: forget the session's start record so the next
+ * start request installs its own. */
+void Ov010StartRequest_ClearRecord(s32 request) {
     void Ov010Online_ClearStartRecord(s32);
-    Ov010Online_ClearStartRecord(arg0 + 0x38);
+    Ov010Online_ClearStartRecord(request + OV010_START_REQUEST_RECORD);
 }
 
 /* Create the online (Wi-Fi) match start-request node tagged with `matchId` and
@@ -94,19 +98,25 @@ void Ov010Online_ClearPlayerRecord(s32 arg0) {
     M2C_FIELD(&gOv010OnlineSession, void **, OV010_SESSION_PLAYER) = NULL;
 }
 
-void func_ov010_02229e84(s32 arg0) {
+/* Online player-announce node: start announcing the node's local-player join
+ * record to the session. */
+void OnlinePlayerAnnounce_AnnounceLocalPlayer(s32 announce) {
     M2C_UNK Ov010Online_AnnounceLocalPlayer(s32);
-    Ov010Online_AnnounceLocalPlayer(arg0 + 0x34);
+    Ov010Online_AnnounceLocalPlayer(announce + OV010_ACTION_RECORD);
 }
 
-void func_ov010_02229e94(s32 arg0) {
+/* Online player-announce sprite's vtable method: report whether the local player
+ * has joined the online session, reading the announce node's record at +0x34. */
+void OnlinePlayerAnnounce_IsPlayerJoined(s32 announce) {
     M2C_UNK Ov010Online_IsPlayerJoined(s32);
-    Ov010Online_IsPlayerJoined(arg0 + 0x34);
+    Ov010Online_IsPlayerJoined(announce + OV010_ACTION_RECORD);
 }
 
-void func_ov010_02229ea4(s32 arg0) {
+/* Online player-announce sprite's vtable method: forget the local player's join
+ * record (the announce node's record at +0x34), so the next announce installs its own. */
+void OnlinePlayerAnnounce_ClearPlayerRecord(s32 announce) {
     void Ov010Online_ClearPlayerRecord(s32);
-    Ov010Online_ClearPlayerRecord(arg0 + 0x34);
+    Ov010Online_ClearPlayerRecord(announce + OV010_ACTION_RECORD);
 }
 
 /* Spawn the online (Wi-Fi) player-announce sprite under `owner`: it refreshes the

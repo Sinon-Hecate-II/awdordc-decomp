@@ -528,13 +528,13 @@ u8 IsSleepRequested(void) {
 
 /* Per-frame screen-off handling for a screen's object: clear the object's
  * display-off flag, then set it and put the display to sleep when a screen-off
- * was requested or a soft reset is not permitted (func_02084824 is
+ * was requested or a soft reset is not permitted (IsSoftResetAllowedThunk is
  * IsSoftResetAllowed, and a link or Wi-Fi session denies it, where a real sleep
  * would drop the connection). */
 void SuspendDisplayIfRequested(void *screen) {
     extern M2C_UNK gInputBlockState;
     M2C_FIELD(screen, u16 *, 0x56) = 0;
-    if (func_02084824() == 0) {
+    if (IsSoftResetAllowedThunk() == 0) {
         M2C_FIELD(screen, u16 *, 0x56) = 1;
         EnterDisplaySleep();
     }
@@ -670,22 +670,32 @@ void ClearScreenOffRequest(void) {
     ((InputBlockState *)&gInputBlockState)->suspendRequested = 0;
 }
 
-void MemAlloc(void) {
+/* Allocate a `size`-byte block from the engine's main heap, through the
+ * interrupt-guarded HeapAllocBlock. */
+void *MemAlloc(u32 size) {
     M2C_UNK HeapAllocBlock();
-    HeapAllocBlock();
+    return HeapAllocBlock(size);
 }
 
-void MemAllocArray(void) {
-    HeapAllocBlock();
+/* Allocate a `size`-byte array block from the engine's main heap, through the
+ * interrupt-guarded HeapAllocBlock. */
+void *MemAllocArray(u32 size) {
+    M2C_UNK HeapAllocBlock();
+    return HeapAllocBlock(size);
 }
 
-void MemFree(void) {
+/* Free a block previously returned by MemAlloc/MemAllocArray (tail call into
+ * the interrupt-guarded HeapFreeBlock). */
+void MemFree(void *object) {
     M2C_UNK HeapFreeBlock();
-    HeapFreeBlock();
+    HeapFreeBlock(object);
 }
 
-void MemFreeArray(void) {
-    HeapFreeBlock();
+/* Free an array block that MemAllocArray allocated, through the
+ * interrupt-guarded HeapFreeBlock. */
+void MemFreeArray(void *block) {
+    M2C_UNK HeapFreeBlock();
+    HeapFreeBlock(block);
 }
 
 /* Engine start-up step: copy the firmware's personal settings into the game's
@@ -696,17 +706,24 @@ void InitUserProfile(void) {
     GetSystemUserProfile(&gUserProfile);
 }
 
-M2C_UNK *GetLocalPlayerName(void) {
-    extern M2C_UNK data_0214c1bc;
-    return &data_0214c1bc;
+/* Pointer to the local player's nickname record, the name shown in the link and
+ * online menus. */
+u16 *GetLocalPlayerName(void) {
+    extern u16 gLocalPlayerName[];
+    return gLocalPlayerName;
 }
 
-u8 func_02082078(void) {
+/* Return the language code copied from the system's user profile. */
+u8 GetLocalPlayerLanguage(void) {
     extern u8 gUserProfile;
     return gUserProfile;
 }
 
-u16 GetLocalPlayerNameLength(void){extern u8 gUserProfile;return M2C_FIELD(&gUserProfile,u16 *,0x1a);}
+/* The local player's nickname length in characters (UserProfile::nameLength). */
+u16 GetLocalPlayerNameLength(void) {
+    extern u8 gUserProfile;
+    return ((UserProfile *)&gUserProfile)->nameLength;
+}
 
 /* Point one 3D sprite layer at a VRAM bank: store that bank's VRAM address for the
  * layer and record the bank number in bits 2..5 of the layer's packed tile word. */

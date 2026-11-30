@@ -169,7 +169,7 @@ void func_020d3830(void) {
     void CreateLinkStatusLabel(M2C_UNK, M2C_UNK, M2C_UNK, void *);
     M2C_UNK GetNetErrorVeneer(M2C_UNK *, M2C_UNK *);
     void CreateNetErrorSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, void *);
-    void func_ov010_02228320();
+    void ClearNetErrorVeneer();
     void Ov010Online_ClearStepFlag(M2C_UNK);
     M2C_UNK DeleteInputBlockSprite();
     extern void **gCurrentMap;
@@ -195,7 +195,7 @@ void func_020d3830(void) {
         s32 spare;
         s32 ret = GetNetErrorVeneer(&result, &spare);
         CreateNetErrorSprite(0, 0x25c, ret, result, spare, (void *)7);
-        func_ov010_02228320();
+        ClearNetErrorVeneer();
         switch (spare) {
         case 0:
         case 1:
@@ -314,8 +314,9 @@ void CreateOverlayCleanupSprite(void) {
     M2C_FIELD(*gCurrentMap, s16 *, MAP_STATE) = MAP_STATE_FINISH;
 }
 
-void func_020d3b18(void) {
-    M2C_UNK BattleFinishStep();
+/* MAP_STATE_FINISH step: tail-call alias for BattleFinishStep. */
+void BattleFinishStepThunk(void) {
+    void BattleFinishStep(void);
     BattleFinishStep();
 }
 
@@ -346,14 +347,14 @@ void StepBattleMap(void) {
     M2C_UNK UpdateAiTurn();
     void UpdateLinkAiCommand();
     void MapStateReturnStep();
-    M2C_UNK BattleFinishStep();
+    void BattleFinishStep();
     M2C_UNK ResumeMapInputStep();
     void StartEndTurn();
     void EndPlayerTurnStep();
     void func_020d3830();
     void AdvanceAfterOverlayEvent();
     void CreateOverlayCleanupSprite();
-    void func_020d3b18();
+    void BattleFinishStepThunk();
     extern void **gCurrentMap;
 
     UpdatePlayerBattleTime();
@@ -427,7 +428,7 @@ void StepBattleMap(void) {
         case MAP_STATE_OVERLAY_RESULT: func_020d3830(); return;
         case MAP_STATE_AFTER_OVERLAY: AdvanceAfterOverlayEvent(); return;
         case MAP_STATE_OVERLAY_CLEANUP: CreateOverlayCleanupSprite(); return;
-        case MAP_STATE_FINISH: func_020d3b18(); return;
+        case MAP_STATE_FINISH: BattleFinishStepThunk(); return;
         default: return;
         }
     }

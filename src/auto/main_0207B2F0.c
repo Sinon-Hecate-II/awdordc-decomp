@@ -135,22 +135,24 @@ void CenterMapViewAtBattleStart(void) {
     SetMapViewPositionToTileCentered(tileX, tileY);
 }
 
-void SetMapViewToTile(M2C_UNK arg0, M2C_UNK arg1) {
-    M2C_UNK SetMapViewPositionToTile(M2C_UNK, M2C_UNK, M2C_UNK);
-    SetMapViewPositionToTile(arg0, arg1, 0);
+/* Set the map view to a tile without centering it on that tile. */
+void SetMapViewToTile(s32 tileX, s32 tileY) {
+    SetMapViewPositionToTile(tileX, tileY, 0);
 }
 
-void SetMapViewPositionToTileCentered(M2C_UNK arg0, M2C_UNK arg1) {
-    SetMapViewPositionToTile(arg0, arg1, 1);
+/* Set the map view to a tile, centering the view on it when possible. */
+void SetMapViewPositionToTileCentered(s32 tileX, s32 tileY) {
+    SetMapViewPositionToTile(tileX, tileY, 1);
 }
 
-s32 StepMapViewToTile(M2C_UNK arg0, M2C_UNK arg1) {
-    M2C_UNK ScrollMapViewToTile(M2C_UNK, M2C_UNK, M2C_UNK);
-    return ScrollMapViewToTile(arg0, arg1, 0);
+/* Scroll the map view one tile at a time toward the requested tile. */
+s32 StepMapViewToTile(s32 tileX, s32 tileY) {
+    return ScrollMapViewToTile(tileX, tileY, 0);
 }
 
-s32 PanMapViewToTile(M2C_UNK arg0, M2C_UNK arg1) {
-    return ScrollMapViewToTile(arg0, arg1, 1);
+/* Pan the map view so the requested tile is centered when possible. */
+s32 PanMapViewToTile(s32 tileX, s32 tileY) {
+    return ScrollMapViewToTile(tileX, tileY, 1);
 }
 
 /* Sprite-state callback: step the map view to the tile coordinates stored in the state. */

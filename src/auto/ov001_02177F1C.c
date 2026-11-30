@@ -100,6 +100,8 @@ void Ov001_WaitProfileSetupFadeIn(void) {
     Ov001_SetStepCallback(&Ov001_ProfileScreenStep);
 }
 
+/* Per-frame step of the WFC profile screen: run the screen's two frame hooks
+ * (empty placeholders in this build). */
 void Ov001_ProfileScreenStep(void) {
     void func_ov001_02178104(void);
     void func_ov001_02178108(void);
@@ -680,14 +682,17 @@ void Ov001_WaitProfileResultFadeIn(void) {
     Ov001_SetStepCallback(&Ov001_ProfileResultDelayStep);
 }
 
+/* Per-frame step of the Wi-Fi profile-result screen's hold: advance the 120-frame
+ * delay timer (which fades the screen out when it elapses) and run the screen's
+ * (empty) idle hook. */
 void Ov001_ProfileResultDelayStep(void) {
     void Ov001_TickProfileResultDelay(void);
-    void func_ov001_02178ae8(void);
+    void Ov001_ProfileResultNoop(void);
     Ov001_TickProfileResultDelay();
-    func_ov001_02178ae8();
+    Ov001_ProfileResultNoop();
 }
 
-void func_ov001_02178ae8(void) {
+void Ov001_ProfileResultNoop(void) {
 
 }
 

@@ -282,6 +282,7 @@ void CreateMenuTextSprite(void **outSprite, s32 x, s32 y, M2C_UNK kind, s32 reso
     CreateUnitSpriteButtonTask(*outSprite, (u16) value);
 }
 
+/* Returns the console's current menu language (a LANGUAGE_* value). */
 u8 GetLanguage(void) {
     extern u8 gLanguage;
     return gLanguage;
@@ -404,9 +405,11 @@ void FreeNameGraphicFiles(void) {
     } while (file < 5);
 }
 
-s32 GetNameGraphicFile(s32 arg0) {
+/* The loaded buffer of the name-graphic file at index `file` (0..4, in the order
+ * NAME_GRAPHIC_FILE_COUNT describes), or NULL when it is not loaded. */
+s32 GetNameGraphicFile(s32 file) {
     extern s32 gNameGraphicFiles[];
-    return gNameGraphicFiles[arg0];
+    return gNameGraphicFiles[file];
 }
 
 /* Creates the game's main heap: hand the whole arena (its low to high bound,

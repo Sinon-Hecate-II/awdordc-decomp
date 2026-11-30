@@ -297,7 +297,8 @@ M2C_FIELD(p,void (**)(void),0x70)=Reset3DSpriteBankDisplayMain;
 PlaySoundEffect(0x127);
 }
 
-void func_020b7c4c(void) {
+/* Play the sound effect at the start of the map-clear transition. */
+void PlayMapClearTransitionSound(void) {
     M2C_UNK PlaySoundEffect(M2C_UNK);
     PlaySoundEffect(0xE5);
 }

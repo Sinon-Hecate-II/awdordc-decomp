@@ -34,7 +34,7 @@ extern M2C_UNK data_02129074;
 extern M2C_UNK data_02129084;
 extern M2C_UNK data_02129094;
 extern M2C_UNK data_021290a4;
-extern M2C_UNK func_020b7c4c;
+extern M2C_UNK PlayMapClearTransitionSound;
 extern M2C_UNK func_020b7c5c;
 extern M2C_UNK Reset3DSpriteBankSplit;
 register void *effect asm("r4");
@@ -57,7 +57,7 @@ M2C_FIELD(effect,s32 *,0x34)=0x80;
 M2C_FIELD(effect,s32 *,0x38)=0x60;
 M2C_FIELD(effect,s32 *,0x3C)=0;
 M2C_FIELD(effect,s32 *,0x44)=(s32)(M2C_FIELD(effect,s32 *,0x44)|0x300000);
-M2C_FIELD(effect,M2C_UNK **,0x68)=&func_020b7c4c;
+M2C_FIELD(effect,M2C_UNK **,0x68)=&PlayMapClearTransitionSound;
 M2C_FIELD(effect,M2C_UNK **,0x6C)=&func_020b7c5c;
 M2C_FIELD(effect,M2C_UNK **,0x70)=&Reset3DSpriteBankSplit;
 SetFileDirectory(&data_0212906c);
@@ -311,9 +311,11 @@ M2C_UNK CloseMenuList(void) {
     CloseAllActiveSpriteSlots();
 }
 
-void func_020b876c(void) {
-    M2C_UNK CloseMenuList();
-    CloseMenuList();
+/* Tail-call thunk: dismiss the scrollable menu list by forwarding to
+ * CloseMenuList. */
+M2C_UNK CloseMenuListThunk(void) {
+    M2C_UNK CloseMenuList(void);
+    return CloseMenuList();
 }
 
 /* Cancel any active screen transition, then close the menu list. */
@@ -384,7 +386,7 @@ void func_020b8970(void *arg0) {
     void ResetTextTiles(s32);
     void DrawTextToTilemap(s32, s32, void *, s32, s32, s32);
     void DrawTilemapNumber(s32, s32, void *, s32, s32, s32);
-    s32 func_020a8b78(void);
+    s32 GetValueSeparatorText(void);
     s32 GetUnitSpriteWidth(void *);
     s32 GetUnitSpriteHeight(void *);
     s32 GetUiColor(s32);
@@ -453,7 +455,7 @@ void func_020b8970(void *arg0) {
     CreateMenuUnitSprite(arg0);
     Load3DSpritePattern((void *) 0x6b80, 0xb, GetUiColor(0xc), 2);
     DrawTilemapNumber(0x1b, 3, M2C_FIELD(gCur3DSpriteEngine, void **, 0x24), M2C_FIELD(arg0, s16 *, 0x44), 0, 0);
-    DrawTextToTilemap(0x1c, 3, M2C_FIELD(gCur3DSpriteEngine, void **, 0x24), func_020a8b78(), 0, 0);
+    DrawTextToTilemap(0x1c, 3, M2C_FIELD(gCur3DSpriteEngine, void **, 0x24), GetValueSeparatorText(), 0, 0);
     DrawTilemapNumber(0x1e, 3, M2C_FIELD(gCur3DSpriteEngine, void **, 0x24), M2C_FIELD(arg0, s16 *, 0x42), 0, 0);
     RedrawListRows(M2C_FIELD(arg0, s16 *, 0x3e));
     M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) |= 2;

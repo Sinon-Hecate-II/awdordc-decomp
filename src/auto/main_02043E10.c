@@ -172,9 +172,11 @@ s32 CheckPeerConnectRetryLimit(s32 skipRetryCheck) {
     return 1;
 }
 
-void SetActiveConnection(s32 arg0) {
+/* Set the connection manager's active session context (CONN_MGR_CONNECTION),
+ * which GetConnection returns; 0 means no connection is active. */
+void SetActiveConnection(s32 connection) {
     extern M2C_UNK gConnectionMgr;
-    M2C_FIELD(&gConnectionMgr, s32 *, 4) = arg0;
+    M2C_FIELD(&gConnectionMgr, s32 *, CONN_MGR_CONNECTION) = connection;
 }
 
 /* Return the connection manager's current session context, or 0 when no

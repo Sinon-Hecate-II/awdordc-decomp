@@ -42,14 +42,18 @@ s32 FindPlayerConnection(s32 peerId) {
     return 0;
 }
 
-u8 GetConnectionPlayerId(void) {
+/* The match player id of the peer behind `connection` (its user-data record's
+ * peerId). */
+u8 GetConnectionPlayerId(void *connection) {
     void *gt2GetConnectionData();
-    return M2C_FIELD(gt2GetConnectionData(), u8 *, 1);
+    return ((PlayerPeer *)gt2GetConnectionData(connection))->peerId;
 }
 
+/* Connection slot (0..31) recorded in the current GT2 connection's user-data
+ * peer record. */
 u8 GetCurrentConnectionIndex(void) {
     void *gt2GetConnectionData();
-    return M2C_FIELD(gt2GetConnectionData(), u8 *, 0);
+    return ((PlayerPeer *)gt2GetConnectionData())->slot;
 }
 
 /* Return the first of the session's 32 player-connection slots that is empty, or
@@ -73,9 +77,11 @@ void ResetPlayerSlots(void) {
     CpuFill(0, &gPlayerPeers, 0x100);
 }
 
-void *GetPlayerConnectionSlot(s32 arg0) {
+/* Address of the session's player-connection slot `slot`, one of the 32 slots in
+ * the gPlayerConnections table; each slot holds the peer's GT2 connection handle. */
+void *GetPlayerConnectionSlot(s32 slot) {
     extern M2C_UNK gPlayerConnections;
-    return &gPlayerConnections + arg0;
+    return &gPlayerConnections + slot;
 }
 
 /* Returns the connection slot of the player whose GT2 socket id is `socketId`,
@@ -99,9 +105,11 @@ void *FindPlayerConnectionSlot(s32 socketId, s32 playerCount) {
     return GetPlayerConnectionSlot(GetCurrentConnectionIndex());
 }
 
-void *GetPlayerPeer(s32 arg0) {
+/* The 8-byte PlayerPeer record held for match connection slot `slot` in
+ * gPlayerPeers. */
+void *GetPlayerPeer(s32 slot) {
     extern M2C_UNK gPlayerPeers;
-    return &gPlayerPeers + arg0 * 2;
+    return &((PlayerPeer *) &gPlayerPeers)[slot];
 }
 
 /* Whether any of the 32 player connection slots holds a session with peer `peerId`. */
@@ -343,7 +351,9 @@ if(M2C_FIELD(gNetSession,volatile u8 *,0x389)!=2&&M2C_FIELD(gNetSession,volatile
 HandleConnectionTextCommand(conn,M2C_FIELD(info,s32 *,0),text+StringLength(sMatPrefix));
 }
 
-void func_02039838(void) {
+/* Callback the network session installs at gNetSession+8: hand an arriving
+ * transfer packet on to the transfer manager. */
+void ReceiveTransferCallback(void) {
     M2C_UNK HandleTransferReceive();
     HandleTransferReceive();
 }
@@ -527,7 +537,9 @@ void func_02039844(s32 arg0, s32 arg1) {
     }
 }
 
-void func_02039b9c(void) {
+/* Session callback that forwards a connection's transfer error to the transfer
+ * manager; its arguments arrive in the registers already. */
+void ReportTransferErrorCallback(void) {
     M2C_UNK ReportTransferError();
     ReportTransferError();
 }

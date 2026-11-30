@@ -598,9 +598,11 @@ void DisableVoiceStream(void) {
     M2C_FIELD(&gStreamVoiceState, s32 *, STREAM_VOICE_ACTIVE) = 0;
 }
 
+/* Whether the streaming voice is paused (STREAM_VOICE_PAUSED, set when the
+ * stream was disabled). */
 s32 IsVoiceStreamPaused(void) {
     extern M2C_UNK gStreamVoiceState;
-    return M2C_FIELD(&gStreamVoiceState, s32 *, 0x10);
+    return M2C_FIELD(&gStreamVoiceState, s32 *, STREAM_VOICE_PAUSED);
 }
 
 /* Whether the voice-activity detector currently hears a voice burst (the

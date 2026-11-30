@@ -28,7 +28,7 @@ s32 func_020b4264(u8 *arg0) {
     void SetPlayerTeam(s32, s32);
     void SetPlayerIdForSlot(s32, s32);
     void SetPlayerArmyId(s32, s32);
-    void func_020a233c(s32, s32);
+    void SetPlayerOwnerGroup(s32, s32);
     void SetMapOrderRecord(u8 *, s32);
     void DecodeTerrainHitPoints(u8 *);
     extern void *gCurrentMap;
@@ -247,7 +247,7 @@ s32 func_020b4264(u8 *arg0) {
         SetPlayerTeam(i + 1, M2C_FIELD(unit, u8 *, 0x1CE));
         SetPlayerIdForSlot(i + 1, M2C_FIELD(unit, u8 *, 0x1CD));
         SetPlayerArmyId(i + 1, M2C_FIELD(unit, u8 *, 0x1D6));
-        func_020a233c(i + 1, M2C_FIELD(unit, u8 *, 0x1E2));
+        SetPlayerOwnerGroup(i + 1, M2C_FIELD(unit, u8 *, 0x1E2));
         unit += 0x8C;
     }
     {
@@ -664,12 +664,16 @@ s32 LoadEffectSpriteSheet(s32 assetName, s32 paletteSlot) {
     return offset;
 }
 
-void func_020b5240(void) {
+/* Tail-call thunk: open the effect NARC archive named by `assetName`
+ * (forwards to OpenEffectNarcArchive). */
+void OpenEffectNarcArchiveThunk(s32 assetName) {
     M2C_UNK OpenEffectNarcArchive();
-    OpenEffectNarcArchive();
+    OpenEffectNarcArchive(assetName);
 }
 
-void func_020b524c(void) {
+/* Tail-call thunk: close the effect NARC archive once its last user is done
+ * (forwards to CloseEffectNarcArchive). */
+void CloseEffectNarcArchiveThunk(void) {
     M2C_UNK CloseEffectNarcArchive();
     CloseEffectNarcArchive();
 }

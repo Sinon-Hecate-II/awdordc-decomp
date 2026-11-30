@@ -214,7 +214,7 @@ s32 ShowLinkResultPanel(s32 entry) {
     void CreateLinkStatusLabel(s32, s32, s32, void *);
     s32 GetNetErrorVeneer(s32 *, s32 *);
     void CreateNetErrorSprite(s32, s32, s32, s32, s32, void *);
-    void func_ov010_02228320(void);
+    void ClearNetErrorVeneer(void);
     void Ov010Online_ClearStepFlag(s32);
     s32 result, spare;
 
@@ -233,7 +233,7 @@ s32 ShowLinkResultPanel(s32 entry) {
         break;
     case 2:
         CreateNetErrorSprite(0, 0x6e0, GetNetErrorVeneer(&result, &spare), result, spare, (void *)entry);
-        func_ov010_02228320();
+        ClearNetErrorVeneer();
         switch (spare) {
         case 0:
         case 1:
@@ -290,7 +290,7 @@ void InitMapSelectScreen(s32 arg0) {
     void ClearOverlayEventFlags(void);
     s32 IsLinkSessionActive(void);
     void CreateSubScreenLinkIndicator(void);
-    void func_ov003_021f1884(s32);
+    void SetOv003SceneTextY(s32);
     void func_ov003_021f2e98(s32);
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineSub, *g3DSpriteEngineMain;
     extern M2C_UNK data_ov003_0220fcb4;
@@ -381,7 +381,7 @@ void InitMapSelectScreen(s32 arg0) {
     if (IsLinkSessionActive() != 0) {
         CreateSubScreenLinkIndicator();
     }
-    func_ov003_021f1884(0x6E0);
+    SetOv003SceneTextY(0x6E0);
     func_ov003_021f2e98(arg0);
     *(u8 *)((u8 *)arg0 + 0x34) = 3;
 }

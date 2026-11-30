@@ -183,7 +183,7 @@ s32 TryConnectToPeer(s32 force, s32 fromCurrent, s32 preferredPeer) {
     s32 ExtractKeyValue(s8 *, s8 *, s8 *, s32);
     s32 strtoul(void *, s32, s32);
     s32 GetLocalPlayerInfo(void);
-    s32 func_02032398(void *);
+    s32 IsPlayerRecordPresentThunk(void *);
     u64 GetSystemTick(void);
     s32 SendJoinRequest(s32, s32);
     extern M2C_UNK gKeyFME;
@@ -235,7 +235,7 @@ s32 TryConnectToPeer(s32 force, s32 fromCurrent, s32 preferredPeer) {
         if (peerId == 0 || peerId == -1) {
             continue;
         }
-        if (((s32 (*)(void *))func_02032398)(
+        if (((s32 (*)(void *))IsPlayerRecordPresentThunk)(
                 M2C_FIELD(GetConnection(), s32 *, 0x2fc) +
                 12 * M2C_FIELD((u8 *)GetConnection() + M2C_FIELD(GetConnection(), u8 *, 0x1a5), u8 *, 0x304)) == 0) {
             continue;

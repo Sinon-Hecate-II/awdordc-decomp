@@ -168,14 +168,16 @@ void Ov001_WaitKeypadFirstKey(void) {
     Ov001_SetStepCallback(&Ov001_CodeEntryKeyStep);
 }
 
+/* Code-entry step: consume the keypad key that produced the current code
+ * (ApplyCodeEntryKey), then run the empty per-key repeat pass. */
 void Ov001_CodeEntryKeyStep(void) {
-    M2C_UNK func_ov001_0217c2c4();
-    void func_ov001_0217c668(void);
-    func_ov001_0217c2c4();
-    func_ov001_0217c668();
+    s32 ApplyCodeEntryKey(void);
+    void CodeEntryKeyRepeat(void);
+    ApplyCodeEntryKey();
+    CodeEntryKeyRepeat();
 }
 
-s32 func_ov001_0217c2c4(void){
+s32 ApplyCodeEntryKey(void){
 void func_ov001_0217c8ac(void);
 void TrimCodeEntryDigits(void);
 s32 Ov001_GetKeypadCode(void);
@@ -262,7 +264,7 @@ s32 IsCodeGroupComplete(s32 minimum) {
     return ParseInt(digits) >= minimum;
 }
 
-void func_ov001_0217c668(void) {
+void CodeEntryKeyRepeat(void) {
 
 }
 

@@ -28,7 +28,7 @@ s32 WFC_InitSession(void *buffer, u32 size) {
     M2C_FIELD((void *)gWfcSession, u16 *, WFC_SESSION_RESULT) = 0;
     WFC_InitSessionStatus(); WFC_InitSendState();
     if (!IsSystemTickInitialized()) InitSystemTick();
-    if (!func_02007180()) InitTimerQueue();
+    if (!IsTimerQueueInitialized()) InitTimerQueue();
     InitTimer((void *)(gWfcSession + WFC_SESSION_TIMER));
     OS_RestoreInterrupts(irq); return 0;
 }

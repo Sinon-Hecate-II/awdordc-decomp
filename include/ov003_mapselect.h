@@ -16,6 +16,7 @@
 
 /* gOv003SceneState+0: whether the map-select screen may confirm its chosen map
  * (GetMapConfirmState, ApplyMapConfirmState). */
+#define SCENE_CONFIRM_STATE  0x00 /* u8: one of MAP_CONFIRM_* */
 #define MAP_CONFIRM_UNSET    0
 #define MAP_CONFIRM_ENABLED  1
 #define MAP_CONFIRM_DISABLED 2
@@ -41,6 +42,16 @@
 #define SCENE_SLIDE_FORWARD 0x02 /* u8 slide direction towards the next map */
 #define SCENE_SLIDE_BACK    0x03 /* u8 slide direction back to the previous map */
 
+/* gOv003SceneState+6: the map-list category (a MAP_LIST_* slot) whose maps the
+ * screen is showing; SetMapListCategory stores it and GetMapListCategory reads it
+ * (the waypoint panel checks it to pick its per-CO options). */
+#define SCENE_MAP_LIST_CATEGORY 0x06 /* u8: current map-list category (MAP_LIST_*) */
+
+/* gOv003SceneState+8: the Y position the scene lays its labels and text panels
+ * out at (set to 0x6E0 when the map-select scene starts, read by the panel-text
+ * renderer, which shifts it left by 5). */
+#define SCENE_TEXT_Y 0x08 /* s16: scene label/text Y position */
+
 /* gOv003SceneState+0xC: the class descriptor of the scene object the screen
  * creates (SetOv003SceneClass stores it).  GetOv003SceneObject finds the live
  * object of that class, or returns 0 before a class has been set. */
@@ -55,6 +66,7 @@
  * player's choice has been confirmed, 3 once the screen starts fading out for
  * the battle, and 4 after the scene view's destructor has closed it
  * (IsOv003SceneClosed). */
+#define SCENE_STATE_LIFECYCLE 0x05 /* u8: one of SCENE_STATE_* */
 #define SCENE_STATE_CREATING  0
 #define SCENE_STATE_ACTIVE    1
 #define SCENE_STATE_CONFIRMED 2

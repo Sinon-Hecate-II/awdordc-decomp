@@ -202,7 +202,9 @@ void ConfirmAttackCommand(void *option) {
     SetBattleCommand(8, M2C_FIELD(*gCurrentMap, u8 *, MAP_CURSOR_UNIT_ID), (u8) dir0, (u8) dir1);
 }
 
-void func_020cb00c(void) {
+/* Map-cursor dispatch thunk: tear down the map cursor's sprites, forwarded to
+ * DeleteMapCursorSprites. */
+void DeleteMapCursorSpritesThunk(void) {
     M2C_UNK DeleteMapCursorSprites();
     DeleteMapCursorSprites();
 }
@@ -330,14 +332,14 @@ s32 CanBeSupplied(u8 *unit) {
  * levelling that cargo up. Highlight the tile with mode 1 when the cargo has
  * value, mode 2 when it only has cost, and nothing when it is empty. */
 s32 MarkTransportCargo(u8 *unit){
-u8 func_020c98d8(u8,u8,s32);s32 func_020a7558(void *);s32 LevelUpUnit(void *,s32,s32);
+u8 func_020c98d8(u8,u8,s32);s32 GetUnitRank(void *);s32 LevelUpUnit(void *,s32,s32);
 extern void **gCurrentMap;extern M2C_UNK gUnitKindStats;extern u8 gUnitKindCargoCount[];
 u8 cargo;u8 *records;u8 slot;u8 *cursor;u8 cargoIndex;s32 cost; s32 value;cost=0;value=0;slot=0;
 if((u32)slot<(u32)gUnitKindCargoCount[((u32)(unit[0]<<26)>>26)*112]){
 do{cursor=unit+slot;cargoIndex=cursor[12];if(cargoIndex){
 cost+=RefillUnitAmmo((u8 *)*gCurrentMap+0x59a4+cargoIndex*14,0);
 cost+=RefillUnitFuel((u8 *)*gCurrentMap+0x59a4+cursor[12]*14,0);
-if(((u32)(unit[0]<<26)>>26)==21){cargo=cursor[12];records=(u8 *)*gCurrentMap+0x59a4;value+=LevelUpUnit(records+cargo*14,func_020a7558(unit),1);}
+if(((u32)(unit[0]<<26)>>26)==21){cargo=cursor[12];records=(u8 *)*gCurrentMap+0x59a4;value+=LevelUpUnit(records+cargo*14,GetUnitRank(unit),1);}
 }slot++;}while(slot<((u8 *)&gUnitKindStats)[((u32)(unit[0]<<26)>>26)*112+0x60]);}
 if(value)return func_020c98d8(unit[1],unit[2],1);
 if(!cost)return 0;
@@ -428,8 +430,10 @@ void CreateSupplyOverlay(s32 complete) {
     }
 }
 
-void func_020cb8f8(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x50) = 1;
+/* Start a unit-marking overlay task's scan: set its unit-scan cursor (+0x50,
+ * the first unit it processes) to 1. */
+void SetUnitMarkScanIndex(void *task) {
+    M2C_FIELD(task, s16 *, 0x50) = 1;
 }
 
 /* Stepping overlay task: from the saved cursor it scans the current player's units
@@ -458,7 +462,7 @@ if(!UnitKindCanSupply(kind)){
 a+=RefillUnitAmmo(unit,0);
 }
 a+=RefillUnitFuel(unit,0);
-b+=LevelUpUnit(unit,func_020a7558(unit),1);
+b+=LevelUpUnit(unit,GetUnitRank(unit),1);
 }
 }
 n=GetUnitVeteranLevelBonus(unit,unit->x,unit->y);

@@ -601,7 +601,12 @@ void HandleLinkEventsRemoved(void *event) {
     SetLinkPhase(LINK_PHASE_ERROR);
 }
 
-void SetLinkDownloadCode(s32 a) { extern M2C_UNK gLinkState; M2C_FIELD(&gLinkState,s32 *,0x108)=a; }
+/* Set the send code (the transfer id handed to WFC) of the link's download
+ * transfer (LINK_STATE_DOWNLOAD_CODE). */
+void SetLinkDownloadCode(s32 code) {
+    extern M2C_UNK gLinkState;
+    M2C_FIELD(&gLinkState, s32 *, LINK_STATE_DOWNLOAD_CODE) = code;
+}
 
 /* Store the local player's name in the Download Play connection request's
  * extra-data block: copy at most LINK_CONNECTION_NAME_SIZE bytes and zero the
@@ -738,11 +743,17 @@ void func_ov009_02224158(void) {
     WFC_GetLinkStatusValue();
 }
 
-M2C_UNK SetConnectedPlayers(s32 a) {extern u16 gLinkSession; gLinkSession=a;}
+/* Set the mask of player slots with a live link connection in the link
+ * session block (LINK_SESSION_CONNECTED_PLAYERS). */
+s32 SetConnectedPlayers(s32 connectedPlayers) {
+    extern u16 gLinkSession;
+    M2C_FIELD(&gLinkSession, u16 *, LINK_SESSION_CONNECTED_PLAYERS) = connectedPlayers;
+}
 
+/* The mask of player slots with a live link connection (LINK_SESSION_CONNECTED_PLAYERS). */
 u16 GetConnectedPlayers(void) {
     extern u16 gLinkSession;
-    return gLinkSession;
+    return M2C_FIELD(&gLinkSession, u16 *, LINK_SESSION_CONNECTED_PLAYERS);
 }
 
 /* Write the link state machine's phase (LINK_PHASE_*) without the side effects
@@ -752,14 +763,24 @@ void SetLinkPhaseRaw(s32 phase) {
     M2C_FIELD(&gLinkState, s32 *, LINK_STATE_PHASE) = phase;
 }
 
+/* The link state machine's current phase (a LINK_PHASE_* value). */
 s32 GetLinkPhase(void) {
     extern M2C_UNK gLinkState;
-    return M2C_FIELD(&gLinkState, s32 *, 0x10);
+    return M2C_FIELD(&gLinkState, s32 *, LINK_STATE_PHASE);
 }
 
-s32 GetLinkRequestKind(void){extern M2C_UNK gLinkState;return M2C_FIELD(&gLinkState,s32*,0x38);}
+/* Which setup the console requested for the link session (LINK_STATE_REQUEST_KIND):
+ * 0 = the host session's setup, 1 = the unit-record setup. */
+s32 GetLinkRequestKind(void) {
+    extern M2C_UNK gLinkState;
+    return M2C_FIELD(&gLinkState, s32 *, LINK_STATE_REQUEST_KIND);
+}
 
-s32 GetLinkResultCode(void){extern M2C_UNK gLinkState;return M2C_FIELD(&gLinkState,s32*,12);}
+/* The result code the link state machine last signalled (0 = success). */
+s32 GetLinkResultCode(void) {
+    extern M2C_UNK gLinkState;
+    return M2C_FIELD(&gLinkState, s32 *, LINK_STATE_RESULT_CODE);
+}
 
 /* Install `handler` as the link's result handler (LINK_STATE_RESULT_HANDLER)
  * and return the handler it replaces. */

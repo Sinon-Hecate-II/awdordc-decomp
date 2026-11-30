@@ -88,9 +88,10 @@ s32 func_020a886c(void) {
  * declaration so the callers that pass no argument keep the register they set. */
 s32 *MapData_GetRecord(mapId) s32 mapId; {extern u8 gMapDataRecords[];return (s32 *)(MAP_DATA_RECORD_SIZE * mapId + (s32)gMapDataRecords);}
 
+/* Text id naming the current map, the first field of its per-map data record. */
 s32 MapData_GetNameTextId(void) {
     s32 *MapData_GetRecord();
-    return *MapData_GetRecord();
+    return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_NAME_TEXT_ID);
 }
 
 /* The tileset index of map `mapId`: campaign maps have no entry in the per-map
@@ -102,8 +103,10 @@ u8 MapData_GetTileset(s32 mapId) {
     return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_TILESET);
 }
 
-u8 func_020a88c4(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 7);
+/* The starting weather of the current map's data record, applied by
+ * SetMapWeather when the battle starts. */
+u8 MapData_GetStartWeather(void) {
+    return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_WEATHER);
 }
 
 /* Whether the current map forces fog of war on (MAP_DATA_RULE_FOG);
@@ -138,12 +141,15 @@ s32 MapData_IsRandomSelectable(void) {
     return M2C_FIELD(MapData_GetRecord(), u16 *, MAP_DATA_RULE_FLAGS) & MAP_DATA_RULE_RANDOM_PICK;
 }
 
+/* The current map's AI category (MAP_DATA_AI_CATEGORY): SetupAiUnitParameters
+ * uses it, with the player's army, to pick the AI's unit-set template. */
 u8 GetMapAiCategory(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 8);
+    return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_AI_CATEGORY);
 }
 
+/* Number of armies the current map is set up for (MAP_DATA_PLAYER_COUNT). */
 u8 MapData_GetPlayerCount(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 9);
+    return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_PLAYER_COUNT);
 }
 
 /* The map-data category of map `mapId`: every custom map id belongs to the
@@ -155,12 +161,14 @@ u8 MapData_GetCategory(s32 mapId) {
     return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_CATEGORY);
 }
 
-u8 MapData_GetTurnLimit(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 0xB);
+/* Turn limit of map `mapId`, 0 when the map has none (MAP_DATA_TURN_LIMIT). */
+u8 MapData_GetTurnLimit(u16 mapId) {
+    return M2C_FIELD(MapData_GetRecord(mapId), u8 *, MAP_DATA_TURN_LIMIT);
 }
 
+/* Return the battle setting stored in the current map's data record. */
 u8 MapData_GetBattleSetting(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 0xC);
+    return M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_BATTLE_SETTING);
 }
 
 /* The map-specific value of the current map (MAPCONFIG_VALUE): the map data
@@ -180,8 +188,11 @@ u16 MapData_GetValueLimitHigh(void) {
     return (u16) (M2C_FIELD(MapData_GetRecord(), u8 *, MAP_DATA_VALUE_LIMIT_HIGH) * MAP_DATA_VALUE_LIMIT_UNIT);
 }
 
-u8 func_020a8a04(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 0x10);
+/* The property limit of map `mapId` (MAP_DATA_PROPERTY_LIMIT): how many properties
+ * a player must own to win, 0 when the rule is off.  InitBattleMapConfig copies it
+ * into gMapConfig's MAPCONFIG_PROPERTY_LIMIT. */
+u8 MapData_GetPropertyLimit(s32 mapId) {
+    return M2C_FIELD(MapData_GetRecord(mapId), u8 *, MAP_DATA_PROPERTY_LIMIT);
 }
 
 /* The per-player flags byte of the map data record of `mapId` for player slot
@@ -212,8 +223,10 @@ u8 GetMapPlayerArmyId(s32 mapId, s32 player) {
     return M2C_FIELD(record + (player - 1), u8 *, MAP_DATA_PLAYER_ARMY);
 }
 
-u8 func_020a8a84(void) {
-    return M2C_FIELD(MapData_GetRecord(), u8 *, 0x11);
+/* Display number of map `mapId`, printed before the map's name in menus
+ * (MAP_DATA_MAP_NUMBER). */
+u8 MapData_GetDisplayNumber(u16 mapId) {
+    return M2C_FIELD(MapData_GetRecord(mapId), u8 *, MAP_DATA_MAP_NUMBER);
 }
 
 /* The map-selection grid position of the map `mapId`: its row in the high byte
@@ -239,16 +252,20 @@ u8 GetMapPlayerState(s32 mapId, s32 player) {
     return M2C_FIELD(record + (player - 1), u8 *, MAP_DATA_PLAYER_STATE);
 }
 
+/* Return the text id for the win rule configured in the current map's data record. */
 s32 MapData_GetWinRuleTextId(void) {
-    return M2C_FIELD(MapData_GetRecord(), s32 *, 0x40);
+    return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_WIN_RULE_TEXT_ID);
 }
 
-s32 func_020a8b0c(void) {
-    return M2C_FIELD(MapData_GetRecord(), s32 *, 0x44);
+/* The event-script block of the current map's data record (MAP_DATA_EVENT_SCRIPT);
+ * GetMapEventScript falls back to this for maps with an event script. */
+s32 MapData_GetEventScript(void) {
+    return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_EVENT_SCRIPT);
 }
 
-s32 func_020a8b1c(void) {
-    return M2C_FIELD(MapData_GetRecord(), s32 *, 0x48);
+/* Return the filename of the map's .map data file. */
+s32 MapData_GetFilename(void) {
+    return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_MAP_FILENAME);
 }
 
 s32 func_020a8b2c(void) {
@@ -263,44 +280,61 @@ s32 GetArmyStateLabel(s32 armyState) {
     return GetLocalizedText(t.values[armyState]);
 }
 
-M2C_UNK *func_020a8b78(void) {
-    extern M2C_UNK data_02126148;
-    return &data_02126148;
+/* The encoded "/" glyph drawn between the two numbers of a stat pair (the
+ * current/max fuel and ammo in list rows). */
+M2C_UNK *GetValueSeparatorText(void) {
+    extern M2C_UNK gValueSeparatorText;
+    return &gValueSeparatorText;
 }
 
-M2C_UNK *func_020a8b84(void) {
-    extern M2C_UNK data_0212615c;
-    return &data_0212615c;
+/* Text glyphs drawn on the unit panel in place of an ammo count for units with
+ * infinite ammo. */
+M2C_UNK *GetInfiniteAmmoText(void) {
+    extern M2C_UNK gInfiniteAmmoText;
+    return &gInfiniteAmmoText;
 }
 
-M2C_UNK *func_020a8b90(void) {
-    extern M2C_UNK data_02126140;
-    return &data_02126140;
+/* Two-glyph marker drawn beside a unit in the status list when the relation
+ * scan (func_ov000_0216f1b4) sorts it into kind 2 or 6. */
+M2C_UNK *GetUnitRelationMarkers2(void) {
+    extern M2C_UNK gUnitRelationMarkers2;
+    return &gUnitRelationMarkers2;
 }
 
-M2C_UNK *func_020a8b9c(void) {
-    extern M2C_UNK data_02126150;
-    return &data_02126150;
+/* Base address of a two-glyph status marker drawn on a unit-list row just
+ * before the unit-kind tile (picked alongside its siblings by
+ * func_ov000_0216f1b4). */
+M2C_UNK *GetUnitListStatusGlyph(void) {
+    extern M2C_UNK gUnitListStatusGlyph;
+    return &gUnitListStatusGlyph;
 }
 
-M2C_UNK *func_020a8ba8(void) {
-    extern M2C_UNK data_02126154;
-    return &data_02126154;
+/* Four-glyph marker drawn beside a unit in the status list when the relation
+ * scan (func_ov000_0216f1b4) sorts it into kind 4. */
+M2C_UNK *GetUnitRelationMarkers4(void) {
+    extern M2C_UNK gUnitRelationMarkers4;
+    return &gUnitRelationMarkers4;
 }
 
-M2C_UNK *func_020a8bb4(void) {
-    extern M2C_UNK data_02126164;
-    return &data_02126164;
+/* Four-glyph marker drawn beside a unit in the status list when the relation
+ * scan (func_ov000_0216f1b4) sorts it into kind 3. */
+M2C_UNK *GetUnitRelationMarkers3(void) {
+    extern M2C_UNK gUnitRelationMarkers3;
+    return &gUnitRelationMarkers3;
 }
 
-M2C_UNK *func_020a8bc0(void) {
-    extern M2C_UNK data_02126144;
-    return &data_02126144;
+/* The encoded placeholder drawn in the situation screen's stat columns in place
+ * of a defeated player's numbers. */
+M2C_UNK *GetDefeatedStatText(void) {
+    extern M2C_UNK gDefeatedStatText;
+    return &gDefeatedStatText;
 }
 
-M2C_UNK *func_020a8bcc(void) {
-    extern M2C_UNK data_0212614c;
-    return &data_0212614c;
+/* The encoded placeholder drawn in the situation screen's stat columns in place
+ * of a value concealed from the local player (enemy, under fog). */
+M2C_UNK *GetHiddenStatText(void) {
+    extern M2C_UNK gHiddenStatText;
+    return &gHiddenStatText;
 }
 
 /* Give player `player` the army (CO) id `armyId` in the live map record: write
@@ -373,8 +407,10 @@ loop:
     goto loop;
 }
 
-s32 ScaleFixed8(s32 arg0, s32 arg1) {
-    return (s32) (arg0 * arg1) >> 8;
+/* Multiply `value` by an 8.8 fixed-point scale (256 = unchanged), truncating
+ * the fractional part. */
+s32 ScaleFixed8(s32 value, s32 scale) {
+    return (s32) (value * scale) >> 8;
 }
 
 void func_020a8cf0(s32 arg0,s32 arg1,s32 arg2,s32 arg3,u16 arg4,s32 arg5,u16 arg6,u16 arg7,u16 arg8,volatile u16 arg9) {

@@ -92,19 +92,23 @@ s32 mapId;
  return (s32)&gCampaignMapHeaders+sizeof(MapRecordHeader)*GetCampaignMapIndex(mapId);
 }
 
-s32 GetMapRecordStamp(a)
-s32 a; {
+/* Pointer to the date/checksum/console-id stamp (MAP_RECORD_STAMP) of campaign
+ * map record `mapId`. */
+s32 GetMapRecordStamp(s32 mapId) {
     s32 GetMapRecord();
-    return GetMapRecord() + 0x40;
+    return GetMapRecord(mapId) + MAP_RECORD_STAMP;
 }
 
+/* Pointer to the map settings block (MAP_RECORD_SETTINGS) of the campaign map
+ * record for the map id the caller passes in r0. */
 s32 GetMapRecordSettings(void) {
-    return GetMapRecord() + 0x30;
+    return GetMapRecord() + MAP_RECORD_SETTINGS;
 }
 
-s32 GetCampaignMapSaveType(a)
-s32 a; {
-    return GetCampaignMapIndex() + 9;
+/* The save-record type under which campaign map `mapId` is stored
+ * (SAVE_TYPE_CAMPAIGN_MAP plus the map's index in the campaign table). */
+s32 GetCampaignMapSaveType(s32 mapId) {
+    return GetCampaignMapIndex() + SAVE_TYPE_CAMPAIGN_MAP;
 }
 
 /* Whether `mapId` is a campaign map id and its saved record is in use (it has a

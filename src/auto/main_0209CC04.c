@@ -45,8 +45,10 @@ void Init3DSpritePool(void) {
     } while (layer < 12);
 }
 
-void func_0209cca8(void *arg0) {
- M2C_FIELD(arg0, void (**)(void *), 0x34)(arg0);
+/* g3DSpriteTaskClass's run method: invoke the queued task's DS3D_TASK_CALLBACK
+ * with the task object as its argument. */
+void RunQueuedSpriteTask(void *task) {
+    M2C_FIELD(task, void (**)(void *), DS3D_TASK_CALLBACK)(task);
 }
 
 /* Create a queued 3D sprite task of class g3DSpriteTaskClass and record
@@ -57,8 +59,10 @@ void CreateQueuedSpriteTask(void *callback) {
     M2C_FIELD(CreateSpriteFromClass(&g3DSpriteTaskClass), void **, DS3D_TASK_CALLBACK) = callback;
 }
 
-void func_0209ccd4(void *arg0) {
- M2C_FIELD(arg0, void (**)(void *), 0x34)(arg0);
+/* Run method of the frame-callback task class: call the task's run function
+ * (DS3D_TASK_CALLBACK, see CreateFrameCallbackTask) with the object itself. */
+void RunFrameCallbackTask(void *task) {
+    M2C_FIELD(task, void (**)(void *), DS3D_TASK_CALLBACK)(task);
 }
 
 /* Create a 3D sprite of the frame-callback task class and register `callback`
@@ -87,7 +91,8 @@ void DeleteFrameCallbackTask(s32 callback) {
     } while (i < DS3D_SPRITE_COUNT);
 }
 
-s32 func_0209cd4c(void) {
+/* 3D-sprite state handler: delete the current sprite and stop processing its state script. */
+s32 SpriteState_DeleteSelf(void) {
     M2C_UNK DeleteSpriteObject();
     DeleteSpriteObject();
     return 0;
@@ -864,8 +869,9 @@ s32 SpriteState_WaitForTextLayerAnimation(void *sprite) {
     return 0;
 }
 
-void ResetTimedSpriteElapsed(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+/* Reset a timed sprite's elapsed-frame counter, restarting its lifetime. */
+void ResetTimedSpriteElapsed(void *sprite) {
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_LIFETIME_ELAPSED) = 0;
 }
 
 /* Frame update of a timed sprite: count one more frame alive and, once the count

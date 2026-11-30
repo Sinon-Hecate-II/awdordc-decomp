@@ -142,7 +142,7 @@ u8 IsPlainOrShoalTerrain(s32 x, s32 y) {
    byte 5 = height, then the per-tile ids at +0x54 mapped through TerrainByteToTileId);
    any other id is expanded from a resource by the generic loader. */
 void LoadMapTileData(u32 id) {
-s32 HeapAllocBlock(s32); void *HeapAllocBlockTail(s32); s32 LoadMapRecord(u32,void *); s32 TerrainByteToTileId(s32); M2C_UNK HeapFreeBlock(s32); void *func_020a8b1c(u32); void SetFileDirectory(void *); void LoadDecompressedFileTo(void *,s32);
+s32 HeapAllocBlock(s32); void *HeapAllocBlockTail(s32); s32 LoadMapRecord(u32,void *); s32 TerrainByteToTileId(s32); M2C_UNK HeapFreeBlock(s32); void *MapData_GetFilename(u32); void SetFileDirectory(void *); void LoadDecompressedFileTo(void *,s32);
 s32 i; u8 *tileSet; u8 *tileIds; void *resource;
 gMapData=HeapAllocBlock(0xA12);
 if(id>=0xE1 && id<0x1A9){
@@ -158,7 +158,7 @@ resource=(void *)gMapData;
 }
 HeapFreeBlock((s32)tileSet);return;
 }
-resource=func_020a8b1c(id);if(!resource)return;
+resource=MapData_GetFilename(id);if(!resource)return;
 SetFileDirectory(data_0212bd5c);LoadDecompressedFileTo(resource,gMapData);
 }
 

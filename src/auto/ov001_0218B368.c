@@ -249,14 +249,15 @@ void Ov001_StopInput(void) {
     Ov001_FreeAlloc(&gOv001InputState);
 }
 
+/* Poll one frame of input: update the key state, then the touch state. */
 void Ov001_UpdateInput(void) {
-    void func_ov001_0218b860(void);
-    void func_ov001_0218b964(void);
-    func_ov001_0218b860();
-    func_ov001_0218b964();
+    void Ov001_UpdateKeyState(void);
+    void Ov001_UpdateTouchState(void);
+    Ov001_UpdateKeyState();
+    Ov001_UpdateTouchState();
 }
 
-void func_ov001_0218b860(void) {
+void Ov001_UpdateKeyState(void) {
     extern M2C_UNK gOv001Input;
     extern u8 data_ov001_02193e50[];
     u16 keyin = *(volatile u16 *)0x4000130;
@@ -293,7 +294,7 @@ void func_ov001_0218b860(void) {
     }
 }
 
-void func_ov001_0218b964(void) {
+void Ov001_UpdateTouchState(void) {
 extern M2C_UNK gOv001Input;
 s32 HardwareDivideRemainder(s32,s32); s32 TP_GetSampleIndex(void);void CalibrateTouchSample(void *);void func_ov001_0218b2bc(u16,u16,void *);
 register s32 i,active,old,delta; register s32 index; u16 xy[4]; InputState *p; InputGlobal *g; u8 *sp;
@@ -545,13 +546,18 @@ s32 listNode; s32 newLink;
     OS_EnableIrqMask(savedIrq);
 }
 
-void Ov001_ListPushBack(s32 arg0) {
-    Ov001_ListInsertBefore(arg0 + 8);
+/* Append `node` to the end of task list `list`: insert it before the list's
+ * tail sentinel. */
+void Ov001_ListPushBack(Ov001TaskList *list, Ov001TaskNode *node) {
+    M2C_UNK Ov001_ListInsertBefore();
+    Ov001_ListInsertBefore(&list->tail, node);
 }
 
-void Ov001_ListPushFront(void *arg0) {
+/* Insert `node` at the front of task `list`, just after its head sentinel (and so
+ * before the current first node). */
+void Ov001_ListPushFront(Ov001TaskList *list, Ov001TaskNode *node) {
     M2C_UNK Ov001_ListInsertBefore();
-    Ov001_ListInsertBefore(M2C_FIELD(arg0, s32 *, 4));
+    Ov001_ListInsertBefore(list->head.next, node);
 }
 
 /* Set up the ov001 sprite-object arena: allocate both screens' OAM entry

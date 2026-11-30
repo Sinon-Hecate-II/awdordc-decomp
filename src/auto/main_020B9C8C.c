@@ -322,8 +322,10 @@ s32 CanDropFirstCarriedUnit(s32 carrier, s32 x, s32 y) {
     return CanDropCarriedUnit(carrier, x, y, 0);
 }
 
-void CanDropSecondCarriedUnit(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
-    CanDropCarriedUnit(arg0, arg1, arg2, 1);
+/* Whether the unit carried in a transport's second slot may be dropped at tile
+ * (x, y): CanDropCarriedUnit's check with carried-slot index 1. */
+s32 CanDropSecondCarriedUnit(s32 carrier, s32 x, s32 y) {
+    return CanDropCarriedUnit(carrier, x, y, 1);
 }
 
 u8 CanLoadUnitAt(s32 x,s32 y){

@@ -5,7 +5,7 @@ extern u8 data_ov005_0222071c[],data_ov005_02220730[],data_ov005_02220744[],data
 void *GetLocalizedFileName(void *);void OpenNarcArchive(void *);void LoadNarcFileDecompressed(void *,s32);void LoadNarcFileAndDrawTilemapBlock(void *,s32,s32,s32);void CloseNarcArchive(void);
 void LoadFileToSpriteBuffer(void *,s32,s32);void LoadNarcFileToSpriteBuffer(void *,s32,s32);void LoadDecompressedFileTo(void *,s32);
 void InitTextTiles(s32,s32,s32);void func_ov005_02214b98(void);s32 GetUiColor(s32);void Load3DSpritePattern(s32,s32,s32,s32);
-void CreateMenuTextSprite(void *,s32,s32,s32,s32,s32,s32,void *,s32);void func_ov005_02214cdc(s32);void *Create3DSprite(void *);s32 func_020aaf74(void *);void LoadSpriteResource(s32,s32,s32,s32);void LoadScenePanelGraphicsOnBothEngines(void);void RecordsMenu_DrawList(s32);
+void CreateMenuTextSprite(void *,s32,s32,s32,s32,s32,s32,void *,s32);void func_ov005_02214cdc(s32);void *Create3DSprite(void *);s32 GetSceneSpriteQuadTemplate(void *);void LoadSpriteResource(s32,s32,s32,s32);void LoadScenePanelGraphicsOnBothEngines(void);void RecordsMenu_DrawList(s32);
 
 extern const u16 data_ov005_02220030[];
 extern u8 gRecordsMenuState[],data_ov005_02220484[],gRecordSubBgId[];
@@ -54,7 +54,7 @@ w=M2C_FIELD(M2C_FIELD(gRecordsMenuState,u8 **,8),void **,0x168);
 M2C_FIELD(w,u8 *,88)=13;
 j=gCur3DSpriteEngine;LoadSpriteResource(2,0,13,M2C_FIELD(j,s32 *,28)+0x2e40);
 j=gCur3DSpriteEngine;LoadSpriteResource(2,2,13,M2C_FIELD(j,s32 *,48)+0x2e0);
-M2C_FIELD(w,s32 *,68)=func_020aaf74(w);
+M2C_FIELD(w,s32 *,68)=GetSceneSpriteQuadTemplate(w);
 M2C_FIELD(w,u16 *,62)=0x172;
 M2C_FIELD(w,u32 *,64)=(M2C_FIELD(w,u32 *,64)&~0x3fc0000)|0x5c0000;
 M2C_FIELD(w,u16 *,60)=0xc00;

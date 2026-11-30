@@ -60,8 +60,10 @@ void Configure3DSpriteDefaultView(void) {
     Reset3DSpriteEngineState();
 }
 
-void func_020b0880(void) {
-    M2C_UNK Set3DSpriteLayerModesAlt();
+/* Vtable thunk: select the current 3D sprite engine's alternate layer mode
+ * ordering, forwarding to Set3DSpriteLayerModesAlt. */
+void Set3DSpriteLayerModesAltThunk(void) {
+    M2C_UNK Set3DSpriteLayerModesAlt(void);
     Set3DSpriteLayerModesAlt();
 }
 

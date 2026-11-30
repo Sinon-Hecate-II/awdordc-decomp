@@ -388,14 +388,15 @@ s32 CloseStandardStreams(void) {
 #pragma peephole reset
 #pragma opt_strength_reduction reset
 
-s32 Abs(s32 arg0) {
-    s32 var_r0;
+/* Absolute value of `value`. */
+s32 Abs(s32 value) {
+    s32 result;
 
-    var_r0 = arg0;
-    if (var_r0 < 0) {
-        var_r0 = 0 - var_r0;
+    result = value;
+    if (result < 0) {
+        result = 0 - result;
     }
-    return var_r0;
+    return result;
 }
 
 /* Report a failed assertion - its expression text, source file, function name and

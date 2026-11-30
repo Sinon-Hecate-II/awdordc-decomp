@@ -101,9 +101,10 @@ s32 func_ov009_02222428(void *arg0) {
     return M2C_FIELD(arg0, s32 *, 0xC4);
 }
 
-void LinkRngSeed(s32 arg0) {
+/* Seed the link overlay's pseudo-random generator with `seed`. */
+void LinkRngSeed(s32 seed) {
     extern M2C_UNK gLinkState;
-    M2C_FIELD(&gLinkState, s32 *, 0x5C) = arg0;
+    M2C_FIELD(&gLinkState, s32 *, LINK_STATE_RANDOM) = seed;
 }
 
 /* Advance the link overlay's pseudo-random generator one step and return the new

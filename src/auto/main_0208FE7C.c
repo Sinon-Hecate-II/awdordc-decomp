@@ -557,9 +557,12 @@ void SetSoundEffectVolumeLevel(s32 channel, s32 volume) {
     Sound_ApplyEffectVolume();
 }
 
-u8 func_02090698(s32 arg0) {
+/* Read one music volume level (0 = master, 1 = the player's setting, 2 = fade/
+ * duck; see SOUND_VOLUME_LEVEL_*), each stored 0..SOUND_VOLUME_MAX. GetMusicVolume
+ * multiplies the three together, SetMusicVolumeLevel writes one. */
+u8 GetMusicVolumeLevel(s32 level) {
     extern M2C_UNK gMusicVolumeLevels;
-    return M2C_FIELD(&gMusicVolumeLevels, u8 *, arg0);
+    return M2C_FIELD(&gMusicVolumeLevels, u8 *, level);
 }
 
 /* Initialise a freshly allocated script player for `object`: attach the script and the
@@ -905,7 +908,7 @@ void Sprite_DestroyAuxList(void *aux) {
     M2C_FIELD(M2C_FIELD(first, void **, SPRITE_AUX_OWNER), s32 *, SPRITE_OWNER_AUX_LIST) = 0;
 }
 
-s32 func_02090cbc(void *p) {
+s32 UpdateScriptedSprite(void *p) {
 void func_020908dc(void *);void func_02090d84(void *);void DeleteSpriteObject(void *);void SpritePlayer_DrawList(void *);
 void *q;
 if(M2C_FIELD(p,void **,0x38))func_020908dc(M2C_FIELD(p,void **,0x38));
@@ -938,7 +941,8 @@ node=M2C_FIELD(node,void **,12); if(!node)return;
 func_02090d84(node);
 }
 #pragma optimization_level reset
-void func_02090e00(void) {
-    M2C_UNK func_02090cbc();
-    func_02090cbc();
+/* Tail-call thunk: run one update frame of the scripted sprite `sprite`. */
+void UpdateScriptedSpriteThunk(void *sprite) {
+    s32 UpdateScriptedSprite(void *);
+    UpdateScriptedSprite(sprite);
 }

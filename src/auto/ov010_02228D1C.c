@@ -643,9 +643,11 @@ s32 GetOnlineTransportPlayerId(void) {
     return GetLocalPlayerId();
 }
 
+/* Player slot of this console in the online match, as recorded by the
+ * connection layer (0 until the peer link comes up). */
 u8 GetOnlineLocalPlayerSlot(void) {
     extern u16 gOv010OnlineSession;
-    return M2C_FIELD(&gOv010OnlineSession, u8 *, 0xFB);
+    return M2C_FIELD(&gOv010OnlineSession, u8 *, OV010_SESSION_LOCAL_PLAYER);
 }
 
 /* One bit per player slot of the peers in the online session's active
@@ -659,6 +661,8 @@ s32 GetLinkPlayerCount(void) {
     return 2;
 }
 
+/* Number of players in the current online session (see
+ * GetNetSessionPlayerCount), narrowed to its low byte. */
 s32 GetConnectedPlayerCount(void) {
     s32 GetNetSessionPlayerCount();
     return GetNetSessionPlayerCount() & 0xFF;
@@ -671,9 +675,12 @@ void ClearOnlineEventFlags(void) {
     gOv010OnlineSession = 0;
 }
 
+/* The online session's pending per-player change flags: one bit per player whose
+ * connection changed (OV010_SESSION_CHANGED_PLAYERS), cleared by
+ * ClearOnlineEventFlags once the app has handled them. */
 u16 GetOnlineEventFlags(void) {
     extern u16 gOv010OnlineSession;
-    return gOv010OnlineSession;
+    return M2C_FIELD(&gOv010OnlineSession, u16 *, OV010_SESSION_CHANGED_PLAYERS);
 }
 
 /* Online overlay's Link_SendPacket path: stage a buffer of `size` bytes as this

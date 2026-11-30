@@ -169,10 +169,10 @@ void DrawTerrainInfoBanner(void *entry) {
     void DrawLocalizedText(s32, s32, s32, s32, s32, u16);
     s32 GetTerrainInfoContext();
     s32 GetTerrainGraphic(s32, s32);
-    s32 func_ov000_02172478(s32, s32);
-    s32 func_ov000_02172488(s32, s32);
-    s32 func_ov000_02172498(s32, s32);
-    s32 func_ov000_021724a8(s32, s32);
+    s32 GetTerrainNamePalette(s32, s32);
+    s32 GetTerrainPaletteAlt(s32, s32);
+    s32 GetTerrainNamePaletteTileset1(s32, s32);
+    s32 GetTerrainNamePaletteTileset2(s32, s32);
     s32 GetTerrainNameId(s32, s32);
     s32 context; void *savedEngine; s32 drawY; s32 palette;
     context = GetTerrainInfoContext();
@@ -188,13 +188,13 @@ void DrawTerrainInfoBanner(void *entry) {
     if (GetTerrainGraphic(context, *M2C_FIELD(entry, s32 **, 0x18))) {
         switch (M2C_FIELD(M2C_FIELD(gCurrentMap, s32 *, 0) + 0x5000, u8 *, 0x157)) {
         case 0: case 5: case 7: case 8: case 9:
-            CopyToObjPaletteShadow(func_ov000_02172478(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
+            CopyToObjPaletteShadow(GetTerrainNamePalette(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
         case 1:
-            CopyToObjPaletteShadow(func_ov000_02172498(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
+            CopyToObjPaletteShadow(GetTerrainNamePaletteTileset1(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
         case 2:
-            CopyToObjPaletteShadow(func_ov000_021724a8(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
+            CopyToObjPaletteShadow(GetTerrainNamePaletteTileset2(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
         case 3: case 4: case 6:
-            CopyToObjPaletteShadow(func_ov000_02172488(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
+            CopyToObjPaletteShadow(GetTerrainPaletteAlt(context, *M2C_FIELD(entry, s32 **, 0x18)), 0x80, 0xc0); break;
         }
     } else {
         CopyToObjPaletteShadow((s32)&data_ov000_021b8f5c, 0x80, 0xc0);

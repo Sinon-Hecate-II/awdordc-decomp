@@ -271,7 +271,7 @@ void FormatWriteBytes(void *out, s8 *src, s32 count) {
 
 #pragma opt_common_subs off
 #pragma opt_lifetimes off
-s32 func_020195e8(char *dst,s32 capacity,const char *format,char *args) {
+s32 VStringFormatCore(char *dst,s32 capacity,const char *format,char *args) {
 char digits[24];
 Print195 out;
 char prefix[2];

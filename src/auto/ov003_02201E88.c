@@ -172,8 +172,9 @@ u8 IsSetupPanelOpen(void *panel) {
     return open;
 }
 
-u8 func_ov003_022021d8(void *arg0) {
-    return (u8) M2C_FIELD(M2C_FIELD(arg0, void **, 0x10C), u16 *, 0x2E);
+/* Return the option row (0..7) the setup menu currently has selected. */
+u8 GetSetupSelectedOption(void *menu) {
+    return (u8) M2C_FIELD(M2C_FIELD(menu, void **, SETUP_MENU_CURRENT), u16 *, SETUP_MENU_PREVIEW_OPTION);
 }
 
 /* Place the setup screen's target cursor over the preview unit sprite, sized to
@@ -396,7 +397,7 @@ void func_ov003_0220277c(void *arg0) {
     void Ov003_UpdateSetupPanelSprites(void *);
     M2C_UNK MenuSpriteIsClicked(M2C_UNK);
     M2C_UNK PressWaypointSprite(M2C_UNK);
-    u8 func_ov003_022021d8(void *);
+    u8 GetSetupSelectedOption(void *);
     void Ov003_CancelSetupPanel();
     void Ov003_IncreaseSelectedEntry(void *, s32);
     u8 func_ov003_02202e94(s32, s32);
@@ -431,7 +432,7 @@ void func_ov003_0220277c(void *arg0) {
     Ov003_UpdateSetupPanelSprites(M2C_FIELD(arg0, void **, 0x40));
     if (MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), void **, 0)) != 0) {
         PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0, void **, 0x40), void **, 0));
-        Ov003_CancelSetupPanel(arg0, func_ov003_022021d8(M2C_FIELD(arg0, void **, 0x44)));
+        Ov003_CancelSetupPanel(arg0, GetSetupSelectedOption(M2C_FIELD(arg0, void **, 0x44)));
         r7 = 0;
     }
 
@@ -485,7 +486,7 @@ void func_ov003_0220277c(void *arg0) {
 
     if (sp0 == 0) {
         if (r7 != 0 && (r6 & 0x1)) {
-            func_ov003_02202ec0(arg0, func_ov003_022021d8(M2C_FIELD(arg0, void **, 0x44)));
+            func_ov003_02202ec0(arg0, GetSetupSelectedOption(M2C_FIELD(arg0, void **, 0x44)));
             r7 = 0;
         }
         if (r7 != 0 && (r6 & 0x8)) {
@@ -493,7 +494,7 @@ void func_ov003_0220277c(void *arg0) {
             r7 = 0;
         }
         if (r7 != 0 && (r6 & 0x2)) {
-            Ov003_CancelSetupPanel(arg0, func_ov003_022021d8(M2C_FIELD(arg0, void **, 0x44)));
+            Ov003_CancelSetupPanel(arg0, GetSetupSelectedOption(M2C_FIELD(arg0, void **, 0x44)));
             r7 = 0;
         }
         if (r9 & 0x40) {
@@ -506,7 +507,7 @@ void func_ov003_0220277c(void *arg0) {
         } else if (r9 & 0x10) {
             func_ov003_02203710(arg0, 8);
         }
-        r4 = (s32)func_ov003_022021d8(M2C_FIELD(arg0, void **, 0x44));
+        r4 = (s32)GetSetupSelectedOption(M2C_FIELD(arg0, void **, 0x44));
         if (r7 != 0 && (r9 & 0x100)) {
             if (Ov003_IsValueInRange3((r4 << 16) >> 16, 0, 7) != 0) {
                 Ov003_IncreaseSelectedEntry(M2C_FIELD(arg0, void **, 0x44), r4 & 0xFF);

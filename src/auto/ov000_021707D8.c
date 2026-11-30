@@ -10,12 +10,12 @@ void func_ov000_021707d8(void) {
 extern void *gCur3DSpriteEngine,*g3DSpriteEngineMain;
 extern void **gCurrentMap;
 extern u8 gMapConfig[];
-s32 IsCampaignBattleRules(void);s32 func_020a8a84(u16);void *GetCurrentMapName(void);
+s32 IsCampaignBattleRules(void);s32 MapData_GetDisplayNumber(u16);void *GetCurrentMapName(void);
 void DrawTilemapNumber(s16,s16,void *,s32,s32,s32);
 void DrawTextToTilemap(s16,s16,void *,void *,s32,s32);
 s32 GetLanguage(void);s32 GetDigitCount(s32);s32 GetCurrentMapPlayerCount(void);
 s32 CountPlayerUnitsBuilt(s32);s32 CountPlayerUnitsLost(s32);
-void *func_020a8bc0(void);void *func_020a8bcc(void);
+void *GetDefeatedStatText(void);void *GetHiddenStatText(void);
 volatile s32 e;
 void *old;
 void *dst;
@@ -24,7 +24,7 @@ u8 *p,*map;
 old=gCur3DSpriteEngine;dst=M2C_FIELD(old,void **,0x24);
 gCur3DSpriteEngine=g3DSpriteEngineMain;
 if(IsCampaignBattleRules()){
-DrawTilemapNumber(3,1,dst,func_020a8a84(M2C_FIELD(*gCurrentMap,u16 *,0x5142)),0,0);
+DrawTilemapNumber(3,1,dst,MapData_GetDisplayNumber(M2C_FIELD(*gCurrentMap,u16 *,0x5142)),0,0);
 DrawTextToTilemap(5,1,dst,GetCurrentMapName(),0,0);
 }else DrawTextToTilemap(2,1,dst,GetCurrentMapName(),0,0);
 if(!GetLanguage()) x=26;
@@ -41,9 +41,9 @@ color=p[0x1c]?3:0;
 DrawTilemapNumber(8,(s16)y,dst,a,0,color);
 DrawTilemapNumber(12,(s16)y,dst,b,0,color);
 if(p[0x1c]){
-DrawTextToTilemap(16,(s16)y,dst,func_020a8bc0(),0,color);
-DrawTextToTilemap(23,(s16)y,dst,func_020a8bc0(),0,color);
-DrawTextToTilemap(30,(s16)y,dst,func_020a8bc0(),0,color);
+DrawTextToTilemap(16,(s16)y,dst,GetDefeatedStatText(),0,color);
+DrawTextToTilemap(23,(s16)y,dst,GetDefeatedStatText(),0,color);
+DrawTextToTilemap(30,(s16)y,dst,GetDefeatedStatText(),0,color);
 }else{
 map=*gCurrentMap;
 if((!map[0x5156] && map[0x5158]!=2) || p[0x26]==map[0x67ca+M2C_FIELD(map,u16 *,0x52a4)*140]){
@@ -55,10 +55,10 @@ if(gMapConfig[2]){
 DrawTilemapNumber(16,(s16)y,dst,c,0,color);
 DrawTilemapNumber(23,(s16)y,dst,d,0,color);
 }else{
-DrawTextToTilemap(16,(s16)y,dst,func_020a8bcc(),0,color);
-DrawTextToTilemap(23,(s16)y,dst,func_020a8bcc(),0,color);
+DrawTextToTilemap(16,(s16)y,dst,GetHiddenStatText(),0,color);
+DrawTextToTilemap(23,(s16)y,dst,GetHiddenStatText(),0,color);
 }
-DrawTextToTilemap(30,(s16)y,dst,func_020a8bcc(),0,color);
+DrawTextToTilemap(30,(s16)y,dst,GetHiddenStatText(),0,color);
 }}
 y+=3;
 }i++;}while(i<GetCurrentMapPlayerCount());}}
@@ -66,7 +66,7 @@ map=*gCurrentMap;
 if((!map[0x5156] && map[0x5158]!=2)||gMapConfig[2]){
 a=map[0x67bc];if(a>999)a=999;
 DrawTilemapNumber(16,17,dst,a,0,0);
-}else DrawTextToTilemap(16,17,dst,func_020a8bcc(),0,0);
+}else DrawTextToTilemap(16,17,dst,GetHiddenStatText(),0,0);
 gCur3DSpriteEngine=old;
 }
 /* Situation screen's cancel (B) action: play the menu back sound and resume

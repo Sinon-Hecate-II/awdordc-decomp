@@ -114,14 +114,16 @@ void Ov001_WaitWfcConnectDoneFadeIn(void) {
     Ov001_SetStepCallback(&Ov001_UpdateWfcConnectDone);
 }
 
+/* Per-frame update of the WFC connection-done screen: tick its delay timer, then
+ * run the screen's (empty) extra update hook. */
 void Ov001_UpdateWfcConnectDone(void) {
     void Ov001_TickWfcConnectDoneDelay(void);
-    void func_ov001_02182c28(void);
+    void Ov001_WfcConnectDoneNoOp(void);
     Ov001_TickWfcConnectDoneDelay();
-    func_ov001_02182c28();
+    Ov001_WfcConnectDoneNoOp();
 }
 
-void func_ov001_02182c28(void) {
+void Ov001_WfcConnectDoneNoOp(void) {
 
 }
 

@@ -118,38 +118,38 @@ M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|=2;
 gCur3DSpriteEngine=savedEngine;
 }
 
-void func_020dbd00(void) {
-    M2C_UNK func_020db1a0();
-    func_020db1a0();
+void DrawLinkPlayerListPanelThunk(void) {
+    M2C_UNK DrawLinkPlayerListPanel();
+    DrawLinkPlayerListPanel();
 }
 
 void func_020dbd0c(void) {
-    func_020db1a0();
+    DrawLinkPlayerListPanel();
 }
 
-void func_020dbd18(void) {
-    M2C_UNK func_020db5e8();
-    func_020db5e8();
+void DrawOnlinePlayerListPanelThunk(void) {
+    M2C_UNK DrawOnlinePlayerListPanel();
+    DrawOnlinePlayerListPanel();
 }
 
 void func_020dbd24(void) {
-    func_020db5e8();
+    DrawOnlinePlayerListPanel();
 }
 
 void func_020dbd30(void) {
-    M2C_UNK func_020db914();
-    func_020db914();
+    M2C_UNK DrawOnlinePlayerListPanelThunkAlt();
+    DrawOnlinePlayerListPanelThunkAlt();
 }
 
-void func_020dbd3c(void) {
-    func_020db914();
+void DrawOnlinePlayerListPanelThunkAlt2(void) {
+    DrawOnlinePlayerListPanelThunkAlt();
 }
 
-void func_020dbd48(void *arg0) {
+void DrawPlayerListPanelThunk(void *arg0) {
     DrawPlayerListPanel(arg0);
 }
 
-void func_020dbd54(void *arg0) {
+void DrawPlayerListPanelThunkAlt(void *arg0) {
     DrawPlayerListPanel(arg0);
 }
 
@@ -208,12 +208,12 @@ void func_020dbe68(void *arg0) {
     UpdatePlayerListPanelScrollAlt(arg0);
 }
 
-void func_020dbe74(void *arg0) {
+void UpdatePlayerListPanelScrollThunk(void *arg0) {
     void UpdatePlayerListPanelScroll(void *);
     UpdatePlayerListPanelScroll(arg0);
 }
 
-void func_020dbe80(void *arg0) {
+void UpdatePlayerListPanelScrollThunkAlt(void *arg0) {
     UpdatePlayerListPanelScroll(arg0);
 }
 

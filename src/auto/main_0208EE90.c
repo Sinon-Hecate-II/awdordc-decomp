@@ -74,9 +74,10 @@ s32 drawCount;
     if(gKeyState[0]&1)Sprite_ResumeAnimation(p);
 }
 #pragma pop
-void func_0208f3a4(void) {
-    M2C_UNK func_0208ee90();
-    func_0208ee90();
+/* Forward to the key-driven 3D sprite number editor/drawer func_0208ee90. */
+M2C_UNK func_0208f3a4(void *p) {
+    M2C_UNK func_0208ee90(void *);
+    return func_0208ee90(p);
 }
 
 /* Create a number-display sprite in `mode` (the engine it is made on) and set it
@@ -212,9 +213,10 @@ void SoundEngineUpdateTimers(void) {
     M2C_FIELD(&gSoundTimerState, u32 *, 0x38) = U64Divide((u64)M2C_FIELD(&gSoundTimerState, u32 *, 0x14) * 64000, TICKS_TO_MS_DIVISOR);
 }
 
-void func_0208f5cc(void) {
-    M2C_UNK FadeOutMusicDefault();
-    FadeOutMusicDefault();
+/* Forward to the default music fade-out (over MUSIC_FADE_DEFAULT_FRAMES). */
+s32 func_0208f5cc(void) {
+    s32 FadeOutMusicDefault(void);
+    return FadeOutMusicDefault();
 }
 
 /* Start the front-end menu music (track 4). */
@@ -342,8 +344,10 @@ s32 PlayMusicTrack(s32 track) {
     MarkRecordsMusicEntryHeard(RecordsMenu_FindTrackIndex(track));
 }
 
-void func_0208f7c0(void *arg0) {
-    PlayMusicTrack(M2C_FIELD(arg0, s32 *, 0x5C));
+/* Step of the music-play-after-fade sprite: start the track queued while the
+ * previous one faded out. */
+void PlayMusicAfterFadeStep(void *sprite) {
+    PlayMusicTrack(M2C_FIELD(sprite, s32 *, MUSIC_PLAY_AFTER_FADE_TRACK));
 }
 
 /* Switch the music to `track` across a fade: unless it is already playing, fade
@@ -398,9 +402,10 @@ void FadeOutMusicOverFrames(s32 frames) {
     M2C_FIELD(CreateSpriteFromClass(&gMusicFadeOutClass, 7), s16 *, MUSIC_FADE_FRAMES) = (s16)frames;
 }
 
-M2C_UNK FadeOutMusicDefault(void) {
+/* Fade the current music out over its default duration. */
+s32 FadeOutMusicDefault(void) {
     void FadeOutMusicOverFrames(s32);
-    FadeOutMusicOverFrames(0x1E);
+    FadeOutMusicOverFrames(MUSIC_FADE_DEFAULT_FRAMES);
 }
 
 /* TRUE while a music fade-out (gMusicFadeOutClass sprite) is still running. */
@@ -448,8 +453,10 @@ void StopMusicAndFades(void){
  FadeOutMusic(0);gCurrentMusicTrack=MUSIC_NONE;
 }
 
-void func_0208f940(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x54) = 0;
+/* Class init callback of the delayed one-shot sound-effect sprite: clear its
+ * elapsed-frame counter so it waits the full delay before playing. */
+void InitDelayedSoundEffect(void *sprite) {
+    M2C_FIELD(sprite, s16 *, SOUND_EFFECT_ELAPSED) = 0;
 }
 
 /* Update the delayed one-shot sound-effect sprite: count the elapsed frames and,
@@ -606,11 +613,11 @@ void InitSound(void) {
     u8 *handle;
 
     InitSoundDriver();
-    func_0202acb0(&gMusicSequencePlayer);
-    func_0202acb0(&gSoundEffectPlayer);
-    func_0202d9c0(&gMusicSoundPlayer);
+    Sound_ClearPlayerVoice(&gMusicSequencePlayer);
+    Sound_ClearPlayerVoice(&gSoundEffectPlayer);
+    Sound_ResetPlayerHandle(&gMusicSoundPlayer);
     for (handle = (u8 *)&gSoundEffectSlotHandles, i = 0; i < SOUND_SLOT_COUNT; i++, handle += 4) {
-        func_0202acb0(handle);
+        Sound_ClearPlayerVoice(handle);
     }
     M2C_FIELD(&gSoundDriverState, u8 *, SOUND_STATE_ENABLED) = 0;
     M2C_FIELD(&gSoundDriverState, s32 *, SOUND_STATE_PLAYED_COUNT) = 0;
@@ -679,9 +686,11 @@ void Sound_PlayPackedId(M2C_UNK *player,s32 channel,u32 packedId){
  Sound_PlaySequence(player,channel,-1,-1,soundId);
 }
 
-void Sound_StopPlayerVoice(void) {
-    M2C_UNK Sound_FadeOutPlayerVoice();
-    Sound_FadeOutPlayerVoice();
+/* Fades out (or releases, when `fadeLength` is 0) the player voice at
+ * `player`: a tail-call thunk to Sound_FadeOutPlayerVoice. */
+void Sound_StopPlayerVoice(void *volatile *player, s32 fadeLength) {
+    void Sound_FadeOutPlayerVoice(void *, s32);
+    Sound_FadeOutPlayerVoice(player, fadeLength);
 }
 
 #pragma opt_strength_reduction off

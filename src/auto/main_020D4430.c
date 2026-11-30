@@ -431,7 +431,8 @@ void RefreshBattleMapView(void *mapObject) {
     SetBattleMapFramePending(mapObject);
 }
 
-void func_020d4c44(void) {
+/* Dispatch thunk: advance the battle map's state machine one step. */
+void StepBattleMapThunk(void) {
     M2C_UNK StepBattleMap();
     StepBattleMap();
 }
@@ -460,8 +461,9 @@ void RemoveBattleEndSpritesTask(void *task) {
     Sprite_ResumeAnimation(task);
 }
 
-void SetBattleMapFramePending(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x5C) = 1;
+/* Mark the battle map view's sprite object as having a frame waiting to be drawn. */
+void SetBattleMapFramePending(void *mapObject) {
+    M2C_FIELD(mapObject, s32 *, BATTLE_MAP_FRAME_PENDING) = 1;
 }
 
 /* Whether the battle map view's sprite object has a frame waiting to be drawn. */
@@ -476,8 +478,9 @@ u8 IsBattleMapFramePending(void *mapObject) {
     return pending;
 }
 
-void ClearBattleMapFramePending(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x5C) = 0;
+/* Clear the battle map view's pending-frame request after its frame was drawn. */
+void ClearBattleMapFramePending(void *mapObject) {
+    M2C_FIELD(mapObject, s32 *, BATTLE_MAP_FRAME_PENDING) = 0;
 }
 
 /* The battle map view's map sprite object (the one drawn at the battle-end Z

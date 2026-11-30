@@ -19,9 +19,10 @@ M2C_FIELD(p+M2C_FIELD(p,u8 *,7),u8 *,10)=v;M2C_FIELD(p,u8 *,8)=v;
 }
 static inline void SelectSlot(void *p,u8 i) {M2C_FIELD(p,u8 *,7)=i;SetSlotValue(p,M2C_FIELD(p+i,u8 *,10));}
 
-u8 GetWaypointGroupCount(void) {
-    void *GetWaypointSlotGroup();
-    return M2C_FIELD(GetWaypointSlotGroup(), u8 *, 1);
+/* Return the number of waypoint slots in the group containing `slot`. */
+u8 GetWaypointGroupCount(s32 slot) {
+    WaypointSlotGroup *GetWaypointSlotGroup(s32 slot);
+    return GetWaypointSlotGroup(slot)->count;
 }
 
 /* Index of waypoint-list slot `slot` within its slot group: the slot number

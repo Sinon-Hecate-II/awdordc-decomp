@@ -119,8 +119,9 @@ s32 HasActiveMapOrderOfType(s32 type) {
     return found != 0;
 }
 
-void func_020a4d58(void) {
-    M2C_UNK ClearMapOrders();
+/* Thunk forwarding to ClearMapOrders: empty the map's order queue. */
+void ClearMapOrdersThunk(void) {
+    void ClearMapOrders();
     ClearMapOrders();
 }
 
@@ -280,8 +281,9 @@ default:return 0;
 }
 }
 
-void ResetOrderEffectCursor(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x54) = 0;
+/* Restart an order-effect sprite's selection-queue cursor from the first selection. */
+void ResetOrderEffectCursor(void *sprite) {
+    M2C_FIELD(sprite, s16 *, ORDER_SPRITE_QUEUE_CURSOR) = 0;
 }
 
 /* Delete callback of the order-effect sprite: it removes itself only once every

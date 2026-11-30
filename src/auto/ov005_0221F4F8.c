@@ -184,8 +184,10 @@ void Ov005_InitScreenGraphics(void) {
     LoadUiGraphicsBank(11);
 }
 
-void func_ov005_0221fd10(void) {
-    M2C_UNK FreeUiGraphicsBank(M2C_UNK);
+/* Free the ov005 screen's UI graphics bank (bank 11), the one loaded by
+ * Ov005_InitScreenGraphics. */
+void Ov005_FreeScreenGraphics(void) {
+    void FreeUiGraphicsBank(u8);
     FreeUiGraphicsBank(0xB);
 }
 

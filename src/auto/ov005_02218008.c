@@ -44,7 +44,7 @@ void *GetLocalizedFileName(void *);
 void *LoadFileToBuffer(void *,int);
 int GetUiColor(int);
 void *Create3DSprite(void *);
-u32 func_020aaf74(void *);
+u32 GetSceneSpriteQuadTemplate(void *);
 void *CreateScrollingTextSprite(void *);
 void *func_020e304c(void);
 extern u8 data_ov005_02220908[];
@@ -125,7 +125,7 @@ LoadFileToSpriteBuffer(data_ov005_022209c4,0,32);M2C_FIELD(gCur3DSpriteEngine,u8
 M2C_FIELD(gOv005MenuState,void * *,32)=Create3DSprite(arg0);sprite=M2C_FIELD(gOv005MenuState,void * *,32);M2C_FIELD(sprite,u8 *,88)=8;
 LoadSpriteResource(2,0,8,(char*)M2C_FIELD(gCur3DSpriteEngine,void * *,28)+0x3000);
 LoadSpriteResource(2,2,8,(char*)M2C_FIELD(gCur3DSpriteEngine,void * *,48)+0x2e0);
-M2C_FIELD(sprite,u32 *,68)=func_020aaf74(sprite);M2C_FIELD(sprite,u16 *,62)=0x180;M2C_FIELD(sprite,u32 *,64)=(M2C_FIELD(sprite,u32 *,64)&~0x3fc0000)|0x5c0000;M2C_FIELD(sprite,u16 *,60)=0xc00;
+M2C_FIELD(sprite,u32 *,68)=GetSceneSpriteQuadTemplate(sprite);M2C_FIELD(sprite,u16 *,62)=0x180;M2C_FIELD(sprite,u32 *,64)=(M2C_FIELD(sprite,u32 *,64)&~0x3fc0000)|0x5c0000;M2C_FIELD(sprite,u16 *,60)=0xc00;
 M2C_FIELD(gOv005MenuState,void * *,28)=CreateScrollingTextSprite(arg0);M2C_FIELD(M2C_FIELD(gOv005MenuState,void **,28),u16 *,62)=0x200;M2C_FIELD(M2C_FIELD(gOv005MenuState,void **,28),u32 *,64)=(M2C_FIELD(M2C_FIELD(gOv005MenuState,void **,28),u32 *,64)&~0x3fc0000)|0x200000;
 SetTextById(M2C_FIELD(gOv005MenuState,void * *,28),0x40000000);Show3DSpriteSlide(M2C_FIELD(gOv005MenuState,void * *,28));SetShogunInfoFileDirectory();LoadFileToSpriteBuffer(func_020e304c(),0x2c0,32);SetShogunColorFileDirectory();
 Ov005RefreshEntryFace();Ov005RefreshNameGraphic();CreateSubWallpaperSprite(3,15,6);gCur3DSpriteEngine=saved;ResetSpriteSlots();Ov005RefreshEntryLabel();M2C_FIELD(gOv005MenuState,s16 *,24)=0;

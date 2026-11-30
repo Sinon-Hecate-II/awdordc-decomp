@@ -101,9 +101,11 @@ s32 gti2HandleResendRequest(void *session, void *message, s32 size) {
     return 1;
 }
 
-s32 func_0205be04(s32 a, void *b, s32 c) {
+/* Thunk: sends a ping acknowledgement on `connection` over `message`, of
+ * `length` bytes, forwarded through gti2SendPingAck. */
+s32 gti2SendPingAckThunk(s32 connection, void *message, s32 length) {
     s32 gti2SendPingAck(s32, void *, s32);
-    return gti2SendPingAck(a,b,c);
+    return gti2SendPingAck(connection, message, length);
 }
 
 /* Handle a GT2 ping control message (type 103): the eight-byte payload is the
@@ -169,7 +171,7 @@ s32 gti2HandleLargeMessage(void *session, s32 messageType, void *message, s32 si
     } else if (messageType == 101) {
         if (!gti2HandleResendRequest(session, (char *) message + 3, len)) return 0;
     } else if (messageType == 102) {
-        if (!func_0205be04((s32) session, message, size)) return 0;
+        if (!gti2SendPingAckThunk((s32) session, message, size)) return 0;
     } else if (messageType == 103) {
         if (!gti2HandlePing(session, (char *) message + 3, len)) return 0;
     } else if (messageType == 104) {

@@ -269,10 +269,10 @@ s32 ghiSend(s32 socket, const void *data, s32 length, s32 flags) {
 }
 
 s32 ghiSendTo(int a,int b,int c,int d,UnkSocketAddress *e,int f) {
-s32 func_020216cc(int,int,int,int,UnkSocketAddress *);
+s32 GhiSocketSendTo(int,int,int,int,UnkSocketAddress *);
 UnkSocketAddress addr; addr=*(UnkSocketAddress const *)e;
 addr.bytes[0]=f;
-return ghiRecordSocketError(func_020216cc(a,b,c,d,&addr),-1);
+return ghiRecordSocketError(GhiSocketSendTo(a,b,c,d,&addr),-1);
 }
 
 /* GameSpy ghi getsockopt: the DS socket layer has no option lookup, so clear

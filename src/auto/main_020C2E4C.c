@@ -231,9 +231,12 @@ void CreateBattleEffect(s32 player, s32 terrainKind, s32 tileArmy, s32 unitArmy,
     M2C_FIELD(effect, u8 *, 0x36) = 1;
 }
 #pragma pop
-void func_020c32b0(void) {
-    void PlayCaptureSoundForPlayer();
-    PlayCaptureSoundForPlayer();
+/* Play the property-capture jingle for `player` when a capture completes: a
+ * (player, terrain) callback that only forwards the player to
+ * PlayCaptureSoundForPlayer. */
+void PlayCaptureSoundForPlayerThunk(s32 player, s32 terrain) {
+    void PlayCaptureSoundForPlayer(s32);
+    PlayCaptureSoundForPlayer(player);
 }
 
 /* Play the property-capture sound effect for a player: the human player gets a

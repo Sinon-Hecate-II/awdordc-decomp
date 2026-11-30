@@ -145,9 +145,10 @@ void ClearMessageBoxState(void) {
     M2C_FIELD(Get3DSpriteManager(), s8 *, DS3D_MANAGER_MESSAGE_BOX_STATE) = MESSAGE_BOX_STATE_OFF;
 }
 
+/* Return the current state of the full-screen message box. */
 u8 GetMessageBoxState(void) {
     void *Get3DSpriteManager();
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x46);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_MESSAGE_BOX_STATE);
 }
 
 /* Move the full-screen message box to the given MESSAGE_BOX_STATE_* state. */

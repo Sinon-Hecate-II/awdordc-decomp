@@ -211,7 +211,7 @@ void Ov000_InfoWindow_LoadAssets(void *infoWindow) {
     M2C_UNK LoadScenePanelPalette(M2C_UNK);
     M2C_UNK LoadFaceTexture(u8, s32, s32);
     M2C_UNK LoadFacePalette(u8, M2C_UNK, M2C_UNK, u16, s32);
-    s32 func_020a7278();
+    s32 GetUnitIconTileTable();
     s32 func_020a7290();
     M2C_UNK LoadSpriteResource(M2C_UNK, M2C_UNK, M2C_UNK, s32);
     M2C_UNK CreateScreenTransitions(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
@@ -320,7 +320,7 @@ register s32 playerRecord;
     LoadFileToAddress(&gOv000MiniButtonXCg, (s32)((SpriteEngine_02173f78 *)gCur3DSpriteEngine)->tiles + 0x2800);
     copyBytes = func_020a7290() << 5;
     copyDest = M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x1C) + 0xE0;
-    tiles = func_020a7278();
+    tiles = GetUnitIconTileTable();
     MI_CpuCopy32(tiles, copyDest + 0x3000, copyBytes);
     CloseNarcArchive();
     LoadFileToSpriteBuffer(&gOv000MapInfoTiles, 0, 0x80);

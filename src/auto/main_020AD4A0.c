@@ -91,9 +91,11 @@ void BuildMapBackgroundClName(s32 background) {
  LocalizeMapBackgroundFileName(background, &gMapBackgroundClName);
 }
 
-s32 GetScriptSoundId(s32 arg0) {
+/* Translate a text script's sound index into the sound-effect id that
+ * PlaySoundEffect plays (the script's sound table holds 8 ids). */
+s32 GetScriptSoundId(s32 soundIndex) {
     extern s32 gScriptSoundIds[];
-    return gScriptSoundIds[arg0];
+    return gScriptSoundIds[soundIndex];
 }
 
 /* Return the records screen's music-list entry at `index` (see RecordTrack); the

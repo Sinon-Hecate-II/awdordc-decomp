@@ -141,34 +141,50 @@ M2C_UNK *GetTerrainInfoContext(void) {
     return &data_ov000_021df5ec;
 }
 
-s32 GetTerrainGraphic(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add1c[];
-    return M2C_FIELD(data_ov000_021add1c, s32 *, arg1 << 5);
+/* Tile graphic id of terrain kind `terrainId`, the "graphic" field (+0x00) of its
+ * 0x20-byte entry in the terrain-definition table. `context` (the terrain info
+ * context) is not used here. */
+s32 GetTerrainGraphic(void *context, s32 terrainId) {
+    extern u8 gTerrainGraphicIds[];
+    return M2C_FIELD(gTerrainGraphicIds, s32 *, terrainId << 5);
 }
 
-s32 GetTerrainIcon(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add20[];
-    return M2C_FIELD(data_ov000_021add20, s32 *, arg1 << 5);
+/* The icon id of terrain kind `terrainId`: the icon field of its 0x20-byte
+ * terrain-definition record.  Zero when the terrain has no icon.  The context
+ * argument is unused. */
+s32 GetTerrainIcon(void *context, s32 terrainId) {
+    extern u8 gTerrainIcons[];
+    return M2C_FIELD(gTerrainIcons, s32 *, terrainId << 5);
 }
 
-s32 func_ov000_02172478(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add24[];
-    return M2C_FIELD(data_ov000_021add24, s32 *, arg1 << 5);
+/* Palette pointer for terrain kind `terrainId`'s info banner, from the terrain
+ * definition table's palette field, for the default map tilesets (0,5,7,8,9).
+ * `context` (the terrain info context) is unused. */
+s32 GetTerrainNamePalette(void *context, s32 terrainId) {
+    extern u8 gTerrainNamePalettes[];
+    return M2C_FIELD(gTerrainNamePalettes, s32 *, terrainId << 5);
 }
 
-s32 func_ov000_02172488(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add28[];
-    return M2C_FIELD(data_ov000_021add28, s32 *, arg1 << 5);
+/* The terrain palette used by tileset kinds 3, 4 and 6: the alternate palette
+ * field of terrain kind `terrainId`'s 0x20-byte terrain-definition record.  The
+ * context argument is unused. */
+s32 GetTerrainPaletteAlt(void *context, s32 terrainId) {
+    extern u8 gTerrainPaletteAlt[];
+    return M2C_FIELD(gTerrainPaletteAlt, s32 *, terrainId << 5);
 }
 
-s32 func_ov000_02172498(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add2c[];
-    return M2C_FIELD(data_ov000_021add2c, s32 *, arg1 << 5);
+/* Palette pointer for terrain kind `terrainId`'s info banner, from the terrain
+ * definition table's palette field, for map tileset 1. `context` is unused. */
+s32 GetTerrainNamePaletteTileset1(void *context, s32 terrainId) {
+    extern u8 gTerrainNamePaletteTileset1[];
+    return M2C_FIELD(gTerrainNamePaletteTileset1, s32 *, terrainId << 5);
 }
 
-s32 func_ov000_021724a8(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add30[];
-    return M2C_FIELD(data_ov000_021add30, s32 *, arg1 << 5);
+/* Palette pointer for terrain kind `terrainId`'s info banner, from the terrain
+ * definition table's palette field, for map tileset 2. `context` is unused. */
+s32 GetTerrainNamePaletteTileset2(void *context, s32 terrainId) {
+    extern u8 gTerrainNamePaletteTileset2[];
+    return M2C_FIELD(gTerrainNamePaletteTileset2, s32 *, terrainId << 5);
 }
 
 /* Index of a terrain kind's name graphic in the terrain-definition table, or -1
@@ -179,9 +195,12 @@ s16 GetTerrainNameGraphicIndex(void *context, s32 terrainId) {
     return gTerrainNameGraphicIndices[terrainId << 4];
 }
 
-s32 GetTerrainNameId(void *arg0, s32 arg1) {
-    extern u8 data_ov000_021add38[];
-    return M2C_FIELD(data_ov000_021add38, s32 *, arg1 << 5);
+/* The localized-name text id of terrain kind `terrainId`: the name id field of
+ * its 0x20-byte terrain-definition record, drawn by DrawTerrainInfoBanner.  The
+ * context argument is unused. */
+s32 GetTerrainNameId(void *context, s32 terrainId) {
+    extern u8 gTerrainNameIds[];
+    return M2C_FIELD(gTerrainNameIds, s32 *, terrainId << 5);
 }
 
 #pragma opt_strength_reduction off

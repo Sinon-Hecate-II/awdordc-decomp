@@ -63,9 +63,10 @@ double ScaleDoubleByExp(double x, s32 scale) {
     return RuntimeDoubleMultiply(5.551115123125783e-17, x);
 }
 
-void func_0206e2d8(void) {
-    M2C_UNK RuntimeDoublePow();
-    RuntimeDoublePow();
+/* pow: raise `base` to `exponent` (a thin veneer over the fdlibm RuntimeDoublePow). */
+double Pow(double base, double exponent) {
+    double RuntimeDoublePow(double, double);
+    return RuntimeDoublePow(base, exponent);
 }
 
 /* Decide whether rounding a DecimalNumber at digit `i` rounds up (1) or down

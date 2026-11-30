@@ -79,8 +79,10 @@ void SetObjExtPaletteBankG(void) {
     GX_SetBankForObjExtPalette(VRAM_BANK_G);
 }
 
-void func_02096dbc(void) {
-    M2C_UNK SetBattleMapObjExtPaletteBankG();
+/* Tail-call thunk that gives the battle map OBJ extended-palette bank G
+ * (see SetBattleMapObjExtPaletteBankG). */
+void SetBattleMapObjExtPaletteBankGThunk(void) {
+    void SetBattleMapObjExtPaletteBankG(void);
     SetBattleMapObjExtPaletteBankG();
 }
 
@@ -491,7 +493,7 @@ s32 ShowScenePanel(s32 panelIndex) {
     M2C_UNK FindScenePanel(M2C_UNK);
     void ReloadScenePanelGraphics(void *);
     s32 *GetScenePanelState();
-    s32 func_02091f08(void);
+    s32 GetScenePanelContentHeight(void);
     void LoadScenePanelPalette(M2C_UNK);
     s32 GetMenuCursor(void);
     void SetMenuCursor(s32);
@@ -518,7 +520,7 @@ s32 ShowScenePanel(s32 panelIndex) {
             break;
         }
         panelState = (ScenePanelState *) GetScenePanelState(panelIndex);
-        panelState->contentHeight = (u16) func_02091f08();
+        panelState->contentHeight = (u16) GetScenePanelContentHeight();
         LoadScenePanelPalette(panelState->palette);
         if (GetMenuCursor() < 0) {
             SetMenuCursor(panelIndex);

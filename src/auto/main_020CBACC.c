@@ -88,14 +88,16 @@ void CreateUnitRemovalEffect(void *unit) {
     M2C_FIELD(CreateSpriteObject(&gUnitRemovalSpriteClass), void **, 0x34) = unit;
 }
 
-void FuelCrashEffect_StepMapViewToUnit(void *arg0) {
+/* Step the map view toward the unit stored in the fuel-crash effect. */
+void FuelCrashEffect_StepMapViewToStarvingUnit(void *effect) {
     M2C_UNK SpriteState_StepMapViewToTile(s32);
-    SpriteState_StepMapViewToTile(M2C_FIELD(arg0, s32 *, 0x34));
+    SpriteState_StepMapViewToTile(M2C_FIELD(effect, s32 *, 0x34));
 }
 
-void FuelCrashEffect_ExplodeUnit(void *arg0) {
+/* Explode the unit stored in the fuel-crash effect after the map-view pan. */
+void FuelCrashEffect_ExplodeStarvingUnit(void *effect) {
     M2C_UNK ExplodeUnit(s32);
-    ExplodeUnit(M2C_FIELD(arg0, s32 *, 0x34));
+    ExplodeUnit(M2C_FIELD(effect, s32 *, 0x34));
 }
 
 /* Create the fuel-crash effect for `unit`: its sprite pans the map view to the
@@ -108,8 +110,10 @@ void CreateFuelCrashEffect(void *unit, void *task) {
     ((FuelCrashEffect *)CreateSpriteObject(&gFuelCrashSpriteClass))->unit = unit;
 }
 
-void func_020cbcfc(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
+/* Reset the fuel-crash task's unit scan index, so the next CrashFuelStarvedUnits
+ * pass starts again from the first unit of the current player. */
+void InitFuelCrashUnitScan(void *task) {
+    M2C_FIELD(task, s16 *, 0x6C) = 0;
 }
 
 /* Start-of-turn fuel pass, one unit per frame: charge the turn fuel of each
@@ -499,8 +503,10 @@ s32 IsBattlePreviewActive(void) {
     return 0;
 }
 
-void func_020cc834(void) {
-    M2C_UNK DeleteMapCursorSprites();
+/* Map-cursor dispatch thunk: tear down the map cursor's sprites, forwarded to
+ * DeleteMapCursorSprites. */
+void DeleteMapCursorSpritesThunk2(void) {
+    void DeleteMapCursorSprites(void);
     DeleteMapCursorSprites();
 }
 

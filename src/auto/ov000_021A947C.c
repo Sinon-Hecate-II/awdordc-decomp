@@ -115,9 +115,9 @@ s32 GetUnitMaxWeaponDamagePercent(void *unit, M2C_UNK targetKind) {
     return secondaryDamage;
 }
 
-void GetUnitDamagePercent(M2C_UNK arg0, M2C_UNK arg1) {
-    M2C_UNK GetBestWeaponDamagePercent(M2C_UNK, M2C_UNK, M2C_UNK);
-    GetBestWeaponDamagePercent(arg0, arg1, 0);
+/* Return the best weapon damage percentage for one unit kind against another. */
+s32 GetUnitDamagePercent(s32 attackerKind, s32 targetKind) {
+    return GetBestWeaponDamagePercent(attackerKind, targetKind, 0);
 }
 
 /* Movement range of a unit of `unitKind` for the player the map view belongs

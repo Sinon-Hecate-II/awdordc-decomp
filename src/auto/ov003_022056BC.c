@@ -718,14 +718,18 @@ s32 IncomeOption_Delete(s32 row) {
     return row;
 }
 
-void SetMapConfigIncome(s32 arg0, s16 arg1) {
+/* Set the funds each income-paying property adds to its owner's income per turn
+ * (the MAPCONFIG_INCOME value limit). */
+void SetMapConfigIncome(M2C_UNK unused, s16 income) {
     extern M2C_UNK gMapConfig;
-    M2C_FIELD(&gMapConfig, s16 *, 0x6) = arg1;
+    M2C_FIELD(&gMapConfig, s16 *, MAPCONFIG_INCOME) = income;
 }
 
+/* The funds each income-paying property adds to its owner's income per turn
+ * (the MAPCONFIG_INCOME value limit). */
 u16 GetMapConfigIncome(void) {
     extern M2C_UNK gMapConfig;
-    return M2C_FIELD(&gMapConfig, u16 *, 6);
+    return M2C_FIELD(&gMapConfig, u16 *, MAPCONFIG_INCOME);
 }
 
 s32 func_ov003_022062c8(void) {
@@ -759,12 +763,15 @@ s32 FundsOption_Delete(s32 row) {
     return row;
 }
 
-void func_ov003_02206304(M2C_UNK arg0, s32 arg1) {
+/* Set the funds value limit (gMapConfig +MAPCONFIG_FUNDS) from the battle
+ * settings "funds" option row; the row itself is the unused first argument. */
+void SetMapConfigFunds(M2C_UNK unused, s32 funds) {
     extern M2C_UNK gMapConfig;
-    M2C_FIELD(&gMapConfig, s32 *, 0x8) = arg1;
+    M2C_FIELD(&gMapConfig, s32 *, MAPCONFIG_FUNDS) = funds;
 }
 
-s32 func_ov003_02206314(void) {
+/* Return the configured funds value stored in the map configuration record. */
+s32 GetMapConfigFunds(void) {
     extern M2C_UNK gMapConfig;
     return M2C_FIELD(&gMapConfig, s32 *, 8);
 }

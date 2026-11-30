@@ -167,9 +167,11 @@ map=*gCurrentMap;
 }}
 }
 
-void func_020a6cbc(void *arg0) {
+/* Release the area-damage effect's per-cell covered bitmap (allocated by
+ * InitAreaDamageEffect and stored at +0x54). */
+void FreeAreaDamageEffect(void *effect) {
     M2C_UNK HeapFreeBlock(s32);
-    HeapFreeBlock(M2C_FIELD(arg0, s32 *, 0x54));
+    HeapFreeBlock(M2C_FIELD(effect, s32 *, 0x54));
 }
 
 void ApplyAreaDamageEffect(void *effect){
@@ -286,14 +288,18 @@ if(amount+1>health) ((UnkStruct_ov000_021A860C *)p)->unk6=1;
 else ((UnkStruct_ov000_021A860C *)p)->unk6=(u16)(health-amount);
 }
 #pragma opt_instruction_scheduling reset
-M2C_UNK *func_020a7278(void) {
-    extern M2C_UNK data_02121e08;
-    return &data_02121e08;
+/* Base address of the shared unit icon tile block, the tile source that the
+ * battle map and the unit panels copy into the sprite engine. */
+M2C_UNK *GetUnitIconTileTable(void) {
+    extern M2C_UNK gUnitIconTiles;
+    return &gUnitIconTiles;
 }
 
-M2C_UNK *func_020a7284(void) {
-    extern M2C_UNK data_02121020;
-    return &data_02121020;
+/* Base address of the 30-tile supplementary unit icon block that
+ * UploadBattleMapGraphics copies in right after the main unit icon tiles. */
+M2C_UNK *GetUnitIconAuxTileTable(void) {
+    extern M2C_UNK gUnitIconAuxTiles;
+    return &gUnitIconAuxTiles;
 }
 
 s32 func_020a7290(void) {
@@ -348,8 +354,9 @@ void *p;
     return (slot >> MAP_UNIT_OWNER_SHIFT) + 1;
 }
 
-u32 GetMapUnitKind(u8 *arg0) {
-    return (u32) (*arg0 << 0x1A) >> 0x1A;
+/* Extract the unit kind from the low six bits of a map unit's packed kind/owner byte. */
+u32 GetMapUnitKind(u8 *unit) {
+    return (u32) (*unit << 0x1A) >> 0x1A;
 }
 
 /* Damage-percentage bonus of `unit` attacking from tile (x,y): the owner's
@@ -389,7 +396,8 @@ s32 GetUnitAttackPowerBonus(u8 *unit, s32 x, s32 y) {
     return bonus + GetUnitAttackPowerStatBonus(unit, x, y);
 }
 
-s32 func_020a7558(void) {
+/* Return the number of rank levels a unit can gain from its owner. */
+s32 GetUnitRank(void) {
     M2C_UNK GetUnitOwner();
     GetUnitOwner();
     return 2;

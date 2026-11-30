@@ -41,7 +41,7 @@ void func_ov004_022120c0(void *arg0) {
     M2C_UNK FillPaletteFadeFrom();
     M2C_UNK CapturePaletteFadeTarget();
     M2C_UNK StartPaletteFadeIn();
-    M2C_UNK func_020a8a84();
+    M2C_UNK MapData_GetDisplayNumber();
     M2C_UNK Ov004_PlayStageBattleMusic();
 
     extern const Overlay004TileTable data_ov004_02218bb8;
@@ -81,7 +81,7 @@ void func_ov004_022120c0(void *arg0) {
     inner = *(s32 *)map;
     inner = inner + 0x5100;
     v = *(u16 *)(inner + 0x42);
-    res = (u8)func_020a8a84(v);
+    res = (u8)MapData_GetDisplayNumber(v);
     *((u8 *)arg0 + 0x3a) = res;
 
     oldEngine = gCur3DSpriteEngine;

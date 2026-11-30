@@ -258,7 +258,7 @@ u32 NotifyWindowClosed(void *window) {
 
 #pragma push
 #pragma scheduling off
-void func_0208a750(void *arg0) {
+void AcquireWindowResources(void *arg0) {
     s32 GetScreenFlag(u32);
     s32 IsScreenFadeActive();
     M2C_UNK PauseSpriteUpdate();

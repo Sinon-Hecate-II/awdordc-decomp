@@ -103,14 +103,14 @@ void func_020b6168(void *arg0) {
     DeleteTargetCursor();
 }
 
-/* Step the screen-transition down-counter (func_020b524c -> CloseEffectNarcArchive, which
+/* Step the screen-transition down-counter (CloseEffectNarcArchiveThunk -> CloseEffectNarcArchive, which
  * fires CloseNarcArchive once the counter wraps to zero), then finalize the current
  * map view and run its registered callbacks (RefreshMapView -> RefreshMapUnitDisplay +
  * RefreshMapViewRender). */
 void func_020b6320(void) {
     M2C_UNK RefreshMapView();
-    M2C_UNK func_020b524c();
-    func_020b524c();
+    M2C_UNK CloseEffectNarcArchiveThunk();
+    CloseEffectNarcArchiveThunk();
     RefreshMapView();
 }
 
@@ -228,13 +228,13 @@ void CreateUnitFlareSprite(void *unit) {
 
 #pragma opt_propagation off
 void UpdateSmallFlareSprite(void *arg0) {
-s32 EaseInterpolate(s32,s32,s32,u16,s32);M2C_UNK func_0208c0d0(void *,u8);
+s32 EaseInterpolate(s32,s32,s32,u16,s32);M2C_UNK SetAnimatedSpritePaletteIndex(void *,u8);
 s32 bits=M2C_FIELD(arg0,u32 *,0x48);
 u32 high=(u32)bits>>21;
 u16 top=(u16)high,bottom=(u16)(((u32)bits<<11)>>21);
 s32 a=EaseInterpolate(4,31,0,top,bottom);
 s32 b=EaseInterpolate(4,0,0x40000,top,bottom);
-func_0208c0d0(arg0,(u8)a);M2C_FIELD(arg0,s32 *,0x40)=b;
+SetAnimatedSpritePaletteIndex(arg0,(u8)a);M2C_FIELD(arg0,s32 *,0x40)=b;
 }
 #pragma opt_propagation reset
 /* Initialise a falling flare's descent: it starts FALLING_FLARE_DESCENT above its

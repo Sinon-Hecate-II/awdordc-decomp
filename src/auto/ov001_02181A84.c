@@ -568,9 +568,11 @@ void Ov001_AllocWfcBlock(s32 unused, s32 size) {
     Ov001_Alloc(size, 0x20);
 }
 
-void func_ov001_02182628(s32 arg0, s32 arg1) {
+/* WFC allocator callback: free the block `block` back to the overlay heap (the
+ * first argument is unused). */
+void Ov001_FreeWfcBlock(s32 unused, s32 block) {
     M2C_UNK Ov001_FreeHeapBlock(M2C_UNK);
-    Ov001_FreeHeapBlock(arg1);
+    Ov001_FreeHeapBlock(block);
 }
 
 /* Open the Wi-Fi success screen: load its background, show its message box and
@@ -621,14 +623,16 @@ void Ov001_WaitWfcSuccessFadeIn(void) {
     Ov001_SetStepCallback(&Ov001_UpdateWfcSuccessScreen);
 }
 
+/* Per-frame update of the Wi-Fi success screen: run its frame-count/next-step
+ * logic, then the screen's (empty) extra update hook. */
 void Ov001_UpdateWfcSuccessScreen(void) {
     void Ov001_WfcSuccessTimeoutStep(void);
-    void func_ov001_0218273c(void);
+    void Ov001_WfcSuccessScreenNoOp(void);
     Ov001_WfcSuccessTimeoutStep();
-    func_ov001_0218273c();
+    Ov001_WfcSuccessScreenNoOp();
 }
 
-void func_ov001_0218273c(void) {
+void Ov001_WfcSuccessScreenNoOp(void) {
 
 }
 

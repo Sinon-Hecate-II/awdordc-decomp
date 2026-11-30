@@ -544,9 +544,10 @@ void ResumeDialogs(void) {
     M2C_FIELD(manager, s8 *, DS3D_MANAGER_DIALOG_SUSPEND_COUNT)--;
 }
 
+/* Return the number of dialog sequences currently suspending the message overlay. */
 u8 GetDialogSuspendCount(void) {
     void *Get3DSpriteManager();
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x4B);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_DIALOG_SUSPEND_COUNT);
 }
 
 /* Turn stylus input off: the map/touch handlers ignore the stylus until
@@ -560,8 +561,9 @@ void EnableTouchInput(void) {
     M2C_FIELD(Get3DSpriteManager(), s8 *, DS3D_MANAGER_TOUCH_DISABLED) = 0;
 }
 
+/* Return whether stylus input is currently disabled. */
 u8 IsTouchInputDisabled(void) {
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x47);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_TOUCH_DISABLED);
 }
 
 /* End a dialog sequence: free its gDialogSequences slot and, once no other

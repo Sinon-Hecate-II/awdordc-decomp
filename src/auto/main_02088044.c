@@ -239,9 +239,10 @@ void UnloadConflictingResources(s32 index) {
     } while (i < RESOURCE_SLOT_COUNT);
 }
 
-s32 IsResourceLoaded(s32 arg0) {
+/* Whether archive resource `slot` is currently loaded in memory. */
+s32 IsResourceLoaded(s32 slot) {
     extern M2C_UNK gResourceLoaded;
-    return M2C_FIELD(&gResourceLoaded, u8 *, arg0);
+    return M2C_FIELD(&gResourceLoaded, u8 *, slot);
 }
 
 /* Ensure resource slot 0 (one of the two resources the game keeps loaded across
@@ -583,8 +584,9 @@ void Show3DSprite(void *sprite) {
         (M2C_FIELD(sprite, u8 *, SPRITE_ACTOR_STATE) & ~SPRITE_ACTOR_VISIBLE) | SPRITE_ACTOR_VISIBLE;
 }
 
-void Hide3DSprite(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x48) = (u8) (M2C_FIELD(arg0, u8 *, 0x48) & ~1);
+/* Hide a 3D sprite actor from the next draw by clearing its visible bit. */
+void Hide3DSprite(void *sprite) {
+    M2C_FIELD(sprite, u8 *, SPRITE_ACTOR_STATE) = (u8) (M2C_FIELD(sprite, u8 *, SPRITE_ACTOR_STATE) & ~SPRITE_ACTOR_VISIBLE);
 }
 
 /* Show a 3D sprite actor: with no fade length, show it fully opaque (alpha
@@ -618,18 +620,22 @@ void Hide3DSpriteFade(void *sprite, s32 frames) {
     M2C_FIELD(sprite, u8 *, SPRITE_ACTOR_STATE) = (M2C_FIELD(sprite, u8 *, SPRITE_ACTOR_STATE) & ~SPRITE_ACTOR_FADE_MASK) | (SPRITE_FADE_OUT << 4);
 }
 
-void Set3DSpriteSlideTarget(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x50) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x52) = arg2;
+/* Set a 3D sprite's slide destination: the (targetX, targetY) point the slide
+ * moves towards. */
+void Set3DSpriteSlideTarget(void *sprite, s32 targetX, s32 targetY) {
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_TARGET_X) = targetX;
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_TARGET_Y) = targetY;
 }
 
 void Set3DSpriteSlideLength(void *arg0, s32 arg1) {
     M2C_FIELD(arg0, s8 *, 0x4E) = arg1;
 }
 
-void Set3DSpriteSlideStart(void *arg0, s16 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x54) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x56) = arg2;
+/* Set a 3D sprite's slide origin: the (startX, startY) point the slide begins
+ * from. */
+void Set3DSpriteSlideStart(void *sprite, s16 startX, s32 startY) {
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_START_X) = startX;
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_START_Y) = startY;
 }
 
 void Set3DSpriteSlideBackLength(void *arg0, s32 arg1) {

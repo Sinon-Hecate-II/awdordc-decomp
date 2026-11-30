@@ -52,12 +52,15 @@ s32 GetUnitTerrainPenalty(u8 *arg0, M2C_UNK arg1, M2C_UNK arg2) {
  return penalty;
 }
 
-u32 func_020a788c(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u16 *, 6) << 0x19) >> 0x19;
+/* Return the unit's health from the seven low bits of its packed status word. */
+u32 GetUnitHealth(void *unit) {
+    return (u32) (M2C_FIELD(unit, u16 *, MAP_UNIT_HEALTH) << 0x19) >> 0x19;
 }
 
-u32 func_020a789c(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u16 *, 6) << 0x15) >> 0x1C;
+/* Ammo of a battle-map unit: the four bits above its health in the packed
+ * health/ammo/capture word (MAP_UNIT_AMMO). */
+u32 Main_GetUnitAmmo(void *unit) {
+    return (u32) (M2C_FIELD(unit, u16 *, MAP_UNIT_AMMO) << 0x15) >> 0x1C;
 }
 
 /* Maximum ammo for the unit record's kind (the kind's entry in the per-kind max
@@ -67,8 +70,9 @@ s32 GetUnitMaxAmmo(u8 *unit) {
     return GetUnitKindMaxAmmo((u32) (*unit << 0x1A) >> 0x1A);
 }
 
-u32 func_020a78c4(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u8 *, 0xA) << 0x19) >> 0x19;
+/* Return the unit's fuel from the seven low bits of its fuel byte. */
+u32 GetUnitFuel(void *unit) {
+    return (u32) (M2C_FIELD(unit, u8 *, MAP_UNIT_FUEL) << 0x19) >> 0x19;
 }
 
 /* Maximum fuel of the unit's kind: take the kind from the unit's first byte
@@ -78,8 +82,10 @@ void GetUnitMaxFuel(u8 *unit) {
     GetUnitKindMaxFuel((u32) (*unit << 0x1A) >> 0x1A);
 }
 
-u32 func_020a78ec(u8 *arg0) {
-    return (u32) (*arg0 << 0x18) >> 0x1E;
+/* Owner group (0..3) of a battle-map unit: the top two bits of its kind byte
+ * (MAP_UNIT_OWNER_MASK), the group its creating player stamped on it. */
+u32 GetUnitOwnerGroup(u8 *unit) {
+    return (u32) (*unit << 0x18) >> 0x1E;
 }
 
 /* A unit's maximum damage variance: its max-luck bonus (terrain, CO effects) plus
@@ -214,9 +220,10 @@ u8 GetUnitKindMaxAttackRange(s32 kind) {
  return gUnitMaxAttackRange[kind * 0x70];
 }
 
-void func_020a7bec(void) {
-    u8 GetUnitKindMaxAttackRange();
-    GetUnitKindMaxAttackRange();
+/* Thunk forwarding to GetUnitKindMaxAttackRange: the maximum attack range of
+ * unit kind `kind`. */
+s32 GetUnitKindMaxAttackRangeThunk(s32 kind) {
+    return GetUnitKindMaxAttackRange(kind);
 }
 
 /* Minimum attack range of a unit kind: byte 0 of the kind's record in the
@@ -438,8 +445,10 @@ void SetUnitCapturePoints(void *unit, u32 points) {
     M2C_FIELD(unit, u16 *, MAP_UNIT_CAPTURE) = (value & ~MAP_UNIT_CAPTURE_MASK) | ((points << 27) >> 16);
 }
 
-u32 GetUnitCapturePoints(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u16 *, 6) << 0x10) >> 0x1B;
+/* Capture points a battle-map unit has accumulated: the five bits above its
+ * ammo in the packed health/ammo/capture word (MAP_UNIT_CAPTURE). */
+u32 GetUnitCapturePoints(void *unit) {
+    return (u32) (M2C_FIELD(unit, u16 *, MAP_UNIT_CAPTURE) << 0x10) >> 0x1B;
 }
 
 /* Mark enemy units in the scanned area, and mark the moving unit when

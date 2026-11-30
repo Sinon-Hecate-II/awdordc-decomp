@@ -510,21 +510,28 @@ void CreateFlareShotSprite(s32 x, s32 y, M2C_UNK owner) {
     M2C_FIELD(sprite, s32 *, 0x38) = y;
 }
 
+/* The runtime map record buffer: forwards to GetSaveRecordBuffer, the shared
+ * MAP_RECORD_SIZE-byte buffer the map-record helpers in this file read. */
 s32 GetMapRecordBuffer(void) {
     s32 GetSaveRecordBuffer();
     return GetSaveRecordBuffer();
 }
 
+/* The terrain area of the runtime map record (the record's packed unit entries follow it). */
 s32 GetMapRecordTerrain(void) {
-    return GetMapRecordBuffer() + 0x54;
+    return GetMapRecordBuffer() + MAP_RECORD_DATA;
 }
 
-s32 GetMapRecordHeader(void) {
-    return GetMapRecordBuffer();
+/* The runtime map record's header: the start of the record buffer, where the
+ * MapRecordHeader magic, name and settings sit.  Forwards to GetMapRecordBuffer. */
+u8 *GetMapRecordHeader(void) {
+    return (u8 *)GetMapRecordBuffer();
 }
 
+/* The date/checksum/console-id stamp of the runtime map record in the map-record
+ * buffer (the record's terrain and packed unit entries follow it). */
 s32 GetMapRecordBufferStamp(void) {
-    return GetMapRecordHeader() + 0x40;
+    return GetMapRecordHeader() + MAP_RECORD_STAMP;
 }
 
 /* CRC-16 of a runtime map record's data (its terrain and packed unit entries),

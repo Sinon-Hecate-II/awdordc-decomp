@@ -337,12 +337,16 @@ void ClearUiScreenLayers(void) {
     M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) | DS3D_DIRTY_LAYER1);
 }
 
-void func_020d9284(void) {
+/* Thunk forwarding to Ov000_InfoWindow_Create: create the info window and its
+ * sprite. */
+void Ov000_InfoWindow_CreateThunk(void) {
     M2C_UNK Ov000_InfoWindow_Create();
     Ov000_InfoWindow_Create();
 }
 
-void func_020d9290(void) {
+/* Thunk forwarding to Ov000_InfoWindow_Destroy: destroy the info window and
+ * its sprite. */
+void Ov000_InfoWindow_DestroyThunk(void) {
     M2C_UNK Ov000_InfoWindow_Destroy();
     Ov000_InfoWindow_Destroy();
 }
@@ -355,7 +359,9 @@ void CreateUiModeScreenChange(void) {
     CreateScreenChangeSprite(((UiModeState *) gUiMode)->param);
 }
 
-void func_020d92b8(void) {
+/* Thunk forwarding to DeleteScreenChangeSprite: delete the screen-change
+ * sprite. */
+void DeleteScreenChangeSpriteThunk(void) {
     M2C_UNK DeleteScreenChangeSprite();
     DeleteScreenChangeSprite();
 }
@@ -414,14 +420,17 @@ void StartSubScreenUiForCurrentMode(void) {
     StartSubScreenUi(((UiModeState *)gUiMode)->current, ((UiModeState *)gUiMode)->param);
 }
 
-void func_020d93c8(void) {
-    M2C_UNK func_020da480();
-    func_020da480();
+/* Thunk forwarding to CreateMatchingScreen: create the wireless matching
+ * screen owned by `owner`. */
+void CreateMatchingScreenThunk(void *owner) {
+    M2C_UNK CreateMatchingScreen(void *);
+    CreateMatchingScreen(owner);
 }
 
-void func_020d93d4(void) {
-    M2C_UNK func_020da7e8();
-    func_020da7e8();
+/* Tail-call alias for InitResultEntity, forwarding the entity through. */
+void InitResultEntityThunk(void *entity) {
+    void InitResultEntity(void *);
+    InitResultEntity(entity);
 }
 
 /* Processes two current-entity slots, creating/updating linked objects for an entity when conditions allow. */
@@ -470,134 +479,186 @@ void ResumeUiSpriteAnimationWhenTweenDone(void *object) {
     Sprite_ResumeAnimation(object);
 }
 
-void func_020d9508(void) {
-    M2C_UNK func_020daa9c();
-    func_020daa9c();
+/* Thunk forwarding to UpdateMainEngineMapScroll through its veneer: run
+ * `scrollEffect` on the main sprite engine. */
+void UpdateMainEngineMapScrollVeneerThunk(void *scrollEffect) {
+    void UpdateMainEngineMapScrollVeneer(void *);
+    UpdateMainEngineMapScrollVeneer(scrollEffect);
 }
 
-void func_020d9514(void) {
-    M2C_UNK func_020daaa8();
-    func_020daaa8();
+/* Thunk forwarding to UpdateMainEngineMapScroll: run `scrollEffect` on the
+ * main sprite engine. */
+void UpdateMainEngineMapScrollThunk(void *scrollEffect) {
+    M2C_UNK UpdateMainEngineMapScroll(void *);
+    UpdateMainEngineMapScroll(scrollEffect);
 }
 
-void func_020d9520(void) {
-    M2C_UNK func_020daab4();
-    func_020daab4();
+/* Thunk forwarding to UpdateMainEngineMapScroll through its trampoline:
+ * run `scrollEffect` on the main sprite engine. */
+void UpdateMainEngineMapScrollThunk2(void *scrollEffect) {
+    void UpdateMainEngineMapScrollThunk5(void *);
+    UpdateMainEngineMapScrollThunk5(scrollEffect);
 }
 
-void func_020d952c(void) {
-    M2C_UNK func_020daac0();
-    func_020daac0();
+/* Thunk: second-level entry that runs the main sprite engine's map-scroll
+ * update, forwarded through UpdateMainEngineMapScrollThunk4. */
+void UpdateMainEngineMapScrollThunk3(void *scrollEffect) {
+    M2C_UNK UpdateMainEngineMapScrollThunk4(void *);
+    UpdateMainEngineMapScrollThunk4(scrollEffect);
 }
 
-void func_020d9538(void) {
-    M2C_UNK func_020db140();
-    func_020db140();
+/* Thunk forwarding to the link-mode unit slot list drawer: draw the connected
+ * players' unit slots for `menu`. */
+void DrawLinkUnitSlotListThunk(void *menu) {
+    void DrawLinkUnitSlotListEntry(void *);
+    DrawLinkUnitSlotListEntry(menu);
 }
 
-void func_020d9544(void) {
-    M2C_UNK func_020db14c();
-    func_020db14c();
+/* Thunk: second-level entry that draws the connected players' unit slots for
+ * `menu`, forwarded through DrawLinkUnitSlotListThunk2. */
+void DrawLinkUnitSlotListThunk3(void *menu) {
+    void DrawLinkUnitSlotListThunk2(void *);
+    DrawLinkUnitSlotListThunk2(menu);
 }
 
-void func_020d9550(void) {
-    M2C_UNK func_020db158();
-    func_020db158();
+/* Thunk: second-level entry that advances the unit-list menu sprite's
+ * animation, forwarded through UpdateUnitListAnimationThunk. */
+void UpdateUnitListAnimationThunk2(void *menu) {
+    M2C_UNK UpdateUnitListAnimationThunk(void *);
+    UpdateUnitListAnimationThunk(menu);
 }
 
-void func_020d955c(void) {
-    M2C_UNK func_020db164();
-    func_020db164();
+/* Thunk: second-level entry that advances the unit-list menu sprite's
+ * animation, forwarded through the UpdateUnitListAnimation trampoline. */
+void UpdateUnitListAnimationThunk3(void *menu) {
+    M2C_UNK func_020db164(void *);
+    func_020db164(menu);
 }
 
-void func_020d9568(void) {
-    M2C_UNK func_020db170();
-    func_020db170();
+/* Thunk: second-level entry that draws the unit-slot list for `menu`,
+ * forwarded through DrawUnitSlotListThunk. */
+void DrawUnitSlotListThunk2(void *menu) {
+    void DrawUnitSlotListThunk(void *);
+    DrawUnitSlotListThunk(menu);
 }
 
-void func_020d9574(void) {
-    M2C_UNK func_020db188();
-    func_020db188();
+/* Thunk forwarding to DrawUnitSlotList through func_020db188: draw the
+ * unit-slot list for `menu`. */
+void DrawUnitSlotListThunk3(void *menu) {
+    void func_020db188(void *);
+    func_020db188(menu);
 }
 
-void func_020d9580(void) {
-    M2C_UNK func_020db17c();
-    func_020db17c();
+/* Thunk: entry that draws the unit-slot list for `menu`, forwarded through
+ * DrawUnitSlotListVeneer2. */
+void DrawUnitSlotListVeneer3(void *menu) {
+    void DrawUnitSlotListVeneer2(void *);
+    DrawUnitSlotListVeneer2(menu);
 }
 
-void func_020d958c(void) {
-    M2C_UNK func_020db194();
-    func_020db194();
+/* Thunk: entry that draws the unit-slot list for `menu`, forwarded through
+ * func_020db194 (the DrawUnitSlotList veneer). */
+void DrawUnitSlotListVeneer4(void *menu) {
+    void func_020db194(void *);
+    func_020db194(menu);
 }
 
-void func_020d9598(void) {
-    M2C_UNK func_020dbd00();
-    func_020dbd00();
+/* Thunk: second-level entry that draws the link-mode player-list panel for
+ * `menu`, forwarded through DrawLinkPlayerListPanelThunk. */
+void DrawLinkPlayerListPanelThunk2(void *menu) {
+    void DrawLinkPlayerListPanelThunk(void *);
+    DrawLinkPlayerListPanelThunk(menu);
 }
 
-void func_020d95a4(void) {
-    M2C_UNK func_020dbd0c();
-    func_020dbd0c();
+/* Thunk: entry that draws the link-mode player-list panel for `menu`,
+ * forwarded through func_020dbd0c. */
+void DrawLinkPlayerListPanelThunk3(void *menu) {
+    M2C_UNK func_020dbd0c(void *);
+    func_020dbd0c(menu);
 }
 
-void func_020d95b0(void) {
-    M2C_UNK func_020dbd18();
-    func_020dbd18();
+/* Thunk: entry that draws the online player-list panel, forwarded through
+ * DrawOnlinePlayerListPanelThunk. */
+void DrawOnlinePlayerListPanelThunk2(void) {
+    void DrawOnlinePlayerListPanelThunk(void);
+    DrawOnlinePlayerListPanelThunk();
 }
 
-void func_020d95bc(void) {
-    M2C_UNK func_020dbd24();
-    func_020dbd24();
+/* Thunk: entry that draws the online player-list panel for `menu`, forwarded
+ * through func_020dbd24. */
+void DrawOnlinePlayerListPanelThunk3(void *menu) {
+    M2C_UNK func_020dbd24(void *);
+    func_020dbd24(menu);
 }
 
-void func_020d95c8(void) {
+/* Thunk: entry that draws the online player-list panel, forwarded through
+ * func_020dbd30 (a thunk to DrawOnlinePlayerListPanelThunkAlt). */
+void DrawOnlinePlayerListPanelThunk4(void) {
     M2C_UNK func_020dbd30();
     func_020dbd30();
 }
 
-void func_020d95d4(void) {
-    M2C_UNK func_020dbd3c();
-    func_020dbd3c();
+/* Thunk: entry that draws the online player-list panel, forwarded through
+ * DrawOnlinePlayerListPanelThunkAlt2. */
+void DrawOnlinePlayerListPanelThunkAlt3(void) {
+    void DrawOnlinePlayerListPanelThunkAlt2(void);
+    DrawOnlinePlayerListPanelThunkAlt2();
 }
 
-void func_020d95e0(void) {
-    M2C_UNK func_020dbd48();
-    func_020dbd48();
+/* Thunk: entry that draws the communication player-list panel for `panel`,
+ * forwarded through DrawPlayerListPanelThunk. */
+void DrawPlayerListPanelThunk2(void *panel) {
+    void DrawPlayerListPanelThunk(void *);
+    DrawPlayerListPanelThunk(panel);
 }
 
-void func_020d95ec(void) {
-    M2C_UNK func_020dbd54();
-    func_020dbd54();
+/* Thunk: entry that draws the communication player-list panel for `panel`,
+ * forwarded through DrawPlayerListPanelThunkAlt. */
+void DrawPlayerListPanelThunkAlt2(void *panel) {
+    void DrawPlayerListPanelThunkAlt(void *);
+    DrawPlayerListPanelThunkAlt(panel);
 }
 
-void func_020d95f8(void) {
-    M2C_UNK func_020dbe74();
-    func_020dbe74();
+/* Thunk: entry that steps the player-list panel's scroll animation for
+ * `panel`, forwarded through UpdatePlayerListPanelScrollThunk. */
+void UpdatePlayerListPanelScrollThunk2(void *panel) {
+    void UpdatePlayerListPanelScrollThunk(void *);
+    UpdatePlayerListPanelScrollThunk(panel);
 }
 
-void func_020d9604(void) {
-    M2C_UNK func_020dbe80();
-    func_020dbe80();
+/* Thunk: entry that steps the player-list panel's scroll animation for
+ * `panel`, forwarded through UpdatePlayerListPanelScrollThunkAlt. */
+void UpdatePlayerListPanelScrollThunkAlt2(void *panel) {
+    void UpdatePlayerListPanelScrollThunkAlt(void *);
+    UpdatePlayerListPanelScrollThunkAlt(panel);
 }
 
-void func_020d9610(void) {
-    M2C_UNK func_020dbe8c();
-    func_020dbe8c();
+/* Thunk: entry that steps the second player-list view's scroll animation for
+ * `panel`, forwarded through func_020dbe8c. */
+void UpdatePlayerListPanelScrollAltThunk(void *panel) {
+    void func_020dbe8c(void *);
+    func_020dbe8c(panel);
 }
 
-void func_020d961c(void) {
-    M2C_UNK func_020dbe98();
-    func_020dbe98();
+/* Thunk: entry that steps the second player-list view's scroll animation for
+ * `panel`, forwarded through func_020dbe98. */
+void UpdatePlayerListPanelScrollAltThunk2(void *panel) {
+    void func_020dbe98(void *);
+    func_020dbe98(panel);
 }
 
-void func_020d9628(void) {
-    M2C_UNK func_020dbea4();
-    func_020dbea4();
+/* Thunk: entry that steps the second player-list view's scroll animation for
+ * `panel`, forwarded through func_020dbea4. */
+void UpdatePlayerListPanelScrollAltThunk4(void *panel) {
+    void func_020dbea4(void *);
+    func_020dbea4(panel);
 }
 
-void func_020d9634(void) {
-    M2C_UNK func_020dbeb0();
-    func_020dbeb0();
+/* Thunk: entry that steps the second player-list view's scroll animation for
+ * `panel`, forwarded through func_020dbeb0. */
+void UpdatePlayerListPanelScrollAltThunk3(void *panel) {
+    void func_020dbeb0(void *);
+    func_020dbeb0(panel);
 }
 
 void func_020d9640(void *arg0) {
@@ -619,438 +680,627 @@ void ResumePlayerListPanelAnimation(void *panel) {
     Sprite_ResumeAnimation(panel);
 }
 
-void func_020d9684(void) {
-    M2C_UNK func_020dc5e4();
-    func_020dc5e4();
+/* Thunk: dispatch slot that sets up the versus-rank menu for `entity`,
+ * forwarded through func_020dc5e4. */
+void SetupVersusRankMenuThunk(void *entity) {
+    void func_020dc5e4(void *);
+    func_020dc5e4(entity);
 }
 
-void func_020d9690(void) {
-    M2C_UNK func_020dc5f0();
-    func_020dc5f0();
+/* Thunk: dispatch slot that sets up the versus-rank menu for `entity`,
+ * forwarded through func_020dc5f0. */
+void SetupVersusRankMenuThunk2(void *entity) {
+    void func_020dc5f0(void *);
+    func_020dc5f0(entity);
 }
 
-void func_020d969c(void) {
-    M2C_UNK func_020dc5fc();
-    func_020dc5fc();
+/* Thunk: dispatch slot that sets up the versus-rank menu for `entity`,
+ * forwarded through func_020dc5fc. */
+void SetupVersusRankMenuThunk3(void *entity) {
+    void func_020dc5fc(void *);
+    func_020dc5fc(entity);
 }
 
-void func_020d96a8(void) {
-    M2C_UNK func_020dc608();
-    func_020dc608();
+/* Thunk: dispatch slot that sets up the versus-rank menu, forwarded through
+ * func_020dc608. */
+void SetupVersusRankMenuThunk4(void *entity) {
+    void func_020dc608(void *);
+    func_020dc608(entity);
 }
 
-void func_020d96b4(void) {
-    M2C_UNK func_020dca5c();
-    func_020dca5c();
+/* Thunk: dispatch slot that runs the menu's confirm input for `menu`, forwarded
+ * through MenuConfirmInputEntry to MenuConfirmInput. */
+void MenuConfirmInputThunk2(void *menu) {
+    void MenuConfirmInputEntry(void *);
+    MenuConfirmInputEntry(menu);
 }
 
-void func_020d96c0(void) {
-    M2C_UNK func_020dca68();
-    func_020dca68();
+/* Thunk: forward the menu screen's input handling for `menu` through
+ * MenuConfirmInputEntry2 to MenuConfirmInput. */
+void MenuConfirmInputThunk(void *menu) {
+    void MenuConfirmInputEntry2(void *);
+    MenuConfirmInputEntry2(menu);
 }
 
-void func_020d96cc(void) {
-    M2C_UNK func_020dca74();
-    func_020dca74();
+/* Thunk: dispatch slot that runs the matching menu's confirm input for `menu`,
+ * forwarded through MatchingMenuConfirmInputEntry to MatchingMenuConfirmInput. */
+void MatchingMenuConfirmInputThunk(void *menu) {
+    void MatchingMenuConfirmInputEntry(void *);
+    MatchingMenuConfirmInputEntry(menu);
 }
 
-void func_020d96d8(void) {
-    M2C_UNK func_020dca80();
-    func_020dca80();
+/* Thunk forwarding to MatchingMenuConfirmInput through MatchingMenuConfirmInputEntry2: run the
+ * matching/link menu's confirm input handler on `menu`. */
+void MatchingMenuConfirmInputThunk2(void *menu) {
+    void MatchingMenuConfirmInputEntry2(void *);
+    MatchingMenuConfirmInputEntry2(menu);
 }
 
-void func_020d96e4(void) {
-    M2C_UNK func_020dcb44();
-    func_020dcb44();
+/* UI-mode dispatch tail-call thunk: hide the matching menu and reset its
+ * option tween (forwards to HideMatchingMenuAlt). */
+M2C_UNK HideMatchingMenuAltThunk(void *menu) {
+    M2C_UNK HideMatchingMenuAltEntry2();
+    return HideMatchingMenuAltEntry2(menu);
 }
 
-void func_020d96f0(void) {
-    M2C_UNK func_020dcb50();
-    func_020dcb50();
+/* UI-mode dispatch tail-call thunk: hide the matching menu and reset its
+ * option tween (forwards to HideMatchingMenuAlt). */
+M2C_UNK HideMatchingMenuAltThunk2(void *menu) {
+    M2C_UNK HideMatchingMenuAltEntry();
+    return HideMatchingMenuAltEntry(menu);
 }
 
-void func_020d96fc(void) {
-    M2C_UNK func_020dcb5c();
-    func_020dcb5c();
+/* UI-mode dispatch tail-call thunk: hide the matching menu for `menu`,
+ * forwarded through HideMatchingMenuEntry to HideMatchingMenu. */
+M2C_UNK HideMatchingMenuThunk(void *menu) {
+    M2C_UNK HideMatchingMenuEntry();
+    return HideMatchingMenuEntry(menu);
 }
 
-void func_020d9708(void) {
-    M2C_UNK func_020dcb68();
-    func_020dcb68();
+/* UI-mode dispatch tail-call thunk: hide the matching menu for `menu`,
+ * forwarded through HideMatchingMenuEntry2 to HideMatchingMenu. */
+M2C_UNK HideMatchingMenuThunk2(void *menu) {
+    M2C_UNK HideMatchingMenuEntry2();
+    return HideMatchingMenuEntry2(menu);
 }
 
-void func_020d9714(void) {
-    M2C_UNK func_020dd498();
-    func_020dd498();
+/* UI-mode dispatch tail-call thunk: create the matching/link menu for `entity`,
+ * forwarded through func_020dd498 to SetupMatchingMenu. */
+void SetupMatchingMenuThunk(void *entity) {
+    void SetupMatchingMenu(void *);
+    SetupMatchingMenu(entity);
 }
 
-void func_020d9720(void) {
-    M2C_UNK func_020dd4a4();
-    func_020dd4a4();
+/* UI-mode dispatch tail-call thunk: create the matching/link menu for `entity`,
+ * forwarded through func_020dd4a4 to SetupMatchingMenu. */
+void SetupMatchingMenuThunk2(void *entity) {
+    void SetupMatchingMenu(void *);
+    SetupMatchingMenu(entity);
 }
 
-void func_020d972c(void) {
-    M2C_UNK func_020dd4b0();
+/* UI-mode dispatch thunk for a matching-menu mode with no action: the call
+ * chain ends at the empty handler func_020dd004. */
+void MatchingMenuNoOpThunk(void) {
+    void func_020dd4b0();
     func_020dd4b0();
 }
 
-void func_020d9738(void) {
-    M2C_UNK func_020dd4bc();
+/* UI-mode dispatch thunk for a matching-menu mode with no action: forwarded
+ * through func_020dd4bc, the chain ends at the empty handler func_020dd004. */
+void MatchingMenuNoOpThunk2(void) {
+    void func_020dd4bc();
     func_020dd4bc();
 }
 
-void func_020d9744(void) {
-    M2C_UNK func_020dd4c8();
-    func_020dd4c8();
+/* UI-mode dispatch tail-call thunk: create the alternate matching/link menu for
+ * `entity`, forwarded through func_020dd4c8 to SetupMatchingMenuAlt. */
+void SetupMatchingMenuAltThunk(void *entity) {
+    void SetupMatchingMenuAlt(void *);
+    SetupMatchingMenuAlt(entity);
 }
 
-void func_020d9750(void) {
-    M2C_UNK func_020dd4d4();
-    func_020dd4d4();
+/* UI-mode dispatch tail-call thunk: create the alternate matching/link menu for
+ * `entity`, forwarded through func_020dd4d4 to SetupMatchingMenuAlt. */
+void SetupMatchingMenuAltThunk2(void *entity) {
+    void SetupMatchingMenuAlt(void *);
+    SetupMatchingMenuAlt(entity);
 }
 
-void func_020d975c(void) {
-    M2C_UNK func_020dd4e0();
-    func_020dd4e0();
+/* UI-mode dispatch tail-call thunk: create the alternate matching/link menu for
+ * `entity`, forwarded through func_020dd4e0 (a thunk to func_020dd48c) to
+ * SetupMatchingMenuAlt. */
+void SetupMatchingMenuAltThunk3(void *entity) {
+    void SetupMatchingMenuAlt(void *);
+    SetupMatchingMenuAlt(entity);
 }
 
-void func_020d9768(void) {
-    M2C_UNK func_020dd4ec();
-    func_020dd4ec();
+/* UI-mode dispatch tail-call thunk: create the alternate matching/link menu for
+ * `entity`, forwarded through func_020dd4ec (a thunk to func_020dd48c) to
+ * SetupMatchingMenuAlt. */
+void SetupMatchingMenuAltThunk4(void *entity) {
+    void SetupMatchingMenuAlt(void *);
+    SetupMatchingMenuAlt(entity);
 }
 
-void func_020d9774(void) {
-    M2C_UNK func_020dde3c();
+/* UI-mode dispatch thunk: handle input for the unit-preview menu, forwarded
+ * through func_020dde3c to UnitPreviewMenuInput. */
+void UnitPreviewMenuInputThunk(void) {
+    void func_020dde3c();
     func_020dde3c();
 }
 
-void func_020d9780(void) {
-    M2C_UNK func_020dde48();
+/* UI-mode dispatch thunk: handle input for the unit-preview menu, forwarded
+ * through func_020dde48 to UnitPreviewMenuInput. */
+void UnitPreviewMenuInputThunk2(void) {
+    void func_020dde48();
     func_020dde48();
 }
 
-void func_020d978c(void) {
-    M2C_UNK func_020dde54();
+/* UI-mode dispatch thunk for a unit-preview mode with no input action:
+ * forwarded through func_020dde54, the chain ends at the empty handler
+ * func_020dd97c. */
+void UnitPreviewNoOpThunk(void) {
+    void func_020dde54();
     func_020dde54();
 }
 
-void func_020d9798(void) {
-    M2C_UNK func_020dde60();
+/* UI-mode dispatch thunk for a unit-preview mode with no input action:
+ * forwarded through func_020dde60, the chain ends at the empty handler
+ * func_020dd97c. */
+void UnitPreviewNoOpThunk2(void) {
+    void func_020dde60();
     func_020dde60();
 }
 
-void func_020d97a4(void) {
-    M2C_UNK func_020dde6c();
+/* UI-mode dispatch thunk: handle input for the unit-deploy menu, forwarded
+ * through func_020dde6c to UnitDeployMenuInput. */
+void UnitDeployMenuInputThunk(void) {
+    void func_020dde6c();
     func_020dde6c();
 }
 
-void func_020d97b0(void) {
-    M2C_UNK func_020dde78();
+/* UI-mode dispatch thunk: handle input for the unit-deploy menu, forwarded
+ * through func_020dde78 to UnitDeployMenuInput. */
+void UnitDeployMenuInputThunk2(void) {
+    void func_020dde78();
     func_020dde78();
 }
 
-void func_020d97bc(void) {
-    M2C_UNK func_020dde84();
-    func_020dde84();
+/* UI-mode dispatch thunk: handle input for the unit-deploy menu, forwarded
+ * through func_020dde84 to UnitDeployMenuInput. */
+void UnitDeployMenuInputThunk3(void *arg0) {
+    void func_020dde84(void *);
+    func_020dde84(arg0);
 }
 
-void func_020d97c8(void) {
-    M2C_UNK func_020dde90();
+/* UI-mode dispatch thunk: handle input for the unit-deploy menu, forwarded
+ * through func_020dde90 and func_020dde30 to UnitDeployMenuInput. */
+void UnitDeployMenuInputThunk4(void) {
+    void func_020dde90();
     func_020dde90();
 }
 
-void func_020d97d4(void) {
-    M2C_UNK func_020ddf78();
+/* UI-mode dispatch thunk: hide the unit-preview scene, forwarded through
+ * func_020ddf78 to HideUnitPreviewScene. */
+void HideUnitPreviewSceneThunk(void) {
+    void func_020ddf78();
     func_020ddf78();
 }
 
-void func_020d97e0(void) {
-    M2C_UNK func_020ddf84();
+/* UI-mode dispatch thunk: hide the unit-preview scene, forwarded through
+ * func_020ddf84 to HideUnitPreviewScene. */
+void HideUnitPreviewSceneThunk2(void) {
+    void func_020ddf84();
     func_020ddf84();
 }
 
-void func_020d97ec(void) {
-    M2C_UNK func_020ddf90();
+/* UI-mode dispatch thunk for a unit-preview mode with no input action:
+ * forwarded through func_020ddf90, the chain ends at the empty handler
+ * func_020ddf04. */
+void UnitPreviewNoOpThunk3(void) {
+    void func_020ddf90();
     func_020ddf90();
 }
 
-void func_020d97f8(void) {
-    M2C_UNK func_020ddf9c();
+/* UI-mode dispatch thunk for a unit-preview mode with no input action:
+ * forwarded through func_020ddf9c, the chain ends at the empty handler
+ * func_020ddf04. */
+void UnitPreviewNoOpThunk4(void) {
+    void func_020ddf9c();
     func_020ddf9c();
 }
 
-void func_020d9804(void) {
-    M2C_UNK func_020ddfa8();
+/* UI-mode dispatch thunk: hide the unit-deploy scene, forwarded through
+ * func_020ddfa8 to HideUnitDeployScene. */
+void HideUnitDeploySceneThunk(void) {
+    void func_020ddfa8();
     func_020ddfa8();
 }
 
-void func_020d9810(void) {
-    M2C_UNK func_020ddfb4();
-    func_020ddfb4();
+/* UI-mode dispatch thunk: hide the unit-deploy scene, forwarded through
+ * func_020ddfb4 to HideUnitDeployScene. */
+void HideUnitDeploySceneThunk3(void *menu) {
+    void func_020ddfb4(void *);
+    func_020ddfb4(menu);
 }
 
-void func_020d981c(void) {
-    M2C_UNK func_020ddfc0();
+/* UI-mode dispatch thunk: hide the unit-deploy scene, forwarded through
+ * func_020ddfc0 to HideUnitDeployScene. */
+void HideUnitDeploySceneThunk2(void) {
+    void func_020ddfc0();
     func_020ddfc0();
 }
 
-void func_020d9828(void) {
-    M2C_UNK func_020ddfcc();
+/* UI-mode dispatch thunk: hide the unit-deploy scene, forwarded through
+ * func_020ddfcc and func_020ddf6c to HideUnitDeployScene. */
+void HideUnitDeploySceneThunk4(void) {
+    void func_020ddfcc();
     func_020ddfcc();
 }
 
-void func_020d9834(void) {
-    M2C_UNK SetupUnitPreviewSceneSide0();
-    SetupUnitPreviewSceneSide0();
+/* UI-mode dispatch thunk: set up the unit-preview scene on screen 0, forwarded
+ * to SetupUnitPreviewSceneSide0. */
+void SetupUnitPreviewSceneSide0Thunk(void *menu) {
+    void SetupUnitPreviewSceneSide0(void *);
+    SetupUnitPreviewSceneSide0(menu);
 }
 
-void func_020d9840(void) {
-    M2C_UNK SetupUnitPreviewSceneSide1();
-    SetupUnitPreviewSceneSide1();
+/* UI-mode dispatch thunk: set up the unit-preview scene on side 1, forwarded
+ * to SetupUnitPreviewSceneSide1. */
+void SetupUnitPreviewSceneSide1Thunk(void *menu) {
+    void SetupUnitPreviewSceneSide1(void *);
+    SetupUnitPreviewSceneSide1(menu);
 }
 
-void func_020d984c(void) {
-    M2C_UNK SetupSceneSide0();
-    SetupSceneSide0();
+/* UI-mode dispatch thunk: set up the online scene for side 0, forwarding the
+ * work object to SetupSceneSide0. */
+void SetupSceneSide0Thunk(void *setup) {
+    M2C_UNK SetupSceneSide0(void *);
+    SetupSceneSide0(setup);
 }
 
-void func_020d9858(void) {
-    M2C_UNK SetupSceneSide1();
-    SetupSceneSide1();
+/* UI-mode dispatch thunk: set up the online scene for side 1, forwarding the
+ * work object to SetupSceneSide1. */
+void SetupSceneSide1Thunk(void *setup) {
+    M2C_UNK SetupSceneSide1(void *);
+    SetupSceneSide1(setup);
 }
 
-void func_020d9864(void) {
-    M2C_UNK SetupMatchSceneSide0();
-    SetupMatchSceneSide0();
+/* UI-mode dispatch thunk: set up the online match scene for side 0, forwarding
+ * the work object to SetupMatchSceneSide0. */
+void SetupMatchSceneSide0Thunk(void *setup) {
+    M2C_UNK SetupMatchSceneSide0(void *);
+    SetupMatchSceneSide0(setup);
 }
 
-void func_020d9870(void) {
-    M2C_UNK SetupMatchSceneSide1();
-    SetupMatchSceneSide1();
+/* UI-mode dispatch thunk: set up the online match scene for side 1, forwarding
+ * the work object to SetupMatchSceneSide1. */
+void SetupMatchSceneSide1Thunk(void *setup) {
+    M2C_UNK SetupMatchSceneSide1(void *);
+    SetupMatchSceneSide1(setup);
 }
 
-void func_020d987c(void) {
-    M2C_UNK SetupMatchingUnitSceneSide0();
-    SetupMatchingUnitSceneSide0();
+/* UI-mode dispatch thunk: set up the online matching-unit scene for side 0,
+ * forwarding the work object to SetupMatchingUnitSceneSide0. */
+void SetupMatchingUnitSceneSide0Thunk(void *menu) {
+    M2C_UNK SetupMatchingUnitSceneSide0(void *);
+    SetupMatchingUnitSceneSide0(menu);
 }
 
-void func_020d9888(void) {
-    M2C_UNK SetupMatchingUnitSceneSide1();
-    SetupMatchingUnitSceneSide1();
+/* UI-mode dispatch thunk: set up the matching-unit scene on side 1, forwarded
+ * to SetupMatchingUnitSceneSide1. */
+void SetupMatchingUnitSceneSide1Thunk(void *menu) {
+    void SetupMatchingUnitSceneSide1(void *);
+    SetupMatchingUnitSceneSide1(menu);
 }
 
-void func_020d9894(void) {
-    M2C_UNK func_020e0134();
-    func_020e0134();
+/* UI-mode dispatch thunk: advance the link-lobby (single-card Download Play)
+ * menu for one frame, forwarded through LinkLobbyMenuUpdateEntry to the
+ * lobby's per-frame update (func_020debf4). */
+void LinkLobbyMenuUpdateThunk(void) {
+    M2C_UNK LinkLobbyMenuUpdateEntry();
+    LinkLobbyMenuUpdateEntry();
 }
 
-void func_020d98a0(void) {
-    M2C_UNK func_020e0140();
-    func_020e0140();
+/* UI-mode dispatch thunk: run the link menu's page-flip update, forwarded
+ * through LinkLobbyMenuUpdateEntry2 to func_020debf4. */
+void LinkLobbyMenuUpdateThunk2(void) {
+    void LinkLobbyMenuUpdateEntry2();
+    LinkLobbyMenuUpdateEntry2();
 }
 
-void func_020d98ac(void) {
-    M2C_UNK func_020e014c();
+/* UI-mode dispatch thunk: run the link menu's per-frame update, forwarded through
+ * func_020e014c to LinkMenuUpdate. */
+void LinkMenuUpdateThunk(void) {
+    void func_020e014c();
     func_020e014c();
 }
 
-void func_020d98b8(void) {
-    M2C_UNK func_020e0158();
+/* UI-mode dispatch thunk: run the link menu's per-frame update, forwarded through
+ * func_020e0158 to LinkMenuUpdate. */
+void LinkMenuUpdateThunk2(void) {
+    void func_020e0158();
     func_020e0158();
 }
 
-void func_020d98c4(void) {
-    M2C_UNK func_020e0164();
-    func_020e0164();
+/* UI-mode dispatch thunk: advance an online (Nintendo WFC) player-list menu
+ * for one frame, forwarded through OnlineMenuUpdateEntry to the menu's
+ * per-frame update (func_020df718). */
+void OnlineMenuUpdateThunk(void) {
+    M2C_UNK OnlineMenuUpdateEntry();
+    OnlineMenuUpdateEntry();
 }
 
-void func_020d98d0(void) {
+/* UI-mode dispatch thunk: run the link menu's ready/match-start update, forwarded
+ * through func_020e0170 to LinkMenuReadyUpdate. */
+void LinkMenuReadyUpdateThunk2(void) {
     M2C_UNK func_020e0170();
     func_020e0170();
 }
 
-void func_020d98dc(void) {
-    M2C_UNK func_020e017c();
-    func_020e017c();
+/* UI-mode dispatch thunk: advance the link menu's page-flip view for one frame,
+ * forwarded through LinkMenuPageFlipUpdateEntry to LinkMenuPageFlipUpdate. */
+void LinkMenuPageFlipUpdateThunk(void) {
+    M2C_UNK LinkMenuPageFlipUpdateEntry();
+    LinkMenuPageFlipUpdateEntry();
 }
 
-void func_020d98e8(void) {
-    M2C_UNK func_020e0188();
-    func_020e0188();
+/* UI-mode dispatch thunk: advance the link menu's page-flip view for one frame,
+ * forwarded through LinkMenuPageFlipUpdateEntry2 to LinkMenuPageFlipUpdate. */
+void LinkMenuPageFlipUpdateThunk2(void) {
+    M2C_UNK LinkMenuPageFlipUpdateEntry2();
+    LinkMenuPageFlipUpdateEntry2();
 }
 
-void func_020d98f4(void) {
-    M2C_UNK func_020e035c();
-    func_020e035c();
+/* UI-mode dispatch thunk: close the local-wireless (single-card) link menu,
+ * forwarded through CloseLinkMenuEntry to CloseLinkMenu. */
+void CloseLinkMenuThunk(void) {
+    M2C_UNK CloseLinkMenuEntry();
+    CloseLinkMenuEntry();
 }
 
-void func_020d9900(void) {
-    M2C_UNK func_020e0368();
-    func_020e0368();
+/* UI-mode dispatch thunk: close the link menu, forwarding the menu object
+ * unchanged through CloseLinkMenuEntry2 to CloseLinkMenu. */
+M2C_UNK CloseLinkMenuThunk2(void *menu) {
+    M2C_UNK CloseLinkMenuEntry2(void *);
+    return CloseLinkMenuEntry2(menu);
 }
 
-void func_020d990c(void) {
+/* UI-mode dispatch thunk: start the online menu panel's slide-out animation,
+ * forwarded to SlideOutOnlineMenu. */
+void SlideOutOnlineMenuThunk(void *menu) {
     M2C_UNK SlideOutOnlineMenu();
-    SlideOutOnlineMenu();
+    SlideOutOnlineMenu(menu);
 }
 
-void func_020d9918(void) {
-    M2C_UNK func_020e03ac();
-    func_020e03ac();
+/* UI-mode dispatch thunk: hide the online menu's button and child sprites,
+ * forwarded through HideOnlineMenuSpritesEntry to HideOnlineMenuSprites. */
+void HideOnlineMenuSpritesThunk(void) {
+    M2C_UNK HideOnlineMenuSpritesEntry();
+    HideOnlineMenuSpritesEntry();
 }
 
-void func_020d9924(void) {
-    M2C_UNK DismissOnlineMenu();
-    DismissOnlineMenu();
+/* UI-mode dispatch thunk: dismiss the online menu, forwarding the menu object
+ * unchanged to DismissOnlineMenu. */
+M2C_UNK DismissOnlineMenuThunk(void *menu) {
+    M2C_UNK DismissOnlineMenu(void *);
+    return DismissOnlineMenu(menu);
 }
 
-void func_020d9930(void) {
-    M2C_UNK func_020e0468();
-    func_020e0468();
+/* UI-mode dispatch thunk: close the online menu, forwarded through
+ * CloseOnlineMenuEntry to CloseOnlineMenu. */
+void CloseOnlineMenuThunk(void) {
+    M2C_UNK CloseOnlineMenuEntry();
+    CloseOnlineMenuEntry();
 }
 
-void func_020d993c(void) {
-    M2C_UNK func_020e0474();
-    func_020e0474();
+/* UI-mode dispatch thunk: dismiss the online menu, forwarded through
+ * DismissOnlineMenuEntry to DismissOnlineMenu. */
+void DismissOnlineMenuThunk2(void) {
+    M2C_UNK DismissOnlineMenuEntry();
+    DismissOnlineMenuEntry();
 }
 
-void func_020d9948(void) {
-    M2C_UNK func_020e0480();
-    func_020e0480();
+/* UI-mode dispatch thunk: close the online menu, forwarded through
+ * CloseOnlineMenuEntry3 to CloseOnlineMenu. */
+void CloseOnlineMenuThunk2(void) {
+    M2C_UNK CloseOnlineMenuEntry3();
+    CloseOnlineMenuEntry3();
 }
 
-void func_020d9954(void) {
-    M2C_UNK func_020e048c();
-    func_020e048c();
+/* UI-mode dispatch thunk: show the link-session close message and post its
+ * "SCLC" start request, forwarding the owner object unchanged. */
+void ShowLinkSessionCloseMessageThunk(void *owner) {
+    void ShowLinkSessionCloseMessage(void *);
+    ShowLinkSessionCloseMessage(owner);
 }
 
-void func_020d9960(void) {
-    M2C_UNK CreateLinkPlayerMaskListener();
-    CreateLinkPlayerMaskListener();
+/* UI-mode dispatch thunk: create the listener that publishes this player's link
+ * status mask, forwarding the owner object unchanged. */
+M2C_UNK CreateLinkPlayerMaskListenerThunk(s32 owner) {
+    M2C_UNK CreateLinkPlayerMaskListener(s32);
+    return CreateLinkPlayerMaskListener(owner);
 }
 
-void func_020d996c(void) {
-    M2C_UNK RefreshLinkPlayerSprites();
-    RefreshLinkPlayerSprites();
+/* UI-mode dispatch thunk: refresh the link player status sprites, forwarding the
+ * owner object unchanged to RefreshLinkPlayerSprites. */
+void RefreshLinkPlayerSpritesThunk(void *owner) {
+    void RefreshLinkPlayerSprites(void *);
+    RefreshLinkPlayerSprites(owner);
 }
 
-void func_020d9978(void) {
-    M2C_UNK func_020e0abc();
-    func_020e0abc();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding the menu object
+ * unchanged through SetupVoiceChatMenuEntry to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk(void *entity) {
+    void SetupVoiceChatMenuEntry(void *);
+    SetupVoiceChatMenuEntry(entity);
 }
 
-void func_020d9984(void) {
-    M2C_UNK func_020e0ac8();
-    func_020e0ac8();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding the menu object
+ * unchanged through SetupVoiceChatMenuEntry2 to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk2(void *entity) {
+    void SetupVoiceChatMenuEntry2(void *);
+    SetupVoiceChatMenuEntry2(entity);
 }
 
-void func_020d9990(void) {
-    M2C_UNK func_020e0ad4();
-    func_020e0ad4();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding the menu object
+ * unchanged through SetupVoiceChatMenuEntryAlt to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk3(void *entity) {
+    void SetupVoiceChatMenuEntryAlt(void *);
+    SetupVoiceChatMenuEntryAlt(entity);
 }
 
-void func_020d999c(void) {
-    M2C_UNK func_020e0ae0();
-    func_020e0ae0();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding through
+ * SetupVoiceChatMenuEntry4 to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk4(void) {
+    M2C_UNK SetupVoiceChatMenuEntry4();
+    SetupVoiceChatMenuEntry4();
 }
 
-void func_020d99a8(void) {
-    M2C_UNK func_020e0aec();
-    func_020e0aec();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding the menu object
+ * unchanged through func_020e0aec to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk5(void *entity) {
+    void SetupVoiceChatMenu(void *);
+    SetupVoiceChatMenu(entity);
 }
 
-void func_020d99b4(void) {
-    M2C_UNK func_020e0af8();
-    func_020e0af8();
+/* UI-mode dispatch thunk: open the voice-chat menu, forwarding through
+ * SetupVoiceChatMenuEntry6 to SetupVoiceChatMenu. */
+void SetupVoiceChatMenuThunk6(void) {
+    M2C_UNK SetupVoiceChatMenuEntry6();
+    SetupVoiceChatMenuEntry6();
 }
 
-void func_020d99c0(void) {
-    M2C_UNK func_020e0d84();
-    func_020e0d84();
+/* UI-mode dispatch thunk: advance the menu entity's child objects and input,
+ * forwarded through func_020e0d84 to func_020e0b04. */
+void UpdateMenuEntityThunk(void *entity) {
+    void func_020e0b04(void *);
+    func_020e0b04(entity);
 }
 
-void func_020d99cc(void) {
-    M2C_UNK func_020e0d90();
-    func_020e0d90();
+/* UI-mode dispatch thunk: run the voice-chat menu's confirm input, forwarding the
+ * menu object unchanged through func_020e0d90 to the shared confirm handler
+ * (func_020e0b04). */
+void VoiceChatMenuConfirmInputThunk2(void *entity) {
+    void func_020e0d90(void *);
+    func_020e0d90(entity);
 }
 
-void func_020d99d8(void) {
-    M2C_UNK func_020e0d9c();
-    func_020e0d9c();
+/* UI-mode dispatch thunk: run the voice-chat menu's confirm input, forwarding the
+ * menu object unchanged through func_020e0d9c/VoiceChatMenuUpdateEntry to the shared
+ * confirm handler (func_020e0b04). */
+void VoiceChatMenuConfirmInputThunk3(void *entity) {
+    void func_020e0d9c(void *);
+    func_020e0d9c(entity);
 }
 
-void func_020d99e4(void) {
-    M2C_UNK func_020e0da8();
-    func_020e0da8();
+/* UI-mode dispatch thunk: run the voice-chat menu's confirm input, forwarding the
+ * menu object unchanged through VoiceChatMenuUpdateEntry2/VoiceChatMenuUpdateEntry
+ * to the shared per-frame update func_020e0b04. */
+void VoiceChatMenuConfirmInputThunk4(void) {
+    M2C_UNK VoiceChatMenuUpdateEntry2();
+    VoiceChatMenuUpdateEntry2();
 }
 
-void func_020d99f0(void) {
-    M2C_UNK func_020e0db4();
-    func_020e0db4();
+/* UI-mode dispatch thunk: run the voice-chat menu's confirm input, forwarding the
+ * menu object unchanged through func_020e0db4 to the shared confirm handler
+ * (func_020e0b04). */
+void VoiceChatMenuConfirmInputThunk5(void *entity) {
+    void func_020e0db4(void *);
+    func_020e0db4(entity);
 }
 
-void func_020d99fc(void) {
-    M2C_UNK func_020e0dc0();
-    func_020e0dc0();
+/* UI-mode dispatch thunk: run the voice-chat menu's confirm input, forwarding the
+ * menu object unchanged through func_020e0dc0/func_020e0d78 to the shared
+ * confirm handler (func_020e0b04). */
+void VoiceChatMenuConfirmInputThunk6(void *entity) {
+    void func_020e0dc0(void *);
+    func_020e0dc0(entity);
 }
 
-void func_020d9a08(void) {
-    M2C_UNK PublishStatusAndStartMatch();
-    PublishStatusAndStartMatch();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to
+ * PublishStatusAndStartMatch. */
+void PublishStatusAndStartMatchThunk(void *owner) {
+    void PublishStatusAndStartMatch(void *);
+    PublishStatusAndStartMatch(owner);
 }
 
-void func_020d9a14(void) {
-    M2C_UNK RequestLinkMatchStart();
-    RequestLinkMatchStart();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to RequestLinkMatchStart. */
+void RequestLinkMatchStartThunk(void *owner) {
+    void RequestLinkMatchStart(void *);
+    RequestLinkMatchStart(owner);
 }
 
-void func_020d9a20(void) {
-    M2C_UNK PublishStatusAndStartMatch2();
-    PublishStatusAndStartMatch2();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to
+ * PublishStatusAndStartMatch2. */
+void PublishStatusAndStartMatchThunk2(void *owner) {
+    void PublishStatusAndStartMatch2(void *);
+    PublishStatusAndStartMatch2(owner);
 }
 
-void func_020d9a2c(void) {
-    M2C_UNK ConfirmLinkMenuStart();
-    ConfirmLinkMenuStart();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to ConfirmLinkMenuStart. */
+void ConfirmLinkMenuStartThunk(void *owner) {
+    void ConfirmLinkMenuStart(void *);
+    ConfirmLinkMenuStart(owner);
 }
 
-void func_020d9a38(void) {
-    M2C_UNK PublishStatusAndStartMatch3();
-    PublishStatusAndStartMatch3();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to
+ * PublishStatusAndStartMatch3. */
+void PublishStatusAndStartMatchThunk3(void *owner) {
+    void PublishStatusAndStartMatch3(void *);
+    PublishStatusAndStartMatch3(owner);
 }
 
-void func_020d9a44(void) {
-    M2C_UNK PublishStatusAndStartMatch4();
-    PublishStatusAndStartMatch4();
+/* UI-mode dispatch thunk: publish this player's link status and post the match
+ * start request, forwarding the owner object unchanged to
+ * PublishStatusAndStartMatch4. */
+void PublishStatusAndStartMatchThunk4(void *owner) {
+    void PublishStatusAndStartMatch4(void *);
+    PublishStatusAndStartMatch4(owner);
 }
 
-void func_020d9a50(void) {
-    M2C_UNK func_020e0ecc();
-    func_020e0ecc();
+/* UI-mode dispatch thunk: close the online menu on the spot, forwarded to
+ * CloseOnlineMenuImmediateThunk. */
+void CloseOnlineMenuImmediateThunk2(void) {
+    void CloseOnlineMenuImmediateThunk(void);
+    CloseOnlineMenuImmediateThunk();
 }
 
-void func_020d9a5c(void) {
-    M2C_UNK func_020e0ed8();
-    func_020e0ed8();
+/* UI-mode dispatch thunk: close the online menu on the spot, forwarded through
+ * CloseOnlineMenuImmediateThunk3 to CloseOnlineMenuImmediate. */
+void CloseOnlineMenuImmediateThunk7(void) {
+    M2C_UNK CloseOnlineMenuImmediateThunk3();
+    CloseOnlineMenuImmediateThunk3();
 }
 
-void func_020d9a68(void) {
-    M2C_UNK func_020e0ee4();
-    func_020e0ee4();
+/* UI-mode dispatch thunk: close the online menu on the spot, forwarded through
+ * CloseOnlineMenuImmediateEntryAlt to CloseOnlineMenuImmediate. */
+void CloseOnlineMenuImmediateThunk8(void) {
+    M2C_UNK CloseOnlineMenuImmediateEntryAlt();
+    CloseOnlineMenuImmediateEntryAlt();
 }
 
-void func_020d9a74(void) {
-    M2C_UNK func_020e0ef0();
-    func_020e0ef0();
+/* UI-mode dispatch thunk: close the online menu on the spot, forwarded to
+ * CloseOnlineMenuImmediateThunk4. */
+void CloseOnlineMenuImmediateThunk5(void) {
+    void CloseOnlineMenuImmediateThunk4(void);
+    CloseOnlineMenuImmediateThunk4();
 }
 
-void func_020d9a80(void) {
-    M2C_UNK func_020e0efc();
-    func_020e0efc();
+void CloseOnlineMenuImmediateThunk11(void) {
+    M2C_UNK CloseOnlineMenuImmediateThunk10();
+    CloseOnlineMenuImmediateThunk10();
 }
 
-void func_020d9a8c(void) {
-    M2C_UNK func_020e0f08();
-    func_020e0f08();
+/* UI-mode dispatch thunk: close the online menu on the spot, forwarded through
+ * CloseOnlineMenuImmediateEntryAlt3 to CloseOnlineMenuImmediate. */
+void CloseOnlineMenuImmediateThunk12(void) {
+    M2C_UNK CloseOnlineMenuImmediateEntryAlt3();
+    CloseOnlineMenuImmediateEntryAlt3();
 }
 

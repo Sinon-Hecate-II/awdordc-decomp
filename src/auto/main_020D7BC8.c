@@ -20,7 +20,7 @@ extern void *gCur3DSpriteEngine;
 extern u8 gSpriteDesc8x8[],gSpriteDesc32x16[],gSpriteDesc16x16[];
 s32 GetUnitKind(void *);
 s32 GetUnitHealthBarCount(void *);
-s32 func_ov000_0216cd2c(void *);
+s32 Ov000_GetUnitFuel(void *);
 s32 GetUnitAmmo(void *);
 s32 GetUnitStatusTileBase(s32);
 s32 GetUnitIconTiles(s32,s32);
@@ -42,7 +42,7 @@ screenY=(y+16)&255;
 AddSprite((u16)((x+23)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (22 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
 DrawDecimalNumber((x+39)&511,screenY,GetUnitHealthBarCount(unit));
 AddSprite((u16)((x+47)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (24 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-DrawDecimalNumber((x+63)&511,screenY,func_ov000_0216cd2c(unit));
+DrawDecimalNumber((x+63)&511,screenY,Ov000_GetUnitFuel(unit));
 if(UnitKindCanSupply((u32)(M2C_FIELD(unit,u8 *,0)<<26)>>26)) {
 AddSprite((u16)((x+71)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (58 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
 }else{
@@ -411,7 +411,9 @@ M2C_UNK SetMapConfigMode6(void) {
     CreateSpriteFromClass(&data_0212c0d8, 7);
 }
 
-void func_020d8abc(void) {
+/* Map-list dispatch thunk: switch the map config to battle mode 6 and open that
+ * mode's map list, forwarded to SetMapConfigMode6. */
+void SetMapConfigMode6Thunk(void) {
     M2C_UNK SetMapConfigMode6();
     SetMapConfigMode6();
 }
@@ -442,7 +444,9 @@ void OpenMicTestScreen(void) {
     CreateSpriteFromClass(&gMicTestScreenClass, DS3D_SPRITE_DEFAULT_LAYER);
 }
 
-void func_020d8b28(void) {
+/* UI-mode dispatch thunk: open the map-select screen while keeping the text
+ * input, forwarded to OpenMapSelectScreenKeepingText. */
+void OpenMapSelectScreenKeepingTextThunk(void) {
     M2C_UNK OpenMapSelectScreenKeepingText();
     OpenMapSelectScreenKeepingText();
 }

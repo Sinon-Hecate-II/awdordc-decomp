@@ -187,7 +187,7 @@ void FreeLinkSenderTransfer(void *sender) {
 void func_ov009_022215a4(void *arg0){
 s32 GetLinkPhase(void);
 s32 GetLinkLocalPlayerId(void);
-s32 func_ov009_02224d0c(u32);
+s32 AllocLinkPacket(u32);
 s32 WriteLinkPacketHeader(s32,s32,u32,u32,s32,u32,u16);
 s32 p,packet,count,i,me;
 u32 length;
@@ -207,14 +207,14 @@ i=0;do{if(me!=i && (M2C_FIELD(arg0,u16*,0x44)&(1<<i)) && (M2C_FIELD(arg0,u16*,0x
 if(M2C_FIELD(arg0,u32*,0x34)!=M2C_FIELD(M2C_FIELD(arg0,s32*,0x38),u32*,8)){
 length=M2C_FIELD(M2C_FIELD(arg0,s32*,0x38),u32*,8)-M2C_FIELD(arg0,u32*,0x34);
 if(length>180)length=180;
-packet=func_ov009_02224d0c(length+12);
+packet=AllocLinkPacket(length+12);
 p=M2C_FIELD(arg0,s32*,0x38);
 WriteLinkPacketHeader(packet,9,M2C_FIELD(p,PacketBits215a4*,5).low,M2C_FIELD(p,PacketBits215a4*,5).high,p+12+M2C_FIELD(arg0,u32*,0x34),length,M2C_FIELD(p,u16*,6));
 M2C_FIELD(arg0,u32*,0x34)+=length;
 M2C_FIELD(arg0,s32*,0x3c)=packet;
 M2C_FIELD(arg0,u32*,0x40)=M2C_FIELD(packet,u32*,8)+12;
 }else{
-packet=func_ov009_02224d0c(12);
+packet=AllocLinkPacket(12);
 p=M2C_FIELD(arg0,s32*,0x38);
 WriteLinkPacketHeader(packet,10,M2C_FIELD(p,PacketBits215a4*,5).low,M2C_FIELD(p,PacketBits215a4*,5).high,0,0,M2C_FIELD(p,u16*,6));
 M2C_FIELD(arg0,s32*,0x3c)=packet;
@@ -230,7 +230,7 @@ M2C_FIELD(arg0,u16*,0x44)&=GetConnectedPlayers();
 for(i=0;i<4;i++)if(me!=i && (M2C_FIELD(arg0,u16*,0x44)&(1<<i)) && (M2C_FIELD(arg0,u16*,0x46)&(1<<i)))return;
 length=QueueSize215a4()+12;
 M2C_FIELD(arg0,u32*,0x40)=length;
-packet=func_ov009_02224d0c(length);
+packet=AllocLinkPacket(length);
 M2C_FIELD(arg0,s32*,0x3c)=packet;
 PopQueue215a4(packet);
 if(M2C_FIELD(arg0,u32*,0x40)>192){
@@ -238,7 +238,7 @@ RequestAddLinkEventListener();
 p=M2C_FIELD(arg0,s32*,0x3c);
 M2C_FIELD(arg0,u32*,0x34)=0;
 M2C_FIELD(arg0,s32*,0x38)=p;
-packet=func_ov009_02224d0c(24);
+packet=AllocLinkPacket(24);
 p=M2C_FIELD(arg0,s32*,0x38);
 WriteLinkPacketHeader(packet,8,M2C_FIELD(p,PacketBits215a4*,5).low,M2C_FIELD(p,PacketBits215a4*,5).high,p,12,M2C_FIELD(p,u16*,6));
 M2C_FIELD(arg0,s32*,0x3c)=packet;
@@ -295,7 +295,7 @@ loop:
 
 #pragma opt_lifetimes off
 void func_ov009_02221ae8(Receive21ae8 *state){
-s32 GetLinkPhase(void);s32 func_ov009_02224d0c(u32);M2C_UNK FreeLinkPacket(s32);
+s32 GetLinkPhase(void);s32 AllocLinkPacket(u32);M2C_UNK FreeLinkPacket(s32);
 s32 IsLinkHost(void);s32 QueueHostLinkPacket(s32,s32,s32,u16);s32 ClearPlayerActive(s32,s32,s32,u8,s32);
 s32 SetConnectedPlayers(u16);s32 GetConnectedPlayers(void);s32 RequestAddLinkEventListener(void);s32 RequestRemoveLinkEventListener(void);
 M2C_UNK MI_CpuCopy8();void SetLinkPlayerRecord(s32,M2C_UNK);
@@ -305,7 +305,7 @@ s32 i,packet,channel,n,value,keep;u8 *p;u32 size;Descriptor21ae8 desc;s32 (*call
 if(GetLinkPhase()!=4 && GetLinkPhase()!=5)return;
 for(i=0;i<4;i++){
 size=Size21ae8((u8)i);if(!size)continue;
-keep=1;packet=func_ov009_02224d0c(size);Pop21ae8((u8)i,packet);
+keep=1;packet=AllocLinkPacket(size);Pop21ae8((u8)i,packet);
 channel=M2C_FIELD(packet,PacketBits215a4 *,5).low;
 switch(M2C_FIELD(packet,u8 *,4)){
 case 2:
@@ -326,7 +326,7 @@ SetConnectedPlayers(M2C_FIELD(packet,u16 *,12));p=M2C_FIELD(gLinkState,s32 *,0x2
 if(p){M2C_FIELD(p,u8 *,0)=1;M2C_FIELD(M2C_FIELD(gLinkState,s32 *,0x24),u16 *,2)=GetConnectedPlayers();}break;
 case 7:SetConnectedPlayers(M2C_FIELD(packet,u16 *,12));break;
 case 8:
-RequestAddLinkEventListener();MI_CpuCopy8(packet+12,&desc,12);p=func_ov009_02224d0c(desc.length+12);
+RequestAddLinkEventListener();MI_CpuCopy8(packet+12,&desc,12);p=AllocLinkPacket(desc.length+12);
 WriteLinkPacketHeader(p,desc.type,desc.flags.low,desc.flags.high,0,desc.length,desc.mask);
 state->channels[channel].offset=0;state->channels[channel].packet=p;break;
 case 9:
@@ -356,7 +356,7 @@ if(keep)FreeLinkPacket(packet);
 if(M2C_FIELD(gLinkState,s32 *,0x54)){
 for(i=0;i<4;i++){
 size=func_ov009_022250f8((u8)i);if(size){
-keep=1;packet=func_ov009_02224d0c(size);func_ov009_02225178((u8)i,packet);
+keep=1;packet=AllocLinkPacket(size);func_ov009_02225178((u8)i,packet);
 channel=M2C_FIELD(packet,PacketBits215a4 *,5).low;
 callback=M2C_FIELD(gLinkState,s32 (**)(u8,s32),0x54);if(callback)keep=callback((u8)channel,packet);if(keep)FreeLinkPacket(packet);
 }}

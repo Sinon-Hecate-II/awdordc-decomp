@@ -3,7 +3,7 @@
 extern u8 *gTouchState;extern u16 *gKeyState;
 s32 IsMapConfirmEnabled(void);void Hide3DSprite(void*);void SetOv003SceneState(s32);void Sprite_ResumeAnimation(void*);void Ov003_SetMapConfirmEnabled(void);
 void MenuSpriteUpdate(void*);u32 CountDownloadedMapIds(void);void PlaySoundEffect(s32);
-void *CreateTextLayer(void*);s32 func_ov003_021f1894(void);void RenderTextLayerMessage(void*,s32,s32,s32);void SetPanelChoice(void*,s32);
+void *CreateTextLayer(void*);s32 GetOv003SceneTextY(void);void RenderTextLayerMessage(void*,s32,s32,s32);void SetPanelChoice(void*,s32);
 void Ov003_UpdateMapGridButtons(void*);void func_ov003_021e1530(void*,u8);void func_ov003_021e3714(void*);
 void *GetUnitSpriteAbove(void*);void *GetUnitSpriteBelow(void*);void *GetUnitSpriteLeft(void*);void *GetUnitSpriteRight(void*);
 s32 GetUnitSpriteHeight(void*);s32 GetUnitSpriteWidth(void*);void SetTextById(void*,s32);
@@ -20,8 +20,8 @@ static inline void ShowAction(void *p,u8 mode){
 void *dialog;
 ((HandlerFlags*)((u8*)p+0x60))->pending=1;((HandlerFlags*)((u8*)p+0x60))->mode=mode;
 switch(((HandlerFlags*)((u8*)p+0x60))->mode){
-case 0:dialog=CreateTextLayer(p);RenderTextLayerMessage(dialog,3,func_ov003_021f1894()<<5,0x47000023);M2C_FIELD(dialog,u32*,0x58)|=0x400;SetPanelChoice(dialog,0);break;
-case 1:dialog=CreateTextLayer(p);RenderTextLayerMessage(dialog,3,func_ov003_021f1894()<<5,0x47000024);M2C_FIELD(dialog,u32*,0x58)|=0x400;SetPanelChoice(dialog,1);break;
+case 0:dialog=CreateTextLayer(p);RenderTextLayerMessage(dialog,3,GetOv003SceneTextY()<<5,0x47000023);M2C_FIELD(dialog,u32*,0x58)|=0x400;SetPanelChoice(dialog,0);break;
+case 1:dialog=CreateTextLayer(p);RenderTextLayerMessage(dialog,3,GetOv003SceneTextY()<<5,0x47000024);M2C_FIELD(dialog,u32*,0x58)|=0x400;SetPanelChoice(dialog,1);break;
 }}
 static inline void UpdateSelection(void *p){
 void *sprite=M2C_FIELD(M2C_FIELD(p,u8**,0x48),void**,0x38);s32 h=GetUnitSpriteHeight(sprite)-4,w=GetUnitSpriteWidth(sprite);s16 x=M2C_FIELD(sprite,s16*,0x34),y=M2C_FIELD(sprite,s16*,0x36);u8 *cursor=M2C_FIELD(p,u8**,0x4c);

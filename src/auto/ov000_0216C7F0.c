@@ -119,8 +119,9 @@ s32 GetCellTerrainDefense(s32 x, s32 y) {
     return defense;
 }
 
-u32 GetUnitKind(u8 *arg0) {
-    return (u32) (*arg0 << 0x1A) >> 0x1A;
+/* Return the unit kind from the low six bits of its packed kind/owner byte. */
+u32 GetUnitKind(u8 *unit) {
+    return (u32) (*unit << 0x1A) >> 0x1A;
 }
 
 /* Number of ten-HP segments a unit's health bar shows: none at 0 HP, otherwise
@@ -136,12 +137,16 @@ s32 GetUnitHealthBarCount(void *unit) {
     return Divide(health - 1, 10) + 1;
 }
 
-u32 func_ov000_0216cd2c(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u8 *, 0xA) << 0x19) >> 0x19;
+/* Fuel of a battle-map unit: the seven low bits of its fuel byte
+ * (MAP_UNIT_FUEL); a byte-identical copy of main's GetUnitFuel. */
+u32 Ov000_GetUnitFuel(void *unit) {
+    return (u32) (M2C_FIELD(unit, u8 *, MAP_UNIT_FUEL) << 0x19) >> 0x19;
 }
 
-u32 GetUnitAmmo(void *arg0) {
-    return (u32) (M2C_FIELD(arg0, u16 *, 6) << 0x15) >> 0x1C;
+/* Ammo of a battle-map unit: the four bits above its health in the packed
+ * health/ammo/capture word (MAP_UNIT_AMMO). */
+u32 GetUnitAmmo(void *unit) {
+    return (u32) (M2C_FIELD(unit, u16 *, MAP_UNIT_AMMO) << 0x15) >> 0x1C;
 }
 
 /* Base address of the status-panel tiles for unit `kind`: the start of the name
@@ -153,11 +158,11 @@ return GetNameGraphicFile(1)+((&gUnitKindStatusTile)[kind*0x70]<<8);
 }
 
 /* Base of the 0x80-byte unit icon tile block for the current unit variant in the
- * unit icon tile table data_02121e08. */
+ * unit icon tile table gUnitIconTiles. */
 void *GetUnitIconTiles(void) {
     s32 GetUnitVariantIndex();
-    extern M2C_UNK data_02121e08;
-    return (u8 *)&data_02121e08 + (GetUnitVariantIndex() << 7);
+    extern M2C_UNK gUnitIconTiles;
+    return (u8 *)&gUnitIconTiles + (GetUnitVariantIndex() << 7);
 }
 
 /* The 16-colour (32-byte) palette army `armyId` uses to tint its units; army ids

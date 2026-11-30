@@ -427,9 +427,11 @@ void MapList_WaitMessageClosed(void) {
     Ov001_SetStepCallback(&Ov001_UpdateMapListInput);
 }
 
-void SetMapListMode(s8 arg0) {
+/* Choose how the next ov001 map-list screen was entered (0 from the Wi-Fi menu,
+ * 1 from the icon menu). */
+void SetMapListMode(s8 mode) {
     extern M2C_UNK gMapListState;
-    M2C_FIELD(&gMapListState, s8 *, 1) = arg0;
+    M2C_FIELD(&gMapListState, s8 *, OV001_MAP_LIST_MODE) = mode;
 }
 
 /* Step that hands another screen back to the ov001 map list: reload its

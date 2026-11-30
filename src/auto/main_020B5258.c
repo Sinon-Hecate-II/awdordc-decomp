@@ -526,11 +526,11 @@ void SpawnMissileStrike(MissileEffect *effect) {
     void *CreateAnimatedMapSprite(void *, s16, s16, M2C_UNK, s32, s32, void *);
     M2C_UNK ResetEffectSpritePool();
     M2C_UNK LoadEffectSpriteSheet(s32, M2C_UNK);
-    M2C_UNK func_020b5240(s32);
+    M2C_UNK OpenEffectNarcArchiveThunk(s32);
     M2C_UNK CreateTargetCursor(s16, s16);
     void *missile;
 
-    func_020b5240((s32)effect->name);
+    OpenEffectNarcArchiveThunk((s32)effect->name);
     ResetEffectSpritePool();
     LoadEffectSpriteSheet((s32)effect->name, 0);
     missile = CreateAnimatedMapSprite(effect->name, effect->tileX, effect->tileY, 0x10, 0, 0, effect);

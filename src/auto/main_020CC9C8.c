@@ -63,8 +63,10 @@ void StepMapZoom(void *transition) {
     if (M2C_FIELD(transition, s32 *, 0x64) == M2C_FIELD(transition, s32 *, 0x68)) Sprite_ResumeAnimation(transition);
 }
 
-void func_020ccc94(void) {
-    M2C_UNK UpdateCursorCellDisplayMode();
+/* Map-cursor dispatch thunk: recompute how the cursor cell is displayed,
+ * forwarded to UpdateCursorCellDisplayMode. */
+void UpdateCursorCellDisplayModeThunk(void) {
+    void UpdateCursorCellDisplayMode(void);
     UpdateCursorCellDisplayMode();
 }
 

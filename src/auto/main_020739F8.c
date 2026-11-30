@@ -288,9 +288,10 @@ s32 DeleteBadException(s32 exception) {
     return exception;
 }
 
-M2C_UNK *func_0207403c(void) {
-    extern M2C_UNK data_0210096c;
-    return &data_0210096c;
+/* std::bad_exception::what(): return the exception's message string. */
+char *BadExceptionWhat(void) {
+    extern char sBadExceptionWhat[];
+    return sBadExceptionWhat;
 }
 
 /* Run the C++ static constructors the linker collected in the ARM9 program's
@@ -416,18 +417,20 @@ s32 DeleteEmptyObject(s32 object) {
     return object;
 }
 
-void func_020742c8(void) {
-    M2C_UNK ForceFlushSocketEvents();
+/* Default std::terminate handler: flush the pending socket events. */
+void DefaultTerminateHandler(void) {
     ForceFlushSocketEvents();
 }
 
-void func_020742d4(void) {
-    M2C_UNK StdTerminate();
-    StdTerminate();
+/* Forward to the standard terminate routine (which calls the installed
+ * terminate handler). */
+s32 DefaultUnexpectedHandler(void) {
+    s32 StdTerminate(void);
+    return StdTerminate();
 }
 
 /* std::terminate: dispatch to the installed terminate handler, whose default
- * (func_020742c8) flushes the pending socket events. */
+ * (DefaultTerminateHandler) flushes the pending socket events. */
 M2C_UNK StdTerminate(void) {
     extern M2C_UNK gCppExceptionHandlers;
     return M2C_FIELD(&gCppExceptionHandlers, M2C_UNK (**)(), CPP_TERMINATE_HANDLER)();
@@ -604,9 +607,10 @@ u8 *SkipExceptionDataHeader(u8 *data) {
     return (u8 *)DecodeExceptionValue(cursor, &value);
 }
 
-void func_020746f0(void) {
-    M2C_UNK func_02072a68();
-    func_02072a68();
+/* Forward to the semihosting system-call wrapper func_02072a68. */
+s32 func_020746f0(void) {
+    s32 func_02072a68(void);
+    return func_02072a68();
 }
 
 /* Checksum of an archive block: the sum of its bytes from SAVE_ARCHIVE_SUMMARY

@@ -67,6 +67,12 @@ typedef struct LinkCompletionEvent {
  * bit of LINK_STATE_PLAYER_MASK (PickLinkPlayerSlot picks and stores it). */
 #define LINK_STATE_SELECTED_PLAYER 0x02
 
+/* gLinkState +0x38: which setup was requested for the link session.  The two
+ * setup functions store it (0 = the host session's setup, func_ov009_02224730;
+ * 1 = the unit-record setup, func_ov009_022249a4) and RestartLinkSession branches
+ * on it to re-run the matching one. */
+#define LINK_STATE_REQUEST_KIND 0x38
+
 /* gLinkState +0x14 and +0x34: byte lengths of the two link transfer buffers. */
 #define LINK_STATE_EXTRA_LEN    0x14 /* s32: bytes of gLinkTransferExtra */
 #define LINK_STATE_TRANSFER_LEN 0x34 /* s32: bytes of gLinkTransferData */
@@ -112,6 +118,12 @@ enum {
     LINK_PHASE_ERROR   = 8,
     LINK_PHASE_ABORTED = 9
 };
+
+/* gLinkSession: the link session's shared status block.  Its first word is the
+ * connected-player mask (one bit per player slot with a live connection), which
+ * the host also broadcasts in its connect reply; Set/GetConnectedPlayers in
+ * ov009_02223290 write and read it. */
+#define LINK_SESSION_CONNECTED_PLAYERS 0x00 /* u16: bit per player slot with a live link connection */
 
 /* A peer asks the host (player slot 0) how many players are connected; the
  * host answers with the connected-player mask. */
@@ -222,6 +234,11 @@ enum {
  * submits. */
 #define LINK_START_REQUEST_ID     0x34 /* s32: match id both sides compare */
 #define LINK_START_REQUEST_RECORD 0x38 /* start record submitted to the link */
+
+/* Link action nodes (gLinkPlayerAnnounceClass, gLinkConnectRequestClass, ...)
+ * embed the record their vtable methods act on at +0x34, past the common
+ * object header. */
+#define LINK_ACTION_RECORD 0x34
 
 /* Return code of the announcer when no further player slot is left to ask. */
 #define LINK_ANNOUNCE_DONE 0x19

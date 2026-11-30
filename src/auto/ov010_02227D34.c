@@ -404,7 +404,7 @@ void GetNetErrorVeneer(void) {
     GetNetError();
 }
 
-void func_ov010_02228320(void) {
+void ClearNetErrorVeneer(void) {
     M2C_UNK ClearNetError();
     ClearNetError();
 }
@@ -490,8 +490,8 @@ s32 Ov010Online_WaitForConnection(void) {
 }
 
 M2C_UNK Ov010Online_OpenHttpConnection(M2C_UNK arg0) {
-    M2C_UNK func_02037c10(M2C_UNK);
-    return func_02037c10(arg0);
+    M2C_UNK OpenWfcHttpConnectionThunk(M2C_UNK);
+    return OpenWfcHttpConnectionThunk(arg0);
 }
 
 /* Step the matchmaking HTTP request: return 1 while it is still running, else
@@ -624,7 +624,7 @@ extern "C" void Ov010Online_InitSession(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     void *GetLocalPlayerName(void);
     void CopyPlayerNameToStatus(void *, void *);
     void MI_CpuFill32(s32, void *, s32);
-    void func_ov010_02228a38(void *);
+    void InitPacketAssemblySlot(void *);
     void *FreePacketAssemblySlot(void *);
     extern M2C_UNK gOv010PacketAssemblyClass, data_ov010_0222c3d0;
     void *r4;
@@ -695,13 +695,15 @@ extern "C" void Ov010Online_InitSession(s32 a, s32 b, s32 c, s32 d, s32 e, s32 f
     obj=CreateSpriteFromClass(&gOv010PacketAssemblyClass,3);
     if(obj) {
         M2C_FIELD(obj,void **,0)=&data_ov010_0222c3d0;
-        ConstructArray((u8 *)obj+0x34,4,8,(void *)func_ov010_02228a38,(void *)FreePacketAssemblySlot);
+        ConstructArray((u8 *)obj+0x34,4,8,(void *)InitPacketAssemblySlot,(void *)FreePacketAssemblySlot);
     }
 }
 #pragma pop
-void func_ov010_02228a38(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+/* Construct an empty per-peer packet-assembly slot: no bytes assembled and
+ * no packet attached. */
+void InitPacketAssemblySlot(void *slot) {
+    M2C_FIELD(slot, s32 *, OV010_ASSEMBLY_SLOT_OFFSET) = 0;
+    M2C_FIELD(slot, s32 *, OV010_ASSEMBLY_SLOT_PACKET) = 0;
 }
 
 /* Clear one per-peer packet-assembly slot: free the packet it was assembling
@@ -909,13 +911,15 @@ void func_ov010_02228cbc(void) {
 }
 
 void func_ov010_02228cc8(void) {
-    M2C_UNK func_02037bb8();
-    func_02037bb8();
+    M2C_UNK WFC_GetLinkSignalLevelThunk();
+    WFC_GetLinkSignalLevelThunk();
 }
 
-void func_ov010_02228cd4(void) {
-      void Ov010Online_EndSession();
-  func_ov010_02228320();
+/* Abort the online session: clear any pending network error, then tear the
+ * session down. */
+void Ov010Online_AbortSession(void) {
+    void Ov010Online_EndSession();
+    ClearNetErrorVeneer();
     Ov010Online_EndSession();
 }
 

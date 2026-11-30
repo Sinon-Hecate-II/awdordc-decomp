@@ -9,14 +9,14 @@
  * and the terrain block, then load the four players' army palettes into OBJ
  * palettes 4..7 and the current player's palette into OBJ palette 3. */
 void UploadBattleMapGraphics(void){
-s32 func_020a7290(void);void *func_020a7278(void);void *func_020a7284(void);
+s32 func_020a7290(void);void *GetUnitIconTileTable(void);void *GetUnitIconAuxTileTable(void);
 M2C_UNK MI_CpuCopy32(M2C_UNK *,s32,M2C_UNK);void CopyToObjPaletteShadow(void *,s32,s32);void LoadPlayerArmyPalette(s32);
 extern void *gCur3DSpriteEngine;extern void *gCurrentMap;extern u8 gArmyPalettes[];
 s32 tileBytes;void *engine;
 tileBytes=func_020a7290()<<5;engine=M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0x10);
-MI_CpuCopy32(func_020a7278(),engine+0x25c0,tileBytes);
+MI_CpuCopy32(GetUnitIconTileTable(),engine+0x25c0,tileBytes);
 engine=M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0x10)+0x4e0;
-MI_CpuCopy32(func_020a7284(),engine+0x3000,0x3c0);
+MI_CpuCopy32(GetUnitIconAuxTileTable(),engine+0x3000,0x3c0);
 CopyToObjPaletteShadow(gArmyPalettes+(M2C_FIELD((u8 *)M2C_FIELD(gCurrentMap,void **,0)+1*MAP_PLAYER_STRIDE,u8 *,PLAYER_ARMY_INDEX_OFF)-1)*32,384,32);
 CopyToObjPaletteShadow(gArmyPalettes+(M2C_FIELD((u8 *)M2C_FIELD(gCurrentMap,void **,0)+2*MAP_PLAYER_STRIDE,u8 *,PLAYER_ARMY_INDEX_OFF)-1)*32,416,32);
 CopyToObjPaletteShadow(gArmyPalettes+(M2C_FIELD((u8 *)M2C_FIELD(gCurrentMap,void **,0)+3*MAP_PLAYER_STRIDE,u8 *,PLAYER_ARMY_INDEX_OFF)-1)*32,448,32);
@@ -234,8 +234,10 @@ M2C_FIELD(gCurrentMap,void **,MAP_VIEW_PTR)=gDefaultMapView;
 gCur3DSpriteEngine=savedEngine;
 }
 
-u8 SpriteSlotHasFlags(void *arg0, s32 arg1) {
-    return (u8) (M2C_FIELD(arg0, u16 *, 0x1C) & arg1);
+/* Whether touchable sprite slot `slot` has all the SPRITE_SLOT_FLAG_* bits in
+ * `flags`: the low byte of the AND of its flags word with them. */
+u8 SpriteSlotHasFlags(void *slot, s32 flags) {
+    return (u8) (M2C_FIELD(slot, u16 *, SPRITE_SLOT_FLAGS) & flags);
 }
 
 void SetSpriteSlotState(void *arg0, s8 arg1) {
@@ -321,9 +323,10 @@ s32 SelectSpriteSlot(s32 id) {
     return focused;
 }
 
-void FocusSpriteSlot(u8 *arg0) {
+/* Give keyboard focus to `slot`, using the slot's own id as the focus id. */
+void FocusSpriteSlot(u8 *slot) {
     M2C_UNK SetSpriteSlotFocus(u8 *, s32);
-    SetSpriteSlotFocus(arg0, *arg0);
+    SetSpriteSlotFocus(slot, M2C_FIELD(slot, u8 *, SPRITE_SLOT_ID));
 }
 
 /* Stores the new focused slot and invokes its callback when focus moves from an interactive slot. */
@@ -463,8 +466,10 @@ void SetSpriteSlotFocusFlag(s8 flag) {
     M2C_FIELD(gSpriteSlotManager, s8 *, SPRITE_SLOT_MGR_HAS_FOCUS) = flag;
 }
 
-void func_020b216c(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 1) = 0;
+/* Hide one sprite slot by clearing its visible flag: the per-slot counterpart
+ * of HideAllSpriteSlots, used as a slot callback. */
+void HideSpriteSlot(void *slot) {
+    M2C_FIELD(slot, u8 *, SPRITE_SLOT_VISIBLE) = 0;
 }
 
 /* Hide every touchable sprite slot: clear the visible flag of each slot. */

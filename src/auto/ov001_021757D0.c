@@ -42,9 +42,11 @@ s32 Ov001_UpdateWirelessSetup(void) {
     }
 }
 
-void Ov001_AllocWirelessWork(M2C_UNK arg0) {
+/* Wireless setup worker allocator callback: allocate `size` bytes aligned to
+ * 0x20 from the overlay heap. */
+void Ov001_AllocWirelessWork(M2C_UNK size) {
     M2C_UNK Ov001_Alloc(M2C_UNK, M2C_UNK);
-    Ov001_Alloc(arg0, 0x20);
+    Ov001_Alloc(size, 0x20);
 }
 
 void Ov001_FreeWirelessWork(void) {
@@ -112,11 +114,11 @@ return 1;
  * save-block initialiser on a temporary 0x700-byte scratch buffer. */
 void Ov001_InitCore(void) {
 extern u8 gOv001ScreenState;
-M2C_UNK GX_TurnOffDisplay(); M2C_UNK IsSystemTickInitialized(); M2C_UNK func_02007180(); M2C_UNK SystemHalt(); void GX_SetVBlankIrq(s32); M2C_UNK func_020022d8(); M2C_UNK InitCardArchiveOnce(); M2C_UNK TP_Init(); M2C_UNK RTC_Init(); M2C_UNK GxReleaseAllBankGrants(); M2C_UNK Ov001_InitExpHeap(); M2C_UNK Ov001_InstallVBlankHandler(); M2C_UNK Ov001_InitTasks(); M2C_UNK func_ov001_02189ad0(); M2C_UNK Ov001_StartInput(); M2C_UNK Ov001_InitFades(); M2C_UNK Ov001_Alloc(M2C_UNK,M2C_UNK); M2C_UNK VerifySaveBlock();
+M2C_UNK GX_TurnOffDisplay(); M2C_UNK IsSystemTickInitialized(); M2C_UNK IsTimerQueueInitialized(); M2C_UNK SystemHalt(); void GX_SetVBlankIrq(s32); M2C_UNK func_020022d8(); M2C_UNK InitCardArchiveOnce(); M2C_UNK TP_Init(); M2C_UNK RTC_Init(); M2C_UNK GxReleaseAllBankGrants(); M2C_UNK Ov001_InitExpHeap(); M2C_UNK Ov001_InstallVBlankHandler(); M2C_UNK Ov001_InitTasks(); M2C_UNK func_ov001_02189ad0(); M2C_UNK Ov001_StartInput(); M2C_UNK Ov001_InitFades(); M2C_UNK Ov001_Alloc(M2C_UNK,M2C_UNK); M2C_UNK VerifySaveBlock();
 M2C_UNK scratch;
 *(volatile u16 *)0x4000208; *(volatile u16 *)0x4000208=0;
 GX_TurnOffDisplay(0);*(volatile u32 *)0x4001000&=~0x10000;
-if(!IsSystemTickInitialized())SystemHalt();if(!func_02007180())SystemHalt();GX_SetVBlankIrq(0);func_020022d8();InitCardArchiveOnce(-1);TP_Init();GX_TurnOffDisplay(RTC_Init());*(volatile u32 *)0x4001000&=~0x10000;
+if(!IsSystemTickInitialized())SystemHalt();if(!IsTimerQueueInitialized())SystemHalt();GX_SetVBlankIrq(0);func_020022d8();InitCardArchiveOnce(-1);TP_Init();GX_TurnOffDisplay(RTC_Init());*(volatile u32 *)0x4001000&=~0x10000;
 GxReleaseAllBankGrants();Ov001_InitExpHeap(M2C_FIELD(&gOv001ScreenState,M2C_UNK *,4));Ov001_InstallVBlankHandler();Ov001_InitTasks();func_ov001_02189ad0();Ov001_StartInput();Ov001_InitFades();scratch=Ov001_Alloc(0x700,0x20);VerifySaveBlock();Ov001_FreeAlloc(&scratch);
 }
 
@@ -244,9 +246,11 @@ void Ov001_ShutdownCore(void) {
     func_ov001_0218c4c0();
 }
 
-void Ov001_SetStepCallback(s32 arg0) {
+/* Set the front end's per-frame step callback (OV001_SCREEN_STEP), called once
+ * each frame by the ov001 main loop. */
+void Ov001_SetStepCallback(s32 stepCallback) {
     extern u8 gOv001ScreenState;
-    M2C_FIELD(&gOv001ScreenState, s32 *, 0xc) = arg0;
+    M2C_FIELD(&gOv001ScreenState, s32 *, OV001_SCREEN_STEP) = stepCallback;
 }
 
 /* Ask the front end to switch to screen `mode` with `argument` next; read back by
@@ -291,9 +295,11 @@ void Ov001_GetNameEntryMode(s32 *outMode, s32 *outArg) {
     }
 }
 
+/* Returns the console language the ov001 front end was started with (a
+ * LANGUAGE_* value). */
 u8 Ov001_GetLanguage(void) {
     extern u8 gOv001ScreenState;
-    return gOv001ScreenState;
+    return M2C_FIELD(&gOv001ScreenState, u8 *, OV001_SCREEN_LANGUAGE);
 }
 
 /* The screen layout the front end was started with: the low nibble of the

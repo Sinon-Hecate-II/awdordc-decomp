@@ -5,14 +5,16 @@
 extern u16 gPlayerUnitIdBase[];
 extern void **gCurrentMap;
 
+/* Return the CO face sprites' palette tint style. */
 u8 GetFacePaletteStyle(void) {
     void *Get3DSpriteManager();
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x4E);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_FACE_PALETTE_STYLE);
 }
 
+/* Return the screen (DS3D_TARGET_*) the 3D sprite system creates its sprites on. */
 s32 Get3DSpriteTargetMode(void) {
     void *Get3DSpriteManager();
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x49);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_TARGET_MODE);
 }
 
 /* Screen the 3D-sprite system draws on; when it targets both engines this
@@ -24,9 +26,11 @@ u8 Get3DSpriteTarget(void) {
     return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_TARGET_MODE);
 }
 
-void GetScriptTransitionTarget(void) {
-    M2C_UNK Get3DSpriteTargetMode();
-    Get3DSpriteTargetMode();
+/* Target screen for a scripted screen transition: a tail-call thunk to
+ * Get3DSpriteTargetMode. */
+s32 GetScriptTransitionTarget(void) {
+    s32 Get3DSpriteTargetMode(void);
+    return Get3DSpriteTargetMode();
 }
 
 /* Index of the message panel the menu cursor is on: panel 2 while both screens
@@ -78,7 +82,8 @@ s32 GetScenePanelRowCount(void) {
     return (M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_PANEL_ROW_PAIRS) * 2) + 2;
 }
 
-s32 func_02091f08(void) {
+/* Return the scene panel's content height in pixels (eight pixels per text row). */
+s32 GetScenePanelContentHeight(void) {
     s32 GetScenePanelRowCount();
     return GetScenePanelRowCount() * 8;
 }
@@ -247,7 +252,8 @@ s32 MapScriptCallFunctionUnlessMessageBox(void *script) {
     return 1;
 }
 
-s32 func_020921b4(void) {
+/* End the active dialog sequence and return zero to stop this map-script step. */
+s32 MapScriptEndDialogSequence(void) {
     M2C_UNK EndDialogSequence();
     EndDialogSequence();
     return 0;
@@ -635,9 +641,10 @@ void MapScriptShowMessage(void *state) {
     MapScriptShowMessageText(state, M2C_FIELD(M2C_FIELD(state, void **, MAP_SCRIPT_STATE_IP), s32 *, MAP_SCRIPT_OPERAND2));
 }
 
-void func_02092908(M2C_UNK arg0) {
+/* Show the current UI message through the map-script message-text command. */
+void MapScriptShowCurrentMessage(M2C_UNK scriptState) {
     M2C_UNK MapScriptShowMessageText(M2C_UNK, M2C_UNK);
-    MapScriptShowMessageText(arg0, -1);
+    MapScriptShowMessageText(scriptState, -1);
 }
 
 /* Map-script command: once no message box is up, clear the message panel's

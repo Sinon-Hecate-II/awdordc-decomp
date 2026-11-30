@@ -156,8 +156,10 @@ i++;
 return 0;
 }
 
-s32 TlsIsSsl3Version(s32 arg0, s32 arg1) {
-    if (arg0 == 3) {
+/* Returns 1 when the handshake's record version (its major and minor bytes) is
+ * SSL 3.0 or a TLS version after it, i.e. major version 3. */
+s32 TlsIsSsl3Version(s32 majorVersion, s32 minorVersion) {
+    if (majorVersion == TLS_PROTOCOL_MAJOR_SSL3) {
         return 1;
     }
     return 0;

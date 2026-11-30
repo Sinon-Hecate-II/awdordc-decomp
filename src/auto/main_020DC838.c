@@ -114,24 +114,30 @@ skip1:
     }
 }
 #pragma pop
-void func_020dca5c(void) {
+/* Entry thunk: run the menu's confirm-input handler on `menu`, forwarded to
+ * MenuConfirmInput. */
+void MenuConfirmInputEntry(void *menu) {
     M2C_UNK MenuConfirmInput();
-    MenuConfirmInput();
+    MenuConfirmInput(menu);
 }
 
-void func_020dca68(void) {
+/* Entry thunk: run the menu's confirm-input handler on `menu`, forwarded to
+ * MenuConfirmInput. */
+void MenuConfirmInputEntry2(void *menu) {
     M2C_UNK MenuConfirmInput();
-    MenuConfirmInput();
+    MenuConfirmInput(menu);
 }
 
-void func_020dca74(void) {
-    void MatchingMenuConfirmInput();
-    MatchingMenuConfirmInput();
+/* Entry thunk: run the matching/link menu's confirm-input handler on `menu`. */
+void MatchingMenuConfirmInputEntry(void *menu) {
+    void MatchingMenuConfirmInput(void *);
+    MatchingMenuConfirmInput(menu);
 }
 
-void func_020dca80(void) {
-    void MatchingMenuConfirmInput();
-    MatchingMenuConfirmInput();
+/* Entry thunk: run the matching/link menu's confirm-input handler on `menu`. */
+void MatchingMenuConfirmInputEntry2(void *menu) {
+    void MatchingMenuConfirmInput(void *);
+    MatchingMenuConfirmInput(menu);
 }
 
 /* Hides the alternate matching/link menu: clears every sprite slot, slides the
@@ -188,22 +194,30 @@ M2C_UNK HideMatchingMenu(MatchingMenu *menu) {
     return start;
 }
 
-void func_020dcb44(void) {
+/* Entry thunk: hide the alternate matching/link menu and reset its option tween,
+ * forwarded to HideMatchingMenuAlt. */
+void HideMatchingMenuAltEntry2(void *menu) {
+    M2C_UNK HideMatchingMenuAlt();
+    HideMatchingMenuAlt(menu);
+}
+
+/* Entry thunk: hide the alternate matching/link menu and reset its option tween,
+ * forwarded to HideMatchingMenuAlt. */
+void HideMatchingMenuAltEntry(void) {
     M2C_UNK HideMatchingMenuAlt();
     HideMatchingMenuAlt();
 }
 
-void func_020dcb50(void) {
-    M2C_UNK HideMatchingMenuAlt();
-    HideMatchingMenuAlt();
-}
-
-void func_020dcb5c(void) {
+/* Entry thunk: hide the matching/link menu and reset its option tween, forwarded
+ * to HideMatchingMenu. */
+void HideMatchingMenuEntry(void) {
     M2C_UNK HideMatchingMenu();
     HideMatchingMenu();
 }
 
-void func_020dcb68(void) {
+/* Entry thunk: hide the matching/link menu and reset its option tween, forwarded
+ * to HideMatchingMenu. */
+void HideMatchingMenuEntry2(void) {
     M2C_UNK HideMatchingMenu();
     HideMatchingMenu();
 }

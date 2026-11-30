@@ -40,6 +40,8 @@ void InitSystemTick(void) {
     M2C_FIELD(&gSystemTickState, s32 *, SYSTEM_TICK_RELOAD) = 0;
 }
 
+/* The system tick's state word: nonzero once TIMER0 has been set up (its low bit
+ * is SYSTEM_TICK_INITIALIZED). */
 u16 IsSystemTickInitialized(void) {
     extern u16 gSystemTickState;
     return gSystemTickState;
@@ -78,8 +80,10 @@ u64 GetSystemTick(void) {
     return (overflows << 16) | counter;
 }
 
-u16 func_020070a4(void) {
-    return *(u16 *)0x04000100;
+/* Returns the current value of the free-running TIMER0 counter (started by
+ * InitSystemTick); callers use it as a coarse tick and entropy source. */
+u16 GetTimer0Counter(void) {
+    return *(volatile u16 *)REG_TM0D;
 }
 
 #pragma opt_if_conversion off
@@ -112,14 +116,17 @@ void InitTimerQueue(void) {
  OS_DisableIrqMask(IRQ_TIMER1);
 }
 
-u16 func_02007180(void) {
+/* Nonzero once the OS timer queue has been set up (InitTimerQueue). */
+u16 IsTimerQueueInitialized(void) {
     extern u16 gTimerQueue;
-    return gTimerQueue;
+    return M2C_FIELD(&gTimerQueue, u16 *, TIMER_QUEUE_READY);
 }
 
-void InitTimer(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 8) = 0;
+/* Reset a timer node to the idle state before it is scheduled: clear its callback
+ * and the second word of its header (+0x08). */
+void InitTimer(void *timer) {
+    M2C_FIELD(timer, s32 *, TIMER_NODE_CALLBACK) = 0;
+    M2C_FIELD(timer, s32 *, 8) = 0;
 }
 
 #pragma opt_if-conversion off
@@ -494,7 +501,7 @@ void GetConsoleEntropy(void *out_arg) {
     t0 = *(u16 *)0x04000006;
     out = (u32 *)out_arg;
 
-    tmp = func_020070a4();
+    tmp = GetTimer0Counter();
     tmp |= (u32)t0 << 16;
     out[0] = tmp;
 
@@ -525,13 +532,21 @@ void GetConsoleEntropy(void *out_arg) {
     out[7] = (u32)c | (u32)d | ((u32)e << 16);
 }
 
+/* Halt the CPU: lock out interrupts and drain the write buffer forever.  Reached
+ * by the panic/reset path; it never returns. */
 s32 SystemHalt(void) {
- u32 OS_DisableInterrupts(void); void func_02007968(void);
- for (;;) { OS_DisableInterrupts(); func_02007968(); }
+    u32 OS_DisableInterrupts(void);
+    void DrainWriteBuffer(void);
+    for (;;) {
+        OS_DisableInterrupts();
+        DrainWriteBuffer();
+    }
 }
 
-void SetWramControl(s8 arg0) {
-    *(s8 *)0x04000247 = arg0;
+/* Write the WRAM bank control byte: how the 32 KiB WRAM is split between the
+ * ARM7 and ARM9. */
+void SetWramControl(s8 value) {
+    REG_WRAMCNT = value;
 }
 
 /* Fills `size` bytes at `dst` with the 32-bit `value` on DMA channel `channel`,

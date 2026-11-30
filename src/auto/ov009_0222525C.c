@@ -126,14 +126,17 @@ void CreateLinkLeaveObject(void *owner) {
     CreateSpriteObject(&gLinkLeaveClass, owner);
 }
 
+/* This console's player id in the link session (0 for the link host), taken from
+ * WFC's local player index. */
 s32 GetLinkLocalPlayerId(void) {
     s32 WFC_GetLocalPlayerIndex();
     return WFC_GetLocalPlayerIndex() & 0xFF;
 }
 
+/* Return this console's player slot in the link session. */
 u8 GetLinkLocalPlayerSlot(void) {
     extern M2C_UNK gLinkState;
-    return M2C_FIELD(&gLinkState, u8 *, 0x157);
+    return M2C_FIELD(&gLinkState, u8 *, LINK_STATE_LOCAL_PLAYER);
 }
 
 /* Counts the players in the link session's connected-player bitmask. */
@@ -150,9 +153,11 @@ void ClearLinkEventFlags(void) {
     M2C_FIELD(&gLinkState, u16 *, LINK_STATE_EVENT_FLAGS) = 0;
 }
 
+/* The link session's per-player event bits (a player joining or leaving, for
+ * example), raised by the session's task and cleared by ClearLinkEventFlags. */
 u16 GetLinkEventFlags(void) {
     extern M2C_UNK gLinkState;
-    return M2C_FIELD(&gLinkState, u16 *, 8);
+    return M2C_FIELD(&gLinkState, u16 *, LINK_STATE_EVENT_FLAGS);
 }
 
 /* Whether this console is the link's host: outside an established game every
@@ -241,9 +246,11 @@ s32 IsLinkStartAcknowledgedInGame(s32 state) {
     return IsLinkStartAcknowledged(state + 0x38);
 }
 
-void func_ov009_02225644(s32 arg0) {
+/* Clear action of an in-game link start-request state: detach the start record
+ * kept at LINK_START_REQUEST_RECORD of the request. */
+void LinkStartRequest_Clear(s32 request) {
     void ClearLinkStartRecord();
-    ClearLinkStartRecord(arg0 + 0x38);
+    ClearLinkStartRecord(request + LINK_START_REQUEST_RECORD);
 }
 
 /* Create the link match-start request node (class gLinkStartRequestClass) owned by
@@ -303,19 +310,23 @@ void ClearPlayerAnnounceRequest(s32 unused) {
     M2C_FIELD(&gLinkState, void **, LINK_STATE_ANNOUNCE_REQUEST) = NULL;
 }
 
-void func_ov009_0222577c(s32 arg0) {
+/* Player-announce node method: submit the request record the node carries. */
+void LinkPlayerAnnounce_Submit(s32 announce) {
     M2C_UNK SubmitPlayerAnnounceRequest(s32);
-    SubmitPlayerAnnounceRequest(arg0 + 0x34);
+    SubmitPlayerAnnounceRequest(announce + LINK_ACTION_RECORD);
 }
 
-void func_ov009_0222578c(s32 arg0) {
+/* Check whether this announce object's embedded player request still has replies outstanding. */
+void LinkPlayerAnnounce_IsPending(s32 announceObject) {
     M2C_UNK IsPlayerAnnouncePending(s32);
-    IsPlayerAnnouncePending(arg0 + 0x34);
+    IsPlayerAnnouncePending(announceObject + LINK_ACTION_RECORD);
 }
 
-void func_ov009_0222579c(s32 arg0) {
+/* Clear action of the link player-announce object: detach the in-flight player
+ * announcement from the link state. */
+void LinkPlayerAnnounce_Clear(s32 announce) {
     void ClearPlayerAnnounceRequest(s32);
-    ClearPlayerAnnounceRequest(arg0 + 0x34);
+    ClearPlayerAnnounceRequest(announce + LINK_ACTION_RECORD);
 }
 
 /* Create the link player-announce object owned by `owner` and install its
@@ -365,19 +376,23 @@ void ClearLinkConnectRequest(void) {
     M2C_FIELD(&gLinkState, void **, LINK_STATE_CONNECT_REQUEST) = NULL;
 }
 
-void func_ov009_02225878(s32 arg0) {
+/* Submit action of the link connect-request object: send its embedded request
+ * record to ask the peers which players are connected. */
+void LinkConnectRequest_Submit(s32 request) {
     M2C_UNK SubmitConnectRequest(s32);
-    SubmitConnectRequest(arg0 + 0x34);
+    SubmitConnectRequest(request + LINK_ACTION_RECORD);
 }
 
-void func_ov009_02225888(s32 arg0) {
+/* Connect-request node method: report whether its request is still pending. */
+void LinkConnectRequest_IsPending(s32 request) {
     M2C_UNK IsConnectRequestPending(s32);
-    IsConnectRequestPending(arg0 + 0x34);
+    IsConnectRequestPending(request + LINK_ACTION_RECORD);
 }
 
-void func_ov009_02225898(s32 arg0) {
+/* Clear the link's connected-player request when this request object is retired. */
+void LinkConnectRequest_Clear(s32 requestObject) {
     void ClearLinkConnectRequest();
-    ClearLinkConnectRequest(arg0 + 0x34);
+    ClearLinkConnectRequest(requestObject + LINK_ACTION_RECORD);
 }
 
 /* Create the link connect-request node owned by `owner` and install its vtable at
@@ -504,9 +519,10 @@ void ClearLinkAnnounceInFlight(s32 unused) {
     M2C_FIELD(&gLinkState, void **, LINK_STATE_ANNOUNCE) = NULL;
 }
 
-void func_ov009_02225af4(s32 arg0) {
-
-    BroadcastLinkPlayerInfo(arg0 + 0x34);
+/* Start action of the player-info announce sprite: broadcast the local player's
+ * record and name through the mask kept at LINK_ACTION_RECORD. */
+void LinkAnnounce_Broadcast(s32 sprite) {
+    BroadcastLinkPlayerInfo(sprite + LINK_ACTION_RECORD);
 }
 
 /* Step of the player-announce sprite during an active game: it keeps running
@@ -520,14 +536,16 @@ s32 IsLinkAnnounceIncompleteInGame(s32 sprite) {
     return IsLinkAnnounceIncomplete(sprite + 0x34);
 }
 
-void func_ov009_02225b34(s32 arg0) {
+/* Player-announce sprite method: drop its in-flight announcement mask. */
+void LinkAnnounce_ClearInFlight(s32 announce) {
     void ClearLinkAnnounceInFlight(s32);
-    ClearLinkAnnounceInFlight(arg0 + 0x34);
+    ClearLinkAnnounceInFlight(announce + LINK_ACTION_RECORD);
 }
 
-void func_ov009_02225b44(void *arg0) {
+/* Node create action: spawn the local battle-save sprite parented to the node's parent. */
+void LinkAction_CreateLocalBattleSave(void *node) {
     M2C_UNK CreateLocalBattleSaveSprite(s32);
-    CreateLocalBattleSaveSprite(M2C_FIELD(arg0, s32 *, 0x18));
+    CreateLocalBattleSaveSprite(M2C_FIELD(node, s32 *, DS3D_SPRITE_PARENT));
 }
 
 /* Create the in-game player-info announcer owned by `owner` and install its vtable
@@ -659,9 +677,11 @@ s32 LinkPlayerInfoAnnounce_Delete(s32 announce) {
     return announce;
 }
 
-void func_ov009_02225cbc(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0xC0) = 0;
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+/* Release a download-play peer slot: reset its validity countdown and mark it
+ * free so the slot can be filled by a new peer. */
+void ClearLinkPeerSlot(void *slot) {
+    M2C_FIELD(slot, s16 *, LINK_PEER_SLOT_TIMER) = 0;
+    M2C_FIELD(slot, s32 *, LINK_PEER_SLOT_IN_USE) = 0;
 }
 
 /* Clear the first three words of a link node (its vtable, next and state slots). */

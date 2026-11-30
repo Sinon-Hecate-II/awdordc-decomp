@@ -109,19 +109,23 @@ void gti2SocketThink(void *socket) {
     gti2RemoveClosedConnections(socket);
 }
 
-void Gt2SocketSetConnectAttempt(void) {
-    M2C_UNK gti2SocketSetConnectAttempt();
-    gti2SocketSetConnectAttempt();
+/* GT2 wrapper: record the connect-attempt callback on the socket. */
+void Gt2SocketSetConnectAttempt(void *socket, void (*connectAttempt)(void)) {
+    M2C_UNK gti2SocketSetConnectAttempt(void *, void (*)(void));
+    gti2SocketSetConnectAttempt(socket, connectAttempt);
 }
 
-void func_0205adb4(void) {
-    M2C_UNK gti2AcceptConnection();
-    gti2AcceptConnection();
+/* GT2 wrapper: accept the incoming connection and install its callbacks. */
+s32 Gt2AcceptConnection(void *connection, GT2ConnectionCallbacks *callbacks) {
+    s32 gti2AcceptConnection(void *, GT2ConnectionCallbacks *);
+    return gti2AcceptConnection(connection, callbacks);
 }
 
-void func_0205adc0(void) {
-    M2C_UNK gti2RejectConnection();
-    gti2RejectConnection();
+/* GT2 wrapper: refuse the incoming connection with a reason message, forwarding
+ * the arguments unchanged to gti2RejectConnection. */
+void Gt2RejectConnection(void *connection, s32 message, s32 length) {
+    void gti2RejectConnection(void *, s32, s32, ...);
+    gti2RejectConnection(connection, message, length);
 }
 
 #pragma scheduling off

@@ -7,7 +7,7 @@ void Reset3DSpriteBankState();void *CreateUnitSprite(void *);void *GetLocalizedF
 static inline u8 Visible149(void *p){return M2C_FIELD(M2C_FIELD(p,void **,100),u8 *,18)!=0;}
 
 extern s32 gSaveSlotSummary;extern u32 gMapProgressRecords[];
-void LoadUnitGraphics(void);void *MemAlloc(s32);s32 MapData_GetCategory(s32);u32 MapData_GetGridPosition(s32);s32 func_020a8a84(s32);s32 GetMapFollowupMapId(s32,s32);
+void LoadUnitGraphics(void);void *MemAlloc(s32);s32 MapData_GetCategory(s32);u32 MapData_GetGridPosition(s32);s32 MapData_GetDisplayNumber(s32);s32 GetMapFollowupMapId(s32,s32);
 static inline void *Entry149(void *base,s32 i){if(i<0)return 0;if(i>=64)return 0;return (u8 *)base+i*32;}
 static inline void *Cell149(void *base,s32 x,s32 y){if(x<0)return 0;if(y<0)return 0;if(x>=8)return 0;if(y>=8)return 0;return Entry149(base,x+y*8);}
 static inline u8 Flag149(void *p,u32 bit){return (M2C_FIELD(p,u8 *,4)&bit)?1:0;}
@@ -55,7 +55,7 @@ M2C_FIELD(arg0,void **,92)=base;
 for(i=0;i<275;i++){
 state=MapData_GetCategory(i);pos=MapData_GetGridPosition(i);coords[0]=pos;x=coords[0];pos>>=8;coords[1]=pos;y=(u8)pos;coords[3]=y;coords[2]=x;
 if(state==0||state==2){base=M2C_FIELD(arg0,void **,92);p=Cell149(base,x,y);
-M2C_FIELD(p,u8 *,6)=func_020a8a84(i);M2C_FIELD(p,u8 *,7)=i-161;id=(u8)(i-161);
+M2C_FIELD(p,u8 *,6)=MapData_GetDisplayNumber(i);M2C_FIELD(p,u8 *,7)=i-161;id=(u8)(i-161);
 state=MapData_GetCategory(id+161);selected=Flag149(p,2);M2C_FIELD(p,u8 *,4)=0;
 if(state==2)M2C_FIELD(p,u8 *,4)|=4;
 if((M2C_FIELD(gMapProgressRecords,volatile u32 *,id*4)<<29)>>29)M2C_FIELD(p,u8 *,4)|=1;

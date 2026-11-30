@@ -388,10 +388,11 @@ void SetEffectNodeTransform(void *node, s32 x, s32 y, s32 accelX, s32 accelY, s3
  M2C_FIELD(node,s16 *,FX_NODE_MODE_86)=1;
 }
 
-void SetEffectNodeScreenPosition(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x80) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x82) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x84) = arg3;
+/* Set the screen-space drift and scale factor used when drawing an effect node. */
+void SetEffectNodeScreenPosition(void *node, s16 screenX, s16 screenY, u16 screenScale) {
+    M2C_FIELD(node, s16 *, FX_NODE_SCREEN_X) = screenX;
+    M2C_FIELD(node, s16 *, FX_NODE_SCREEN_Y) = screenY;
+    M2C_FIELD(node, s16 *, FX_NODE_SCREEN_S) = screenScale;
 }
 
 /* Whether an effect node has left the screen in the direction it is

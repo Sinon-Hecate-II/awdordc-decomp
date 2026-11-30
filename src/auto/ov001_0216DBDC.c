@@ -527,8 +527,8 @@ ret:
 /* Send `length` bytes from `buffer` to the peer address struct `address` over
  * `socket`, with no send flags.  A failed send is reported as -4. */
 s32 WhSendPacketToAddress(s32 socket, s32 address, s32 unused, s32 buffer, s32 length) {
-    s32 func_020216cc(s32, s32, s32, s32, s32);
-    s32 result = func_020216cc(socket, buffer, length, 0, address);
+    s32 GhiSocketSendTo(s32, s32, s32, s32, s32);
+    s32 result = GhiSocketSendTo(socket, buffer, length, 0, address);
     if (result < 0) result = -4;
     return result;
 }

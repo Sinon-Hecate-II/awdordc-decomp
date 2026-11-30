@@ -115,11 +115,13 @@ case 0xef:case 0xf0:case 0xf2:case 0xf5:case 0xf9:case 0xff:return -1;
 else{switch(frame){case 0x59:case 0x5b:case 0x5f:return 1;case 0xb9:case 0xbb:case 0xbf:return -1;}}
 return 0;}
 
-s32 func_ov002_021e8e7c(s32 arg0) {
-    if (arg0 != 0) {
-        return 0x100;
+/* Length of an effect model's rocking-rotation loop: 256 frames for an effect
+ * that swaps between timed variants, 192 for one that does not. */
+s32 GetEffectAnimFrameCount(s32 hasVariants) {
+    if (hasVariants != 0) {
+        return EFFECT_ANIM_FRAME_COUNT_VARIANTS;
     }
-    return 0xC0;
+    return EFFECT_ANIM_FRAME_COUNT_PLAIN;
 }
 
 /* Advance one unit's animation: tick its child lists, accumulate position deltas, and step its frame. */
@@ -139,17 +141,19 @@ M2C_FIELD(unit,s32 *,0x78)+=M2C_FIELD(unit,s16 *,0x8a);
 if(M2C_FIELD(M2C_FIELD(gEffectTable,void **,M2C_FIELD(unit,u8 *,0x8c)*24),u8 *,0x3d)==2){
 M2C_FIELD(unit,s32 *,0x80)++;
 M2C_FIELD(unit,s16 *,0x7e)+=GetUnitRotationDelta(gEffectHasVariants[M2C_FIELD(unit,u8 *,0x8c)*44],M2C_FIELD(unit,s32 *,0x80));
-if(M2C_FIELD(unit,s32 *,0x80)==func_ov002_021e8e7c(gEffectHasVariants[M2C_FIELD(unit,u8 *,0x8c)*44]))M2C_FIELD(unit,s32 *,0x80)=0;
+if(M2C_FIELD(unit,s32 *,0x80)==GetEffectAnimFrameCount(gEffectHasVariants[M2C_FIELD(unit,u8 *,0x8c)*44]))M2C_FIELD(unit,s32 *,0x80)=0;
 }}
 
-void func_ov002_021e8ff0(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x6C) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x6E) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x70) = arg3;
+/* Place a unit model in the battle scene by setting its X, Y and Z position. */
+void SetUnitModelPosition(void *model, s16 x, s16 y, s16 z) {
+    M2C_FIELD(model, s16 *, UNIT_MODEL_X) = x;
+    M2C_FIELD(model, s16 *, UNIT_MODEL_Y) = y;
+    M2C_FIELD(model, s16 *, UNIT_MODEL_Z) = z;
 }
 
-void func_ov002_021e9000(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x72) = arg1;
+/* Set a unit model's scale (8.8 fixed point; 0x100 is 1.0). */
+void SetUnitModelScale(void *model, s16 scale) {
+    M2C_FIELD(model, s16 *, UNIT_MODEL_SCALE) = scale;
 }
 
 void func_ov002_021e9008(void *arg0, s16 arg1, s16 arg2) {

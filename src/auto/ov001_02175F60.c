@@ -247,9 +247,10 @@ void Ov001_StoreOptionPageState(void *source) {
     *(State *)gOv001OptionPageState = *(State *)source;
 }
 
-void Ov001_AllocWhBuffer(M2C_UNK arg0) {
+/* Allocate the wireless packet buffer with the alignment expected by the WH session. */
+void Ov001_AllocWhBuffer(M2C_UNK bufferSize) {
     M2C_UNK Ov001_Alloc(M2C_UNK, M2C_UNK);
-    Ov001_Alloc(arg0, 0x20);
+    Ov001_Alloc(bufferSize, 0x20);
 }
 
 void func_ov001_0217656c(void) {

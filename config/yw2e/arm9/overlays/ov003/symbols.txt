@@ -130,7 +130,7 @@ IsWaypointPanelWide kind:function(arm,size=0x1c) addr:0x021e9c08
 func_ov003_021e9c24 kind:function(arm,size=0xc) addr:0x021e9c24
 IsWaypointPanelCompact kind:function(arm,size=0x20) addr:0x021e9c30
 PlaceWaypointPanelCursor kind:function(arm,size=0x80) addr:0x021e9c50
-func_ov003_021e9cd0 kind:function(arm,size=0x10) addr:0x021e9cd0
+GetSelectedWaypointSlotId kind:function(arm,size=0x10) addr:0x021e9cd0
 IsWaypointPanelNotTwoPlayer kind:function(arm,size=0x1c) addr:0x021e9ce0
 SetWaypointPanelState kind:function(arm,size=0x130) addr:0x021e9cfc
 IsWaypointPanelAdjustingCounter kind:function(arm,size=0x20) addr:0x021e9e2c
@@ -235,7 +235,7 @@ Ov003_ClearSceneReady kind:function(arm,size=0x14) addr:0x021f14b4
 Ov003_IsSceneReady kind:function(arm,size=0x10) addr:0x021f14c8
 SetSceneSlideDirections kind:function(arm,size=0x18) addr:0x021f14d8
 GetSlideDirectionOffset kind:function(arm,size=0x3c) addr:0x021f14f0
-func_ov003_021f152c kind:function(arm,size=0x10) addr:0x021f152c
+SetSceneEntryState kind:function(arm,size=0x10) addr:0x021f152c
 GetSceneEntryOffset kind:function(arm,size=0x48) addr:0x021f153c
 GetNextMapSlideDirection kind:function(arm,size=0x10) addr:0x021f1584
 GetNextMapSlideOffset kind:function(arm,size=0x18) addr:0x021f1594
@@ -248,8 +248,8 @@ AddSceneObjectChild kind:function(arm,size=0x1c) addr:0x021f17e0
 Ov003SceneObjectHasChildren kind:function(arm,size=0x30) addr:0x021f17fc
 Ov003_CreateScreenTransition kind:function(arm,size=0x2c) addr:0x021f182c
 Ov003_StartScreenFade kind:function(arm,size=0x2c) addr:0x021f1858
-func_ov003_021f1884 kind:function(arm,size=0x10) addr:0x021f1884
-func_ov003_021f1894 kind:function(arm,size=0x10) addr:0x021f1894
+SetOv003SceneTextY kind:function(arm,size=0x10) addr:0x021f1884
+GetOv003SceneTextY kind:function(arm,size=0x10) addr:0x021f1894
 Ov003_SetSceneBattleState kind:function(arm,size=0x10) addr:0x021f18a4
 ApplySceneLayers kind:function(arm,size=0x6c) addr:0x021f18b4
 func_ov003_021f1920 kind:function(arm,size=0xc) addr:0x021f1920
@@ -426,7 +426,7 @@ CreatePanelSprites kind:function(arm,size=0x210) addr:0x02201c78
 func_ov003_02201e88 kind:function(arm,size=0x258) addr:0x02201e88
 Ov003_SetSetupPanelState kind:function(arm,size=0xe0) addr:0x022020e0
 IsSetupPanelOpen kind:function(arm,size=0x18) addr:0x022021c0
-func_ov003_022021d8 kind:function(arm,size=0x10) addr:0x022021d8
+GetSetupSelectedOption kind:function(arm,size=0x10) addr:0x022021d8
 Ov003_PlaceSetupCursor kind:function(arm,size=0x6c) addr:0x022021e8
 Ov003_UpdateSelectedEntryText kind:function(arm,size=0x12c) addr:0x02202254
 func_ov003_02202380 kind:function(arm,size=0x8) addr:0x02202380
@@ -510,8 +510,8 @@ func_ov003_022062d8 kind:function(arm,size=0xc) addr:0x022062d8
 func_ov003_022062e4 kind:function(arm,size=0x8) addr:0x022062e4
 IncomeOption_Destroy kind:function(arm,size=0x4) addr:0x022062ec
 FundsOption_Delete kind:function(arm,size=0x14) addr:0x022062f0
-func_ov003_02206304 kind:function(arm,size=0x10) addr:0x02206304
-func_ov003_02206314 kind:function(arm,size=0x10) addr:0x02206314
+SetMapConfigFunds kind:function(arm,size=0x10) addr:0x02206304
+GetMapConfigFunds kind:function(arm,size=0x10) addr:0x02206314
 func_ov003_02206324 kind:function(arm,size=0x8) addr:0x02206324
 func_ov003_0220632c kind:function(arm,size=0x8) addr:0x0220632c
 func_ov003_02206334 kind:function(arm,size=0xc) addr:0x02206334
@@ -559,7 +559,7 @@ func_ov003_02206670 kind:function(arm,size=0x10) addr:0x02206670
 func_ov003_02206680 kind:function(arm,size=0x10) addr:0x02206680
 Ov003_IsValueInRange kind:function(arm,size=0x18) addr:0x02206690
 Ov003_GetMenuRowGroup kind:function(arm,size=0x20) addr:0x022066a8
-func_ov003_022066c8 kind:function(arm,size=0x10) addr:0x022066c8
+Ov003_GetMenuLayoutField01 kind:function(arm,size=0x10) addr:0x022066c8
 func_ov003_022066d8 kind:function(arm,size=0x137c) addr:0x022066d8
 IsMenuAtRootMode kind:function(arm,size=0x1c) addr:0x02207a54
 Ov003_IsSplitRowMode kind:function(arm,size=0x1c) addr:0x02207a70
@@ -630,7 +630,7 @@ data_ov003_0220f12c kind:data(any) addr:0x0220f12c
 data_ov003_0220f202 kind:data(any) addr:0x0220f202
 gUnitListRowGroups kind:data(any) addr:0x0220f21d
 gUnitListLayouts kind:data(any) addr:0x0220f238
-data_ov003_0220f239 kind:data(any) addr:0x0220f239
+gMenuLayoutField01s kind:data(any) addr:0x0220f239
 gMapSelectEntries kind:data(any) addr:0x0220f240
 gGameModeTextures kind:data(any) addr:0x0220f244
 data_ov003_0220f340 kind:data(any) addr:0x0220f340

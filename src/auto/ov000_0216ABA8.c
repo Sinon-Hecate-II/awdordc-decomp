@@ -88,12 +88,12 @@ u8 *SkipToNextConditionGroup(u8 *cmd) {
 }
 #pragma optimization_level reset
 void *GetMapEventScript(void) {
-    void *func_020a8b0c(u16);
+    void *MapData_GetEventScript(u16);
     s32 IsCampaignBattleRules();
     extern s32 *data_027e0058;
     switch (IsCampaignBattleRules()) {
     case 0: return NULL;
-    default: return func_020a8b0c(M2C_FIELD((*data_027e0058 + 0x5120), u16 *, 0x22));
+    default: return MapData_GetEventScript(M2C_FIELD((*data_027e0058 + 0x5120), u16 *, 0x22));
     }
 }
 #pragma optimization_level 0

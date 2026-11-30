@@ -369,9 +369,11 @@ void StringFormatN(char *buffer, s32 capacity, s32 format, ...) {
     VStringFormat(buffer, capacity, format, args);
 }
 
+/* Entry point of the bounded printf-style string formatter: its arguments arrive
+ * in the registers already, so it just tail-calls the formatter core. */
 void VStringFormat() {
-    M2C_UNK func_020195e8();
-    func_020195e8();
+    M2C_UNK VStringFormatCore();
+    VStringFormatCore();
 }
 
 /* Return the next thread creation id (TaskCreate stores it in Thread::id). */
@@ -518,7 +520,7 @@ SwitchThreadContext((s32)next);
 #pragma scheduling off
 void func_02005968(void) {
 extern M2C_UNK data_0212dc80,data_0212dca8,data_0212dd74,data_027e0000,data_0212dca4,data_0212dcb4,gArenaTableState;
-extern char data_00000000[],data_00000800[]; void func_02006120(void);
+extern char data_00000000[],data_00000800[]; void IdleThreadEntry(void);
 void func_02005ac0(void *,void *,s32,u8 *,u32,s32);
 s32 size;u8 *end,*start;
 if(M2C_FIELD(&data_0212dc80,s32 *,12))return;
@@ -546,7 +548,7 @@ M2C_FIELD(&data_0212dc80,u16 *,36)=0;
 M2C_FIELD(&data_0212dc80,u16 *,38)=0;
 *(void **)0x027fffa0=&data_0212dca4;
 SetThreadSwitchCallback(0);
-func_02005ac0(&data_0212dcb4,func_02006120,0,(u8 *)&gArenaTableState,200,31);
+func_02005ac0(&data_0212dcb4,IdleThreadEntry,0,(u8 *)&gArenaTableState,200,31);
 M2C_FIELD(&data_0212dc80,s32 *,164)=32;
 M2C_FIELD(&data_0212dc80,s32 *,152)=1;
 }

@@ -151,9 +151,11 @@ s32 Link_GetPendingHead(void) {
     return gLinkPendingList;
 }
 
-s32 Link_GetPendingCount(s32 arg0) {
+/* How many packets of the pending-send queue are waiting on link channel
+ * `channel` (0..LINK_CHANNEL_COUNT-1). */
+s32 Link_GetPendingCount(s32 channel) {
     extern s32 gLinkPendingCounts[];
-    return gLinkPendingCounts[arg0];
+    return gLinkPendingCounts[channel];
 }
 
 /* Find the first packet still waiting to be sent on link channel `channel`
@@ -356,9 +358,10 @@ s32 Link_PopPacket(s32 channel) {
     return gLinkQueueCount[channel];
 }
 
-s32 Link_GetQueueCount(s32 arg0) {
+/* Number of packets currently queued on link channel `channel` (0..2). */
+s32 Link_GetQueueCount(s32 channel) {
     extern s32 gLinkQueueCount[];
-    return gLinkQueueCount[arg0];
+    return gLinkQueueCount[channel];
 }
 
 /* Resets one of the LINK_CHANNEL_COUNT link voice-channel states

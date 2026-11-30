@@ -360,7 +360,7 @@ s32 RunAiCommandMoveStep(void) {
     s32 ResolvePathAttack(s32, s32, s32, void *, s32);
     s32 IsPlayerLocallyControlled(s32);
     void SetBattleCommand(s32, s32, s32, s32);
-    void func_020a64ec(void *);
+    void BeginUnitMoveThunk(void *);
     extern void **gCurrentMap;
     extern u8 gCommandPath[];
     extern u8 gAiCommand[];
@@ -384,7 +384,7 @@ s32 RunAiCommandMoveStep(void) {
         }
         gAiCommand[AI_COMMAND_KIND] = 2;
     }
-    func_020a64ec((u8 *)*gCurrentMap + MAP_CURSOR_PATH);
+    BeginUnitMoveThunk((u8 *)*gCurrentMap + MAP_CURSOR_PATH);
     gAiCommandState[AI_COMMAND_STATE_STEP] = 2;
     return (*(s8 *)((u8 *)*gCurrentMap + MAP_CURSOR_PATH) == MOVE_DIR_STOP) ? 1 : 0;
 }

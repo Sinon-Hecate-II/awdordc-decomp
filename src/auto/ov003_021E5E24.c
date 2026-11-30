@@ -687,8 +687,9 @@ u8 *GetWaypointSlotGroup(s32 slot) {
     return (u8 *) &gWaypointSlotGroups[group];
 }
 
-u8 GetWaypointGroupFirstSlot(void) {
-    u8 *GetWaypointSlotGroup();
-    return *GetWaypointSlotGroup();
+/* First slot index of the waypoint-list group that contains `slot`. */
+u8 GetWaypointGroupFirstSlot(s32 slot) {
+    u8 *GetWaypointSlotGroup(s32 slot);
+    return GetWaypointSlotGroup(slot)[0];
 }
 

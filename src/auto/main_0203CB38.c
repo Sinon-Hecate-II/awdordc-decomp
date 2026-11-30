@@ -251,12 +251,12 @@ s32 RouteIncomingGameSpyPacket(s32 unused, s32 sourceAddress, s32 sourcePort, u8
 void HandleGt2ConnectAttempt(s32 unused, s32 connectionArg, s32 remoteAddressArg, s32 remotePortArg, s32 latency, u8 *requestMessage) {
     void *GetConnection(void);
     s32 FindFreePlayerSlot(void);
-    void func_0205adc0(s32, void *, s32);
+    void Gt2RejectConnection(s32, void *, s32);
     void ReportConnectionError(s32, s32);
     void ResetLastConnectionCommand(void);
     void *GetPlayerConnectionSlot(s32);
     void *GetPlayerPeer(s32);
-    s32 func_0205adb4(s32, s32);
+    s32 Gt2AcceptConnection(s32, s32);
     s32 strtoul(void *, s32, s32);
     void gt2SetConnectionData(void *, s32);
     void ProcessConnectionStateAction(s32);
@@ -282,13 +282,13 @@ void HandleGt2ConnectAttempt(s32 unused, s32 connectionArg, s32 remoteAddressArg
     goto find_slot;
 
 reject_state:
-    func_0205adc0(connection, data_020fc920, -1);
+    Gt2RejectConnection(connection, data_020fc920, -1);
     return;
 
 find_slot:
     connectionSlot = FindFreePlayerSlot();
     if (connectionSlot == -1) {
-        func_0205adc0(connection, data_020fc92c, -1);
+        Gt2RejectConnection(connection, data_020fc92c, -1);
         ReportConnectionError(6, (s32)0xfffeabc4);
         return;
     }
@@ -320,7 +320,7 @@ check_profile:
             goto accept_connection;
         }
     }
-    func_0205adc0(connection, data_020fc938, -1);
+    Gt2RejectConnection(connection, data_020fc938, -1);
     return;
 
 accept_connection:
@@ -328,7 +328,7 @@ accept_connection:
     M2C_FIELD(matchState, s32 *, 0x18c) = 0;
     M2C_FIELD(matchState, s32 *, 0x190) = 0;
     matchState = GetConnection();
-    if (func_0205adb4(connection, M2C_FIELD(matchState, s32 *, 0x08)) == 0) {
+    if (Gt2AcceptConnection(connection, M2C_FIELD(matchState, s32 *, 0x08)) == 0) {
         ReportConnectionError(6, (s32)0xfffec5e6);
         return;
     }

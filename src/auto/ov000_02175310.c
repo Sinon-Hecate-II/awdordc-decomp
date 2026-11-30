@@ -33,9 +33,9 @@ void FillUnitInfo(void *arg0, void *arg1) {
     if (owner != -1) M2C_FIELD(M2C_FIELD(entry, void **, 0x10), u8 *, 0x49) = 1;
     else M2C_FIELD(M2C_FIELD(entry, void **, 0x10), u8 *, 0x49) = 0;
 
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x10) = func_020a789c(unit);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x10) = Main_GetUnitAmmo(unit);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x14) = GetUnitMaxAmmo(unit);
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x18) = func_020a78c4(unit);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x18) = GetUnitFuel(unit);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x1C) = GetUnitMaxFuel(unit);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x20) = GetUnitStatDamageBonus(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2));
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x24) = GetUnitAttackPowerStatBonus(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2));
@@ -45,15 +45,15 @@ void FillUnitInfo(void *arg0, void *arg1) {
     kind = ((UnitKind75310 *)unit)->value;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x30) = GetUnitKindMinAttackRange((s32)kind);
     kind = ((UnitKind75310 *)unit)->value;
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x34) = func_020a7bec((s32)kind);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x34) = GetUnitKindMaxAttackRangeThunk((s32)kind);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x38) = GetUnitAttackRangeBonus(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2));
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x3C) = func_020a78ec(unit);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x3C) = GetUnitOwnerGroup(unit);
     kind = ((UnitKind75310 *)unit)->value;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x40) = GetUnitKindByte0((s32)kind);
     value = GetUnitTerrainBonus(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2));
     tmp2 = GetUnitTerrainPenalty(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2));
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x44) = value + tmp2;
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x4C) = func_020a788c(unit);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x4C) = GetUnitHealth(unit);
     kind = ((UnitKind75310 *)unit)->value;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x54) = GetUnitKindMoveType((s32)kind);
 
@@ -71,7 +71,7 @@ void FillUnitInfo(void *arg0, void *arg1) {
 void FillUnitKindInfo(void *entry, s32 templateIndex, s32 statIndex) {
     s32 GetUnitKindByte0(s32);
     s32 GetUnitKindMoveRange(s32);
-    s32 func_020a7bec(s32);
+    s32 GetUnitKindMaxAttackRangeThunk(s32);
     s32 GetUnitKindMinAttackRange(s32);
     s32 GetUnitKindMaxFuel(s32);
     s32 GetUnitKindMaxAmmo(s32);
@@ -94,7 +94,7 @@ void FillUnitKindInfo(void *entry, s32 templateIndex, s32 statIndex) {
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x28) = GetUnitKindMoveRange(statIndex);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x2C) = 0;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x30) = GetUnitKindMinAttackRange(statIndex);
-    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x34) = func_020a7bec(statIndex);
+    M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x34) = GetUnitKindMaxAttackRangeThunk(statIndex);
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x38) = 0;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x3C) = 0;
     M2C_FIELD(M2C_FIELD(entry, void **, 0x10), s32 *, 0x40) = GetUnitKindByte0(statIndex);

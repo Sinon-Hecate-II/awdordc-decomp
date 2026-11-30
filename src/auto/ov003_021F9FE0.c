@@ -23,7 +23,7 @@ void DrawFrameBorder(int,int,int,int,int,int,int);
 int GetMapListIconTile(int,int);
 int MapData_GetCategory(int);
 int GetMapListIconKind(int);
-int func_020a8a84(int);
+int MapData_GetDisplayNumber(int);
 void SetTextSpriteValue(void *,int);
 void DrawTextSprite(void *);
 int Ov003Battle_IsSoloLinkSession(void);
@@ -85,7 +85,7 @@ AddSprite((u16)((b+3)&511),21,(u16)(((icon>>shift)&1023)|0x9800),gSpriteDesc16x1
 mode=(u32)(p[59]<<28)>>28;
 if(Unk021F9FE0Eq(mode,0)||Unk021F9FE0Eq(mode,2)||Unk021F9FE0Eq(mode,3)||Unk021F9FE0Eq(mode,4)||Unk021F9FE0Eq(mode,6)||Unk021F9FE0Eq(mode,7)||Unk021F9FE0Eq(mode,8)){
 index=(s16)((s16)M2C_FIELD(M2C_FIELD(p,void **,76),s32 *,20)+1);
-}else if(Unk021F9FE0Eq(mode,1)) index=func_020a8a84(M2C_FIELD(p,u16 *,60));
+}else if(Unk021F9FE0Eq(mode,1)) index=MapData_GetDisplayNumber(M2C_FIELD(p,u16 *,60));
 mode=(u32)(p[59]<<28)>>28;
 if(!Unk021F9FE0Eq(mode,5)){
 SetTextSpriteValue(M2C_FIELD(p,void **,80),index);

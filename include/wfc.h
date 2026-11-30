@@ -708,6 +708,7 @@ enum {
  * carries the outcome, the status block the caller copies out,
  * the request descriptor, the network handle the HTTP runs on and the task that
  * drives it. */
+#define GNAS_CONNECTION_ERROR 0x00 /* s32: last NAS error code recorded (0 when none), read by GetLastNasError */
 #define GNAS_CONNECTION_BLOCK 0x08 /* void *: the NAS connection block (0 when none is open) */
 #define NAS_CONNECTION_SIZE  0x13F4
 #define NAS_CONN_STACK       0x0000 /* stack the connection task runs on */

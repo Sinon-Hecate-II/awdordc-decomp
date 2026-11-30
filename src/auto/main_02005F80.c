@@ -84,16 +84,18 @@ ThreadSwitchCallback SetThreadSwitchCallback(ThreadSwitchCallback callback) {
     return previous;
 }
 
-void func_02006120(void)
+/* Entry point of the OS idle thread: clear the CPSR I bit to re-enable interrupts
+ * (func_02007508) and then spin draining the write buffer, idling the CPU until an
+ * interrupt is taken. */
+void IdleThreadEntry(void)
 {
   s32 func_02007508(void);
-  M2C_UNK func_02007968(void);
+  M2C_UNK DrainWriteBuffer(void);
   func_02007508();
   for (;;)
   {
-    func_02007968();
+    DrainWriteBuffer();
   }
-
 }
 
 /* Disable the cooperative scheduler: step its thread-lock count up (unless it is

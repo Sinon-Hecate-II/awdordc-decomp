@@ -273,6 +273,13 @@ enum { WEATHER_CLEAR = 0, WEATHER_RAIN = 1, WEATHER_SNOW = 2, WEATHER_SANDSTORM 
 #define TERRAIN_CLASS_CONNECTED 0x0002 /* draw with the connected autotile */
 #define TERRAIN_CLASS_EDGE      0x0004 /* draw with the edge autotile */
 
+/* gTerrainTileset: the terrain tileset loaded for the current map.  Its first
+ * byte is the tileset kind SetTerrainTileset recorded; the word at +0x04 is the
+ * tile-attribute table (one u16 class id per tile id) that the autotile code
+ * looks classes up in. */
+#define TERRAIN_TILESET_KIND   0x00 /* u8: loaded tileset kind (the SetTerrainTileset argument) */
+#define TERRAIN_TILESET_LOOKUP 0x04 /* const u8 *: tile-attribute table of the current tileset */
+
 /* Terrain kinds the map code names directly; the tileset's MAP_TILE_TERRAIN
  * table maps each tile id to one of these packed values. */
 #define MAP_TERRAIN_SHOAL      9    /* shoal (beach) ground: a sea unit can enter it and a Rig builds a temporary port on it */
@@ -550,6 +557,7 @@ typedef struct MapSettingsPlayer {
 #define MAPCONFIG_UNBUILDABLE_KINDS 0x0C /* u32 per unit kind: a set bit means the map forbids building that kind (a map script sets and clears the bits) */
 #define MAPCONFIG_INCOME    0x06 /* u16 funds each income-paying property adds to its owner's income per turn; the second value limit, MAP_SETTINGS_VALUE_HIGH */
 #define MAPCONFIG_VALUE     0x04 /* u16 map-specific value: set from the map data (MapData record byte 0xD) and overridable by a map script (MapScriptSetMapValue) */
+#define MAPCONFIG_FUNDS     0x08 /* s32 funds value limit of the battle settings (SetMapConfigFunds / GetMapConfigFunds) */
 
 /* Packed per-map settings, saved with a slot and copied into the battle map and
  * gMapConfig by ApplyMapSettings. */
@@ -800,6 +808,7 @@ enum {
 /* Fields of the touch cursor sprite (class gTouchCursorClass), the ring the map
  * draws around the tile a stylus press started on. */
 #define TOUCH_CURSOR_FRAME_TIMER 0x4C /* s16 frames the cursor's held state has run */
+#define TOUCH_CURSOR_STATE_TIMER 0x4E /* s16 second held-state counter, cleared together with the frame timer */
 #define TOUCH_CURSOR_FRAME_LIMIT 8    /* frames after which the state resumes the cursor's animation */
 
 /* The battle help/status panel state (gBattleHelpPanel): the page it shows, a flag
@@ -809,6 +818,7 @@ enum {
 #define MAP_HELP_SHOWN      1 /* u8 nonzero while the panel covers part of the screen */
 #define MAP_HELP_SAVED_X    2 /* s16 cursor old x saved while the panel's unit cursor runs */
 #define MAP_HELP_SAVED_Y    4 /* s16 cursor old y */
+#define MAP_MENU_ROW_HELP_TEXT 0x20 /* s32 localized text id of a battle-menu row, shown by the help panel (ShowBattleHelpPanelForRow) */
 #define MAP_TILE_SUBPIXEL   0x300  /* map-position units per tile, from ScreenToMapPosition */
 
 /* The battle map's top-row touch buttons: three 32x16 buttons at y 0..0x10,
@@ -1257,6 +1267,7 @@ typedef struct MapRecordStamp {
 } MapRecordStamp;
 
 #define MAP_RECORD_NAME        0x06 /* char[0x21] map name, NUL terminated */
+#define MAP_RECORD_SETTINGS    0x30 /* MapSettings block of the saved record (rules at +0x38) */
 #define MAP_RECORD_MAGIC       0x20070731
 #define MAP_RECORD_CHECKSUM    0x46 /* u16 CRC-16 of the record data (Crc16 from +0x54, 0x6A4 bytes) */
 #define MAP_RECORD_DATA        0x54 /* start of the record data the checksum covers (terrain and units) */
@@ -1277,6 +1288,7 @@ typedef struct MapRecordStamp {
 /* Fields of a per-map data record (0x50 bytes, MapData_GetRecord), the table the
  * map-selection code reads a map's settings from. */
 #define MAP_DATA_RECORD_SIZE   0x50 /* bytes per record in the map data table */
+#define MAP_DATA_NAME_TEXT_ID  0x00 /* s32 text id naming the map (MapData_GetNameTextId) */
 #define MAP_DATA_RULE_FLAGS    0x04 /* u16 the map's rule bits, tested by the map-selection code */
 #define MAP_DATA_RULE_FOG      0x0001 /* bit 0: the map forces fog of war on (MapData_IsFogOfWar) */
 #define MAP_DATA_RULE_NO_CO    0x0002 /* bit 1: COs are off (MapData_HasNoCoRule): no army is assigned and unit selection is blocked */
@@ -1284,12 +1296,18 @@ typedef struct MapRecordStamp {
 #define MAP_DATA_RULE_NO_PRODUCTION 0x0004 /* bit 2: owned production sites cannot be used (MapData_IsProductionDisabled) */
 #define MAP_DATA_RULE_NO_ROUT 0x0008 /* bit 3: defeat by rout is off (MapData_HasNoRoutRule); the map suppresses the out-of-units result */
 #define MAP_DATA_TILESET       0x06 /* u8 the map's tileset index (MapData_GetTileset) */
+#define MAP_DATA_WEATHER       0x07 /* u8 the map's starting weather, applied by SetMapWeather at battle start */
+#define MAP_DATA_AI_CATEGORY   0x08 /* u8 the map's AI category: picks the AI unit-set template (GetMapAiCategory) */
 #define MAP_DATA_PLAYER_COUNT  0x09 /* u8 the number of armies the map is set up for */
 #define MAP_DATA_CATEGORY      0x0A /* u8 the map-data category (MapData_GetCategory) */
+#define MAP_DATA_TURN_LIMIT    0x0B /* u8 the map's turn limit, 0 for none (MapData_GetTurnLimit) */
+#define MAP_DATA_BATTLE_SETTING 0x0C /* u8 battle setting for the map */
 #define MAP_DATA_MAP_VALUE     0x0D /* u8 the map-specific value, in MAP_DATA_MAP_VALUE_UNITs (scaled into MAPCONFIG_VALUE) */
+#define MAP_DATA_MAP_NUMBER    0x11 /* u8 the map's display number shown before its name */
 #define MAP_DATA_MAP_VALUE_UNIT 0xE10 /* one unit of MAP_DATA_MAP_VALUE when stored in MAPCONFIG_VALUE */
 #define MAP_DATA_VALUE_LIMIT_LOW  0x0E /* u8 low bound of the map's value, in MAP_DATA_VALUE_LIMIT_UNITs (MapData_GetValueLimitLow) */
 #define MAP_DATA_VALUE_LIMIT_HIGH 0x0F /* u8 high bound of the map's value (MapData_GetValueLimitHigh) */
+#define MAP_DATA_PROPERTY_LIMIT 0x10 /* u8 properties a player must own to win; 0 disables the rule (stored as MAPCONFIG_PROPERTY_LIMIT) */
 #define MAP_DATA_VALUE_LIMIT_UNIT 100  /* the value bounds are stored in units of 100 */
 #define MAP_DATA_PLAYER_STATE  0x38 /* u8[4] per-player state used by campaign battles */
 #define MAP_DATA_GRID_X        0x12 /* u8 the map's column in the map-selection grid (MAP_DATA_GRID_POS) */
@@ -1298,6 +1316,9 @@ typedef struct MapRecordStamp {
 /* One flags byte per player slot (GetMapPlayerFlags); bit 7 marks a player fighting
  * on the first player's side, bit 6 one whose units the cursor cannot select. */
 #define MAP_DATA_PLAYER_FLAGS  0x3C /* u8[4] per-player flags */
+#define MAP_DATA_WIN_RULE_TEXT_ID 0x40 /* s32 text id describing the map's win rule */
+#define MAP_DATA_MAP_FILENAME 0x48 /* char * name of the map's .map data file */
+#define MAP_DATA_DISPOSITION_FILE 0x4C /* char * name of the map's unit-disposition file, loaded from the /dispos directory */
 #define MAP_PLAYER_FLAG_NO_SELECT 0x40 /* the player's units cannot be selected (CanSelectCursorUnit) */
 #define MAP_PLAYER_FLAG_ALLY      0x80 /* the player is an ally of the first player (InitBattleMapConfig) */
 #define MAP_DATA_PLAYER_CO_ID  0x1C /* u8[4] CO id assigned to each player slot (GetMapPlayerCoId) */

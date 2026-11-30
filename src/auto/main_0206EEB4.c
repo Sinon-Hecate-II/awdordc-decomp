@@ -59,7 +59,7 @@ double func_0206f0dc(Decimal38 *input){
 s32 ClassifyDouble(double,...);
 double Copysign(double,double);
 double _f2d(u32);
-double func_0206e2d8(double,double);
+double Pow(double,double);
 double ScaleDoubleByExp(double,s32);
 void DecimalFromDigitString(void*,void*,s32);
 int func_0206eb30(void*,void*);
@@ -92,8 +92,8 @@ scaled=x*data_021005bc[n-1];tmp=scaled+(double)digits;
 if(digits!=0 && scaled==tmp)break;
 x=tmp;exp-=n;
 }
-if(exp<0)x/=func_0206e2d8(5.0,(double)-exp);
-else x*=func_0206e2d8(5.0,(double)exp);
+if(exp<0)x/=Pow(5.0,(double)-exp);
+else x*=Pow(5.0,(double)exp);
 x=ScaleDoubleByExp(x,exp);
 if(ClassifyDouble(x)==2){(*(u64*)&x)=0x7fefffffffffffffULL;}
 yp=(u64*)&y;DoubleToDecimal((u8*)&b,x);
@@ -151,7 +151,7 @@ double Ldexp(double x, s32 n) {
 }
 
 #pragma opt_if_conversion off
-s32 func_0206f844(u8 *a,u8 *b) {
+s32 StringCompareNoCaseImpl(u8 *a,u8 *b) {
  u32 c,d;
  do {
  c=*a++; c=(u8)((s32)c<0?c:((s32)c<128?gAsciiLower[c]:c));
@@ -162,14 +162,17 @@ s32 func_0206f844(u8 *a,u8 *b) {
  return 0;
 }
 #pragma opt_if_conversion reset
-void StringCompareNoCase(void) {
-    M2C_UNK func_0206f844();
-    func_0206f844();
+/* Case-insensitive compare of the strings `a` and `b`; forwards to the
+ * case-folding comparator, returning its result. */
+s32 StringCompareNoCase(u8 *a, u8 *b) {
+    return StringCompareNoCaseImpl(a, b);
 }
 
-void func_0206f8b8(void) {
-    M2C_UNK IntegerToRadixString();
-    IntegerToRadixString();
+/* Format a signed integer into `buffer` in the given radix (10 for decimal),
+ * returning the buffer.  Forwarding entry point for IntegerToRadixString. */
+char *func_0206f8b8(s32 value, char *buffer, s32 radix) {
+    char *IntegerToRadixString(s32, char *, s32);
+    return IntegerToRadixString(value, buffer, radix);
 }
 
 /* Build the exception's message string `string` from the already-allocated

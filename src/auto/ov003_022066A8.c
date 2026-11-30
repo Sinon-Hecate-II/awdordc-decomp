@@ -9,7 +9,9 @@ MenuRowGroup *Ov003_GetMenuRowGroup(s32 menu) {
     return &gUnitListRowGroups[gUnitListLayouts[menu].rowGroup];
 }
 
-u8 func_ov003_022066c8(s32 arg0) {
-    extern u8 data_ov003_0220f239;
-    return (&data_ov003_0220f239)[arg0 * 0x10];
+/* The menu layout's field01 byte (+0x1) for menu `menu`; the caller copies it
+ * into the menu selection context when the mode is selected. */
+u8 Ov003_GetMenuLayoutField01(s32 menu) {
+    extern u8 gMenuLayoutField01s;
+    return (&gMenuLayoutField01s)[menu * 0x10];
 }

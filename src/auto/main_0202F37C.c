@@ -101,9 +101,13 @@ void Wfc_SetFriendSlot(u32 friendId) {
     M2C_FIELD(M2C_FIELD(&gWfcManager, void **, 0x10), u8 *, WFC_CONTROL_FRIEND_SLOT) = Wfc_FriendIdToSlot(friendId);
 }
 
-u32 Wfc_FriendIdToSlot(u32 arg0) {
- if (arg0 > 2) arg0 = (u8)(arg0 - 3);
- return arg0;
+/* Map a friend id to the slot its friend code is stored in: the first
+ * WFC_SAVE_SLOT_COUNT ids are the save slots themselves, every larger id (a
+ * save slot's second code or a built-in connection entry) is offset back by
+ * WFC_SAVE_SLOT_COUNT so the entries follow the save slots. */
+u32 Wfc_FriendIdToSlot(u32 friendId) {
+ if (friendId > WFC_SAVE_SLOT_COUNT - 1) friendId = (u8)(friendId - WFC_SAVE_SLOT_COUNT);
+ return friendId;
 }
 
 /* Release the WFC callbacks and friend-roster work blocks (the blocks a friend
@@ -577,7 +581,7 @@ s32 Wfc_GetConnectModeFlags(void *wfc) {
 /* Builds an outgoing command/payload at `out` from game state `state` using mode `type` (0..9); returns whether out[0] is nonzero. */
 s32 func_020300e8(void *state, u32 type, void *out) {
 void MI_CpuCopy8(void *,void *,s32);
-void func_0203181c(s32,void *);
+void Wfc_ScrambleFriendCode(s32,void *);
 void Wfc_HashFriendConnectionCode(s32,void *);
 switch(type) {
 case 2:state+=0x100;
@@ -586,7 +590,7 @@ case 0:M2C_FIELD(out,u8 *,0)=(u32)(M2C_FIELD(state,u8 *,0xE6)<<30)>>30;MI_CpuCop
 case 5:state+=0x100;
 case 4:state+=0x100;
 case 3:M2C_FIELD(out,u8 *,0)=1;MI_CpuCopy8(state+0xD1,out+2,0x14);M2C_FIELD(out,u8 *,0x16)=0;break;
-case 6:M2C_FIELD(out,u8 *,0)=2;func_0203181c(M2C_FIELD(state,u8 *,0xD13)*0xC0+(s32)(state+0x47C),out+2);break;
+case 6:M2C_FIELD(out,u8 *,0)=2;Wfc_ScrambleFriendCode(M2C_FIELD(state,u8 *,0xD13)*0xC0+(s32)(state+0x47C),out+2);break;
 case 7:M2C_FIELD(out,u8 *,0)=2;Wfc_HashFriendConnectionCode(M2C_FIELD(state,u8 *,0xD13)*0xC0+(s32)(state+0x47C),out+2);break;
 case 8:case 9:break;
 }return M2C_FIELD(out,u8 *,0)!=0;

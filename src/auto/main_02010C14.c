@@ -32,14 +32,19 @@ void SaveDevice_Init(void) {
     SystemFifo_Init();
 }
 
-void func_02010c78(void) {
-    M2C_UNK SaveDevice_WaitForTransfer();
+/* Block until the save-chip or card transfer in progress has finished (the void
+ * alias of SaveDevice_WaitForTransfer used by StartCardArchiveRead). */
+void SaveDevice_WaitForTransferDone2(void) {
+    s32 SaveDevice_WaitForTransfer(void);
     SaveDevice_WaitForTransfer();
 }
 
+/* Return the ROM transfer routine the save-device command block runs: a void
+ * handler that takes the command block (SaveDevice_TransferRom), stored as the
+ * block's handler word. */
 M2C_UNK *SaveDevice_GetTransferHandler(void) {
-    extern M2C_UNK SaveDevice_TransferRom;
-    return &SaveDevice_TransferRom;
+    extern void SaveDevice_TransferRom(void *);
+    return (M2C_UNK *)SaveDevice_TransferRom;
 }
 
 /* ARM7 backup FIFO (tag 11) handler: the ARM7 has answered the command queued

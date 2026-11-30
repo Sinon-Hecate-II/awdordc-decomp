@@ -461,9 +461,10 @@ test:
     return result;
 }
 #pragma pop
-void InitLinkReceiveSlot(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s32 *, 4) = 0;
+/* Clear a link receive-assembly slot: no packet bytes assembled and no pending packet. */
+void InitLinkReceiveSlot(void *slot) {
+    M2C_FIELD(slot, s32 *, LINK_RECEIVER_OFFSET) = 0;
+    M2C_FIELD(slot, void **, LINK_RECEIVER_PACKET) = 0;
 }
 
 /* Reset a link receive-assembly slot: free the packet it was piecing together
@@ -727,9 +728,11 @@ s32 RequestRemoveLinkEventListener(void) {
     return 0;
 }
 
-void func_ov009_02224d0c(M2C_UNK arg0) {
+/* Allocate a link packet buffer of `size` bytes, aligned to 0x20; the returned
+ * pointer is the packet the link layer fills in. */
+s32 AllocLinkPacket(u32 size) {
     M2C_UNK func_ov009_0222132c(M2C_UNK, M2C_UNK);
-    func_ov009_0222132c(arg0, 0x20);
+    return func_ov009_0222132c(size, 0x20);
 }
 
 /* Free a link packet block: its 12-byte header plus the payload it carries. */

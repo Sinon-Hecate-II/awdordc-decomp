@@ -27,7 +27,7 @@ void CreateAttackTargetEffect(s16 targetX, s16 targetY, s32 sourceX, s32 sourceY
  * a human current player also counts one toward record 6. */
 void ShowPlayerUnitView(M2C_UNK player) {
     M2C_UNK AddRecordValue(M2C_UNK, M2C_UNK);
-    M2C_UNK func_020a348c(M2C_UNK);
+    M2C_UNK CreatePlayerUnitViewThunk(M2C_UNK);
     M2C_UNK RefreshMapView();
     s32 IsPlayerHuman(u16);
     extern s32 *gCurrentMap;
@@ -35,7 +35,7 @@ void ShowPlayerUnitView(M2C_UNK player) {
     if (IsPlayerHuman(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER)) != 0) {
         AddRecordValue(6, 1);
     }
-    func_020a348c(player);
+    CreatePlayerUnitViewThunk(player);
     RefreshMapView();
 }
 
@@ -89,8 +89,10 @@ void CreateAdjacentAllyMarker(s32 dir) {
  M2C_FIELD(marker,void **,0x54)=unit;
 }
 
+/* Thunk: spawn the map cursor's option (context-menu) sprite by creating it
+ * from its sprite class. */
 void SpawnMapCursorOptionSprite(void) {
-    M2C_UNK CreateMapCursorOptionSprite();
+    M2C_UNK CreateMapCursorOptionSprite(void);
     CreateMapCursorOptionSprite();
 }
 
@@ -191,7 +193,7 @@ void func_020bc0e0(void) {
     s32 AddRecordValue(s32, s32);
     s32 func_020cd5d8(void);
     void CreateBattleEffect(s32, s32, s32, s32, u8, u8);
-    void func_020c32b0(s32, s32);
+    void PlayCaptureSoundForPlayerThunk(s32, s32);
     void RebuildMapPropertyCells(void);
     void CompletePropertyCapture(s32, s32);
 #define CURSOR_UNIT(map) M2C_FIELD((map), u8 **, MAP_CURSOR_UNIT)
@@ -241,7 +243,7 @@ void func_020bc0e0(void) {
             M2C_FIELD(map + (((unitId & 0xc0) >> 6) + 1)*MAP_PLAYER_STRIDE, u8 *, MAP_PLAYER_STATES + PLAYER_REC_PROPERTY_ARMY),
             (u8)CAPTURE(M2C_FIELD(CURSOR_UNIT(map), u16 *, MAP_UNIT_CAPTURE)), (u8)points);
     } else if (points >= MAP_UNIT_CAPTURE_COMPLETE) {
-        func_020c32b0(((unitId & 0xc0) >> 6) + 1, terrain & MAP_TERRAIN_KIND_MASK);
+        PlayCaptureSoundForPlayerThunk(((unitId & 0xc0) >> 6) + 1, terrain & MAP_TERRAIN_KIND_MASK);
     }
 
 updateCapture:

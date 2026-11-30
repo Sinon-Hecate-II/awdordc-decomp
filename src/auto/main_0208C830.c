@@ -68,17 +68,19 @@ void func_0208c9ec(void) {
 
 }
 
-void func_0208c9f0(void) {
-    M2C_UNK InitPaletteFadeSprite();
-    InitPaletteFadeSprite();
+/* Vtable init handler of the palette-fade sprite: initialise the object's fade fields. */
+void InitPaletteFadeSpriteHandler(void *self) {
+    InitPaletteFadeSprite(self);
 }
 
 void func_0208c9fc(void) {
     func_0208c9ec();
 }
 
-void func_0208ca08(void *arg0) {
-    UpdatePaletteFade(arg0);
+/* Update handler of the palette-fade sprite class: advance the object's fade by
+ * one frame. */
+void UpdatePaletteFadeSpriteHandler(void *sprite) {
+    UpdatePaletteFade(sprite);
 }
 
 /* Create a palette-fade sprite owned by `owner`; the class's init clears its fade

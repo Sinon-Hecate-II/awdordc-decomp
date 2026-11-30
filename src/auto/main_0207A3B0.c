@@ -550,9 +550,10 @@ void InitCursorCellBurst(void *sprite)
     }
 }
 #pragma pop
-void FreeCursorCellBurst(void *arg0) {
+/* Release the particle array the cursor-cell burst effect allocated (SPRITE_SCATTER_POINTS). */
+void FreeCursorCellBurst(void *sprite) {
     M2C_UNK HeapFreeBlock(s32);
-    HeapFreeBlock(M2C_FIELD(arg0, s32 *, 0x54));
+    HeapFreeBlock(M2C_FIELD(sprite, s32 *, SPRITE_SCATTER_POINTS));
 }
 
 /* One frame of the cursor-cell burst transition: move every motion point by its

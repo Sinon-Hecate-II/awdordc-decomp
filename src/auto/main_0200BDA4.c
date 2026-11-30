@@ -347,8 +347,10 @@ void RunModuleExitFunctions(FSFileHeader *header) {
     }
 }
 
-s32 CompleteFileUnload(void *range) {
-    RunModuleExitFunctions(range);
+/* Unload a file module: run the exit functions registered over the file's data
+ * range, then report success. */
+s32 CompleteFileUnload(FSFileHeader *header) {
+    RunModuleExitFunctions(header);
     return 1;
 }
 

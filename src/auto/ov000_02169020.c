@@ -28,8 +28,10 @@ void UnitMove_WaitForScroll(void *move) {
     }
 }
 
-void func_ov000_02169058(void *arg0) {
-    M2C_FIELD(arg0, u16 *, 0x48) = (u16) (M2C_FIELD(arg0, u16 *, 0x48) - 1);
+/* Unit-move state handler for UNIT_MOVE_STATE_HOLD: count the step timer
+ * (UNIT_MOVE_PHASE) down one frame. */
+void UnitMove_TickHoldTimer(void *move) {
+    M2C_FIELD(move, u16 *, UNIT_MOVE_PHASE) = (u16) (M2C_FIELD(move, u16 *, UNIT_MOVE_PHASE) - 1);
 }
 
 void func_ov000_02169068(void) {
@@ -558,8 +560,10 @@ s32 UnitMoveTileOffset(void *move) {
     return (M2C_FIELD(move, s8 *, UNIT_MOVE_SLOT) << 11) + UNIT_MOVE_TILE_BASE;
 }
 
-s32 UnitMovePaletteOffset(void *arg0) {
-    return (M2C_FIELD(arg0, s8 *, 0x45) << 5) + 0x14C0;
+/* Destination offset of the moving unit's palette block for its pool slot:
+ * UNIT_MOVE_PALETTE_BASE + slot * UNIT_MOVE_PALETTE_STRIDE. */
+s32 UnitMovePaletteOffset(void *move) {
+    return (M2C_FIELD(move, s8 *, UNIT_MOVE_SLOT) << 5) + UNIT_MOVE_PALETTE_BASE;
 }
 
 #pragma push

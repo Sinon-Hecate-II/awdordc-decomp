@@ -354,10 +354,12 @@ void UpdateMovePathPreview(void) {
     DrawUnitMovePath(0, 0);
 }
 
-  void func_020a12f4(void) {
-      M2C_UNK ResetMapViewRaiseTimer();
-      ResetMapViewRaiseTimer();
-  }
+/* Vtable thunk: reset the map view's cell-raise animation timer to its idle
+ * state, forwarding to ResetMapViewRaiseTimer. */
+void ResetMapViewRaiseTimerThunk(void) {
+    M2C_UNK ResetMapViewRaiseTimer(void);
+    ResetMapViewRaiseTimer();
+}
 
 #pragma push
 #pragma opt_strength_reduction off

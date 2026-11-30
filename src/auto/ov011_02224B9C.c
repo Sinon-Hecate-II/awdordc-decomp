@@ -180,8 +180,9 @@ void func_ov011_02225058(void) {
     func_ov011_022242dc();
 }
 
-void func_ov011_02225064(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x39) = (u8) (M2C_FIELD(arg0, u8 *, 0x39) + 1);
+/* Advance the intro presentation sprite to the next stage of the opening sequence. */
+void IntroSprite_AdvanceStage(void *intro) {
+    M2C_FIELD(intro, u8 *, INTRO_STAGE) = (u8) (M2C_FIELD(intro, u8 *, INTRO_STAGE) + 1);
 }
 
 /* Intro script step: handle the intro object's input, then lay out the
@@ -510,8 +511,9 @@ void *IntroMenu_DestroyAndFree(IntroMenu011 *menu) {
     return menu;
 }
 
-void func_ov011_022257b4(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0x50) = (s32) M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), s32 *, 4);
+/* Intro-menu script step: show the label of the current gIntroMenuTable step. */
+void IntroMenu_ShowStepLabel(IntroMenu011 *menu) {
+    menu->labelId = menu->step->labelId;
 }
 
 /* Draw the intro-menu entry's localized label centred on the main screen:

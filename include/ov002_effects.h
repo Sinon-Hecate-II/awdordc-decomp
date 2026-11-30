@@ -54,6 +54,8 @@ typedef struct EffectVariant {
 } EffectVariant; /* 0x68 bytes */
 
 /* gEffectHasVariants[effect]: the effect swaps between timed variants. */
+#define EFFECT_ANIM_FRAME_COUNT_VARIANTS 0x100 /* frames in the rocking-rotation loop of a variant effect */
+#define EFFECT_ANIM_FRAME_COUNT_PLAIN    0xC0  /* the same loop length for an effect without timed variants */
 /* gEffectVariants[effect]: the effect's variants, EffectVariant[]. */
 /* gSoundLevelVolumes[level 0..7]: the sound id each level plays. */
 

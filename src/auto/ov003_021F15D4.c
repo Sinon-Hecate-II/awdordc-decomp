@@ -132,14 +132,18 @@ void Ov003_StartScreenFade(void) {
     StartScreenFadeChildren(TRANSITION_MODE_SPLIT, 8, DS3D_TARGET_BOTH, GetOv003SceneObject());
 }
 
-void func_ov003_021f1884(s16 arg0) {
+/* Set the scene label/text Y position (gOv003SceneState+SCENE_TEXT_Y); text
+ * layers scale it by 32 (tile rows). */
+void SetOv003SceneTextY(s16 textY) {
     extern u8 gOv003SceneState;
-    M2C_FIELD(&gOv003SceneState, s16 *, 8) = arg0;
+    M2C_FIELD(&gOv003SceneState, s16 *, SCENE_TEXT_Y) = textY;
 }
 
-u16 func_ov003_021f1894(void) {
+/* Y position (SCENE_TEXT_Y) the map-select scene lays its labels and text
+ * panels out at. */
+u16 GetOv003SceneTextY(void) {
     extern u8 gOv003SceneState;
-    return M2C_FIELD(&gOv003SceneState, u16 *, 8);
+    return M2C_FIELD(&gOv003SceneState, u16 *, SCENE_TEXT_Y);
 }
 
 /* Mark the current map-select scene as transitioning out to battle. */
@@ -184,7 +188,7 @@ void CreateScene3DSprite(void *definition) {
     extern u8 gOv003SceneState;
     extern M2C_UNK gSceneConfig;
     void *Create3DSprite(s32);
-    s32 func_020aaf74(void *);
+    s32 GetSceneSpriteQuadTemplate(void *);
     void LoadSpriteResource(s32, s32, s32, void *);
     SceneSpriteDef *def = definition;
     s32 savedEngine = gCur3DSpriteEngine;
@@ -214,7 +218,7 @@ void CreateScene3DSprite(void *definition) {
             u8 *current = (u8 *)*(volatile s32 *)&gCur3DSpriteEngine;
             LoadSpriteResource(2, 2, bank, &M2C_FIELD(current, u8 **, 0x30)[palette * 32]);
         }
-        M2C_FIELD(sprite, s32 *, 0x44) = func_020aaf74(sprite);
+        M2C_FIELD(sprite, s32 *, 0x44) = GetSceneSpriteQuadTemplate(sprite);
         M2C_FIELD(sprite, u16 *, 0x3e) = tile & 0x7ffffff;
         M2C_FIELD(sprite, u32 *, 0x40) = (M2C_FIELD(sprite, u32 *, 0x40) & ~0x3fc0000) | ((palette << 24) >> 6);
         M2C_FIELD(sprite, u16 *, 0x3c) = 0xc00;
@@ -334,9 +338,11 @@ void Ov003_SetMapConfirmDisabled(void) {
     gOv003SceneState = MAP_CONFIRM_DISABLED;
 }
 
+/* The map-select screen's confirm state (gOv003SceneState+0): one of the
+ * MAP_CONFIRM_* values, whether the chosen map may be confirmed. */
 u8 GetMapConfirmState(void) {
     extern u8 gOv003SceneState;
-    return gOv003SceneState;
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_CONFIRM_STATE);
 }
 
 /* Enables the configured BG0-BG3 layer (and disables the rest) on both the

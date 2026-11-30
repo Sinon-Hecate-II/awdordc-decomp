@@ -151,7 +151,11 @@ u8 IsPlayerCoPowerReady(s32 player) {
     return ready;
 }
 
-void func_020a2c58(void *arg0){RefreshPlayerArmyDisplay(M2C_FIELD(arg0,s32 *,0x5c));}
+/* Sprite handler that refreshes the army display of the player recorded in this
+ * view (PLAYER_UNIT_VIEW_PLAYER); duplicate of UpdatePlayerArmyDisplay. */
+void UpdatePlayerArmyDisplay2(void *view) {
+    RefreshPlayerArmyDisplay(M2C_FIELD(view, s32 *, PLAYER_UNIT_VIEW_PLAYER));
+}
 
 /* Start a player's on-map unit view at its first unit: when the player's army
  * and sprite variant have a handler in the sprite-set table, reset the view's
@@ -230,7 +234,11 @@ M2C_FIELD(view,s16 *,0x6c)++;
 RefreshMapView();
 }
 
-void func_020a2f28(void *arg0){RefreshPlayerArmyDisplay(M2C_FIELD(arg0,s32 *,0x5c));}
+/* Player-unit-view handler: refresh the on-map army display of the player the
+ * view shows (PLAYER_UNIT_VIEW_PLAYER). */
+void UpdatePlayerArmyDisplay(void *view) {
+    RefreshPlayerArmyDisplay(M2C_FIELD(view, s32 *, PLAYER_UNIT_VIEW_PLAYER));
+}
 
 /* Create the on-map army display panel of player `player` and record the player in
  * it so its step callback can refresh the display. */
@@ -479,9 +487,11 @@ s32 GetPlayerSpriteSet(s32 player) {
                            u32 *, PLAYER_REC_SPRITE) << 18) >> 30;
 }
 
-void func_020a348c(void) {
-    M2C_UNK CreatePlayerUnitView();
-    CreatePlayerUnitView();
+/* Wrapper used by ShowPlayerUnitView: create the on-map unit view for `player`,
+ * forwarding it to CreatePlayerUnitView.  Its value passes straight through. */
+void CreatePlayerUnitViewThunk(s32 player) {
+    void CreatePlayerUnitView(s32);
+    CreatePlayerUnitView(player);
 }
 
 /* Put `player`'s CO animation back to idle by clearing its army variant (bits
@@ -610,8 +620,10 @@ void CreateArmyPanelMarkerSprite(void *panel) {
     CreateTileMarkerSprite(M2C_FIELD(panel, s32 *, 0x34), M2C_FIELD(panel, s32 *, 0x38), 2, 0x50, panel);
 }
 
-void func_020a3764(void *arg0) {
-    RefreshPlayerArmyDisplay(M2C_FIELD(arg0, s16 *, 0x6C));
+/* Update handler of the player's army display panel: refresh the army display for
+ * the player id stored at +0x6C. */
+void UpdatePlayerArmyDisplayPanel(void *panel) {
+    RefreshPlayerArmyDisplay(M2C_FIELD(panel, s16 *, 0x6C));
 }
 
 /* Create the army display panel sprite of player `player` and record the player id

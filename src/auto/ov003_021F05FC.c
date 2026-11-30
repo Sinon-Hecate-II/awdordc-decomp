@@ -678,14 +678,17 @@ void SetOv003SceneClass(s32 sceneClass) {
     M2C_FIELD(&gOv003SceneState, s32 *, SCENE_STATE_CLASS) = sceneClass;
 }
 
-void SetOv003SceneState(s8 arg0) {
+/* Set the ov003 scene's lifecycle state (one of SCENE_STATE_*). */
+void SetOv003SceneState(s8 state) {
     extern M2C_UNK gOv003SceneState;
-    M2C_FIELD(&gOv003SceneState, s8 *, 5) = arg0;
+    M2C_FIELD(&gOv003SceneState, s8 *, SCENE_STATE_LIFECYCLE) = state;
 }
 
+/* The ov003 scene's lifecycle state: one of SCENE_STATE_* (SCENE_STATE_CREATING
+ * while it is built, ACTIVE once it takes input, ...), read by the scene checks. */
 u8 GetOv003SceneState(void) {
     extern M2C_UNK gOv003SceneState;
-    return M2C_FIELD(&gOv003SceneState, u8 *, 5);
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_STATE_LIFECYCLE);
 }
 
 /* TRUE while the ov003 scene state is 4, the state the scene view's destructor
@@ -729,14 +732,16 @@ u8 IsOv003SceneMapSelect(void) {
     return mapSelect;
 }
 
-void SetMapListCategory(s8 arg0) {
+/* Pick the map-list category (MAP_LIST_*) whose maps the map-select screen shows. */
+void SetMapListCategory(s8 category) {
     extern M2C_UNK gOv003SceneState;
-    M2C_FIELD(&gOv003SceneState, s8 *, 6) = arg0;
+    M2C_FIELD(&gOv003SceneState, s8 *, SCENE_MAP_LIST_CATEGORY) = category;
 }
 
+/* The map-list category (a MAP_LIST_* slot) the map-select screen is showing. */
 u8 GetMapListCategory(void) {
     extern M2C_UNK gOv003SceneState;
-    return M2C_FIELD(&gOv003SceneState, u8 *, 6);
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_MAP_LIST_CATEGORY);
 }
 
 /* Mark the ov003 scene as loaded, so it may take input. */
@@ -751,9 +756,10 @@ void Ov003_ClearSceneReady(void) {
     M2C_FIELD(&gOv003SceneState, u8 *, SCENE_READY) = 0;
 }
 
+/* TRUE once the ov003 scene's contents have been loaded and it may take input. */
 u8 Ov003_IsSceneReady(void) {
     extern M2C_UNK gOv003SceneState;
-    return M2C_FIELD(&gOv003SceneState, u8 *, 1);
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_READY);
 }
 
 /* Store how the scene was entered (`entryState`, SCENE_ENTRY_*) and the slide
@@ -783,9 +789,11 @@ s32 GetSlideDirectionOffset(s32 direction) {
     }
 }
 
-void func_ov003_021f152c(s8 arg0) {
+/* Store how the ov003 scene was entered (one of SCENE_ENTRY_*), which
+ * GetSceneEntryOffset turns into the slide the scene starts from. */
+void SetSceneEntryState(s8 entryState) {
     extern M2C_UNK gOv003SceneState;
-    M2C_FIELD(&gOv003SceneState, s8 *, 4) = arg0;
+    M2C_FIELD(&gOv003SceneState, s8 *, SCENE_ENTRY_STATE) = entryState;
 }
 
 /* Horizontal slide offset of the scene transition the current ov003 scene was
@@ -801,9 +809,11 @@ s32 GetSceneEntryOffset(void) {
     }
 }
 
+/* The slide direction the map-select screen leaves with towards the next map of
+ * its list (SCENE_SLIDE_FORWARD); 0 when there is no map that way. */
 u8 GetNextMapSlideDirection(void) {
-extern M2C_UNK gOv003SceneState;
-return M2C_FIELD(&gOv003SceneState,u8 *,2);
+    extern M2C_UNK gOv003SceneState;
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_SLIDE_FORWARD);
 }
 
 /* Horizontal offset the scene slides to when the player picks the next map of
@@ -813,9 +823,11 @@ extern M2C_UNK gOv003SceneState;
 return GetSlideDirectionOffset(M2C_FIELD(&gOv003SceneState,u8 *,SCENE_SLIDE_FORWARD));
 }
 
+/* The slide direction back to the previous map of the map list (0 = none,
+ * 1 = slide toward it, 2 = the other way), used with GetSlideDirectionOffset. */
 u8 GetPreviousMapSlideDirection(void) {
     extern M2C_UNK gOv003SceneState;
-    return M2C_FIELD(&gOv003SceneState, u8 *, 3);
+    return M2C_FIELD(&gOv003SceneState, u8 *, SCENE_SLIDE_BACK);
 }
 
 /* Horizontal offset the scene slides to when the player picks the previous map

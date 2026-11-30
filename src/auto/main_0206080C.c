@@ -409,9 +409,11 @@ void gpiPlayerSetFlags(void *arg0, s8 arg1) {
     M2C_FIELD(arg0, s8 *, 0x15) = arg1;
 }
 
-void gpiPlayerSetAddress(void *arg0, s32 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
-    M2C_FIELD(arg0, s16 *, 0xC) = arg2;
+/* Store the address a gpi player record reports for queries (GpiPlayer.address)
+ * and the port those queries are sent to (GpiPlayer.queryPort). */
+void gpiPlayerSetAddress(GpiPlayer *player, s32 address, s16 port) {
+    player->address = address;
+    player->queryPort = port;
 }
 
 void gpiPlayerSetValue(void *arg0, s32 arg1) {

@@ -318,8 +318,9 @@ void PlaceWaypointPanelCursor(void *panel) {
  M2C_FIELD(M2C_FIELD(panel, void **, WAYPOINT_PANEL_MARKER), s16 *, SPRITE_ACTOR_X) = GetWaypointSlotX(M2C_FIELD(M2C_FIELD(panel, void **, WAYPOINT_PANEL_LIST), u8 *, WAYPOINT_LIST_SELECTED));
 }
 
-u8 func_ov003_021e9cd0(void *arg0) {
-    return (u8) M2C_FIELD(M2C_FIELD(arg0, void **, 0xE0), u16 *, 0x2E);
+/* Return the slot id represented by the currently selected waypoint unit sprite. */
+u8 GetSelectedWaypointSlotId(void *waypointList) {
+    return (u8) M2C_FIELD(M2C_FIELD(waypointList, void **, WAYPOINT_LIST_UNIT), u16 *, WAYPOINT_UNIT_SLOT_ID);
 }
 
 /* Whether the waypoint panel's map is not a two-player map: the inverse of the

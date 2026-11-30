@@ -776,14 +776,16 @@ void Ov001_WaitSaveScreenFadeIn(void) {
     Ov001_SetStepCallback(&Ov001_SaveScreenDelayStep);
 }
 
+/* Save screen hold step: advance the 120-frame save-screen timer and run the
+ * screen's empty per-frame hook. */
 void Ov001_SaveScreenDelayStep(void) {
- void Ov001_TickSaveDelay(void);
- void func_ov001_02179dc4(void);
- Ov001_TickSaveDelay();
- func_ov001_02179dc4();
+    void Ov001_TickSaveDelay(void);
+    void Ov001_SaveScreenDelayNoop(void);
+    Ov001_TickSaveDelay();
+    Ov001_SaveScreenDelayNoop();
 }
 
-void func_ov001_02179dc4(void) {
+void Ov001_SaveScreenDelayNoop(void) {
 
 }
 

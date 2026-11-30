@@ -18,7 +18,7 @@ void func_ov003_021e3500(void *arg0) {
     M2C_UNK PlaySoundEffect(s32);
     M2C_UNK CreateCampaignMapLoadQueue(void *);
     M2C_UNK AppendCampaignMapLoadEntry(u16, s32);
-    M2C_UNK func_ov003_021f1894();
+    M2C_UNK GetOv003SceneTextY();
     u32 CountDownloadedMapIds();
     M2C_UNK SetOv003SceneState(M2C_UNK);
     M2C_UNK Ov003_SetMapConfirmEnabled();
@@ -65,13 +65,13 @@ void func_ov003_021e3500(void *arg0) {
             switch ((u32)((u32)temp_r1 << 0x1A) >> 0x1E) {
             case 0:
                 temp_r6 = CreateTextLayer(r5);
-                RenderTextLayerMessage(temp_r6, 3, func_ov003_021f1894() << 5, 0x47000023);
+                RenderTextLayerMessage(temp_r6, 3, GetOv003SceneTextY() << 5, 0x47000023);
                 M2C_FIELD(temp_r6, s32 *, 0x58) = M2C_FIELD(temp_r6, s32 *, 0x58) | 0x400;
                 SetPanelChoice(temp_r6, 0);
                 break;
             case 1:
                 temp_r6 = CreateTextLayer(r5);
-                RenderTextLayerMessage(temp_r6, 3, func_ov003_021f1894() << 5, 0x47000024);
+                RenderTextLayerMessage(temp_r6, 3, GetOv003SceneTextY() << 5, 0x47000024);
                 M2C_FIELD(temp_r6, s32 *, 0x58) = M2C_FIELD(temp_r6, s32 *, 0x58) | 0x400;
                 SetPanelChoice(temp_r6, 1);
                 break;

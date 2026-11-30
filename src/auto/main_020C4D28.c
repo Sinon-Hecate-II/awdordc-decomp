@@ -354,9 +354,12 @@ s32 CopyLocalPlayerRecord(void *record) {
     return IsPlayerRecordPresent(record);
 }
 
-void func_020c5424(void) {
-    M2C_UNK InitPlayerCodeRecord();
-    InitPlayerCodeRecord();
+/* Thunk forwarding to InitPlayerCodeRecord: fill the 12-byte player record
+ * `record` with the 64-bit player code given by its low and high words and mark
+ * it as a code record. */
+void InitPlayerCodeRecordThunk(void *record, s32 codeLow, s32 codeHigh) {
+    void InitPlayerCodeRecord(void *record, s32 codeLow, s32 codeHigh);
+    InitPlayerCodeRecord(record, codeLow, codeHigh);
 }
 
 /* The player code (the map code shown for the save) of battle-save slot summary
@@ -398,9 +401,11 @@ char *FormatMapCodeString(char *out, u32 codeLow, u32 codeHigh) {
     return out;
 }
 
-void func_020c54ac(void) {
-    M2C_UNK ParseFriendCodeDigits();
-    ParseFriendCodeDigits();
+/* Thunk forwarding to ParseFriendCodeDigits: parse the 12-digit friend code
+ * held in `text` and return its numeric value. */
+u64 ParseFriendCodeDigitsThunk(void *text) {
+    u64 ParseFriendCodeDigits(void *);
+    return ParseFriendCodeDigits(text);
 }
 
 /* Whether the battle save may be modified right now: always outside an online
@@ -550,7 +555,7 @@ loop:
     return result;
 }
 
-double func_0206e2d8(double, double);
+double Pow(double, double);
 s32 FX_Div(s32, s32);
 s32 FX_Reciprocal(s32);
 void ConvergeSyncedPositions(s32 mode, s32 *first, s32 *second)
@@ -563,19 +568,19 @@ void ConvergeSyncedPositions(s32 mode, s32 *first, s32 *second)
     backward = FX_Div(start - end, POS_CONVERGE_SCALE);
     {
         float rounded;
-        if ((float)func_0206e2d8(10.0, (double)((float)forward / 4096.0f)) > 0.0f) {
-            rounded = 0.5f + 4096.0f * (float)func_0206e2d8(10.0, (double)((float)forward / 4096.0f));
+        if ((float)Pow(10.0, (double)((float)forward / 4096.0f)) > 0.0f) {
+            rounded = 0.5f + 4096.0f * (float)Pow(10.0, (double)((float)forward / 4096.0f));
         } else {
-            rounded = 4096.0f * (float)func_0206e2d8(10.0, (double)((float)forward / 4096.0f)) - 0.5f;
+            rounded = 4096.0f * (float)Pow(10.0, (double)((float)forward / 4096.0f)) - 0.5f;
         }
         forward = (s32)rounded;
     }
     {
         float rounded;
-        if ((float)func_0206e2d8(10.0, (double)((float)backward / 4096.0f)) > 0.0f) {
-            rounded = 0.5f + 4096.0f * (float)func_0206e2d8(10.0, (double)((float)backward / 4096.0f));
+        if ((float)Pow(10.0, (double)((float)backward / 4096.0f)) > 0.0f) {
+            rounded = 0.5f + 4096.0f * (float)Pow(10.0, (double)((float)backward / 4096.0f));
         } else {
-            rounded = 4096.0f * (float)func_0206e2d8(10.0, (double)((float)backward / 4096.0f)) - 0.5f;
+            rounded = 4096.0f * (float)Pow(10.0, (double)((float)backward / 4096.0f)) - 0.5f;
         }
         backward = (s32)rounded;
     }
@@ -686,13 +691,16 @@ M2C_UNK func_020c5b98(s32 a) {
  M2C_FIELD(&gBattleHelpPanel,u8*,0)=(M2C_FIELD(&gBattleHelpPanel,u8*,0)+1)&1;
 }
 #pragma opt_common_subs reset
-void func_020c5c78(void *arg0) {
-    
-    func_020c5b98(M2C_FIELD(arg0, s32 *, 0x20));
+/* Highlight callback of a battle-menu row: show the row's localized help text
+ * (MAP_MENU_ROW_HELP_TEXT) in the battle help panel. */
+void ShowBattleHelpPanelForRow(void *row) {
+    func_020c5b98(M2C_FIELD(row, s32 *, MAP_MENU_ROW_HELP_TEXT));
 }
 
-void func_020c5c88(void) {
-    M2C_UNK DeleteMapMenuSprites();
+/* Cancel callback (row entry +0x1C) shared by every battle-menu row: close the
+ * battle menu by deleting its map-menu sprites. */
+void CloseBattleMenuCommand(void) {
+    void DeleteMapMenuSprites(void);
     DeleteMapMenuSprites();
 }
 

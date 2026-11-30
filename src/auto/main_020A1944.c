@@ -333,29 +333,38 @@ i++;entries++;
 }while(i<4);
 }
 
-s32 GetPlayerCoId(s32 arg0) {
-    extern M2C_UNK data_0215c386;
-    return M2C_FIELD(&data_0215c386, u8 *, arg0);
+/* CO id currently assigned to player slot `player` (1..4); written by
+ * SetPlayerCoId, saved into and restored from the map settings. */
+s32 GetPlayerCoId(s32 player) {
+    extern M2C_UNK gPlayerCoIds;
+    return M2C_FIELD(&gPlayerCoIds, u8 *, player);
 }
 
-void SetPlayerCoId(s32 arg0, s32 arg1) {
-    extern M2C_UNK data_0215c386;
-    M2C_FIELD(&data_0215c386, s8 *, arg0) = arg1;
+/* Assign CO `coId` to player slot `player` (0 = random). */
+void SetPlayerCoId(s32 player, s32 coId) {
+    extern M2C_UNK gPlayerCoIds;
+    M2C_FIELD(&gPlayerCoIds, s8 *, player) = coId;
 }
 
-void SetPlayerIdForSlot(s32 arg0, s8 arg1) {
+/* Assign which of the four players is player slot `slot` (read back by
+ * GetPlayerIdForSlot). */
+void SetPlayerIdForSlot(s32 slot, s8 id) {
     extern M2C_UNK gPlayerIdBySlot;
-    M2C_FIELD(&gPlayerIdBySlot, s8 *, arg0) = arg1;
+    M2C_FIELD(&gPlayerIdBySlot, s8 *, slot) = id;
 }
 
-void SetPlayerArmyId(s32 arg0, s32 arg1) {
-    extern M2C_UNK data_0215c38b;
-    M2C_FIELD(&data_0215c38b, s8 *, arg0) = arg1;
+/* Set the army id (colour/nation) of player slot `player`; read back by
+ * GetPlayerArmyId and saved into the map settings. */
+void SetPlayerArmyId(s32 player, s32 armyId) {
+    extern M2C_UNK gPlayerArmyIds;
+    M2C_FIELD(&gPlayerArmyIds, s8 *, player) = armyId;
 }
 
-void func_020a233c(s32 arg0, s8 arg1) {
-    extern M2C_UNK data_0215c390;
-    M2C_FIELD(&data_0215c390, s8 *, arg0) = arg1;
+/* Set the owner group (army group 0..3) player slot `player`'s units belong to
+ * (read back by GetPlayerOwnerGroup). */
+void SetPlayerOwnerGroup(s32 player, s8 ownerGroup) {
+    extern M2C_UNK gPlayerOwnerGroups;
+    M2C_FIELD(&gPlayerOwnerGroups, s8 *, player) = ownerGroup;
 }
 
 /* Store the CO power meter points a player slot starts the battle with. */
@@ -364,19 +373,25 @@ void SetInitialCoPowerMeter(s32 player, s16 points) {
     M2C_FIELD(&gInitialCoPowerMeter, s16 *, player * 2) = points;
 }
 
-u8 GetPlayerIdForSlot(s32 arg0) {
+/* Player id (which of the four players) assigned to player slot `slot`; written
+ * by SetPlayerIdForSlot and swapped when players or teams are rearranged. */
+u8 GetPlayerIdForSlot(s32 slot) {
     extern M2C_UNK gPlayerIdBySlot;
-    return M2C_FIELD(&gPlayerIdBySlot, u8 *, arg0);
+    return M2C_FIELD(&gPlayerIdBySlot, u8 *, slot);
 }
 
-s32 GetPlayerArmyId(s32 arg0) {
-    extern M2C_UNK data_0215c38b;
-    return M2C_FIELD(&data_0215c38b, u8 *, arg0);
+/* Army id (colour/nation) assigned to player slot `player`; written by
+ * SetPlayerArmyId, saved into and restored from the map settings. */
+s32 GetPlayerArmyId(s32 player) {
+    extern M2C_UNK gPlayerArmyIds;
+    return M2C_FIELD(&gPlayerArmyIds, u8 *, player);
 }
 
-u8 GetPlayerOwnerGroup(s32 arg0) {
-    extern M2C_UNK data_0215c390;
-    return M2C_FIELD(&data_0215c390, u8 *, arg0);
+/* The owner group (army group 0..3) a player slot's units belong to, written by
+ * SetPlayerOwnerGroup and copied into the map's player record when a battle starts. */
+u8 GetPlayerOwnerGroup(s32 player) {
+    extern M2C_UNK gPlayerOwnerGroups;
+    return M2C_FIELD(&gPlayerOwnerGroups, u8 *, player);
 }
 
 /* A player slot's initial CO power meter points, restored into the slot's map
@@ -386,14 +401,18 @@ u16 GetInitialCoPowerMeter(s32 player) {
     return M2C_FIELD(&gInitialCoPowerMeter, u16 *, player * 2);
 }
 
-void SetPlayerTeam(s32 arg0, s32 arg1) {
-    extern M2C_UNK data_0215c37c;
-    M2C_FIELD(&data_0215c37c, s8 *, arg0) = arg1;
+/* Set the team (0 = none, 1 or 2) of player slot `player`; read back by
+ * GetPlayerTeam and saved into the map settings. */
+void SetPlayerTeam(s32 player, s32 team) {
+    extern M2C_UNK gPlayerTeams;
+    M2C_FIELD(&gPlayerTeams, s8 *, player) = team;
 }
 
-s32 GetPlayerTeam(s32 arg0) {
-    extern M2C_UNK data_0215c37c;
-    return M2C_FIELD(&data_0215c37c, u8 *, arg0);
+/* The team (0 = none, 1 or 2) of player slot `player`; written by
+ * SetPlayerTeam, saved into and restored from the map settings. */
+s32 GetPlayerTeam(s32 player) {
+    extern M2C_UNK gPlayerTeams;
+    return M2C_FIELD(&gPlayerTeams, u8 *, player);
 }
 
 /* Resets the per-turn combat fields of every active player - the flat terrain

@@ -382,7 +382,7 @@ void Ov003_StartLinkMapTransfer(void *scene) {
     s32 GetPlayerCoId(s32);
     s32 IsSessionGuest();
     void SetOv003SceneState(s32);
-    void func_ov003_021f152c(s32);
+    void SetSceneEntryState(s32);
     void Ov003_BroadcastPlayerSetup(s32);
     s32 GetPlayerCoIconIndex(u8);
     void CreateMapTransferPanelStep3(void *);
@@ -391,7 +391,7 @@ void Ov003_StartLinkMapTransfer(void *scene) {
     if (!IsLinkSessionActive()) return;
     if (((u32)(M2C_FIELD(scene, u8 *, 0x39) << 31) >> 31) == 1) mapConfirmed = 1; else mapConfirmed = 0;
     if (!(mapConfirmed & 255)) return;
-    Ov003_BroadcastPlayerSetup(0); func_ov003_021f152c(1); SetOv003SceneState(1); CreateMapTransferPanelStep3(scene);
+    Ov003_BroadcastPlayerSetup(0); SetSceneEntryState(1); SetOv003SceneState(1); CreateMapTransferPanelStep3(scene);
     if (!IsSessionGuest()) return;
     if (!Link_ReceivePacket(packet, 0x24)) return;
     packet[13] = GetPlayerCoIconIndex((u8)GetPlayerCoId(GetLocalPlayerIdForOverlay() + 1));

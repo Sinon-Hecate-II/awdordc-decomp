@@ -292,9 +292,11 @@ s32 IsSoftResetAllowed(void) {
     }
 }
 
-void func_02084824(void) {
-    M2C_UNK IsSoftResetAllowed();
-    IsSoftResetAllowed();
+/* Thunk: entry that reports whether a soft reset (and the screen sleep it
+ * triggers) is allowed, forwarding to IsSoftResetAllowed. */
+s32 IsSoftResetAllowedThunk(void) {
+    s32 IsSoftResetAllowed(void);
+    return IsSoftResetAllowed();
 }
 
 /* True when the online (WFC) overlay is running and this console hosted the
@@ -931,9 +933,12 @@ void Link_DeleteAnnounceRefreshers(void) {
     }
 }
 
-void func_02085108(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x40) = 0;
-    M2C_FIELD(arg0, s8 *, 0x41) = 0;
+/* One-shot creation callback of the link-status indicator sprite: clear its
+ * main-engine flag and the companion byte kept in step with it, so the indicator
+ * starts hidden until ShowLinkStatusSpriteOnMainScreen shows it. */
+void ClearLinkStatusSpriteEngineFlags(void *sprite) {
+    M2C_FIELD(sprite, s8 *, LINK_STATUS_SPRITE_MAIN_ENGINE) = 0;
+    M2C_FIELD(sprite, s8 *, LINK_STATUS_SPRITE_COMPANION) = 0;
 }
 
 #pragma optimization_level 3

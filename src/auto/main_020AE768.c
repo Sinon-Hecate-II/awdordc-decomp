@@ -37,14 +37,16 @@ s32 GetWallpaperFileSet(s32 index) {
     return (s32)(&gWallpaperFileSets[index]);
 }
 
-void func_020ae7ec(void *sprite);
-void func_020ae7e0(void *sprite) {
-    func_020ae7ec(sprite);
+void UpdateWallpaperScroll(void *sprite);
+/* Vtable thunk: per-frame wallpaper scroll update (gWallpaperSpriteClass slot
+ * +0x1C), forwarding its implicit `this` (r0) to UpdateWallpaperScroll. */
+void UpdateWallpaperScrollThunk(void *sprite) {
+    UpdateWallpaperScroll(sprite);
 }
 
 #pragma scheduling off
 #pragma opt_lifetimes off
-void func_020ae7ec(void *sprite) {
+void UpdateWallpaperScroll(void *sprite) {
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineMain, *g3DSpriteEngineSub;
     extern void *g3DSpriteBankMain;
     s32 Modulo(s32, s32);
@@ -368,7 +370,7 @@ void DeleteWallpaperSprites(void) {
 
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void func_020af244(void *sprite) {
+void UpdateMapSelectScrollSprite(void *sprite) {
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineMain, *g3DSpriteEngineSub;
     extern void *g3DSpriteBankMain;
     s32 Modulo(s32, s32);
@@ -452,8 +454,11 @@ void func_020af244(void *sprite) {
 }
 #pragma opt_propagation reset
 #pragma opt_common_subs reset
-void func_020af620(void *sprite) {
-    func_020af244(sprite);
+/* Vtable thunk: per-frame update of the map-select scroll sprite, forwarding
+ * its implicit `this` (r0) to UpdateMapSelectScrollSprite, which scrolls the
+ * sprite's wallpapers and updates its background scroll registers. */
+void UpdateMapSelectScrollSpriteThunk(void *sprite) {
+    UpdateMapSelectScrollSprite(sprite);
 }
 
 /* Creates two 3D sprite objects (primary then secondary engine) carrying a pair of 4-value payloads. */

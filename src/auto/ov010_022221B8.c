@@ -71,10 +71,10 @@ case VOICE_CODEC_ADPCM4: EncodeAdpcm4Bit((u8 *)packet+4,samples,sampleCount,code
 
 #pragma opt_strength_reduction off
 s32 func_ov010_022224b4(void){
-s32 func_020070a4(void); void VoiceActivity_InitWindow(void);void func_ov010_02223654(u32);void Link_InitChannelState(void *,u32,s32);void Link_InitPendingPackets(void);void VoiceCodec_ResetState(void);
+s32 GetTimer0Counter(void); void VoiceActivity_InitWindow(void);void func_ov010_02223654(u32);void Link_InitChannelState(void *,u32,s32);void Link_InitPendingPackets(void);void VoiceCodec_ResetState(void);
 extern M2C_UNK gVoiceChatState,data_ov010_0222c000,gLinkConfig;extern u8 gVoiceModePayloadUnits[];extern void *gVoiceChatContexts[];extern u8 gLinkChannelStates[];
 s32 i; s32 saved; s32 n, x, y; u8 *t;
-saved=func_020070a4();
+saved=GetTimer0Counter();
 M2C_FIELD(&gVoiceChatState,u16 *,0)=saved; data_ov010_0222c000=1;
 M2C_FIELD(&gVoiceChatState,s32 *,0x20)=0;
 M2C_FIELD(&gVoiceChatState,s32 *,4)=0;
@@ -116,7 +116,7 @@ s32 VoiceChat_AttachContext(void *p)
     void Link_InitChannelState(void*,u32,s32);
     void func_ov010_02223654(u32);
     void VoiceActivity_Reset(void);
-    s32 func_020070a4(void);
+    s32 GetTimer0Counter(void);
     extern s32 gVoiceChatState;
     extern void *gVoiceChatContexts[];
     extern u8 gLinkChannelStates[];
@@ -157,7 +157,7 @@ found:
     if (M2C_FIELD(p,s32*,12) != 2) return 1;
     if (M2C_FIELD(&gVoiceChatState,s32*,VOICE_CHAT_CONTEXT_COUNT) == 1) {
         VoiceActivity_Reset();
-        M2C_FIELD(&gVoiceChatState,u16*,VOICE_CHAT_STREAM_TICK) = func_020070a4();
+        M2C_FIELD(&gVoiceChatState,u16*,VOICE_CHAT_STREAM_TICK) = GetTimer0Counter();
         M2C_FIELD(&gVoiceChatState,u16*,VOICE_CHAT_ADPCM_PREDICTOR) = 0;
         M2C_FIELD(&gVoiceChatState,u8*,VOICE_CHAT_ADPCM_STEP_INDEX) = 0;
         M2C_FIELD(&gVoiceChatState,s32*,VOICE_CHAT_ACTIVE) = 1;
@@ -350,9 +350,10 @@ s32 VoiceChat_SetCodecMode(s32 codecMode) {
     return 1;
 }
 
-void func_ov010_02222c9c(s32 arg0) {
+/* Enable or disable adaptive normalization of received and outgoing voice samples. */
+void VoiceChat_SetSampleNormalization(s32 enabled) {
     extern M2C_UNK gVoiceChatState;
-    M2C_FIELD(&gVoiceChatState, s32 *, 0x18) = arg0;
+    M2C_FIELD(&gVoiceChatState, s32 *, VOICE_CHAT_NORMALIZE_SAMPLES) = enabled;
 }
 
 #pragma push

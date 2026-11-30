@@ -145,9 +145,10 @@ void *Sound_AcquireVoice(void *player, s32 channel, s32 priority) {
     return voice;
 }
 
-void Sound_FreeVoice(void) {
-    void Sound_RecycleVoice();
-    Sound_RecycleVoice();
+/* Free a voice: alias for Sound_RecycleVoice, returning it to the free list. */
+void Sound_FreeVoice(void *voice) {
+    void Sound_RecycleVoice(void *);
+    Sound_RecycleVoice(voice);
 }
 
 /* Start voice `voice` on its hardware channel: stop the channel, send it its

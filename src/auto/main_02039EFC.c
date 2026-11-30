@@ -327,9 +327,11 @@ M2C_FIELD(M2C_FIELD(&gMatchSessionMgr,void **,MATCH_SESSION_MGR_SESSION),s32 *,M
 return 1;
 }
 
-void DecodeNasBase64(void) {
-    M2C_UNK DecodeBase64Url();
-    DecodeBase64Url();
+/* Thunk forwarding to DecodeBase64Url: decode the NAS base64 text `src` of
+ * `len` characters into `dest` (at most `maxDest` bytes). */
+s32 DecodeNasBase64(char *src, s32 len, void *dest, s32 maxDest) {
+    s32 DecodeBase64Url(void *, s32, s32, s32);
+    return DecodeBase64Url(src, len, (s32)dest, maxDest);
 }
 
 /* Start a match session: register the session object a in gMatchSessionMgr and

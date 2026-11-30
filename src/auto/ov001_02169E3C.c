@@ -409,13 +409,17 @@ u16 Ov001_DecodeFontChar(u16 **cursor) {
 }
 
 #pragma thumb on
-void Ov001_AllocHook(s32 arg0) {
-    extern void (*data_ov001_021925e0)(s32);
-    data_ov001_021925e0(arg0);
+/* Call the room protocol's installed allocator hook (the alloc entry of the
+ * host hook table gRoomHooks) on `size` bytes. */
+void Ov001_AllocHook(s32 size) {
+    extern void (*gRoomHooks)(s32);
+    gRoomHooks(size);
 }
 
-void Ov001_FreeHook(s32 arg0) {
-    extern void (*data_ov001_021925ec)(s32);
-    data_ov001_021925ec(arg0);
+/* Room protocol free hook: hand `buffer` back to the host-installed freer (the
+ * word after the allocator/callback hook table, see ov001_room.h). */
+void Ov001_FreeHook(s32 buffer) {
+    extern void (*gRoomFreeHook)(s32);
+    gRoomFreeHook(buffer);
 }
 

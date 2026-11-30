@@ -382,7 +382,7 @@ void HandleTwoOptionListInput(u8 *option) {
 
 #pragma push
 #pragma opt_schedule off
-void func_020da480(void *arg0) {
+void CreateMatchingScreen(void *arg0) {
     M2C_UNK ClearOverlayEventFlags(void);
     M2C_UNK DeleteVoiceChatWidgets(void);
     M2C_UNK Configure3DSpriteLayer(M2C_UNK, void *);
@@ -522,7 +522,7 @@ void func_020da480(void *arg0) {
 void HandleLinkResult(s32,void *);
 void HandleOnlineLinkResult(s32,M2C_UNK,u32,void *);
 /* Dispatch an entity's driver based on its type field (+0x34) and sub-state (+0x38). */
-void func_020da7e8(void *entity) {
+void InitResultEntity(void *entity) {
     void HandleLinkResult(s32, void *);
     void HandleOnlineLinkResult(s32, M2C_UNK, u32, void *);
 
@@ -582,7 +582,7 @@ void HandleOnlineLinkResult(s32 netError, M2C_UNK errorParam, u32 errorClass, vo
     s32 GetScreenFlag(u8);
     s32 IsScreenFadeActive(void);
     M2C_UNK ClearLinkResultFlag(M2C_UNK);
-    void func_ov010_02228320(void);
+    void ClearNetErrorVeneer(void);
     M2C_UNK CreateNetErrorSprite(s8, u16, s32, M2C_UNK, u32, void *);
     M2C_UNK Ov010Online_ClearStepFlag(M2C_UNK);
     M2C_UNK DisableMapConfirm(void);
@@ -593,7 +593,7 @@ void HandleOnlineLinkResult(s32 netError, M2C_UNK errorParam, u32 errorClass, vo
     }
     if (netError == 0) return;
     CreateNetErrorSprite(M2C_FIELD(entity, s8 *, 0x44), M2C_FIELD(entity, u16 *, 0x46), netError, errorParam, errorClass, entity);
-    func_ov010_02228320();
+    ClearNetErrorVeneer();
     switch (errorClass) {
     case 0: case 1: case 2: Ov010Online_ClearStepFlag(6); return;
     case 3: case 4: case 5: case 6: DisableMapConfirm(); GotoSpriteAnimationLabel(entity, 1); return;

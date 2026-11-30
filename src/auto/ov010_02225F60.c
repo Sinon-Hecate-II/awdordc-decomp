@@ -29,7 +29,7 @@ s32 Ov010_InitVoiceChat(void) {
     s32 StartVoiceChatStream(s32);
     s32 func_ov010_02225640(void *);
     void Ov010_SetVoiceChatCallback();
-    void func_ov010_02222c9c();
+    void VoiceChat_SetSampleNormalization();
     void StartStreamSoundChannels();
     void DisableVoiceStream();
     s32 IsOnlineGuest();
@@ -55,7 +55,7 @@ s32 Ov010_InitVoiceChat(void) {
         return 0;
     }
     Ov010_SetVoiceChatCallback(func_ov010_02225f54);
-    func_ov010_02222c9c(1);
+    VoiceChat_SetSampleNormalization(1);
     M2C_FIELD(&gVoiceChatLink, s32 *, 4) = 0;
     StartStreamSoundChannels();
     DisableVoiceStream();

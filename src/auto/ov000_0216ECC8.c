@@ -10,7 +10,7 @@ extern void *gCur3DSpriteEngine,*g3DSpriteEngineMain;
 extern s32 gUnitListRows;
 extern u32 gUnitKindStats[];
 extern u8 gUnitKindMaxFuel[],gUnitKindMaxAmmo[],gUnitKindInfiniteAmmo[];
-int func_020a8b9c(void);int func_020a8b90(void);int func_020a8bb4(void);int func_020a8ba8(void);int func_020a8b78(void);int func_020a8b84(void);
+int GetUnitListStatusGlyph(void);int GetUnitRelationMarkers2(void);int GetUnitRelationMarkers3(void);int GetUnitRelationMarkers4(void);int GetValueSeparatorText(void);int GetInfiniteAmmoText(void);
 void DrawTilemapNumber(s16,s16,void *,int,int,int);
 void DrawTextToTilemap(s16,s16,void *,int,int,int);
 void WriteUnitKindTileQuad(void *,u16,u16,int,u16,u8,u8);
@@ -183,12 +183,12 @@ void func_ov000_0216f3d0(s32 row,s32 index){
  else if(*(u16 *)((u8 *)u+4)&1)base=256;
  shift=0;
  switch(func_ov000_0216f1b4(id)){
- case 1:icon=func_020a8b9c();offset=1;break;
- case 2:icon=func_020a8b90();offset=1;break;
- case 3:icon=func_020a8bb4();offset=2;break;
- case 4:icon=func_020a8ba8();offset=2;break;
- case 5:icon=func_020a8b9c();offset=2;shift=1;break;
- case 6:icon=func_020a8b90();offset=2;shift=1;break;
+ case 1:icon=GetUnitListStatusGlyph();offset=1;break;
+ case 2:icon=GetUnitRelationMarkers2();offset=1;break;
+ case 3:icon=GetUnitRelationMarkers3();offset=2;break;
+ case 4:icon=GetUnitRelationMarkers4();offset=2;break;
+ case 5:icon=GetUnitListStatusGlyph();offset=2;shift=1;break;
+ case 6:icon=GetUnitRelationMarkers2();offset=2;shift=1;break;
  default:icon=0;offset=0;break;
  }
  DrawTilemapNumber(3,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),index+1,0,0);
@@ -198,14 +198,14 @@ void func_ov000_0216f3d0(s32 row,s32 index){
  health=u->unk6;if(health==0)health=0;else health=Divide(health-1,10)+1;
  DrawTilemapNumber(18,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),health,0,0);
  DrawTilemapNumber(21,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),((DisplayFuel *)((u8 *)u+10))->fuel,0,0);
- DrawTextToTilemap(22,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),func_020a8b78(),0,0);
+ DrawTextToTilemap(22,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),GetValueSeparatorText(),0,0);
  DrawTilemapNumber(24,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),gUnitKindMaxFuel[u->unk0*112],0,0);
  if(!gUnitKindMaxAmmo[u->unk0*112]){
- if(gUnitKindInfiniteAmmo[u->unk0*112])DrawTextToTilemap(27,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),func_020a8b84(),0,0);
+ if(gUnitKindInfiniteAmmo[u->unk0*112])DrawTextToTilemap(27,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),GetInfiniteAmmoText(),0,0);
  else DrawLocalizedTextToTilemap((s16)(28-(MeasureStringWidth(GetLocalizedText(0xc000007f))>>4)),(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),0xc000007f,0,0);
  }else{
  DrawTilemapNumber(27,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),((DisplayHealth *)((u8 *)u+6))->ammo,0,0);
- DrawTextToTilemap(28,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),func_020a8b78(),0,0);
+ DrawTextToTilemap(28,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),GetValueSeparatorText(),0,0);
  DrawTilemapNumber(29,(s16)(row+5),M2C_FIELD(gCur3DSpriteEngine,void **,0x24),gUnitKindMaxAmmo[u->unk0*112],0,0);
  }
  gCur3DSpriteEngine=saved;

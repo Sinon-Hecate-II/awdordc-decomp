@@ -350,7 +350,7 @@ s32 IsPlayerLocallyControlled(s32);
 void ChargeUnitMoveFuel(void *, s32);
 s32 IsUnitSelected(BattleMapUnitHead *);
 void ReplacePlayerSelectedUnit(BattleMapUnitHead *, BattleMapUnitHead *);
-void func_020d31e4(s32, s32);
+void DecrementPlayerUnitCountThunk(s32, s32);
 s32 Divide(s32, s32);
 void func_020bb768(void) {
     M2C_UNK IsPlayerHuman(u16);
@@ -407,7 +407,7 @@ void func_020bb768(void) {
     }
     other->kind = 0;
     SyncCursorOldPosition();
-    func_020d31e4(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER),
+    DecrementPlayerUnitCountThunk(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER),
         M2C_FIELD(*gCurrentMap, BattleMapUnitHead **, MAP_CURSOR_UNIT)->kind);
 }
 

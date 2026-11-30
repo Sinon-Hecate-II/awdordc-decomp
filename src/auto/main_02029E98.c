@@ -281,9 +281,11 @@ void *CreateExpHeapInRange(u32 base, u32 size, s32 attribute) {
     return CreateExpHeap((void *)start, end, attribute);
 }
 
-void DestroyExpHeap(void) {
-    M2C_UNK UnlinkHeap();
-    UnlinkHeap();
+/* Destroy the expanded heap at `heap` (NitroSDK DestroyExpHeap): unlink it from
+ * the OS heap list; freeing its area is the caller's job. */
+void DestroyExpHeap(void *heap) {
+    M2C_UNK UnlinkHeap(void *);
+    UnlinkHeap(heap);
 }
 
 /* Allocate `size` bytes with `alignment` from an expanded heap: round the size up
@@ -425,9 +427,11 @@ void *CreateFrameHeap(u32 startAddress, u32 size, s32 attribute) {
     return InitFrameHeapArea((void *)start, (M2C_UNK)end, attribute);
 }
 
-void DestroyFrameHeap(void) {
-    M2C_UNK UnlinkHeap();
-    UnlinkHeap();
+/* Destroy the frame heap at `heap` by unlinking it from the heap that contains
+ * it (as a block of its parent heap). */
+void DestroyFrameHeap(void *heap) {
+    M2C_UNK UnlinkHeap(void *);
+    UnlinkHeap(heap);
 }
 
 /* Allocate `size` bytes from the frame heap of the sound heap `heap`: round the
@@ -627,7 +631,7 @@ void InitSoundDriver(void) {
     M2C_UNK ResetStreamState(void);
     M2C_UNK Sound_InitVoices(void);
     void Sound_StopAllChannels(void);
-    void func_0202aa58(void);
+    void Sound_SilenceStream(void);
     extern M2C_UNK gSoundInitState;
     extern M2C_UNK data_02138eb0;
     extern M2C_UNK data_02138ebc;
@@ -638,7 +642,7 @@ void InitSoundDriver(void) {
     InitSoundCommandSystem((M2C_UNK)&gSoundInitState);
     M2C_FIELD(&gSoundInitState, void **, SOUND_INIT_STOP) = (void *)Sound_StopAllChannels;
     M2C_FIELD(&gSoundInitState, s32 *, 0x14) = 0;
-    M2C_FIELD(&gSoundInitState, void **, SOUND_INIT_SILENCE) = (void *)func_0202aa58;
+    M2C_FIELD(&gSoundInitState, void **, SOUND_INIT_SILENCE) = (void *)Sound_SilenceStream;
     M2C_FIELD(&gSoundInitState, s32 *, 0x20) = 0;
     PM_AddPreSleepCallback((M2C_UNK)&data_02138eb0);
     PM_AddPostSleepCallback((M2C_UNK)&data_02138ebc);
@@ -682,8 +686,10 @@ void Sound_StopAllChannels(void) {
     Sound_WaitForCommand(commandMark);
 }
 
-void func_0202aa58(void) {
-    M2C_UNK func_0202bc7c();
+/* Sound driver's silence handler (SOUND_INIT_SILENCE): silence the streamed
+ * voice by clearing and restarting its sample buffers. */
+void Sound_SilenceStream(void) {
+    M2C_UNK func_0202bc7c(void);
     func_0202bc7c();
 }
 
@@ -841,8 +847,10 @@ void Sound_FadeOutAllVoices(s32 fadeLength) {
     } while (SOUND_VOICE_COUNT > i);
 }
 
-void func_0202acb0(s32 *arg0) {
-    *arg0 = 0;
+/* Clear a sound player's attached driver voice pointer (SOUND_PLAYER_VOICE):
+ * the player starts out with no voice. */
+void Sound_ClearPlayerVoice(s32 *playerVoice) {
+    *playerVoice = 0;
 }
 
 /* Detach the driver voice currently attached to sound `player`: clear the

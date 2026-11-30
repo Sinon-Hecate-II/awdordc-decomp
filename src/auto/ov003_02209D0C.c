@@ -56,7 +56,7 @@ static inline void UpdateA9Value(void *p,s32 value) {
 #pragma opt_strength_reduction off
 M2C_UNK func_ov003_02209d0c(void *a,s32 b) {
 void Ov003_LoadMapSelectTitleBlock(void *,s32);void Ov003_LoadModeTexture(void *,s32);
-u8 func_ov003_022066c8(u8);void *Ov003_GetMenuRowGroup(u8);
+u8 Ov003_GetMenuLayoutField01(u8);void *Ov003_GetMenuRowGroup(u8);
 s16 GetSoundEffectVolumeSetting(void);s16 GetMusicVolumeSetting(void);
 void func_ov003_0220accc(void *,u8);void Clear3DSpriteLayer(s32);
 s32 GetLanguage(void);s32 GetLocalizedText(void *);s32 MeasureMessageCellWidth(s32);
@@ -73,7 +73,7 @@ M2C_FIELD(p,s16 *,0xe)=0;M2C_FIELD(p,s16 *,0x10)=16;
 M2C_FIELD(p,s16 *,0xc)=mode;
 M2C_FIELD(p,u16 *,2)=M2C_FIELD(p,u16 *,4);
 Ov003_LoadModeTexture(a,b);
-M2C_FIELD(M2C_FIELD(a,void **,0x3c),u8 *,0x10)=func_ov003_022066c8(b);
+M2C_FIELD(M2C_FIELD(a,void **,0x3c),u8 *,0x10)=Ov003_GetMenuLayoutField01(b);
 M2C_FIELD(M2C_FIELD(a,void **,0x3c),u8 *,15)=b;
 M2C_FIELD(M2C_FIELD(a,void **,0x3c),u8 *,17)=16;
 if((u8)(M2C_FIELD(M2C_FIELD(a,void **,0x3c),u8 *,15)==8)) {

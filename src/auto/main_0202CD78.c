@@ -629,8 +629,9 @@ void Sound_SetVoiceVolumeFromLevel(volatile s32 *player,s32 note,s32 level){
     Sound_SetNoteVolumeLevel(*player,note,gSoundVoiceVolumeTable[level]);
 }
 
-void func_0202d9c0(s32 *arg0) {
-    *arg0 = 0;
+/* Empty a sound-player handle variable so it refers to no player. */
+void Sound_ResetPlayerHandle(s32 *handle) {
+    *handle = 0;
 }
 
 /* Detach the caller's handle variable from the sound player it owns: clear the

@@ -50,7 +50,7 @@ void HttpClientTask(Unk02034164 *client) {
     u64 U64Divide(u64, u64);
     void CloseTransport(void);
     void WaitForTlsCloseNotify(void);
-    s32 func_02034864(s32);
+    s32 TlsIgnoreCertificateDate(s32);
     extern u8 data_020fb528[];
     extern s32 gLocalIpAddress[];
 
@@ -87,7 +87,7 @@ void HttpClientTask(Unk02034164 *client) {
     ResetCurrentConnection();
     if (client->useTls == 1) {
         MI_CpuFill8(tls, 0, 0x830);
-        M2C_FIELD(tls, s32 (**)(s32), 0x810) = func_02034864;
+        M2C_FIELD(tls, s32 (**)(s32), 0x810) = TlsIgnoreCertificateDate;
         M2C_FIELD(tls, s32 *, 0x800) = M2C_FIELD(client, s32 *, 0x1124);
         M2C_FIELD(tlsConfig, void **, 0xc) = tls;
         SetTlsKeyList(data_020fb528, 0xc);
@@ -330,14 +330,12 @@ s32 HttpBufferAppendString(Unk02034164 *client, char *text) {
     return 0;
 }
 
-s32 func_02034864(s32 arg0) {
-    s32 var_r0;
-
-    var_r0 = arg0;
-    if (var_r0 & 0x8000) {
-        var_r0 &= ~0x8000;
-    }
-    return var_r0;
+/* TLS certificate-verify callback: clears the certificate-date check bit from the
+ * verify result, so a certificate whose only problem is that the console's date is
+ * outside its validity range is accepted. */
+s32 TlsIgnoreCertificateDate(s32 result) {
+    if (result & TLS_CERT_CHECK_DATE) result &= ~TLS_CERT_CHECK_DATE;
+    return result;
 }
 
 s32 HttpBufferReserve(void *arg0,void *arg1,s32 arg2) {

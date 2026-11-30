@@ -396,6 +396,7 @@ s32 GetUnitBuildCostTimes10(s32 player, s32 unitKind) {
     return GetUnitBuildCost(player, unitKind) * 0xA;
 }
 
+/* Return the unit action charge: five times its build cost. */
 s32 GetUnitActionCost(void) {
     s32 GetUnitBuildCost();
     return GetUnitBuildCost() * 5;
@@ -613,9 +614,11 @@ void AddPlayerUnitLost(s32 player, s32 kind) {
     if (p[kind] != 255) p[kind]++;
 }
 
-void func_020d31e4(void) {
+/* Dispatch thunk: forward `player` unchanged to DecrementPlayerUnitCount, dropping
+ * the unit count after a unit merge removes the source unit. */
+void DecrementPlayerUnitCountThunk(s32 player) {
     M2C_UNK DecrementPlayerUnitCount();
-    DecrementPlayerUnitCount();
+    DecrementPlayerUnitCount(player);
 }
 
 /* Set whether `player` has given up: store its record's PLAYER_REC_GAVE_UP flag. */

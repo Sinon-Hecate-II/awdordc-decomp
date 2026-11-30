@@ -140,7 +140,7 @@ void LinkMenuUpdate(void *menu) {
 }
 
 #pragma opt_common_subs off
-void func_020df718(void *arg0) {
+void LinkMenuReadyUpdate(void *arg0) {
  void MenuSpriteUpdate(void *);void Show3DSpriteSlide(void *);void Hide3DSpriteSlide(void *);
  void DisableMapConfirm(void);void Sprite_ResumeAnimation(void *);void Ov010Online_LeaveMatch(void);void PlaySoundEffect(s32);
  u32 GetActivePlayerMask(void);u32 CountBits(void);u32 GetConnectedPlayerCount(void);
@@ -335,12 +335,12 @@ void LinkMenuPageFlipUpdate(void *menu) {
  }
 }
 #pragma opt_common_subs reset
-void func_020e0134(void) {
+void LinkLobbyMenuUpdateEntry(void) {
     M2C_UNK func_020debf4();
     func_020debf4();
 }
 
-void func_020e0140(void) {
+void LinkLobbyMenuUpdateEntry2(void) {
     func_020debf4();
 }
 
@@ -352,20 +352,20 @@ void func_020e0158(void *arg0) {
     LinkMenuUpdate(arg0);
 }
 
-void func_020e0164(void *arg0) {
-    void func_020df718(void *);
-    func_020df718(arg0);
+void OnlineMenuUpdateEntry(void *arg0) {
+    void LinkMenuReadyUpdate(void *);
+    LinkMenuReadyUpdate(arg0);
 }
 
 void func_020e0170(void *arg0) {
-    func_020df718(arg0);
+    LinkMenuReadyUpdate(arg0);
 }
 
-void func_020e017c(void *menu) {
+void LinkMenuPageFlipUpdateEntry(void *menu) {
     LinkMenuPageFlipUpdate(menu);
 }
 
-void func_020e0188(void *menu) {
+void LinkMenuPageFlipUpdateEntry2(void *menu) {
     LinkMenuPageFlipUpdate(menu);
 }
 

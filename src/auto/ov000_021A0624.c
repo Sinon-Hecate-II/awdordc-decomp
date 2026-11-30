@@ -118,14 +118,14 @@ s32 GetAiUnitKindValue(s32 player, s32 unused, s32 kind) {
 s32 GetAiUnitValue(M2C_UNK player, M2C_UNK unused, void *unit) {
 s32 Divide(s32,M2C_UNK);
 s32 GetUnitVeteranLevelBonus(void *,u8,u8);
-s32 func_020a7558(void *);
+s32 GetUnitRank(void *);
 s32 GetAiUnitKindValue(M2C_UNK,M2C_UNK,s32);
 s32 IsCaptureTargetAt(void *,u8,u8);
 s32 valueCap,hpPenalty,value;u32 health;
 if(((u32)(M2C_FIELD(unit,u16 *,MAP_UNIT_HEALTH)<<25)>>25)>=91)return 0;
 value=0;
 if(!(M2C_FIELD(unit,u16 *,MAP_UNIT_FLAGS)&8))value+=GetUnitVeteranLevelBonus(unit,M2C_FIELD(unit,u8 *,MAP_UNIT_X),M2C_FIELD(unit,u8 *,MAP_UNIT_Y));
-if(IsCaptureTargetAt(unit,M2C_FIELD(unit,u8 *,MAP_UNIT_X),M2C_FIELD(unit,u8 *,MAP_UNIT_Y)))value+=func_020a7558(unit);
+if(IsCaptureTargetAt(unit,M2C_FIELD(unit,u8 *,MAP_UNIT_X),M2C_FIELD(unit,u8 *,MAP_UNIT_Y)))value+=GetUnitRank(unit);
 if(value==0)return 0;
 health=(u32)(M2C_FIELD(unit,u16 *,MAP_UNIT_HEALTH)<<25)>>25;
 if(health==0)hpPenalty=0;else hpPenalty=Divide(health-1,10)+1;

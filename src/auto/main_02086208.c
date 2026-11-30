@@ -412,9 +412,11 @@ void SetEventFlagHigh(u32 flagId, s32 value) {
     }
 }
 
-void SetEventValue(s32 arg0, s8 arg1) {
+/* Write `value` into event-value slot `slot` of the campaign's small event-value
+ * bank (gEventValues, saved with the high event flags; see GetEventValue). */
+void SetEventValue(s32 slot, s8 value) {
     extern M2C_UNK gEventValues;
-    M2C_FIELD(&gEventValues, s8 *, arg0) = arg1;
+    M2C_FIELD(&gEventValues, s8 *, slot) = value;
 }
 
 /* Whether the map-list flag for `mapId` is set, as bit mapId&7 of byte mapId>>3
@@ -466,9 +468,12 @@ u8 IsListRowFlagSet(u32 rowId) {
     return (u8) (M2C_FIELD(&gListRowFlags, u8 *, rowId >> 3) & (1 << (rowId & 7)));
 }
 
-u8 GetEventValue(s32 arg0) {
+/* Read event-value slot `slot` from the campaign's small event-value bank
+ * (gEventValues, saved with the high event flags; see EVENT_VALUE_BYTES),
+ * e.g. slot 0 holds the player's chosen unit kind. */
+u8 GetEventValue(s32 slot) {
     extern M2C_UNK gEventValues;
-    return M2C_FIELD(&gEventValues, u8 *, arg0);
+    return M2C_FIELD(&gEventValues, u8 *, slot);
 }
 
 /* Whether bit `flagId` of the middle event-flag bank is set: one of the 64 flags in

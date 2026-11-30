@@ -397,6 +397,8 @@ void Ov001_MatchSetupAdvanceFadeDone(void) {
     Ov001_SetStepCallback(&Ov001_MatchSetupSaveDelayStep);
 }
 
+/* Frame step of the match-setup save-delay stage: tick the 120-frame wait,
+ * then run the stage's empty end-of-step hook. */
 void Ov001_MatchSetupSaveDelayStep(void) {
     void func_ov001_021802e8(void);
     void Ov001_TickMatchSetupSaveDelay(void);

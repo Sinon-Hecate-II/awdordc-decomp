@@ -27,7 +27,7 @@ void InitGameEngine(void) {
     M2C_UNK func_02082d08();
     M2C_UNK func_02082b78();
     M2C_UNK func_02082cb4();
-    M2C_UNK func_02082078();
+    M2C_UNK GetLocalPlayerLanguage();
     M2C_UNK SetLanguage();
     M2C_UNK Reset3DSpriteOam();
     M2C_UNK func_0208232c();
@@ -65,7 +65,7 @@ void InitGameEngine(void) {
     func_02082d08();
     func_02082b78();
     func_02082cb4();
-    func_02082078();
+    GetLocalPlayerLanguage();
     SetLanguage();
     temp_r7 = gCur3DSpriteEngine;
     var_r8 = 0;

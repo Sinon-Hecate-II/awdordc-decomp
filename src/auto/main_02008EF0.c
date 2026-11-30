@@ -676,6 +676,8 @@ if(entry){if((u32)entry<WAVE_ARCHIVE_POINTER_BASE)entry=archive+(u32)entry;}else
 Sound_UnlockMutex();return entry;
 }
 
+/* Bring up the ARM7 link (its FIFO interrupt and message handlers); the real
+ * work is InitArm7Link, which sets the link up only once. */
 void PXI_Init(void) {
     M2C_UNK InitArm7Link();
     InitArm7Link();

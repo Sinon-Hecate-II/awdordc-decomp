@@ -57,11 +57,13 @@ s32 CombineAreaEffectDamage(s32 ownDamage, s32 enemyDamage) {
     return score;
 }
 
-s32 CombineAreaEffectPenalty(s32 arg0, s32 arg1) {
-    if (arg1 == 0) {
-        return 0x80000001;
+/* Mode-1 area-effect score: like CombineAreaEffectDamage but friendly units count
+ * double against the score, and AREA_EFFECT_SCORE_NONE means no enemy in range. */
+s32 CombineAreaEffectPenalty(s32 ownValue, s32 enemyValue) {
+    if (enemyValue == 0) {
+        return AREA_EFFECT_SCORE_NONE;
     }
-    return arg1 - (arg0 * 2);
+    return enemyValue - (ownValue * 2);
 }
 
 #pragma opt_loop_invariants off

@@ -64,14 +64,16 @@ s32 IsPlayerRecordPresent(void *record) {
     return 0;
 }
 
-void func_02032398(void) {
-    M2C_UNK IsPlayerRecordPresent();
-    IsPlayerRecordPresent();
+/* Tail-call alias for IsPlayerRecordPresent, returning its result. */
+s32 IsPlayerRecordPresentThunk(void *record) {
+    s32 IsPlayerRecordPresent(void *);
+    return IsPlayerRecordPresent(record);
 }
 
-void func_020323a4(void) {
-    M2C_UNK InitProfileIdBlock();
-    InitProfileIdBlock();
+/* Tail-call alias for InitProfileIdBlock, forwarding block and game id. */
+void InitProfileIdBlockThunk(void *block, s32 gameId) {
+    void InitProfileIdBlock(void *, s32);
+    InitProfileIdBlock(block, gameId);
 }
 
 /* True when the stored CRC32 at the end of the profile-id block (+0x3C) matches
@@ -127,9 +129,11 @@ void SetNasProfileKey(void *block, Unk032Record *key, s32 profileId) {
     M2C_FIELD(block, u32 *, PROFILE_ID_BLOCK_KEY_SET) |= 1;
 }
 
-void IsNasProfileKeySetVeneer(void) {
-    M2C_UNK IsNasProfileKeySet();
-    IsNasProfileKeySet();
+/* Veneer forwarding to IsNasProfileKeySet: report whether the NAS player key of
+ * profile-id block `block` is marked set. */
+s32 IsNasProfileKeySetVeneer(void *block) {
+    s32 IsNasProfileKeySet(void *);
+    return IsNasProfileKeySet(block);
 }
 
 /* True when the profile-id block `block` has a NAS player key stored in it
@@ -141,9 +145,10 @@ s32 IsNasProfileKeySet(void *block) {
     return 0;
 }
 
-void ClearNasProfileKeyVeneer(void) {
-    M2C_UNK ClearNasProfileKey();
-    ClearNasProfileKey();
+/* Tail-call alias for ClearNasProfileKey: clear the profile-id block's NAS key. */
+s32 ClearNasProfileKeyVeneer(void *block) {
+    s32 ClearNasProfileKey(void *);
+    return ClearNasProfileKey(block);
 }
 
 /* Mark the profile-id block's NAS key as unset and refresh the block's CRC32. */

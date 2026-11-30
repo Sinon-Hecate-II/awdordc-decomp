@@ -338,11 +338,13 @@ void Ov001_WaitKeyboardFirstKey(void) {
     Ov001_SetStepCallback(&Ov001_KeyboardInputStep);
 }
 
+/* Per-frame step of the name-entry keyboard: handle the pressed key, then run
+ * the keyboard's empty end hook. */
 void Ov001_KeyboardInputStep(void) {
     void HandleNameEntryInput(void);
-    void func_ov001_0217b8f4(void);
+    void Ov001_KeyboardInputEnd(void);
     HandleNameEntryInput();
-    func_ov001_0217b8f4();
+    Ov001_KeyboardInputEnd();
 }
 
 /* Handles one event of the on-screen keyboard in the ov001 name-entry screen: a
@@ -385,7 +387,7 @@ break;
 RedrawNameEntryText();UpdateNameEntryCursor();
 }
 
-void func_ov001_0217b8f4(void) {
+void Ov001_KeyboardInputEnd(void) {
 
 }
 

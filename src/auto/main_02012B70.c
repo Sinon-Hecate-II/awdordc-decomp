@@ -456,7 +456,7 @@ void WFC_StartChannel(M2C_UNK channelState, M2C_UNK channelIndex) {
     WFC_OpenChannel(channelState, channelIndex, WH_KEY_CHANNEL_MASK, WH_KEY_CHANNEL_PAYLOAD, 1);
 }
 
-void WFC_CloseChannelThunk(void) {
-    M2C_UNK WFC_CloseChannel();
-    WFC_CloseChannel();
+/* Close the WFC channel given by `channel` and return WFC_CloseChannel's status. */
+s32 WFC_CloseChannelThunk(void *channel) {
+    return WFC_CloseChannel(channel);
 }

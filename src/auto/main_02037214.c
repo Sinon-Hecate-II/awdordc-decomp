@@ -219,12 +219,13 @@ void *InitHeapBlock(void *block, s32 size) {
     return block + HEAP_BLOCK_HEADER;
 }
 
-s32 GetHeapBlockSize(s32 arg0) {
-    s32 *p;
+/* The user-data size recorded in heap block `block`'s header. */
+s32 GetHeapBlockSize(s32 block) {
+    s32 *header;
     s32 dummy;
-    p = (s32 *)GetHeapBlockHeader(arg0);
+    header = (s32 *)GetHeapBlockHeader(block);
     (void)dummy;
-    return p[1];
+    return M2C_FIELD(header, s32 *, HEAP_BLOCK_SIZE);
 }
 
 /* Install the block allocator's callbacks: `allocate` hands out a block and
@@ -502,9 +503,11 @@ s32 Wfc_IsLinkReady(void) {
     return 0;
 }
 
-void func_02037bb8(void) {
-    M2C_UNK WFC_GetLinkSignalLevel();
-    WFC_GetLinkSignalLevel();
+/* Tail-call thunk: the current link's signal grade, forwarded to
+ * WFC_GetLinkSignalLevel. */
+s32 WFC_GetLinkSignalLevelThunk(void) {
+    s32 WFC_GetLinkSignalLevel(void);
+    return WFC_GetLinkSignalLevel();
 }
 
 /* Poll the WFC connection and, when it reports a link that came up ready although
@@ -531,9 +534,12 @@ s32 Wfc_CheckStrayLink(void) {
     return 0;
 }
 
-void func_02037c10(void) {
-    M2C_UNK OpenWfcHttpConnection();
-    OpenWfcHttpConnection();
+/* Thunk forwarding to OpenWfcHttpConnection: open the WFC matchmaking HTTP
+ * connection with the given timeout (0 picks the default) and return whether it
+ * opened. */
+s32 OpenWfcHttpConnectionThunk(s32 timeout) {
+    s32 OpenWfcHttpConnection(s32);
+    return OpenWfcHttpConnection(timeout);
 }
 
 /* Poll the WFC matchmaking HTTP connection: report RUNNING while it is still
@@ -564,9 +570,11 @@ s32 PollWfcMatchmakingHttp(void) {
     }
 }
 
+/* The last NAS error code the online request recorded (gNasConnection+0); 0 when
+ * none.  The session's error callback is called with this code. */
 s32 GetLastNasError(void) {
-    extern s32 gNasConnection;
-    return gNasConnection;
+    extern M2C_UNK gNasConnection;
+    return M2C_FIELD(&gNasConnection, s32 *, GNAS_CONNECTION_ERROR);
 }
 
 /* Fills `date` (year, month, day, ...) and `time` (hour, minute, second) with the

@@ -67,7 +67,7 @@ void HandleEntityLinkResult(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3
     s32 GetScreenFlag(M2C_UNK);
     s32 IsScreenFadeActive(void);
     M2C_UNK CreateNetErrorSprite(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK, void *);
-    M2C_UNK func_ov010_02228320(void);
+    M2C_UNK ClearNetErrorVeneer(void);
     M2C_UNK Ov010Online_ClearStepFlag(M2C_UNK);
     M2C_UNK GotoSpriteAnimationLabel(void *, M2C_UNK);
     if (GetScreenFlag(M2C_FIELD(arg3, u8 *, 0x35)) == 1) {
@@ -80,7 +80,7 @@ void HandleEntityLinkResult(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3
         return;
     }
     CreateNetErrorSprite(M2C_FIELD(arg3, s8 *, 0x35), M2C_FIELD(arg3, u16 *, 0x36), arg0, arg1, arg2, arg3);
-    func_ov010_02228320();
+    ClearNetErrorVeneer();
     switch (arg2) {
     case 0:
     case 1:
@@ -472,8 +472,9 @@ gCur3DSpriteEngine=savedBank;
 GotoSpriteAnimationLabel((s32)entity,13);
 }
 
-void func_ov010_0222b7d0(M2C_UNK arg0) {
-    GotoSpriteAnimationLabel(arg0, 0x10);
+/* Put the online status entity on its waiting (16) animation. */
+void Ov010_PlayWaitingAnimation(M2C_UNK sprite) {
+    GotoSpriteAnimationLabel(sprite, 0x10);
 }
 
 /* Draws the entity's message label (text id 0x42000016) on the display banks the

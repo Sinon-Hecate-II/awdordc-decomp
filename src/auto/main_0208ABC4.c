@@ -238,23 +238,33 @@ void func_0208af98(void *p) {
  gCur3DSpriteEngine=old;
 }
 
-void func_0208b4e4(void) {
-    M2C_UNK func_0208a750();
-    func_0208a750();
+/* Thunk forwarding to AcquireWindowResources: claim `window`'s sprite-engine and
+ * map-view resources as its state flags allow (the counterpart of
+ * ReleaseWindowResourcesThunk). */
+void AcquireWindowResourcesThunk(void *window) {
+    void AcquireWindowResources(void *);
+    AcquireWindowResources(window);
 }
 
-void func_0208b4f0(void) {
-    M2C_UNK ReleaseWindowResources();
-    ReleaseWindowResources();
+/* Thunk forwarding to ReleaseWindowResources: release `window`'s sprite-engine
+ * and map-view resources as its state flags allow. */
+void ReleaseWindowResourcesThunk(void *window) {
+    void ReleaseWindowResources(void *);
+    ReleaseWindowResources(window);
 }
 
-void func_0208b4fc(void) {
-    M2C_UNK UpdateTextLayerRefreshTimer();
-    UpdateTextLayerRefreshTimer();
+/* Thunk forwarding to UpdateTextLayerRefreshTimer: tick `layer`'s refresh timer
+ * down, returning non-zero while it still has time left. */
+s32 UpdateTextLayerRefreshTimerThunk(void *layer) {
+    s32 UpdateTextLayerRefreshTimer(void *);
+    return UpdateTextLayerRefreshTimer(layer);
 }
 
-void func_0208b508(void) {
-    M2C_UNK func_02089d30();
+/* UI-mode dispatch thunk: rebuild the text-layer panel, forwarded to
+ * func_02089d30, which frees the panel's child sprites, re-measures its text,
+ * sizes the window and recreates its choice sprites. */
+void RebuildTextLayerPanelThunk(void) {
+    void func_02089d30();
     func_02089d30();
 }
 
@@ -317,9 +327,11 @@ s32 FindTextLayer(void) {
     return FindObjectByClass(&gTextLayerSpriteClass);
 }
 
-void func_0208b600(void *arg0) {
-    M2C_UNK func_0208b884(s32);
-    func_0208b884(M2C_FIELD(arg0, s32 *, 0x34));
+/* Per-frame step of a scrolling-text render-proxy sprite: draw the owner
+ * scrolling-text sprite it keeps at SCROLLING_TEXT_RENDER_OWNER. */
+void ScrollingTextRenderStep(void *sprite) {
+    M2C_UNK DrawScrollingTextSprite(s32);
+    DrawScrollingTextSprite(M2C_FIELD(sprite, s32 *, SCROLLING_TEXT_RENDER_OWNER));
 }
 
 /* Create the draw-proxy child sprite for a scrolling-text sprite: its per-frame
@@ -381,7 +393,7 @@ void SetTextById(M2C_UNK sprite, M2C_UNK textId) {
 }
 
 /* Refresh the display banks selected by the entity's mode, then allocate and link a handle for it. */
-void func_0208b778(void *entity) {
+void SetupScrollingTextRender(void *entity) {
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineSub, *g3DSpriteEngineMain;
     extern u8 data_0211e1ec[], gUiSpritePalette[];
     void *savedBank;
@@ -412,13 +424,16 @@ void func_0208b778(void *entity) {
     M2C_FIELD(entity, void **, 0x60) = CreateScrollingTextRenderSprite((s32)entity);
 }
 
-void func_0208b868(void *arg0) {
+/* Delete the render-handle sprite owned by a scrolling-text sprite. */
+void DeleteScrollingTextRenderSprite(void *scrollingTextSprite) {
     M2C_UNK DeleteSpriteObject(s32);
-    DeleteSpriteObject(M2C_FIELD(arg0, s32 *, 0x60));
+    DeleteSpriteObject(M2C_FIELD(scrollingTextSprite, s32 *, SPRITE_TEXT_HANDLE));
 }
 
-void func_0208b878(void) {
-    M2C_UNK UpdateSpriteSlide();
+/* UI-mode dispatch thunk: advance every sprite slide, forwarded to
+ * UpdateSpriteSlide. */
+void UpdateSpriteSlideThunk(void) {
+    void UpdateSpriteSlide();
     UpdateSpriteSlide();
 }
 

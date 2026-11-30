@@ -234,8 +234,11 @@ void DestroyTaskSprite(void *sprite) {
     cleanup();
 }
 
-void TaskSpriteEntry(void *arg0) {
-    M2C_FIELD(arg0, void (**)(void), 0)();
+/* OS thread entry for a task sprite (see CreateTaskSprite): `entryField` is the
+ * address of the sprite's TASK_SPRITE_ENTRY field, whose function pointer the
+ * thread runs. */
+void RunTaskSpriteEntry(void *entryField) {
+    M2C_FIELD(entryField, void (**)(void), 0)();
 }
 
 /* Start an OS thread owned by a new task sprite: allocate the thread object and
@@ -258,7 +261,7 @@ void CreateTaskSprite(s32 entry, s32 z, u32 stackSize, s32 priority, s32 cleanup
     SetSpriteZ(sprite, z);
     M2C_FIELD(sprite, s32 *, TASK_SPRITE_ENTRY) = entry;
     M2C_FIELD(sprite, s32 *, TASK_SPRITE_ARG) = z;
-    TaskCreate(M2C_FIELD(sprite, s32 *, TASK_SPRITE_THREAD), TaskSpriteEntry, sprite + TASK_SPRITE_ENTRY, M2C_FIELD(sprite, s32 *, TASK_SPRITE_STACK) + (stackSize & ~3), stackSize, priority);
+    TaskCreate(M2C_FIELD(sprite, s32 *, TASK_SPRITE_THREAD), RunTaskSpriteEntry, sprite + TASK_SPRITE_ENTRY, M2C_FIELD(sprite, s32 *, TASK_SPRITE_STACK) + (stackSize & ~3), stackSize, priority);
     TaskWake(M2C_FIELD(sprite, s32 *, TASK_SPRITE_THREAD));
 }
 
@@ -346,10 +349,11 @@ void ReloadScenePanelGraphics(void *panel) {
     UpdateScenePanelPalette(panel);
 }
 
-void SetScenePanelMotion(void *arg0, s8 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s8 *, 0x5B) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x5C) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x5E) = arg3;
+/* Configure a scene panel's cursor motion mode and its horizontal and vertical offsets. */
+void SetScenePanelMotion(void *panel, s8 motion, s16 offsetX, s16 offsetY) {
+    M2C_FIELD(panel, s8 *, SCENE_PANEL_MOTION) = motion;
+    M2C_FIELD(panel, s16 *, SCENE_PANEL_MOTION_X) = offsetX;
+    M2C_FIELD(panel, s16 *, SCENE_PANEL_MOTION_Y) = offsetY;
 }
 
 /* Set the scene panel's face display state and apply it to both of its face
@@ -559,18 +563,25 @@ DrawSpriteActorAt(arg0,M2C_FIELD(arg0,s16 *,SPRITE_ACTOR_X),M2C_FIELD(arg0,s16 *
 DrawSpriteActorAt(arg0,M2C_FIELD(arg0,s16 *,SPRITE_ACTOR_X)+128,M2C_FIELD(arg0,s16 *,SPRITE_ACTOR_Y),M2C_FIELD(arg0,s8 *,SPRITE_ACTOR_PRIORITY),M2C_FIELD(arg0,void **,SCENE_PANEL_HALF1));
 }
 
-void func_0209e980(void) {
-    M2C_UNK InitScenePanelFaces();
-    InitScenePanelFaces();
+/* Vtable thunk: initialise the two scene-panel face sprites, forwarding its
+ * implicit `this` (the panel, in r0) to InitScenePanelFaces. */
+void InitScenePanelFacesThunk(void *panel) {
+    M2C_UNK InitScenePanelFaces(void *);
+    InitScenePanelFaces(panel);
 }
 
-void func_0209e98c(void) {
-    M2C_UNK Reset3DSpriteBankSplitForSprite();
-    Reset3DSpriteBankSplitForSprite();
+/* Vtable thunk: reset the 3D sprite bank's row split for this scene panel
+ * (implicit `this`, in r0), forwarding to Reset3DSpriteBankSplitForSprite. */
+void Reset3DSpriteBankSplitThunk(void *sprite) {
+    M2C_UNK Reset3DSpriteBankSplitForSprite(void *);
+    Reset3DSpriteBankSplitForSprite(sprite);
 }
 
-void func_0209e998(void) {
-    ((void (*)())UpdateScenePanel)();
+/* Vtable thunk: per-frame update of a scene panel (gScenePanelSpriteClass
+ * slot +0x24), forwarding its implicit `this` (r0) to UpdateScenePanel. */
+void UpdateScenePanelThunk(void *panel) {
+    void UpdateScenePanel(void *);
+    UpdateScenePanel(panel);
 }
 
 /* Create a scene-panel 3D sprite from gScenePanelSpriteClass, defaulting the layer

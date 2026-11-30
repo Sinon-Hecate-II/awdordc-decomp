@@ -288,8 +288,10 @@ void LoadGraphicsBlock(void *block, u32 dest) {
     handler(block, dest);
 }
 
-u32 GetDecompressedSize(u32 *arg0) {
-    return (u32) *arg0 >> 8;
+/* Decompressed byte count held in the header word of a DS compressed block
+ * (the bits above COMP_BLOCK_TYPE_MASK). */
+u32 GetDecompressedSize(u32 *block) {
+    return (u32) *block >> COMP_BLOCK_SIZE_SHIFT;
 }
 
 /* Set up the chunked decompressor for a compressed block: record its type and
@@ -541,9 +543,11 @@ void ResetMapViewCamera(void *view) {
     UpdateViewForZoom(view);
 }
 
-void UpdateMapViewEyeVeneer(void) {
+/* Veneer: dispatch slot that updates the map view's eye position for `view`,
+ * forwarded to UpdateMapViewEye. */
+void UpdateMapViewEyeVeneer(void *view) {
     M2C_UNK UpdateMapViewEye();
-    UpdateMapViewEye();
+    UpdateMapViewEye(view);
 }
 
 /* Recompute the map view's eye position (view+0x10/+0x14/+0x18): the view's

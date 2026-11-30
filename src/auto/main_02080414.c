@@ -449,9 +449,12 @@ CloseFileRequest(req);HeapFreeBlock((s32)buf);if(outSize)*(s32 *)outSize=size;
 return output;
 }
 
-void LoadDecompressedFile(M2C_UNK arg0, M2C_UNK arg1) {
-    M2C_UNK LoadDecompressedFileBuffer(M2C_UNK, M2C_UNK, M2C_UNK);
-    LoadDecompressedFileBuffer(arg0, arg1, 0);
+/* Load and decompress the file at `path`, returning the decompressed block;
+ * `persistent` selects the heap allocator (see LoadDecompressedFileBuffer).  The
+ * decompressed size is not needed here, so no out parameter is passed. */
+s32 LoadDecompressedFile(s32 path, s32 persistent) {
+    s32 LoadDecompressedFileBuffer(s32, s32, s32);
+    return LoadDecompressedFileBuffer(path, persistent, 0);
 }
 
 /* Open the file at `path`, seek to `offset` and read `size` bytes into `dest`.

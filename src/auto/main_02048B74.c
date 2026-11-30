@@ -266,9 +266,10 @@ unsigned long long GetSystemTickMilliseconds(void) {
     return (GetSystemTick() << 6) / TICKS_TO_MS_DIVISOR;
 }
 
-void gpiSleep(void) {
-    M2C_UNK SleepMilliseconds();
-    SleepMilliseconds();
+/* GPI library sleep hook: pause for `milliseconds` milliseconds. */
+void gpiSleep(s32 milliseconds) {
+    M2C_UNK SleepMilliseconds(s32);
+    SleepMilliseconds(milliseconds);
 }
 
 void func_0204926c(void) {

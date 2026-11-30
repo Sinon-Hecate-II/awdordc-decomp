@@ -451,6 +451,7 @@ typedef struct RC4State {
 #define TLS_SHA1_FINISHED_SIZE 20 /* bytes of a Finished SHA1 digest */
 #define TLS_STATE_DONE     8     /* TLS_STATE value meaning the handshake completed */
 #define TLS_STATE_ERROR    9     /* TLS_STATE value meaning the handshake failed */
+#define TLS_PROTOCOL_MAJOR_SSL3 3 /* major byte of an SSL 3.0 / TLS 1.x record version */
 #define TLS_RECORD_HEADER  5     /* bytes of a TLS record header */
 #define TLS_MAX_RECORD     0x4800 /* largest accepted record body */
 
@@ -625,6 +626,7 @@ typedef struct MapSelectScreen {
 #define WAYPOINT_LIST_SLOTS   0x78 /* void *[26]: the slot sprites */
 #define WAYPOINT_LIST_SLOT_COUNT 26
 #define WAYPOINT_LIST_UNIT    0xE0 /* void *: unit sprite of the selected slot */
+#define WAYPOINT_UNIT_SLOT_ID 0x2E /* u16: slot id represented by the waypoint unit sprite */
 
 /* The 26 list slots fall into five consecutive groups; the group table gives
  * each group's first slot and its slot count: 0-3, 4-7, 8-20, 21-24 and 25. */
@@ -671,6 +673,7 @@ typedef struct WaypointSlotGroup {
 #define SETUP_MENU_SLOTS      0xE8 /* void *[9]: the entry sprites */
 #define SETUP_MENU_SLOT_COUNT 9
 #define SETUP_MENU_CURRENT    0x10C /* void *: sprite of the selected entry */
+#define SETUP_MENU_PREVIEW_OPTION 0x2E /* u16: selected option row (0..7) inside SETUP_MENU_CURRENT */
 /* The setup menu's 0x24-byte network state packet at SETUP_MENU_PACKET: the first
  * word is the start/confirm flag (set to 1 before a send), the second word a
  * second request flag, then the packed setup values. */
@@ -2292,6 +2295,17 @@ typedef struct NetError {
 #define NET_ERROR_CLASS 0x40 /* u32: error class 0..7 */
 #define NET_ERROR_TEXT  0x44 /* StringStorage: the error message text the sprite shows */
 
+/* The link-status indicator sprite CreateLinkStatusSprite (main_02084304) makes:
+ * a small icon whose draw callback (func_02085118) appends one OAM entry each
+ * frame from the WFC link status level.  The sprite class's script clears the
+ * two engine bytes when the sprite is created, so the indicator starts hidden. */
+#define LINK_STATUS_SPRITE_X            0x34 /* s32 screen x */
+#define LINK_STATUS_SPRITE_Y            0x38 /* s32 screen y */
+#define LINK_STATUS_SPRITE_TILE         0x3C /* u16 tile index in the link-status sheet */
+#define LINK_STATUS_SPRITE_PALETTE      0x3E /* u16 palette row */
+#define LINK_STATUS_SPRITE_MAIN_ENGINE  0x40 /* u8 nonzero: draw on the main 3D sprite engine */
+#define LINK_STATUS_SPRITE_COMPANION    0x41 /* u8 cleared together with MAIN_ENGINE */
+
 /* Step flags of the ov010 online session (gOv010OnlineSession+0x54): their bit
  * index is what SetOnlineSessionFlag/IsOnlineSessionFlagSet take. */
 #define OV010_FLAG_STARTED 0 /* the session's work block is allocated */
@@ -2357,6 +2371,10 @@ typedef struct NetError {
  * it submits. */
 #define OV010_START_REQUEST_ID     0x34 /* s32: match id both sides compare */
 #define OV010_START_REQUEST_RECORD 0x38 /* start record submitted to the online session */
+
+/* Online action/announce nodes (gOnlinePlayerAnnounceClass, ...) embed the record
+ * their vtable methods act on at +0x34, past the common sprite header. */
+#define OV010_ACTION_RECORD 0x34
 #define OV010_SESSION_CALLBACK 0x0c /* void (*)(s32 error, s32 aborted, s32 data): the running match's event callback forwarded by Ov010Online_OnHostJoinEvent */
 #define OV010_SESSION_MATCH_CALLBACK 0x08 /* s32 (*)(s32 status, s32 closed, s32 targetCleared, s32 serving, s32 slot, void *data): the matching/unit scene's match event handler, installed by the serve/join match paths (MatchingUnitSceneCallback) */
 #define OV010_SESSION_SLOT_CALLBACK 0x10 /* void (*)(s32 slot, s32 data): the app's callback for a changed player slot */
@@ -2485,6 +2503,9 @@ typedef struct GpiBuddyStatus {
 /* "BSLM": the ov003 battle scene's link match start (battle scene link match),
  * posted by the scene's scripts before its link exchange. */
 #define MATCH_ID_BSLM 0x4D4C5342
+/* "SCLC": the link-session close start record the online menu's closing message
+ * posts after it has drawn its message text. */
+#define MATCH_ID_SCLC 0x434C4353
 
 /* The local player's link status (GetLocalPlayerStatus): its option bits and
  * the player id the online session assigned to this console. */
@@ -2669,7 +2690,7 @@ typedef struct Ov001IconMenuState {
 #define SAVE_RECORD_TIME        4          /* u32 timestamp inside a directory record */
 #define SAVE_TYPE_PLAYER        2          /* player/profile save */
 #define SAVE_TYPE_BATTLE        3          /* battle save */
-#define SAVE_TYPE_SETTINGS      4          /* the shared game-settings snapshot (gGameSettingsSaveBuffer) */
+#define SAVE_TYPE_SETTINGS      4          /* the shared game-settings snapshot (gSaveRecordBuffer) */
 #define SAVE_SETTINGS_RECORD_SIZE 0x5CC    /* bytes of the shared game-settings snapshot */
 #define SAVE_TYPE_CAMPAIGN_MAP  9          /* campaign map index 0; record type = 9 + map index */
 /* The save block a save/load screen sprite reads or writes, at its +0x34.  The
@@ -2751,6 +2772,12 @@ typedef struct Ov001IconMenuState {
 #define SAVE_MANAGER_DIRTY  0x2053 /* u8: set when the directory was repaired/changed and needs writing back */
 #define SAVE_MANAGER_QUEUE       0x2054 /* the request queue: SAVE_REQUEST_STRIDE-byte entries */
 #define SAVE_MANAGER_QUEUE_COUNT 0x2554 /* u32 number of requests queued */
+
+/* The save manager's list-state tail, reached through its own symbol
+ * (gSaveManager + 0x2000): the count of loaded save-list entries and the dirty
+ * flag telling the save-progress sprite the list has changes to write back. */
+#define SAVE_LIST_ENTRY_COUNT 0x4C /* u32 number of save-list entries loaded */
+#define SAVE_LIST_DIRTY       0x53 /* u8: set when the save list needs writing back */
 
 /* One queued save-list request.  Its kind byte selects the fields SaveList_Flush
  * reads: an update carries two records and a value type, a delete a record id. */
@@ -3230,7 +3257,7 @@ enum {
 #define MENU_STATE_OPTION0_PRESSED 0x04 /* the menu's first option child registered its press */
 #define MENU_STATE_OPTION1_PRESSED 0x08 /* the menu's second option child registered its press */
 
-/* The battle-map menu entity (the object whose driver func_020da7e8 dispatches by
+/* The battle-map menu entity (the object whose driver InitResultEntity dispatches by
  * +0x34, with its sub-state at +0x38).  +0x40 holds the animation label the menu
  * resumes on, +0x44 the screen flag handed to GetScreenFlag, and +0x48 its state
  * flags; its child sprite objects start at +0x50. */
@@ -3294,13 +3321,14 @@ enum {
 #define FRAME_ACTOR_HEIGHT    0x64 /* s16 height, synced from bits 9..17 of SPRITE_ACTOR_SPLIT */
 
 /* A scrolling text sprite: a sprite actor whose string is rendered by
- * SetSpriteText and drawn as a horizontal strip by func_0208b884, scrolling one
+ * SetSpriteText and drawn as a horizontal strip by DrawScrollingTextSprite, scrolling one
  * pixel per SPRITE_TEXT_SCROLL_PERIOD frames while the text is wider than the
  * sprite (the initialiser is next to the other text-sprite helpers). */
 #define SPRITE_TEXT_SCROLL        0x5A /* s16 horizontal scroll offset in pixels */
 #define SPRITE_TEXT_SCROLL_TIMER  0x5C /* u8 frames since the last scroll step */
 #define SPRITE_TEXT_SCROLL_PERIOD 0x5D /* u8 frames between scroll steps */
 #define SPRITE_TEXT_HANDLE        0x60 /* void *handle sprite that draws the banner */
+#define SCROLLING_TEXT_RENDER_OWNER 0x34 /* void *the scrolling-text sprite a render-proxy sprite draws */
 
 /* A number-display sprite: a sprite actor that draws a 64-bit decimal value as a
  * row of digit sprites and lets the d-pad select a digit and change it.  Its own
@@ -3880,6 +3908,7 @@ enum {
 #define VOICE_CHAT_STREAM_TICK       0x00 /* u16 stream tick taken when the stream starts */
 #define VOICE_CHAT_CONTEXT_MASK      0x04 /* u32 mask of the attached contexts' peers */
 #define VOICE_CHAT_ACTIVE            0x14 /* s32 nonzero once the voice stream runs */
+#define VOICE_CHAT_NORMALIZE_SAMPLES 0x18 /* s32: enable adaptive voice-sample normalization */
 #define VOICE_CHAT_CONTEXT_COUNT     0x20 /* s32 voice-exchange contexts attached (0..VOICE_CHAT_CONTEXT_MAX) */
 #define VOICE_CHAT_CONTEXT_MAX       3    /* contexts the chat tracks at once, one per link channel */
 #define VOICE_CHAT_STREAM_STATS      0xF00 /* s32[6] stream statistics cleared when the stream starts */
@@ -4388,6 +4417,12 @@ typedef struct IrqHandler {
 #define EVENT_FLAG_HIGH_BASE  0x60 /* ..0x9F: gEventFlagsHigh */
 #define EVENT_FLAG_COUNT      0xA0 /* total flag ids (0..0x9F) */
 
+/* Besides the flags the campaign keeps a small bank of "event values"
+ * (gEventValues): story scratch bytes, one per slot, addressed by slot index
+ * through GetEventValue/SetEventValue (main_02086208).  Saved next to the high
+ * event flags in every campaign save record. */
+#define EVENT_VALUE_BYTES     8
+
 /* The system tick state: TIMER0's 16-bit counter extended to 64 bits by counting
  * the overflows at SYSTEM_TICK_OVERFLOW.  Addressed by offset (its symbol is
  * declared as a u16 by its users). */
@@ -4664,6 +4699,7 @@ typedef struct MicTestScreen {
  * bar, task handles and button flags. */
 #define OV001_MAP_LIST_SCROLL     0x04 /* u16: scroll position in pixels */
 #define OV001_MAP_LIST_STATE      0x00 /* u8: screen state index: the list row's screen, or a sub-screen */
+#define OV001_MAP_LIST_MODE       0x01 /* u8: list entry mode: 0 from the Wi-Fi menu, 1 from the icon menu */
 #define OV001_MAP_LIST_ROW        0x02 /* u8: selected row within the visible rows */
 #define OV001_MAP_LIST_OBJECT     0x08 /* void *: the screen's 0x48-byte object */
 #define OV001_MAP_LIST_ROW_HIGHLIGHT 0x04 /* object: u8[4] custom-map highlight countdown, one per visible row */

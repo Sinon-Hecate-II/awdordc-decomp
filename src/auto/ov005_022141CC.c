@@ -104,7 +104,7 @@ gCur3DSpriteEngine=saved;
  * rows (seven when the scroll position is half a row off, six otherwise), then
  * redraw the selectable and total counters at the bottom. */
 void RecordsMenu_DrawList(s32 scroll) {
-void ClearTileRect(void *,s32,s32);void DrawTilemapNumber(s32,s16,void *,s32,s32,s32);void DrawTextToTilemap(s32,s16,void *,s32,s32,s32);s32 func_020a8b78(void);
+void ClearTileRect(void *,s32,s32);void DrawTilemapNumber(s32,s16,void *,s32,s32,s32);void DrawTextToTilemap(s32,s16,void *,s32,s32,s32);s32 GetValueSeparatorText(void);
 extern void *gCur3DSpriteEngine,*g3DSpriteEngineMain;extern M2C_UNK gRecordsMenuState;
 s32 drawn,recordEven,recordOdd,rowEven,rowOdd,drawnEven;void *saved=gCur3DSpriteEngine;
 gCur3DSpriteEngine=g3DSpriteEngineMain;
@@ -119,7 +119,7 @@ drawnEven=0;rowEven=0;recordEven=scroll>>1;
 do{RecordsMenu_DrawRow(rowEven,recordEven);drawnEven++;recordEven++;rowEven+=2;}while(drawnEven<6);
 }
 DrawTilemapNumber(27,1,M2C_FIELD(gCur3DSpriteEngine,void **,0x24),((RecordsScreen *)M2C_FIELD(&gRecordsMenuState,void **,8))->selectable,0x2000,0);
-DrawTextToTilemap(28,1,M2C_FIELD(gCur3DSpriteEngine,void **,0x24),func_020a8b78(),0x2000,0);
+DrawTextToTilemap(28,1,M2C_FIELD(gCur3DSpriteEngine,void **,0x24),GetValueSeparatorText(),0x2000,0);
 DrawTilemapNumber(30,1,M2C_FIELD(gCur3DSpriteEngine,void **,0x24),((RecordsScreen *)M2C_FIELD(&gRecordsMenuState,void **,8))->count,0x2000,0);
 M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|=2;
 gCur3DSpriteEngine=saved;

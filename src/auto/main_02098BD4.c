@@ -139,9 +139,10 @@ void LoadFaceTextureAndPalette(s32 faceId, s32 textureOffset, s32 paletteSlot) {
     LoadFacePaletteToSpriteBuffer(faceId, (u16) (paletteSlot + DS3D_OBJ_PALETTE_BASE));
 }
 
+/* Return the shared two-quad template that CO face sprites are drawn with. */
 M2C_UNK *GetFaceSpriteTemplate(void) {
-    extern M2C_UNK data_020f3650;
-    return &data_020f3650;
+    extern SpriteQuadTemplate sFaceSpriteQuadTemplate;
+    return (M2C_UNK *)&sFaceSpriteQuadTemplate;
 }
 
 /* Add a CO face sprite using the shared face template, with the supplied position, tile, and priority. */
@@ -263,14 +264,18 @@ M2C_UNK UpdateFaceSprite(void *face) {
  DrawSpriteActor(face);
 }
 
-void func_02099070(void) {
-    M2C_UNK ResetFaceSprite();
-    ResetFaceSprite();
+/* Vtable thunk: reset the face sprite, forwarding its implicit `this` (r0) to
+ * ResetFaceSprite, which clears the face and restores the default expression. */
+void ResetFaceSpriteThunk(void *face) {
+    M2C_UNK ResetFaceSprite(void *);
+    ResetFaceSprite(face);
 }
 
-void func_0209907c(void) {
-    M2C_UNK UpdateFaceSprite();
-    UpdateFaceSprite();
+/* Vtable thunk: per-frame face-sprite update, forwarding its implicit `this`
+ * (r0) to UpdateFaceSprite. */
+void UpdateFaceSpriteThunk(void *face) {
+    M2C_UNK UpdateFaceSprite(void *);
+    UpdateFaceSprite(face);
 }
 
 /* Create the linked face-child object (the sprite FACE_SPRITE_CHILD points at,
@@ -421,14 +426,17 @@ M2C_UNK DrawFaceSprite(void *face){
  DrawSpriteActorAt(face,M2C_FIELD(face,s16*,0x34),M2C_FIELD(face,s16*,0x36),M2C_FIELD(face,s8*,FACE_SPRITE_TILE_ROW),record);
 }
 
-void func_020993bc(void) {
-    M2C_UNK InitFaceSprite();
-    InitFaceSprite();
+/* Vtable thunk: initialise the face sprite passed as the implicit `this` (r0)
+ * by forwarding it to InitFaceSprite. */
+void InitFaceSpriteThunk(void *face) {
+    M2C_UNK InitFaceSprite(void *);
+    InitFaceSprite(face);
 }
 
-void func_020993c8(void) {
-    M2C_UNK DrawFaceSprite();
-    DrawFaceSprite();
+/* Vtable thunk: draw the face sprite passed as the implicit `this` (r0) by
+ * forwarding it to DrawFaceSprite. */
+void DrawFaceSpriteThunk(void *face) {
+    DrawFaceSprite(face);
 }
 
 /* Create a CO face sprite owned by `owner` (a parent sprite or a layer index; 7

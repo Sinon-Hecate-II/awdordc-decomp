@@ -77,9 +77,11 @@ void SaveDevice_AssertEnabled(void) {
     SystemHalt();
 }
 
-void SaveDevice_SetEnabled(s32 arg0) {
+/* Set the save device's enabled flag: SaveDevice_Init turns it on at boot and the
+ * save path checks it (SaveDevice_AssertEnabled) before touching the save chip. */
+void SaveDevice_SetEnabled(s32 enabled) {
     extern s32 gSaveDeviceEnabled;
-    gSaveDeviceEnabled = arg0;
+    gSaveDeviceEnabled = enabled;
 }
 
 #pragma optimization_level 2
@@ -372,13 +374,13 @@ return **(s32 **)p==0;
 }
 #pragma opt_copy_propagation reset
 #pragma opt_common_subs reset
+/* Block until the save chip's running transfer has completed. */
 void SaveDevice_WaitForTransferDone(void) {
-    M2C_UNK SaveDevice_WaitForTransfer();
     SaveDevice_WaitForTransfer();
 }
 
+/* Whether the save device is idle: no save-chip transfer is running. */
 s32 SaveDevice_IsIdle(void) {
-    M2C_UNK SaveDevice_IsTransferIdle();
     return SaveDevice_IsTransferIdle();
 }
 
@@ -689,7 +691,7 @@ void StartCardArchiveRead(u32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, void
     void func_02005da4(void *);
     s32 func_02007ca4(s32);
     s32 func_020107ac(void *);
-    void func_02010c78(void);
+    void SaveDevice_WaitForTransferDone2(void);
     void func_0200fb0c(void *);
     void func_02010a84(void);
 
@@ -735,7 +737,7 @@ test:
         if (arg6 != 0) {
             return;
         }
-        func_02010c78();
+        SaveDevice_WaitForTransferDone2();
         return;
     }
     if (arg6 != 0) {

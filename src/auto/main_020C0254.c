@@ -124,8 +124,9 @@ s32 GetCarriedUnitListEntry(MenuC0634 *menu, s32 row) {
     return (menu->indices[row] * 0x28) + (s32)menu->entries;
 }
 
-s8 GetCarriedUnitListEntryStatus(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + arg1), s8 *, 0x38);
+/* Return the per-row status byte of a carried-unit list menu (2 = hidden). */
+s8 GetCarriedUnitListEntryStatus(MenuC0634 *menu, s32 row) {
+    return M2C_FIELD((s32)menu + row, s8 *, 0x38);
 }
 
 /* Highlight a carried-unit list row: draw the list batch with the row's icon kind
@@ -283,7 +284,8 @@ s32 func_020c05e8(void) {
     return 0;
 }
 
-void func_020c05f0(void) {
+/* Thunk that deletes the carried-unit list menu's map-menu sprites. */
+void DeleteMapMenuSpritesThunk(void) {
     void DeleteMapMenuSprites(void);
     DeleteMapMenuSprites();
 }
@@ -617,8 +619,10 @@ M2C_FIELD(slot,void **,SPRITE_SLOT_OWNER)=p;y+=h>>3;
 FocusSpriteSlotById(M2C_FIELD(p,u8 *,0x4e));SetSpriteSlotFrameToFocus();
 }
 
+/* Close handler of the carried-unit list: close every active sprite slot, fading
+ * out the list's row sprites. */
 void CloseCarriedUnitListSprites(void) {
-    M2C_UNK CloseAllActiveSpriteSlots();
+    void CloseAllActiveSpriteSlots(void);
     CloseAllActiveSpriteSlots();
 }
 
@@ -701,8 +705,9 @@ if(n==27 || (u32)n==28)k=0;
 return &data_0211e538[data_021296e8[v+k]];
 }
 #pragma pop
-void func_020c1184(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x6C) = 0;
+/* Reset the map-preview layer sprite's per-frame step counter to 0. */
+void ResetMapPreviewLayerFrame(void *sprite) {
+    M2C_FIELD(sprite, s16 *, MAP_PREVIEW_SPRITE_FRAME) = 0;
 }
 
 void func_020c1190(void) {

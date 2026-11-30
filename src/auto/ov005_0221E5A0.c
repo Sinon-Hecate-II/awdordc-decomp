@@ -122,9 +122,9 @@ s32 GetCurrentMapName(void);
 s32 IsCampaignBattleRules(void);
 s32 GetLanguage(void);
 s32 func_020a7290(void);
-s32 func_020a7278(void);
+s32 GetUnitIconTileTable(void);
 s32 Main_GetArmyPalette(s32);
-s32 func_020a8a84(s32);
+s32 MapData_GetDisplayNumber(s32);
 s32 GetDigitCount(s32);
 s32 GetArmyStateTiles(s32);
 s32 GetArmyIconPalette(s32);
@@ -183,7 +183,7 @@ i++; j+=4; k+=0x8c;
 } while(i<GetCurrentMapPlayerCount()); }
 gCur3DSpriteEngine=*(void ***)&g3DSpriteEngineMain;
 k=func_020a7290()<<5; saved=(void **) (M2C_FIELD(gCur3DSpriteEngine,u8 *volatile *,28)+0x3580);
-MI_CpuCopy32(func_020a7278(),(u8 *)saved+0x4000,k);
+MI_CpuCopy32(GetUnitIconTileTable(),(u8 *)saved+0x4000,k);
 CopyToObjPaletteShadow(Main_GetArmyPalette(M2C_FIELD((u8 *)*gCurrentMap+(M2C_FIELD(p,s32 *,0x50)+1)*140,u8 *,0x67c1)),0x3c0,32);
 b=data_ov005_02220a1c; gCur3DSpriteEngine=g3DSpriteEngineSub;
 k=0; if(*b) { saved=(void **)0x3ac; do {
@@ -194,7 +194,7 @@ CopyToObjPaletteShadow(GetTerrainPalette(16,M2C_FIELD((u8 *)*gCurrentMap+(M2C_FI
 gCur3DSpriteEngine=g3DSpriteEngineSub; InitTextTiles(0,0,0);
 v=GetCurrentMapName(); t=M2C_FIELD(*gCurrentMap,u16 *,0x52a2);
 if(IsCampaignBattleRules()) {
-DrawTilemapNumber(6,1,M2C_FIELD(gCur3DSpriteEngine,s32 *,32),func_020a8a84(M2C_FIELD(*gCurrentMap,u16 *,0x5142)),0,0);
+DrawTilemapNumber(6,1,M2C_FIELD(gCur3DSpriteEngine,s32 *,32),MapData_GetDisplayNumber(M2C_FIELD(*gCurrentMap,u16 *,0x5142)),0,0);
 DrawTextToTilemap(8,1,M2C_FIELD(gCur3DSpriteEngine,s32 *,32),v,0,0);
 } else DrawTextToTilemap(5,1,M2C_FIELD(gCur3DSpriteEngine,s32 *,32),v,0,0);
 if(!GetLanguage()) DrawTilemapNumber(23,1,M2C_FIELD(gCur3DSpriteEngine,s32 *,32),t,0,0);

@@ -291,10 +291,12 @@ u64 func_020267b0(u16 *arg0) {
     return (u64)*arg0 << 32;
 }
 
-s32 func_020267bc(volatile u16 *arg0) {
-    if (arg0[0]) {
-    }
-    return arg0[-1] << 0x10;
+/* Read the two top 16-bit limbs of a big-number divisor for the division
+ * estimate.  (The volatile read of `top[0]` is kept; only `top[-1]` is shifted
+ * into the returned value's low word.) */
+s32 BigNumDivisorTop2(volatile u16 *top) {
+    (void)top[0];
+    return top[-1] << 0x10;
 }
 
 u64 func_020267cc(volatile u16 *arg0) {
@@ -321,7 +323,7 @@ if(i>=n){MI_CpuCopy8((s32)a,(s32)r,n*2);}
 else {
 MI_CpuCopy8((s32)a,(s32)(q+i),na*2);
 if(nb>2){bytes=nb*2;divisor=func_020267cc(b+nb-1);}
-else if(nb>1){bytes=nb*2;divisor=((u64(*)(volatile u16 *))func_020267bc)(b+nb-1);}
+else if(nb>1){bytes=nb*2;divisor=((u64(*)(volatile u16 *))BigNumDivisorTop2)(b+nb-1);}
 else {bytes=nb*2;divisor=func_020267b0(b+nb-1);}
 if(i<n) do {
 MemMove((s32)(q+1),(s32)q,(n*2-1)*2);

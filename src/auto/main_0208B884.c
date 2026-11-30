@@ -1,13 +1,14 @@
 /* 33 functions from 0x0208B884 to 0x0208C830 (main), found by ds-decomp. */
 #include "common.h"
 #include "ds3dsprite.h"
+#include "sprite.h"
 #include "battle_map.h"
 
 
 typedef struct { u32 low:16, mode:3, a:1, b:1, c:1, d:2, e:2, high:6; } Flags0208;
 typedef struct { u32 low:10, middle:11, high:11; } Flags0208B;
 
-void func_0208b884(void *sprite) {
+void DrawScrollingTextSprite(void *sprite) {
     extern void *gCur3DSpriteEngine;
     extern void *g3DSpriteEngineMain;
     extern void *g3DSpriteEngineSub;
@@ -67,19 +68,24 @@ void func_0208b884(void *sprite) {
     gCur3DSpriteEngine = saved;
 }
 
-void func_0208bc00(void) {
-    M2C_UNK func_0208b778();
-    func_0208b778();
+/* Thunk forwarding to SetupScrollingTextRender: refresh the display banks the
+ * scrolling-text sprite selects and create its render sprite. */
+void SetupScrollingTextRenderThunk(void *entity) {
+    void SetupScrollingTextRender(void *);
+    SetupScrollingTextRender(entity);
 }
 
-void func_0208bc0c(void) {
-    M2C_UNK func_0208b878();
-    func_0208b878();
+/* UI-mode dispatch thunk: advance every sprite slide, forwarded through
+ * UpdateSpriteSlideThunk to UpdateSpriteSlide. */
+void UpdateSpriteSlideThunk2(void) {
+    void UpdateSpriteSlideThunk();
+    UpdateSpriteSlideThunk();
 }
 
-void func_0208bc18(void) {
-    M2C_UNK func_0208b868();
-    func_0208b868();
+/* Tail-call thunk: destroy the render sprite owned by a scrolling-text object. */
+void DeleteScrollingTextRenderSpriteThunk(void *scrollingTextSprite) {
+    void DeleteScrollingTextRenderSprite(void *);
+    DeleteScrollingTextRenderSprite(scrollingTextSprite);
 }
 
 /* Create a scrolling text sprite owned by `owner`, initialise it, and make it
@@ -232,13 +238,15 @@ void SetAnimatedSpriteFrame(void *obj) {
     M2C_FIELD(obj, s32 *, SPRITE_OBJ_TIMER) = (s32) ((M2C_FIELD(obj, s32 *, SPRITE_OBJ_TIMER) & ~SPRITE_TIMER_DURATION_MASK) | ((u32) (GetSpriteScriptDuration(M2C_FIELD(obj, s32 *, SPRITE_OBJ_ANIM)) << 0x15) >> 0xB));
 }
 
-void func_0208c0d0(void *arg0, u8 arg1) {
-    M2C_FIELD(M2C_FIELD(arg0, void **, 0x4C), u8 *, 0x21) = arg1;
+/* Set the palette row (the fade level; 31 is full brightness) used by an animated
+ * sprite's script sprite. */
+void SetAnimatedSpritePaletteIndex(void *animatedSprite, u8 paletteIndex) {
+    M2C_FIELD(M2C_FIELD(animatedSprite, void **, SPRITE_OBJ_ANIM), u8 *, SPRITE_PALETTE) = paletteIndex;
 }
 
 /* Compute an interpolation factor from the object's mode/position fields and store it as a byte at +0x4C/0x21. */
 void func_0208c0dc(void *obj) {
-    s32 EaseInterpolate(s32, s32, s32, s32, s32); void func_0208c0d0(void *, u8);
+    s32 EaseInterpolate(s32, s32, s32, s32, s32); void SetAnimatedSpritePaletteIndex(void *, u8);
     u16 n = ((Flags0208B *)((char *)obj + 0x48))->middle;
     u16 mode = ((Flags0208 *)((char *)obj + 0x44))->e;
     u16 pos = ((Flags0208B *)((char *)obj + 0x48))->high;
@@ -248,12 +256,14 @@ void func_0208c0dc(void *obj) {
         case 2: if (pos > half) v = EaseInterpolate(0, 31, 0, pos - half, half); break;
         case 3: half = (s32)((s32)n + ((u32)(s32)n >> 31)) >> 1; if (pos < half) v = EaseInterpolate(0, 0, 31, pos, half); else v = EaseInterpolate(0, 31, 0, pos - half, half); break;
     }
-    func_0208c0d0(obj, (u8)v);
+    SetAnimatedSpritePaletteIndex(obj, (u8)v);
 }
 
-s32 TakeSpriteAnimCommand(void *arg0) {
+/* Take the animated sprite's pending animation-script command from its
+ * sprite-animation handle (clearing it so it is handled only once). */
+s32 TakeSpriteAnimCommand(void *sprite) {
     s32 Sprite_TakeCommand(s32);
-    return Sprite_TakeCommand(M2C_FIELD(arg0, s32 *, 0x4C));
+    return Sprite_TakeCommand(M2C_FIELD(sprite, s32 *, SPRITE_OBJ_ANIM));
 }
 
 /* Map tile column an effect sprite's map-view x position (+0x34, in pixels) falls on. */
@@ -344,18 +354,22 @@ s32 ReleaseAnimatedSpriteObject(void *obj) {
     return releaseCb(obj);
 }
 
-void func_0208c504(void) {
-    M2C_UNK InitAnimatedSpriteObject();
-    InitAnimatedSpriteObject();
+/* Tail-call thunk: run the animated sprite object's create method on `obj`. */
+s32 InitAnimatedSpriteObjectThunk(void *obj) {
+    s32 InitAnimatedSpriteObject(void *);
+    return InitAnimatedSpriteObject(obj);
 }
 
-void func_0208c510(void) {
-    M2C_UNK ReleaseAnimatedSpriteObject();
-    ReleaseAnimatedSpriteObject();
+/* Tail-call thunk: release the animated sprite object `obj` and its resources. */
+s32 ReleaseAnimatedSpriteObjectThunk(void *obj) {
+    s32 ReleaseAnimatedSpriteObject(void *);
+    return ReleaseAnimatedSpriteObject(obj);
 }
 
-void func_0208c51c(void) {
-    ((void (*)())UpdateSpriteObject)();
+/* Tail-call thunk: run one update frame of the 3D sprite object `obj`. */
+void UpdateSpriteObjectThunk(void *obj) {
+    void UpdateSpriteObject(void *);
+    UpdateSpriteObject(obj);
 }
 
 /* Create an object of the animated-sprite class (the class animated map sprites and

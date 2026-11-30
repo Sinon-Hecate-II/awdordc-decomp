@@ -237,12 +237,14 @@ void RunStagedBattleEvent(void) {
     RunBattleEvent(M2C_FIELD(battle, s32 *, MAP_BATTLE_ATTACKER - 0x6000), M2C_FIELD(battle, s32 *, MAP_BATTLE_DEFENDER - 0x6000));
 }
 
-void func_0209f260(void) {
-    M2C_UNK FadeMusicToHalfVolume();
+/* Battle-map script thunk: fade the current music down to half volume. */
+void FadeMusicToHalfVolumeThunk(void) {
+    M2C_UNK FadeMusicToHalfVolume(void);
     FadeMusicToHalfVolume();
 }
 
-void func_0209f26c(void) {
+/* Thunk that fades the background music back to full volume. */
+void FadeMusicToFullVolumeThunk(void) {
     M2C_UNK FadeMusicToFullVolume();
     FadeMusicToFullVolume();
 }
@@ -326,8 +328,8 @@ void InitBattleMapConfig(void) {
     void ResetPlayerSetupTables(void);
     s32 GetMapPlayerCoId(s32,s32); s32 GetMapPlayerArmyId(s32,s32); s32 GetMapPlayerId(s32,s32); s32 GetMapPlayerFlags(s32,s32);
     void SetPlayerCoId(s32,s32); void SetPlayerArmyId(s32,s32); void SetPlayerIdForSlot(s32,s32); void SetPlayerTeam(s32,s32);
-    s32 MapData_IsFogOfWar(s32); s32 MapData_GetBattleSetting(s32); s32 MapData_GetMapValue(s32); s32 MapData_GetValueLimitLow(s32); s32 MapData_GetValueLimitHigh(s32); s32 func_020a8a04(s32);
-    void func_020a88c4(s32); void SetMapWeather(void); s32 MapData_GetTileset(s32);
+    s32 MapData_IsFogOfWar(s32); s32 MapData_GetBattleSetting(s32); s32 MapData_GetMapValue(s32); s32 MapData_GetValueLimitLow(s32); s32 MapData_GetValueLimitHigh(s32); s32 MapData_GetPropertyLimit(s32);
+    void MapData_GetStartWeather(s32); void SetMapWeather(void); s32 MapData_GetTileset(s32);
     s32 player, value, fieldA, fieldB, playerFlags, team;
     u8 *base;
     s32 setting;
@@ -359,11 +361,11 @@ void InitBattleMapConfig(void) {
     gMapConfig.unk_8 = setting;
     setting = MapData_GetValueLimitHigh(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
     gMapConfig.unk_6 = setting;
-    setting = func_020a8a04(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
+    setting = MapData_GetPropertyLimit(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
     gMapConfig.unk_2 = setting;
     gMapConfig.flags |= 0x4000;
     gMapConfig.flags |= 0x8000;
-    func_020a88c4(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
+    MapData_GetStartWeather(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
     SetMapWeather();
     base = (u8 *)*gCurrentMap;
     base[MAP_TILESET] = MapData_GetTileset(M2C_FIELD(base, u16 *, MAP_ID));
@@ -378,7 +380,7 @@ void ResetPlayerSetupTables(void) {
     void SetPlayerCoId(s32, s32);
     void SetPlayerIdForSlot(s32, s32);
     void SetPlayerArmyId(s32, s32);
-    void func_020a233c(s32, s32);
+    void SetPlayerOwnerGroup(s32, s32);
     void SetInitialCoPowerMeter(s32, s32);
     void SetPlayerTeam(s32, s32);
     extern void **gCurrentMap;
@@ -417,10 +419,10 @@ void ResetPlayerSetupTables(void) {
     SetPlayerArmyId(2, 2);
     SetPlayerArmyId(3, 3);
     SetPlayerArmyId(4, 4);
-    func_020a233c(1, 0);
-    func_020a233c(2, 0);
-    func_020a233c(3, 0);
-    func_020a233c(4, 0);
+    SetPlayerOwnerGroup(1, 0);
+    SetPlayerOwnerGroup(2, 0);
+    SetPlayerOwnerGroup(3, 0);
+    SetPlayerOwnerGroup(4, 0);
 
     *(u16 *)((u8 *)cfg + 4) = 0;
     *((u8 *)cfg + 3) = 0;
@@ -519,9 +521,10 @@ void ResetTargetList(void) {
     M2C_FIELD(&gTargetList, s32 *, MAP_TARGET_LIST_COUNT) = 0;
 }
 
+/* Return the number of entries currently stored in the battle map's target list. */
 s32 GetTargetCount(void) {
     extern M2C_UNK gTargetList;
-    return M2C_FIELD(&gTargetList, s32 *, 8);
+    return M2C_FIELD(&gTargetList, s32 *, MAP_TARGET_LIST_COUNT);
 }
 
 /* Pointer to entry n of the shared battle target list (the list the cursor code

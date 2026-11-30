@@ -3,6 +3,7 @@
 #include "ov001_room.h"
 #include "ov001_wh.h"
 #include "wfc.h"
+#include "ghttp.h"
 extern M2C_UNK gWhConnTaskState;
 
 #pragma thumb on
@@ -17,17 +18,19 @@ void Ov001_SwapHalves(s32 data, s32 size, s32 swapBuffer) {
     Ov001MemCopy(data, swapBuffer, size);
 }
 /* Allocate `size` bytes from the room protocol's installed allocator hook
- * (data_ov001_021925e0[0], the one Ov001_AllocHook calls); a non-positive size
+ * (gRoomHooks[0], the one Ov001_AllocHook calls); a non-positive size
  * allocates nothing and returns 0.  The first argument is ignored. */
 s32 Ov001_AllocRoomBuffer(s32 unused, s32 size) {
-    extern s32 (*data_ov001_021925e0)(s32);
-    if (size > 0) return data_ov001_021925e0(size);
+    extern s32 (*gRoomHooks)(s32);
+    if (size > 0) return gRoomHooks(size);
     return 0;
 }
 
-void func_ov001_0216cd28(s32 arg0, s32 arg1) {
-    extern void (*data_ov001_021925ec)(s32);
-    data_ov001_021925ec(arg1);
+/* Free `buffer` through the room protocol's installed free hook (gRoomFreeHook);
+ * the first argument is ignored, like Ov001_AllocRoomBuffer's. */
+void Ov001_FreeRoomBuffer(s32 unused, s32 buffer) {
+    extern void (*gRoomFreeHook)(s32);
+    gRoomFreeHook(buffer);
 }
 
 /* Bring the ov001 network stack up with three endpoint addresses: the addresses
@@ -69,9 +72,11 @@ s32 Ov001CompareBytes(u8 *left, u8 *right, s32 maxLength) {
     return result;
 }
 
-void Ov001MemCopy(s32 arg0, s32 arg1, s32 arg2) {
+/* Copy `size` bytes from `src` to `dest`; a thin wrapper over the SDK's
+ * MI_CpuCopy8, whose (source, destination) order is reversed. */
+void Ov001MemCopy(s32 dest, s32 src, s32 size) {
  void MI_CpuCopy8(s32, s32, s32);
- MI_CpuCopy8(arg1, arg0, arg2);
+ MI_CpuCopy8(src, dest, size);
 }
 
 void Ov001MemClear(s32 arg0, s32 arg1) {
@@ -79,10 +84,13 @@ void Ov001MemClear(s32 arg0, s32 arg1) {
  MI_CpuFill8(arg0, (u8)arg1);
 }
 
-void func_ov001_0216cdf0(s32 arg0, s32 arg1, s32 arg2, s32 arg3, u8 *arg4, s32 *arg5) {
- void SocketRecvFromAddress(s32, s32, s32, s32, u8 *);
- *arg4 = *arg5;
- SocketRecvFromAddress(arg0, arg1, arg2, arg3, arg4);
+/* Receive up to `length` bytes on `socket` with `flags` and report the sender in
+ * `address`: its length byte is set from `addressLength` first, then the socket
+ * layer fills in the rest (a thin wrapper over SocketRecvFromAddress). */
+void Ov001_RecvFromAddress(s32 socket, s32 buffer, s32 length, s32 flags, GhiSocketAddress *address, s32 *addressLength) {
+    void SocketRecvFromAddress(s32, s32, s32, s32, u8 *);
+    address->len = (u8)*addressLength;
+    SocketRecvFromAddress(socket, buffer, length, flags, (u8 *)address);
 }
 
 void func_ov001_0216ce04(M2C_UNK arg0, s32 *arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
@@ -99,10 +107,13 @@ void func_ov001_0216ce04(M2C_UNK arg0, s32 *arg1, M2C_UNK arg2, M2C_UNK arg3, s3
     PollSockets(&sp0, 1, temp);
 }
 
-void Ov001_SendToAddress(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s8 *arg4, s32 arg5) {
-    M2C_UNK func_020216cc(s32, s32, s32, s32, s8 *);
-    *arg4 = (s8) arg5;
-    func_020216cc(arg0, arg1, arg2, arg3, arg4);
+/* Send `length` bytes of `buffer` over `socket` to the peer in `address`, after
+ * storing `addressLength` (8) in the address's length byte; the send flags are
+ * passed through unchanged. */
+void Ov001_SendToAddress(s32 socket, s32 buffer, s32 length, s32 flags, GhiSocketAddress *address, s32 addressLength) {
+    void GhiSocketSendTo(s32, s32, s32, s32, GhiSocketAddress *);
+    address->len = (u8) addressLength;
+    GhiSocketSendTo(socket, buffer, length, flags, address);
 }
 
 void func_ov001_0216ce68(void) {
@@ -213,10 +224,12 @@ void Ov001_SetConnectionCode(s32 *code, void *record) {
 }
 
 #pragma thumb on
-void func_ov001_0216d050(s32 *arg0, M2C_UNK arg1, s32 arg2) {
-    void func_ov001_0216cfa0(M2C_UNK, void *);
-    *arg0 = arg2;
-    func_ov001_0216cfa0(arg1, arg0 + 1);
+/* Store a WFC connection outcome: write `success` as the result buffer's first
+ * word, then decode the connection record that follows it. */
+void Ov001_StoreConnectionResult(s32 *result, M2C_UNK connectionRecord, s32 success) {
+    void Ov001_DecodeConnectionRecord(M2C_UNK, void *);
+    *result = success;
+    Ov001_DecodeConnectionRecord(connectionRecord, result + 1);
 }
 #pragma thumb on
 
@@ -313,7 +326,7 @@ s32 func_ov001_0216d394(void *arg0,s32 *arg1){
  CancelTimer(timer);
  while(OS_ReceiveMessage(&gWhConnTaskQueue,&msg,0)==1){}
  }
- func_ov001_0216d050(arg1,(s32)&gWhConnRecord,result==0);
+ Ov001_StoreConnectionResult(arg1,(s32)&gWhConnRecord,result==0);
  return result;
 }
 #pragma pop
@@ -325,8 +338,8 @@ void func_ov001_0216d564(void) {
 /* Forward `value` to the room protocol's optional installed callback (the
  * +0x04 hook); does nothing and reports success while none is installed. */
 s32 Ov001_InvokeRoomCallback(s32 value) {
-    extern s32 (*data_ov001_021925e0)(s32);
-    void (*callback)(s32) = M2C_FIELD(&data_ov001_021925e0, void (**)(s32), OV001_ROOM_HOOK_CALLBACK);
+    extern s32 (*gRoomHooks)(s32);
+    void (*callback)(s32) = M2C_FIELD(&gRoomHooks, void (**)(s32), OV001_ROOM_HOOK_CALLBACK);
     if (callback) callback(value);
     return 0;
 }

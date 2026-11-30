@@ -330,7 +330,7 @@ void func_ov003_021fd1e4(void) {
 void BeginLinkMapTransfer(void *entity) {
     s32 IsLinkSessionActive();
     M2C_UNK SetOv003SceneState(M2C_UNK);
-    M2C_UNK func_ov003_021f152c(M2C_UNK);
+    M2C_UNK SetSceneEntryState(M2C_UNK);
     s32 GetSceneEntryOffset();
     M2C_UNK Ov003_BroadcastPlayerSetup(M2C_UNK);
     M2C_UNK CreateMapTransferPanelStep1(void *);
@@ -350,7 +350,7 @@ void BeginLinkMapTransfer(void *entity) {
     if (GetSceneEntryOffset() != 0) {
         return;
     }
-    func_ov003_021f152c(1);
+    SetSceneEntryState(1);
     SetOv003SceneState(1);
     Ov003_BroadcastPlayerSetup(1);
     CreateMapTransferPanelStep1(entity);

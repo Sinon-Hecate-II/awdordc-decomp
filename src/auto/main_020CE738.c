@@ -221,7 +221,7 @@ void InitDestructibleTerrain(void) {
  * the terrain hit points. */
 void InitBattleState(void) {
     M2C_UNK ResetTerrainHitPoints();
-    M2C_UNK func_020a4d58();
+    M2C_UNK ClearMapOrdersThunk();
     void InitDestructibleTerrain(void);
     M2C_UNK AdvancePlayerTurn();
     M2C_UNK InitMapPlayers();
@@ -230,7 +230,7 @@ void InitBattleState(void) {
     InitMapPlayers();
     AdvancePlayerTurn();
     InitDestructibleTerrain();
-    func_020a4d58();
+    ClearMapOrdersThunk();
     ResetTerrainHitPoints();
 }
 

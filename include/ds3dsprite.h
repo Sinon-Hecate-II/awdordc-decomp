@@ -732,7 +732,8 @@ typedef struct ScenePanelState {
 #define DS3D_MANAGER_DIALOG_QUEUE 0x24 /* s32[DS3D_DIALOG_QUEUE_COUNT] */
 #define DS3D_DIALOG_QUEUE_COUNT 8
 #define DS3D_MANAGER_OTHER_SCREEN_MODE 0x44 /* u8[2]: the other screen's screen mode, one byte per engine; 2 = DS3D_SCREEN_MODE_2 */
-#define DS3D_MANAGER_UNK_48 0x48 /* s8: reset to 0 by ResetDialogUI and ShowMessageText (SetManagerUnk48); purpose not yet known */
+#define DS3D_MANAGER_SPRITE_COUNT 0x48 /* u8: 3D sprite/panel count the message layout is built for; 0/1 single screen, 2 both (Get3DSpriteCount / Set3DSpriteCount; reset to 0 by ResetDialogUI/ShowMessageText) */
+#define DS3D_MANAGER_UNK_48 DS3D_MANAGER_SPRITE_COUNT /* older name for DS3D_MANAGER_SPRITE_COUNT */
 #define DS3D_MANAGER_PANEL_ROW_PAIRS 0x4A /* u8: text row pairs of the message panels */
 #define DS3D_MANAGER_PANEL_LAYOUT 0x4C /* u8: message-panel layout setting; Reset3DSpriteEngines sets 1, Reset3DSpriteEngineState clears it */
 #define DS3D_MANAGER_DIALOG_SUSPEND_COUNT 0x4B /* s8: dialogs that suspended the message overlay (SuspendDialogs/ResumeDialogs) */

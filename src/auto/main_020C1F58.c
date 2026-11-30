@@ -225,28 +225,37 @@ flag3=(u16 *)DS3D_BANK(gCur3DSpriteEngine);*flag3=*flag3|DS3D_BANK_MODE3;
 flag4=(u16 *)DS3D_BANK(gCur3DSpriteEngine);*flag4=*flag4|DS3D_BANK_MODE4;
 }
 
-void func_020c2e10(void) {
-    M2C_UNK InitOccupationScreen();
-    InitOccupationScreen();
+/* Occupation-screen dispatch thunk: initialise the occupation screen from its
+ * screen object, forwarding it unchanged. */
+M2C_UNK InitOccupationScreenThunk(u8 *screen) {
+    M2C_UNK InitOccupationScreen(u8 *);
+    return InitOccupationScreen(screen);
 }
 
-void func_020c2e1c(void) {
+/* Occupation-screen dispatch thunk: enter the occupation view. */
+void EnterOccupationViewThunk(void) {
     void EnterOccupationView(void);
     EnterOccupationView();
 }
 
-void func_020c2e28(void) {
-    void HideOccupationScreen();
-    HideOccupationScreen();
+/* Occupation cut-in vtable entry: hide the effect, forwarding it unchanged to
+ * HideOccupationScreen. */
+void HideOccupationScreenThunk(OccupationEffect *effect) {
+    void HideOccupationScreen(OccupationEffect *);
+    HideOccupationScreen(effect);
 }
 
-void func_020c2e34(void) {
-    void DrawOccupationScreen();
-    DrawOccupationScreen();
+/* Occupation cut-in vtable entry: draw one frame, forwarding the panel object
+ * unchanged to DrawOccupationScreen. */
+void DrawOccupationScreenThunk(u8 *panel) {
+    void DrawOccupationScreen(u8 *);
+    DrawOccupationScreen(panel);
 }
 
-void func_020c2e40(void) {
-    void UpdateOccupationScreen();
-    UpdateOccupationScreen();
+/* Occupation-screen dispatch thunk: advance the cut-in one frame, forwarding the
+ * effect object unchanged to UpdateOccupationScreen. */
+void UpdateOccupationScreenThunk(OccupationEffect *effect) {
+    void UpdateOccupationScreen(OccupationEffect *);
+    UpdateOccupationScreen(effect);
 }
 

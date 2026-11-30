@@ -23,7 +23,7 @@ s32 GetWaypointSlotOwner(s32,s32);s8 GetWaypointSlotCoIcon(void *,s32);
 void func_ov003_021e82f0(s32,s32,s32);u8 GetWaypointSlotIndex(s32);
 void func_ov003_021ebde8(void *,s8,s8);
 void func_ov003_021e9804(void *),UpdateWaypointSelectSprites(void *);
-s32 MenuSpriteIsClicked(void *);u8 func_ov003_021e9cd0(s32);
+s32 MenuSpriteIsClicked(void *);u8 GetSelectedWaypointSlotId(s32);
 void HandleWaypointPanelCancel(void *,s32);s32 func_ov003_021e74a4(s32);
 void ToggleWaypointSlotVariant(s32,s32);void StepCounterDown(s32,s32,s32);
 s32 IsWaypointPanelAdjustingCounter(void *);void ApplyWaypointMenuAction(void *,u32),func_ov003_021ed27c(void *,u8);
@@ -97,16 +97,16 @@ if(IsWaypointPanelWide(arg0) && M2C_FIELD(packet,s32 *,24)){
 if(!IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)))EnableMenuSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));
 if(func_ov003_021ebc88(M2C_FIELD(arg0,void **,0x58)))func_ov003_021e9804(M2C_FIELD(arg0,void **,0x58));
 UpdateWaypointSelectSprites(M2C_FIELD(arg0,void **,0x64));
-if(IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0))){PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c)));}
+if(IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0))){PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));}
 if(M2C_FIELD(gTouchState,u8 *,0x12))return;
 if(!(*gKeyState&2))return;
-PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c)));return;
+PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));return;
 }else if(IsSessionGuest() && IsWaypointPanelCompact(arg0))return;
 }
 touch=M2C_FIELD(gTouchState,u8 *,0x12);ready=1;keys=gKeyState[0];held=gKeyState[1];
 UpdateWaypointSelectSprites(M2C_FIELD(arg0,void **,0x64));
 if(IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0))){
-PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
+PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
 }
 for(i=0;i<func_ov003_021e74a4(M2C_FIELD(arg0,s32 *,0x6c));i++){
 if(ready && MenuSpriteIsClicked(M2C_FIELD((u8 *)M2C_FIELD(arg0,void **,0x64)+i*4,void **,8))){
@@ -125,7 +125,7 @@ PlaySoundEffect(0x10011);ready=0;
 }
 
 Ov003_UpdateWaypointSlotButtons(M2C_FIELD(arg0,s32 *,0x6c));
-action=func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c));
+action=GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c));
 slot=GetWaypointSlotIndex(M2C_FIELD(arg0,s32 *,0x6c));
 if(ready && IsWaypointSlotClicked(M2C_FIELD(arg0,s32 *,0x6c))){
 ApplyWaypointMenuAction(arg0,(u8)func_ov003_021ed8c4(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
@@ -133,10 +133,10 @@ ApplyWaypointMenuAction(arg0,(u8)func_ov003_021ed8c4(M2C_FIELD(arg0,s32 *,0x6c))
 if(IsWaypointSlotPressed(M2C_FIELD(arg0,s32 *,0x6c)))func_ov003_021ed27c(arg0,(u8)func_ov003_021ed8e8(M2C_FIELD(arg0,s32 *,0x6c)));
 }
 if(!touch){
-if(ready && (keys&1)){ApplyWaypointMenuAction(arg0,func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;}
+if(ready && (keys&1)){ApplyWaypointMenuAction(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;}
 if(ready && (keys&8)){UpdateWaypointSelection(arg0,25);SetWaypointPanelState(arg0,0);ready=0;func_ov003_021eccd4(arg0);}
 if(ready && IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && (keys&2)){
-PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,func_ov003_021e9cd0(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
+PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
 }
 if(held&64)func_ov003_021ed8f0(arg0,64,keys&64);
 if(held&128)func_ov003_021ed8f0(arg0,128,(u8)(keys&128));

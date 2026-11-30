@@ -317,9 +317,11 @@ s32 FifoBlockReplyHandler(s32 tag, s32 payload, s32 reply) {
 
 void *EncodeWfcProfileBlob(void *a) { M2C_UNK MI_CpuCopy8(M2C_UNK,M2C_UNK *,M2C_UNK); extern M2C_UNK gWfcProfileCode,data_0213db3a,data_0213db40; u32 lo,hi,z; u64 x,y; hi=M2C_FIELD(a,u32 *,12);lo=M2C_FIELD(a,u32 *,8);((u32 *)&x)[1]=hi;((u32 *)&x)[0]=lo;MI_CpuCopy8((s32)a,&gWfcProfileCode,5);z=((M2C_FIELD(a,u64 *,0)>>40)&7ULL) | ((u32)(x&31)<<3);y=x>>5;x=y; M2C_FIELD(&gWfcProfileCode,u8 *,5)=z; MI_CpuCopy8((s32)&x,&data_0213db3a,4);M2C_FIELD(&gWfcProfileCode,u8 *,10)=((x>>32)&63)|((M2C_FIELD(a,u16 *,16)&3)<<6);M2C_FIELD(&gWfcProfileCode,u8 *,11)=M2C_FIELD(a,u16 *,16)>>2;MI_CpuCopy8((s32)a+18,&data_0213db40,2);return &gWfcProfileCode; }
 
-M2C_UNK *GetWfcProfileCode(void) {
+/* Pointer to the packed WFC profile code blob (the firmware's Wi-Fi user info for
+ * this game) that GetWfcProfile unpacks and EncodeWfcProfileBlob writes. */
+u8 *GetWfcProfileCode(void) {
     extern M2C_UNK gWfcProfileCode;
-    return &gWfcProfileCode;
+    return (u8 *)&gWfcProfileCode;
 }
 
 s32 VerifySaveBlock(void *arg0) {

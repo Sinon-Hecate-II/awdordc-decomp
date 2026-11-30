@@ -110,6 +110,7 @@ s32 Sound_SetCurrentArchive(s32 archive) {
     return previous;
 }
 
+/* The sound archive currently in use, set by LoadResourceArchive. */
 s32 Sound_GetCurrentArchive(void) {
     extern s32 gCurrentArchive;
     return gCurrentArchive;
@@ -489,9 +490,11 @@ s32 Sound_GetPlayerFreeHeap(s32 *player) {
     return (available - HEAP_ALIGN_DEFAULT) & ~(HEAP_ALIGN_DEFAULT - 1);
 }
 
-void Sound_InitHeapSectionList(M2C_UNK arg0) {
+/* Initialise the allocation-list header of a freshly allocated heap section
+ * (the section's records link into it at their start). */
+void Sound_InitHeapSectionList(M2C_UNK section) {
     M2C_UNK ListInit(M2C_UNK, M2C_UNK);
-    ListInit(arg0, 0);
+    ListInit(section, 0);
 }
 
 /* Initialise a sound heap header at `heap`: store its frame-heap handle, set

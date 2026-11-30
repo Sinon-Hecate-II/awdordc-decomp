@@ -335,9 +335,10 @@ case 9: M2C_FIELD(&gTerrainTileset,const u8 **,4)=data_020edabc;break;
 default:M2C_FIELD(&gTerrainTileset,const u8 **,4)=data_020ec2bc;break;
 } gTerrainTileset=tileset; }
 
+/* The terrain tileset kind loaded for the current map (TERRAIN_TILESET_KIND). */
 u8 GetTerrainTileset(void) {
     extern u8 gTerrainTileset;
-    return gTerrainTileset;
+    return M2C_FIELD(&gTerrainTileset, u8 *, TERRAIN_TILESET_KIND);
 }
 
 #pragma push

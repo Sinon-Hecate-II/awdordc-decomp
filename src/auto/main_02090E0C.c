@@ -179,7 +179,13 @@ if(alive) return;
 DeleteSpriteObject(wrapper);
 }
 #pragma opt_propagation reset
-void func_0209106c(void *a) {void Sprite_ClearHandle(s32 *);void (*fp)(s32 *)=Sprite_ClearHandle;fp(M2C_FIELD(a,s32 **,0x58));}
+/* Release method of the 3D child-sprite wrapper: drop the reference to the child
+ * sprite it draws (SPRITE_WRAPPER_CHILD). */
+void ClearChildSprite3D(void *wrapper) {
+    void Sprite_ClearHandle(s32 *);
+    void (*fp)(s32 *) = Sprite_ClearHandle;
+    fp(M2C_FIELD(wrapper, s32 **, SPRITE_WRAPPER_CHILD));
+}
 /* Draw part `tag` of a sprite animation script at frame `frame`: look up that
  * part's frame quad data and, when it exists, submit its 3D geometry at `pos`
  * with the given graphics parameters.  Returns 1 when the frame was drawn, 0
@@ -273,8 +279,9 @@ AddSprite((u16)(x|paletteBits),(u16)y,(u16)((v&0xfc00)|(((v&0x3ff)>>((u32)(**(u1
 if (M2C_FIELD(p,s32 *,SPRITE_PARTS) && (M2C_FIELD(p,u8 *,SPRITE_FLAGS)&SPRITE_FLAG_FRAME_SET)) DrawSprite3DParts(sprite);
 }
 
-void Sprite_TickTimer(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x18) = (s16) (M2C_FIELD(arg0, s16 *, 0x18) + 1);
+/* Advance a sprite's animation timer by one frame. */
+void Sprite_TickTimer(void *sprite) {
+    M2C_FIELD(sprite, s16 *, SPRITE_TIMER) = (s16) (M2C_FIELD(sprite, s16 *, SPRITE_TIMER) + 1);
 }
 
 #pragma opt_if-conversion on
@@ -673,8 +680,10 @@ void DrawChildSprite2D(void *wrapper) {
 }
 
 #pragma scheduling off
-void func_02091a40(void *arg0) {
-    Sprite_ClearHandle(M2C_FIELD(arg0, s32 *, 0x58));
+/* Cleanup handler of the 2D child-sprite wrapper: clear the handle (the child
+ * sprite's first word) of the child it holds at SPRITE_WRAPPER_CHILD. */
+void ClearChildSprite2D(void *wrapper) {
+    Sprite_ClearHandle(M2C_FIELD(wrapper, s32 *, SPRITE_WRAPPER_CHILD));
 }
 #pragma scheduling reset
 /* Delete every child-sprite wrapper, both the 2D and the 3D kind. */
@@ -811,9 +820,10 @@ if(value+gRecordValues[index]<RECORD_FUNDS_MAX) { gRecordValues[index]=gRecordVa
 gRecordValues[index]=RECORD_FUNDS_MAX;
 }
 #pragma peephole reset
-M2C_UNK SetRecordValue(M2C_UNK arg0, M2C_UNK arg1) {
-    extern unsigned int gRecordValues[];
-    gRecordValues[arg0] = (unsigned int)arg1;
+/* Store `value` into the record counter at `index` in gRecordValues. */
+s32 SetRecordValue(s32 index, s32 value) {
+    extern u32 gRecordValues[];
+    gRecordValues[index] = (u32)value;
 }
 
 /* Decompress the shared scene-panel graphics into the current 3D engine's texture
@@ -880,8 +890,10 @@ M2C_UNK *Get3DSpriteManager(void) {
     return &g3DSpriteManager;
 }
 
+/* The 3D sprite/panel count the message layout is built for (0/1 single screen,
+ * 2 both). */
 u8 Get3DSpriteCount(void) {
-    return M2C_FIELD(Get3DSpriteManager(), u8 *, 0x48);
+    return M2C_FIELD(Get3DSpriteManager(), u8 *, DS3D_MANAGER_SPRITE_COUNT);
 }
 
 /* Return the screen mode the other screen shows for 3D sprite engine `engine`

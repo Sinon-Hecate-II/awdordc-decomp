@@ -288,14 +288,26 @@ u8 IsSaveArchiveUnusable(void) {
     return M2C_FIELD(&gSaveManager, u8 *, SAVE_MANAGER_STATE);
 }
 
-u8 IsSaveListDirty(void){extern M2C_UNK data_02140a18;return M2C_FIELD(&data_02140a18,u8*,0x53);}
-
-M2C_UNK *GetSaveRecordList(void) {
-    extern M2C_UNK data_0213f664;
-    return &data_0213f664;
+/* True when the save list has changes waiting to be written back: the dirty flag
+ * set by SaveManager_ScanArchive and the queued save operations. */
+u8 IsSaveListDirty(void) {
+    extern M2C_UNK gSaveListState;
+    return M2C_FIELD(&gSaveListState, u8 *, SAVE_LIST_DIRTY);
 }
 
-s32 GetSaveRecordCount(void){extern M2C_UNK data_02140a18;return M2C_FIELD(&data_02140a18,s32*,0x4c);}
+/* Return the loaded save-directory record array (SAVE_RECORD_STRIDE-byte
+ * records). */
+M2C_UNK *GetSaveRecordList(void) {
+    extern u8 gSaveRecordList[];
+    return (M2C_UNK *)gSaveRecordList;
+}
+
+/* Number of records in the loaded save-record directory (the save list's entry
+ * count). */
+s32 GetSaveRecordCount(void) {
+    extern M2C_UNK gSaveListState;
+    return M2C_FIELD(&gSaveListState, s32 *, SAVE_LIST_ENTRY_COUNT);
+}
 
 #pragma push
 #pragma opt_common_subs off

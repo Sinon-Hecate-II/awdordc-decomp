@@ -609,9 +609,10 @@ void SaveProfileSyncTime(void) {
     GetServerDateTime(GetProfileSaveBlock() + PROFILE_SYNC_TIME);
 }
 
+/* Address of the date/time stamp of the profile's last sync. */
 s32 GetProfileSyncTime(void) {
     s32 GetProfileSaveBlock();
-    return GetProfileSaveBlock() + 0x58;
+    return GetProfileSaveBlock() + PROFILE_SYNC_TIME;
 }
 
 /* Stamp the profile save with the current server date/time as its get-request
@@ -620,8 +621,10 @@ void StoreGetRequestServerTime(void) {
     GetServerDateTime(GetProfileSaveBlock() + PROFILE_GET_REQUEST_TIME);
 }
 
+/* Return the profile save's Get-request server-time stamp: the date/time the last
+ * web Get request was answered, whose age callers measure to time the request out. */
 s32 GetGetRequestServerTime(void) {
-    return GetProfileSaveBlock() + 0x74;
+    return GetProfileSaveBlock() + PROFILE_GET_REQUEST_TIME;
 }
 
 /* Empty every link command queue (one FIFO of incoming commands per command
@@ -842,7 +845,7 @@ void func_02085ebc(void *arg0) {
 void UpdateVoiceChatWidget(VoiceChatWidget *obj) {
     M2C_UNK SetMusicVolumeLevel(M2C_UNK, s32);
     M2C_UNK SetSoundEffectVolumeLevel(M2C_UNK, s32);
-    s16 func_02090698(M2C_UNK);
+    s16 GetMusicVolumeLevel(M2C_UNK);
     M2C_UNK UpdateSpriteAnimation(void *);
     s32 GetSpriteAnimValue(void *);
     s32 IsVoiceDataReady();
@@ -873,14 +876,14 @@ void UpdateVoiceChatWidget(VoiceChatWidget *obj) {
     TickVoiceStream();
     if (IsVoiceDataReady() != 0) {
         if (obj->talkHeld == 0 && obj->lastVoice != IsVoiceDataReady()) {
-            volume = func_02090698(2); anim = obj->anim; anim->from = volume;
+            volume = GetMusicVolumeLevel(2); anim = obj->anim; anim->from = volume;
             anim->to = 0x20;
             anim->duration = 8;
             anim->current = (u16) anim->start;
             obj->lastVoice = IsVoiceDataReady();
         }
     } else if (obj->talkHeld == 0 && obj->lastVoice != IsVoiceDataReady()) {
-        volume = func_02090698(2); anim = obj->anim; anim->from = volume;
+        volume = GetMusicVolumeLevel(2); anim = obj->anim; anim->from = volume;
         anim->to = 0x7F;
         anim->duration = 8;
         anim->current = (u16) anim->start;
@@ -888,7 +891,7 @@ void UpdateVoiceChatWidget(VoiceChatWidget *obj) {
     }
     if (ready && obj->talkHeld == 0 && (((KeyState *)gKeyState)->held & KEY_Y)) {
         if (obj->lastVoice == 0) {
-            volume = func_02090698(2); anim = obj->anim; anim->from = volume;
+            volume = GetMusicVolumeLevel(2); anim = obj->anim; anim->from = volume;
             anim->to = 0x20;
             anim->duration = 8;
             anim->current = (u16) anim->start;
@@ -897,7 +900,7 @@ void UpdateVoiceChatWidget(VoiceChatWidget *obj) {
         obj->talkHeld = 1;
     } else if (obj->talkHeld != 0 && !(((KeyState *)gKeyState)->held & KEY_Y)) {
         if (obj->lastVoice == 0) {
-            volume = func_02090698(2); anim = obj->anim; anim->from = volume;
+            volume = GetMusicVolumeLevel(2); anim = obj->anim; anim->from = volume;
             anim->to = 0x7F;
             anim->duration = 8;
             anim->current = (u16) anim->start;

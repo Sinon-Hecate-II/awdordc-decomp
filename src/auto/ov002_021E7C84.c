@@ -482,8 +482,8 @@ void func_ov002_021e8738(void *view) {
     M2C_UNK MemAlloc(s32);
     void InitUnitModel(void *, u8, u8);
     void InitUnitEffectNode(void *);
-    void func_ov002_021e8ff0(void *, s32, s32, s32);
-    void func_ov002_021e9000(void *, u16);
+    void SetUnitModelPosition(void *, s32, s32, s32);
+    void SetUnitModelScale(void *, u16);
     void ReplaceSlotSound(s32, s32);
     extern u8 gEffectVariants[], data_ov002_021ea704[], data_ov002_021f2f1c[];
     extern M2C_UNK gPlayerSettings;
@@ -520,8 +520,8 @@ void func_ov002_021e8738(void *view) {
             order = M2C_FIELD(positions + i * 8, u16 *, 6);
             if (M2C_FIELD(view, u8 *, 0x2a)) z += 20;
             else z += GetUnitPlacementZOffset((s32)positions, (u8)i);
-            func_ov002_021e8ff0(M2C_FIELD((u8 *)view + i * 4, void **, 8), x, y, z);
-            func_ov002_021e9000(M2C_FIELD((u8 *)view + i * 4, void **, 8), order);
+            SetUnitModelPosition(M2C_FIELD((u8 *)view + i * 4, void **, 8), x, y, z);
+            SetUnitModelScale(M2C_FIELD((u8 *)view + i * 4, void **, 8), order);
             if (M2C_FIELD(view, u8 *, 0x2a)) break;
         }
         i++;

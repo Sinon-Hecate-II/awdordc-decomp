@@ -26,6 +26,10 @@
 #define OV010_SESSION_FLAGS        0xFA /* u8: OV010_SESSION_FLAG_* bits */
 #define OV010_SESSION_FLAG_STARTED 0x01 /* the session start was requested */
 #define OV010_SESSION_FLAG_MATCH   0x02 /* a match is running */
+/* gOv010OnlineSession+0xFB: this console's player slot in the online match,
+ * recorded by the connection layer from GetOnlineTransportPlayerId when the
+ * peer link comes up. */
+#define OV010_SESSION_LOCAL_PLAYER 0xFB /* u8: this console's player slot */
 
 /* The work block an ov010 online session allocates for itself (OV010_FLAG_STARTED)
  * and frees when it is torn down. */

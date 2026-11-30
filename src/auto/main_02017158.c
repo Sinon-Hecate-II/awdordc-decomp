@@ -431,8 +431,8 @@ s32 Mb_SendStopCommand(void) {
     return result;
 }
 
+/* Task-exit callback that posts the multiboot stop command; its result is ignored. */
 void Mb_StopCommandCallback(void) {
-    M2C_UNK Mb_SendStopCommand();
     Mb_SendStopCommand();
 }
 

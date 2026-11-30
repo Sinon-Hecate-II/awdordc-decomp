@@ -583,7 +583,7 @@ void func_0200e920(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     s32 ReadPowerFlags(s32 *, s32 *);
     s32 Arm7SetBacklightWait(M2C_UNK, M2C_UNK);
     M2C_UNK Arm7EnterSleepMode(M2C_UNK, M2C_UNK);
-    void func_02007968(void);
+    void DrainWriteBuffer(void);
     M2C_UNK SetLcdPower(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 SendPowerCommandWait(s32);
     void WaitCycles(M2C_UNK);
@@ -654,7 +654,7 @@ void func_0200e920(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2) {
     r9 = (u16)(r9 | r11);
 
     if (Arm7EnterSleepMode(r7, r9) == 0) {
-        func_02007968();
+        DrainWriteBuffer();
     }
 
     if (r10 & 0x8) {

@@ -107,17 +107,17 @@ M2C_UNK CloseOnlineMenu(void *menu) {
     return start;
 }
 
-void func_020e0350(void) {
+void CloseOnlineMenuEntry2(void) {
     M2C_UNK CloseOnlineMenu();
     ((M2C_UNK (*)())CloseOnlineMenu)();
 }
 
-void func_020e035c(void) {
+void CloseLinkMenuEntry(void) {
     M2C_UNK CloseLinkMenu();
     ((M2C_UNK (*)())CloseLinkMenu)();
 }
 
-void func_020e0368(void) {
+void CloseLinkMenuEntry2(void) {
     ((M2C_UNK (*)())CloseLinkMenu)();
 }
 
@@ -142,7 +142,7 @@ M2C_UNK SlideOutOnlineMenu(void *menu) {
     return start;
 }
 
-void func_020e03ac(void) {
+void HideOnlineMenuSpritesEntry(void) {
     M2C_UNK HideOnlineMenuSprites();
     HideOnlineMenuSprites();
 }
@@ -172,21 +172,21 @@ M2C_UNK DismissOnlineMenu(void *menu) {
     return start;
 }
 
-void func_020e0468(void) {
+void CloseOnlineMenuEntry(void) {
     ((M2C_UNK (*)())CloseOnlineMenu)();
 }
 
-void func_020e0474(void) {
+void DismissOnlineMenuEntry(void) {
     M2C_UNK DismissOnlineMenu();
     DismissOnlineMenu();
 }
 
-void func_020e0480(void) {
-    func_020e0350();
+void CloseOnlineMenuEntry3(void) {
+    CloseOnlineMenuEntry2();
 }
 
 /* Processes two current-entity slots, creating objects for an entity when slot conditions allow. */
-void func_020e048c(void *entity) {
+void ShowLinkSessionCloseMessage(void *entity) {
     M2C_UNK FillU16(M2C_UNK, M2C_UNK *, M2C_UNK);
     M2C_UNK RenderTextLayerMessage(void *, s32, s32, s32);
     M2C_UNK StartWindowClose();
@@ -359,36 +359,36 @@ M2C_FIELD(entity, u16 *, VCHT_MENU_FLAGS) &= ~VCHT_FLAG_CONFIRMED;
 M2C_FIELD(entity, u16 *, VCHT_MENU_FLAGS) &= ~VCHT_FLAG_OVERLAY;
 }
 
-void func_020e0aa4(void) {
+void SetupVoiceChatMenuEntry3(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
-void func_020e0ab0(void) {
-    func_020e0aa4();
+void SetupVoiceChatMenuEntry5(void) {
+    SetupVoiceChatMenuEntry3();
 }
 
-void func_020e0abc(void) {
+void SetupVoiceChatMenuEntry(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
-void func_020e0ac8(void) {
+void SetupVoiceChatMenuEntry2(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
-void func_020e0ad4(void) {
-    func_020e0aa4();
+void SetupVoiceChatMenuEntryAlt(void) {
+    SetupVoiceChatMenuEntry3();
 }
 
-void func_020e0ae0(void) {
-    func_020e0aa4();
+void SetupVoiceChatMenuEntry4(void) {
+    SetupVoiceChatMenuEntry3();
 }
 
 void func_020e0aec(void) {
-    func_020e0ab0();
+    SetupVoiceChatMenuEntry5();
 }
 
-void func_020e0af8(void) {
-    func_020e0ab0();
+void SetupVoiceChatMenuEntry6(void) {
+    SetupVoiceChatMenuEntry5();
 }
 
 /* Updates child objects and resumes the entity script when its primary child is ready or A is pressed. */
@@ -434,13 +434,13 @@ void func_020e0b04(void *entity) {
     Sprite_ResumeAnimation(entity);
 }
 
-void func_020e0d6c(void *entity) {
+void VoiceChatMenuUpdateEntry(void *entity) {
     void func_020e0b04(void *);
     func_020e0b04(entity);
 }
 
 void func_020e0d78(void *entity) {
-    func_020e0d6c(entity);
+    VoiceChatMenuUpdateEntry(entity);
 }
 
 void func_020e0d84(void *entity) {
@@ -452,11 +452,11 @@ void func_020e0d90(void *entity) {
 }
 
 void func_020e0d9c(void *entity) {
-    func_020e0d6c(entity);
+    VoiceChatMenuUpdateEntry(entity);
 }
 
-void func_020e0da8(void *entity) {
-    func_020e0d6c(entity);
+void VoiceChatMenuUpdateEntry2(void *entity) {
+    VoiceChatMenuUpdateEntry(entity);
 }
 
 void func_020e0db4(void *entity) {
@@ -527,36 +527,36 @@ M2C_UNK CloseOnlineMenuImmediate(void *menu) {
     return SetSpriteSlotScroll(0, 0);
 }
 
-void func_020e0eb4(void) {
+void CloseOnlineMenuImmediateThunk6(void) {
     M2C_UNK CloseOnlineMenuImmediate();
     ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
 }
 
-void func_020e0ec0(void) {
-    func_020e0eb4();
+void CloseOnlineMenuImmediateThunk9(void) {
+    CloseOnlineMenuImmediateThunk6();
 }
 
-void func_020e0ecc(void) {
+void CloseOnlineMenuImmediateThunk(void) {
     ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
 }
 
-void func_020e0ed8(void) {
+void CloseOnlineMenuImmediateThunk3(void) {
     ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
 }
 
-void func_020e0ee4(void) {
-    func_020e0eb4();
+void CloseOnlineMenuImmediateEntryAlt(void) {
+    CloseOnlineMenuImmediateThunk6();
 }
 
-void func_020e0ef0(void) {
-    func_020e0eb4();
+void CloseOnlineMenuImmediateThunk4(void) {
+    CloseOnlineMenuImmediateThunk6();
 }
 
-void func_020e0efc(void) {
-    func_020e0ec0();
+void CloseOnlineMenuImmediateThunk10(void) {
+    CloseOnlineMenuImmediateThunk9();
 }
 
-void func_020e0f08(void) {
-    func_020e0ec0();
+void CloseOnlineMenuImmediateEntryAlt3(void) {
+    CloseOnlineMenuImmediateThunk9();
 }
 

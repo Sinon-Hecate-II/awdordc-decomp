@@ -3,6 +3,7 @@
 #include "sprite_grid.h"
 #include "unit_sprite.h"
 #include "list_widget.h"
+#include "ds3dsprite.h"
 
 /* Tile id of the sprite cell a cell list points at, -1 when it points at none. */
 static inline u32 GetSpriteCellTile(void *cells) {
@@ -345,9 +346,11 @@ void UpdateUnitSpriteFrame(void *sprite) {
         M2C_FIELD(sprite, s8 *, MENU_SPRITE_TIMER) = (s8) (timer - 1);
     }
 }
-M2C_UNK *func_020aaf74(void) {
-    extern M2C_UNK data_02126b0c;
-    return &data_02126b0c;
+/* Shared quad template for a scene's 3D sprite: four 64x32 256-color quads
+ * laid out in a 256x32 strip (tiles 0, 32, 64 and 96). */
+SpriteQuadTemplate *GetSceneSpriteQuadTemplate(void) {
+    extern SpriteQuadTemplate sSceneSpriteQuadTemplate;
+    return &sSceneSpriteQuadTemplate;
 }
 
 /* Per-frame update of the unit sprite on a list task: validates the sprite
@@ -434,16 +437,19 @@ u16 GetSpriteButtonMask(void *sprite) {
     return 0U;
 }
 
-void func_020ab1a8(void *arg0) {
+/* Delete the button task attached to a unit sprite. */
+void DeleteUnitSpriteButtonTask(void *sprite) {
     M2C_UNK DeleteSpriteObject(s32);
-    M2C_UNK (*fp)(s32) = (M2C_UNK (*)(s32))DeleteSpriteObject;
-    M2C_UNK v = M2C_FIELD(arg0, s32 *, 0x60);
-    fp(v);
+    M2C_UNK (*deleteTask)(s32) = (M2C_UNK (*)(s32))DeleteSpriteObject;
+    M2C_UNK task = M2C_FIELD(sprite, s32 *, UNIT_SPRITE_BUTTON_TASK);
+    deleteTask(task);
 }
 
-void func_020ab1b8(void) {
+/* Unit sprite vtable method: advance this sprite's fade and slide animations,
+ * then draw it (forwards to UpdateAndDraw3DSpriteActor). */
+M2C_UNK UpdateAndDrawUnitSprite(void *sprite, s32 fadeArg) {
     M2C_UNK UpdateAndDraw3DSpriteActor();
-    UpdateAndDraw3DSpriteActor();
+    return UpdateAndDraw3DSpriteActor(sprite, fadeArg);
 }
 
 /* Create a unit sprite on `layer`: allocate it from the unit sprite class, run the

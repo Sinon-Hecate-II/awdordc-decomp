@@ -108,9 +108,11 @@ void ShowPlayerUnitDialog(void *unitView) {
     ShowPlayerUnitDialogSequence(M2C_FIELD(data_021261a0 + armyId * 0x9c, s32 *, M2C_FIELD(unitView, s32 *, PLAYER_UNIT_VIEW_VARIANT) * 4));
 }
 
-void func_020bcde0(void) {
-    M2C_UNK CreateBreakCutIn();
-    CreateBreakCutIn();
+/* Tail-call thunk: start the break cut-in effect for the given owner by
+ * forwarding to CreateBreakCutIn. */
+void CreateBreakCutInThunk(s32 owner) {
+    void CreateBreakCutIn(s32);
+    CreateBreakCutIn(owner);
 }
 
 /* Start the CO-power theme of the player whose units the unit-view object shows,
@@ -201,9 +203,10 @@ M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_X)=M2C_FIELD(*gCurrentMap,s16 *,MAP_
 M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_Y)=M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y);
 }
 
-void func_020bd054(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x4E) = 0;
-    M2C_FIELD(arg0, s16 *, 0x4C) = 0;
+/* Touch-cursor state-entry handler: clear its two held-state counters. */
+void TouchCursor_ResetStateTimers(void *cursor) {
+    M2C_FIELD(cursor, s16 *, TOUCH_CURSOR_STATE_TIMER) = 0;
+    M2C_FIELD(cursor, s16 *, TOUCH_CURSOR_FRAME_TIMER) = 0;
 }
 
 /* Advance the touch cursor's held-state frame timer until it reaches the limit,
@@ -217,8 +220,10 @@ void TouchCursor_TickFrameTimer(void *cursor) {
     }
 }
 
-void func_020bd078(void *arg0) {
-    M2C_FIELD(arg0, s16 *, 0x4C) = 0;
+/* Touch-cursor state handler: clear the held-state frame timer so the cursor
+ * starts counting its hold again from zero. */
+void TouchCursor_ResetFrameTimer(void *cursor) {
+    M2C_FIELD(cursor, s16 *, TOUCH_CURSOR_FRAME_TIMER) = 0;
 }
 
 /* Per-frame touch-cursor update: once the cursor has been shown for 8 frames,

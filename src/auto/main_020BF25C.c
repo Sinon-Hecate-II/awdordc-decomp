@@ -20,7 +20,7 @@ typedef struct {
 } SaveInit;
 typedef struct { u8 enabled:1; u8 mode:3; u8 unused:4; } SaveFlags;
 typedef struct { u16 low:7; u16 mode:3; u16 high:6; } SaveMode;
-extern M2C_UNK gGameSettings, gGameSettingsSaveBuffer, gMovementCostTable;
+extern M2C_UNK gGameSettings, gSaveRecordBuffer, gMovementCostTable;
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
@@ -28,7 +28,7 @@ extern M2C_UNK gGameSettings, gGameSettingsSaveBuffer, gMovementCostTable;
 void *BuildSaveSlotText(s32 arg0,s32 arg1) {
 s32 GetSaveType(s32); void *GetBattleRecord(s32);
 s32 IsUnitAvailable(s32); s32 GetLocalizedText(s32); void StringAppend(char*,const char*); void StringFormat(char*,const char*,...);
-s32 func_020a8a84(s32); s32 GetMapName(s32); void FormatDateTime(char*,void*); s32 CampaignSaveSlotInUse(s32); void LoadCampaignMapHeader(s32);
+s32 MapData_GetDisplayNumber(s32); s32 GetMapName(s32); void FormatDateTime(char*,void*); s32 CampaignSaveSlotInUse(s32); void LoadCampaignMapHeader(s32);
 char *buf=data_0215e5e4; s32 n; s32 a=arg0; s32 b=arg1; u16 *p; s32 c1,c2,c3; SaveRankRecord *rec; s32 i;
 buf[0x100]=0; n=GetSaveType(a);
 p=GetBattleRecord(n);
@@ -38,7 +38,7 @@ if(IsUnitAvailable(n)) {
 StringAppend(buf+256,GetLocalizedText(0x4800003f));
 if(SaveRangeAU((u32)p[0]))StringAppend(buf+256,GetLocalizedText(0x48000039));
 if(SaveRangeBU((u32)p[0]))StringAppend(buf+256,GetLocalizedText(0x4800003a));
-n=func_020a8a84(p[0]);StringFormat(buf,data_021295c4,n,GetMapName(p[0]));StringAppend(buf+256,buf);
+n=MapData_GetDisplayNumber(p[0]);StringFormat(buf,data_021295c4,n,GetMapName(p[0]));StringAppend(buf+256,buf);
 StringAppend(buf+256,GetLocalizedText(0x4800003f));StringAppend(buf+256,GetLocalizedText(0x4800003e));
 StringFormat(buf,data_021295d0,p[1]);StringAppend(buf+256,buf);StringAppend(buf+256,data_021295d8);
 StringAppend(buf+256,GetLocalizedText(0x4800003f));FormatDateTime(buf,p);StringAppend(buf+256,buf);
@@ -75,10 +75,10 @@ return buf+256;
 void SaveGameSettings(void) {
     void SnapshotGameSettings(void *);
     void WriteSaveRecord(s32, void *, s32);
-    extern M2C_UNK gGameSettingsSaveBuffer;
+    extern M2C_UNK gSaveRecordBuffer;
     s32 size = SAVE_SETTINGS_RECORD_SIZE;
-    SnapshotGameSettings(&gGameSettingsSaveBuffer);
-    WriteSaveRecord(SAVE_TYPE_SETTINGS, &gGameSettingsSaveBuffer, size);
+    SnapshotGameSettings(&gSaveRecordBuffer);
+    WriteSaveRecord(SAVE_TYPE_SETTINGS, &gSaveRecordBuffer, size);
 }
 #pragma opt_propagation reset
 /* Load the saved game-settings snapshot, restore its values, and initialise defaults if its magic is invalid. */
@@ -89,10 +89,10 @@ M2C_UNK LoadGameSettings(void) {
     void func_020beabc(void *);
     void InitDefaultGameSettings(void);
 
-    if (!LoadNewestSaveRecord(4, &gGameSettingsSaveBuffer)) {
+    if (!LoadNewestSaveRecord(4, &gSaveRecordBuffer)) {
         return;
     }
-    func_020beabc(&gGameSettingsSaveBuffer);
+    func_020beabc(&gSaveRecordBuffer);
     if (M2C_FIELD(&gGameSettings, u32 *, 0x128) != GAME_SETTINGS_MAGIC) {
         InitDefaultGameSettings();
     }
@@ -195,9 +195,10 @@ default:M2C_FIELD(&data_0215d990,u16 *,GAME_OPTIONS_WORD)=(M2C_FIELD(&data_0215d
 }
 }
 #pragma opt_common_subs reset
+/* The player's music volume setting (0..100, GAME_SETTINGS_MUSIC_VOLUME). */
 u8 GetMusicVolumeSetting(void) {
     extern M2C_UNK gGameSettings;
-    return M2C_FIELD(&gGameSettings, u8 *, 0x12C);
+    return M2C_FIELD(&gGameSettings, u8 *, GAME_SETTINGS_MUSIC_VOLUME);
 }
 
 /* Store the player's music volume `volume` in the game settings and apply it. */
@@ -213,7 +214,10 @@ void ApplyMusicVolumeSetting(void) {
     SetMusicVolumeLevel(SOUND_VOLUME_LEVEL_PLAYER, GetMusicVolumeSetting());
 }
 
-s32 GetSoundEffectVolumeSetting(void){return M2C_FIELD(&gGameSettings,u8 *,0x12d);}
+/* The player's sound-effect volume setting (0..100) from the shared game settings. */
+s32 GetSoundEffectVolumeSetting(void) {
+    return M2C_FIELD(&gGameSettings, u8 *, GAME_SETTINGS_SFX_VOLUME);
+}
 
 /* Store the player's sound-effect volume `volume` in the game settings and apply it. */
 void SetSoundEffectVolumeSetting(s32 volume) {
@@ -239,9 +243,11 @@ extern M2C_UNK gBattleSaveRecords;
 return (u8 *)&gBattleSaveRecords+((saveType-SAVE_RECORD_TYPE_CAMPAIGN)<<3);
 }
 
+/* The global map-settings record: the four player slots, the packed rules and the
+ * packed value limits the setup screens read before a battle. */
 M2C_UNK *GetMapSettings(void) {
-    extern M2C_UNK gMapSettings;
-    return &gMapSettings;
+    extern MapSettings gMapSettings;
+    return (M2C_UNK *)&gMapSettings;
 }
 
 /* Resets a map-settings record (gMapSettings when none is given) to its defaults:

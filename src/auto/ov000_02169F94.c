@@ -171,9 +171,10 @@ s8 GetRecordRank(u32 earnedTiers) {
     return (s8) (RECORD_RANK_COUNT - 1);
 }
 
-s32 GetRecordRankTextId(s32 i) {
-extern M2C_UNK gRecordRankTable;
-return *(s32 *)((u8 *)&gRecordRankTable+i*8);
+/* Text id naming record rank `rank` (0 = best), from gRecordRankTable. */
+s32 GetRecordRankTextId(s32 rank) {
+    extern M2C_UNK gRecordRankTable;
+    return ((RecordRankEntry *) &gRecordRankTable)[rank].textId;
 }
 
 /* Find the player's favourite record of group 1: each record's value times its

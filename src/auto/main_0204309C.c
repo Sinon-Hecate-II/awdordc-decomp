@@ -445,9 +445,10 @@ s32 Qr2RepeatCountNone(void) {
     return 0;
 }
 
-void Qr2ReportErrorCallback(void) {
-    M2C_UNK ReportQr2Error();
-    ReportQr2Error();
+/* QR2 error callback: hand the status code the master reported for this
+ * connection to the session error reporter. */
+void Qr2ReportErrorCallback(s32 error, const char *message, void *ctx) {
+    ReportQr2Error(error);
 }
 
 /* QR2 public-address callback: remember the public IPv4 address and port that the

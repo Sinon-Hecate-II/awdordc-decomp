@@ -187,14 +187,16 @@ void AdvanceGroupChunkCursor(s32 group) {
  }
 }
 
-u32 func_02015204(u32 arg0, u32 arg1) {
-    u32 var_r1;
+/* The larger of two multiboot chunk indices: a group's current chunk goal and a
+ * chunk index just received from one of its members. */
+u32 Mb_MaxChunk(u32 chunk, u32 received) {
+    u32 result;
 
-    var_r1 = arg1;
-    if (var_r1 <= arg0) {
-        var_r1 = arg0;
+    result = received;
+    if (result <= chunk) {
+        result = chunk;
     }
-    return var_r1;
+    return result;
 }
 
 /* Whether `player` is a multiboot player number (1..MB_PLAYER_MAX); 0 is the

@@ -270,7 +270,7 @@ s32 ApplyCoZoneBonus(s32 base, void *firstUnit, void *secondUnit) {
  * a unit standing on a property it can capture; the percentage is capped at 100
  * and the result at 255.  Returns the scaled value. */
 s32 ApplyHealthBonus(s32 value, void *unit, s32 healthPercent) {
-    s32 func_020a7558(void *);
+    s32 GetUnitRank(void *);
     s32 IsCaptureTargetAt(void *, u8, u8);
     s32 func_ov000_021a93a8(void *, u8, u8);
     s32 result;
@@ -281,7 +281,7 @@ s32 ApplyHealthBonus(s32 value, void *unit, s32 healthPercent) {
         percent += 0x14;
     }
     if (IsCaptureTargetAt(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 1) {
-        percent += func_020a7558(unit) * 0xA;
+        percent += GetUnitRank(unit) * 0xA;
     }
     if (percent >= 0x64) {
         percent = 0x64;

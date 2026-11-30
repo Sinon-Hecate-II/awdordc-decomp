@@ -180,9 +180,10 @@ void SetEffectNodeScript(void *node, s8 script) {
     }
 }
 
-void ClearEffectNode(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 4) = 0;
-    M2C_FIELD(arg0, s32 *, 0x14) = 0;
+/* Clear the effect node's resource id and current-frame data pointer. */
+void ClearEffectNode(void *node) {
+    M2C_FIELD(node, s32 *, FX_NODE_ID) = 0;
+    M2C_FIELD(node, s32 *, FX_NODE_FRAME_DATA) = 0;
 }
 
 void SetEffectNodeXY(void *arg0, s16 arg1, s16 arg2) {
@@ -190,10 +191,11 @@ void SetEffectNodeXY(void *arg0, s16 arg1, s16 arg2) {
     M2C_FIELD(arg0, s16 *, 0x3E) = arg2;
 }
 
-void SetEffectNodeTranslation(void *arg0, s16 arg1, s16 arg2, s16 arg3) {
-    M2C_FIELD(arg0, s16 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x3E) = arg2;
-    M2C_FIELD(arg0, s16 *, 0x40) = arg3;
+/* Set an effect node's whole-pixel translation (x, y, z). */
+void SetEffectNodeTranslation(void *node, s16 x, s16 y, s16 z) {
+    M2C_FIELD(node, s16 *, FX_NODE_X) = x;
+    M2C_FIELD(node, s16 *, FX_NODE_Y) = y;
+    M2C_FIELD(node, s16 *, FX_NODE_Z) = z;
 }
 
 void SetEffectScale(void *arg0, s16 arg1) {

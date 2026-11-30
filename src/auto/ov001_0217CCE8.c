@@ -224,9 +224,10 @@ void Ov001_LeaveWfcErrorScreen(void) {
     Ov001_SetStepCallback(&InitMapListScreen);
 }
 
-void Ov001_SetWfcErrorCode(s32 arg0) {
+/* Store the WFC progress or connection error code for the overlay's error panel. */
+void Ov001_SetWfcErrorCode(s32 wfcErrorCode) {
     extern s32 gOv001WfcErrorCode;
-    gOv001WfcErrorCode = arg0;
+    gOv001WfcErrorCode = wfcErrorCode;
 }
 
 /* Build the map-list screen: allocate its list object, load its backgrounds and

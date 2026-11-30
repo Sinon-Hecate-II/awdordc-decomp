@@ -5,29 +5,41 @@ typedef void DAE_RET;
 static inline u32 DisableUnitListIme(void) { u32 old=*(volatile u16 *)0x04000208; *(volatile u16 *)0x04000208=0; return old; }
 static inline u32 RestoreUnitListIme(u32 old) { u16 previous; volatile u16 *reg=(volatile u16 *)0x04000208; previous=*reg; *reg=old; return previous; }
 
-void func_020daa90(void) {
+/* Entry thunk: run the scroll effect held in the incoming argument on the main
+ * sprite engine, forwarded to UpdateMainEngineMapScroll. */
+void UpdateMainEngineMapScrollEntry(void) {
     M2C_UNK UpdateMainEngineMapScroll();
     UpdateMainEngineMapScroll();
 }
 
-void func_020daa9c(void) {
-    UpdateMainEngineMapScroll();
+/* Veneer: run the scroll effect on the main sprite engine, forwarding it
+ * unchanged to UpdateMainEngineMapScroll. */
+void UpdateMainEngineMapScrollVeneer(void *scrollEffect) {
+    M2C_UNK UpdateMainEngineMapScroll();
+    UpdateMainEngineMapScroll(scrollEffect);
 }
 
-void func_020daaa8(void) {
-    UpdateMainEngineMapScroll();
+/* UI-mode dispatch thunk: run the scroll effect on the main sprite engine,
+ * forwarded to UpdateMainEngineMapScroll. */
+void UpdateMainEngineMapScrollThunkAlt(void *scrollEffect) {
+    M2C_UNK UpdateMainEngineMapScroll();
+    UpdateMainEngineMapScroll(scrollEffect);
 }
 
-void func_020daab4(void) {
-    func_020daa90();
+/* UI-mode dispatch thunk: run the main engine's map-scroll update, forwarded to
+ * UpdateMainEngineMapScrollEntry. */
+void UpdateMainEngineMapScrollThunk5(void) {
+    UpdateMainEngineMapScrollEntry();
 }
 
-void func_020daac0(void) {
-    func_020daa90();
+/* UI-mode dispatch thunk: run the main engine's map-scroll update, forwarded to
+ * UpdateMainEngineMapScrollEntry. */
+void UpdateMainEngineMapScrollThunk4(void) {
+    UpdateMainEngineMapScrollEntry();
 }
 
 #pragma opt_strength_reduction off
-DAACC_RET func_020daacc(void *arg0) {
+DAACC_RET DrawLinkUnitSlotList(void *arg0) {
     M2C_UNK UpdateSpriteAnimation(s32);
     s32 GetSpriteAnimValue(s32);
     M2C_UNK SetSpriteSlotScroll(s32, M2C_UNK);
@@ -137,8 +149,10 @@ DAACC_RET func_020daacc(void *arg0) {
     return;
 }
 M2C_UNK UpdateSpriteAnimation(s32);
-M2C_UNK func_020dae28(void *arg0) {
-    return UpdateSpriteAnimation(M2C_FIELD(arg0, s32 *, 0x68));
+/* Advance the unit-list menu sprite's animation (the sprite animation held at
+ * menu+0x68) by one step. */
+M2C_UNK UpdateUnitListAnimation(void *menu) {
+    return UpdateSpriteAnimation(M2C_FIELD(menu, s32 *, 0x68));
 }
 
 #pragma opt_strength_reduction off
@@ -222,35 +236,43 @@ DAE_RET DrawUnitSlotList(void *menu) {
     M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) |= 2;
     gCur3DSpriteEngine = savedEngine;
 }
-void func_020db134(void) {
+/* Veneer: draw the unit-list menu's four unit slots, forwarded unchanged to
+ * DrawUnitSlotList. */
+void DrawUnitSlotListVeneer(void) {
     ((void (*)())DrawUnitSlotList)();
 }
 
-void func_020db140(void) {
-    DAACC_RET func_020daacc();
-    func_020daacc();
+/* Entry thunk: draw the connected players' unit slots for `menu`, forwarded to
+ * DrawLinkUnitSlotList. */
+void DrawLinkUnitSlotListEntry(void *menu) {
+    DAACC_RET DrawLinkUnitSlotList();
+    DrawLinkUnitSlotList(menu);
 }
 
-void func_020db14c(void) {
-    DAACC_RET func_020daacc();
-    func_020daacc();
+/* Thunk: second-level entry that draws the connected players' unit slots for
+ * `menu`, forwarded to DrawLinkUnitSlotList. */
+void DrawLinkUnitSlotListThunk2(void *menu) {
+    DAACC_RET DrawLinkUnitSlotList();
+    DrawLinkUnitSlotList(menu);
 }
 
-void func_020db158(void *arg0) {
-    M2C_UNK func_020dae28();
-    func_020dae28(arg0);
+/* Thunk: advance the unit-list menu sprite's animation for `menu`, forwarded to
+ * UpdateUnitListAnimation. */
+void UpdateUnitListAnimationThunk(void *menu) {
+    M2C_UNK UpdateUnitListAnimation();
+    UpdateUnitListAnimation(menu);
 }
 
 void func_020db164(void *arg0) {
-    func_020dae28(arg0);
+    UpdateUnitListAnimation(arg0);
 }
 
-void func_020db170(void) {
+void DrawUnitSlotListThunk(void) {
     ((M2C_UNK (*)())DrawUnitSlotList)();
 }
 
-void func_020db17c(void) {
-    func_020db134();
+void DrawUnitSlotListVeneer2(void) {
+    DrawUnitSlotListVeneer();
 }
 
 void func_020db188(void) {
@@ -258,11 +280,11 @@ void func_020db188(void) {
 }
 
 void func_020db194(void) {
-    func_020db134();
+    DrawUnitSlotListVeneer();
 }
 
 #pragma opt_propagation off
-void func_020db1a0(void *arg0) {
+void DrawLinkPlayerListPanel(void *arg0) {
  M2C_UNK UpdateSpriteAnimation(s32);s32 GetSpriteAnimValue(s32);
  M2C_UNK SetSpriteSlotScroll(s32,M2C_UNK);M2C_UNK ClearTileRect(u16 *,s32,s32);
  M2C_UNK DrawGlyphString(u16 *,u32,u32,u32,u16,u16,u32);
@@ -326,7 +348,7 @@ void func_020db1a0(void *arg0) {
  M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|=2;gCur3DSpriteEngine=saved;
 }
 #pragma opt_propagation reset
-M2C_UNK func_020db5e8(void *arg0) {
+M2C_UNK DrawOnlinePlayerListPanel(void *arg0) {
     M2C_UNK UpdateSpriteAnimation(s32);
     s32 GetSpriteAnimValue(s32);
     M2C_UNK SetSpriteSlotScroll(s32, M2C_UNK);
@@ -428,8 +450,8 @@ M2C_UNK func_020db5e8(void *arg0) {
     }
     return;
 }
-void func_020db914(void) {
-    M2C_UNK func_020db5e8();
-    func_020db5e8();
+void DrawOnlinePlayerListPanelThunkAlt(void) {
+    M2C_UNK DrawOnlinePlayerListPanel();
+    DrawOnlinePlayerListPanel();
 }
 

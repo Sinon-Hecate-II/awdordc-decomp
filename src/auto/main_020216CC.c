@@ -6,7 +6,7 @@
 extern M2C_UNK gHostName, gHostRecord, gHostAddressList, gHostEntry;
 
 #pragma scheduling off
-void func_020216cc(M2C_UNK arg0,M2C_UNK arg1,M2C_UNK arg2,s32 arg3,void *arg4) {
+void GhiSocketSendTo(M2C_UNK arg0,M2C_UNK arg1,M2C_UNK arg2,s32 arg3,void *arg4) {
 M2C_UNK SocketSendTo(M2C_UNK,M2C_UNK,M2C_UNK,u16,s32,s32);
 s32 var_r4;u16 temp_r4;register u16 var_r5;register u32 temp_r6;
 if(!arg4){var_r5=0;var_r4=0;}else {
@@ -17,14 +17,16 @@ var_r4=((temp_r6<<24)&0xff000000)|(((temp_r6<<8)&0xff0000)|((u8)(temp_r6>>24)|((
 SocketSendTo(arg0,arg1,arg2,var_r5,var_r4,arg3);
 }
 #pragma scheduling on
-void SocketShutdownVeneer(void) {
-    M2C_UNK SocketShutdown();
-    SocketShutdown();
+/* SDK socket veneer: shut the given socket down (forwards to SocketShutdown). */
+s32 SocketShutdownVeneer(void *socket) {
+    s32 SocketShutdown(void *);
+    return SocketShutdown(socket);
 }
 
-void SocketCloseVeneer(void) {
-    M2C_UNK SocketClose();
-    SocketClose();
+/* SDK socket veneer: close the given socket (forwards to SocketClose). */
+s32 SocketCloseVeneer(s32 socket) {
+    s32 SocketClose(s32);
+    return SocketClose(socket);
 }
 
 /* Resolve `hostname` to an IPv4 address and fill in the shared host record:
@@ -94,9 +96,10 @@ void SetDnsServerAddressesFromHostOrder(u32 *server0, u32 *server1) {
     SetDnsServerAddresses(((value0 << 0x18) & 0xFF000000) | (((value0 << 8) & 0xFF0000) | ((u8) (value0 >> 0x18) | ((value0 >> 8) & 0xFF00))), ((value1 << 0x18) & 0xFF000000) | (((value1 << 8) & 0xFF0000) | ((u8) (value1 >> 0x18) | ((value1 >> 8) & 0xFF00))));
 }
 
-void SocketCheckReadyVeneer(void) {
-    M2C_UNK SocketCheckReady();
-    SocketCheckReady();
+/* GameSpy veneer: tail-call to SocketCheckReady for `sock`. */
+s32 SocketCheckReadyVeneer(void *sock) {
+    s32 SocketCheckReady(void *);
+    return SocketCheckReady(sock);
 }
 
 /* Accept a connection on a listening socket: create the accepted socket and
@@ -192,8 +195,9 @@ M2C_FIELD(&gHostRecord,u32 *,0x74)=M2C_FIELD(cfg,u32 *,0x30);
 NetworkInit(&data_02138b74);
 }
 
+/* GameSpy ghi shutdown: tail-call to the NitroSDK network shutdown. */
 void ghiShutdown(void) {
-    M2C_UNK NetworkShutdown();
+    s32 NetworkShutdown(void);
     NetworkShutdown();
 }
 

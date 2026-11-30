@@ -282,7 +282,7 @@ void CreateSaveLoadScreen(void) {
  * block is then filled in and its id strings formatted for the game id
  * 0x5957324A ("YW2J"). */
 s32 InitPlayerProfile(s32 profile) {
-void func_020323a4(void *,u32);
+void InitProfileIdBlockThunk(void *,u32);
 void FormatProfilePlayerIds(void *);
 SaveDate defaultDate;
 SaveTime timeA;
@@ -315,7 +315,7 @@ SaveTime_Clear(&timeB);
 M2C_FIELD(profile,s32 *,0x84)=0;
 M2C_FIELD(profile,s32 *,0x88)=timeB.v[1];
 M2C_FIELD(profile,s32 *,0x8c)=timeB.v[2];
- func_020323a4((void *)(profile+PROFILE_ID_BLOCK),PROFILE_GAME_ID_CODE);
+ InitProfileIdBlockThunk((void *)(profile+PROFILE_ID_BLOCK),PROFILE_GAME_ID_CODE);
 FormatProfilePlayerIds((void *)(profile+PROFILE_ID_BLOCK));
 return 1;
 }
@@ -326,14 +326,14 @@ return 1;
  * refresh the block's two formatted player-code ids. */
 s32 ResetProfileIdBlock(void *profileBlock) {
     M2C_UNK *GetProfileSaveBlock(void);
-    void func_020323a4(void *, u32);
+    void InitProfileIdBlockThunk(void *, u32);
     s32 GetBattleSlotSummary(s32);
     void ClearPlayerRecordJoined(void);
     void FormatProfilePlayerIds(void *);
     s32 i;
 
     if (profileBlock == 0) profileBlock = GetProfileSaveBlock();
-    func_020323a4((u8 *)profileBlock + PROFILE_ID_BLOCK, PROFILE_GAME_ID_CODE);
+    InitProfileIdBlockThunk((u8 *)profileBlock + PROFILE_ID_BLOCK, PROFILE_GAME_ID_CODE);
     i = 0;
     do {
         if (GetBattleSlotSummary(i) != 0) ClearPlayerRecordJoined();
@@ -343,6 +343,8 @@ s32 ResetProfileIdBlock(void *profileBlock) {
     return 1;
 }
 
+/* Address of the local player's profile save block (the buffer the profile-id
+ * block and the profile stamps live in). */
 M2C_UNK *GetProfileSaveBlock(void) {
     extern M2C_UNK gProfileSaveBlock;
     return &gProfileSaveBlock;
@@ -376,6 +378,8 @@ s32 InitBattleSaveRecords(s32 *saveBlock) {
     return 1;
 }
 
+/* Address of the local player's battle save block: the SAVE_BLOCK_SIZE-byte buffer
+ * holding the save magic, the 60 slot summaries and their 60 slot records. */
 M2C_UNK *GetBattleSaveBlock(void) {
     extern M2C_UNK gBattleSaveBlock;
     return &gBattleSaveBlock;

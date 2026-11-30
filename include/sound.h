@@ -532,6 +532,7 @@ typedef struct SoundChannelRecord {
 #define MUSIC_NONE        0xFFFF /* gCurrentMusicTrack value when no track plays */
 #define MUSIC_MENU_TRACK  4      /* the front-end menu music (also restarted when the records screen closes) */
 #define MUSIC_FADE_FRAMES 0x6C   /* s16 frames left before the fade-out object stops the track */
+#define MUSIC_FADE_DEFAULT_FRAMES 0x1E /* frames FadeOutMusicDefault fades the current music over */
 
 /* The object ChangeMusicTrackWithFade spawns to start a track once the current
  * one has faded out (class gMusicPlayAfterFadeClass); its step calls

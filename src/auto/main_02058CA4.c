@@ -104,9 +104,10 @@ M2C_UNK *gpiGetInfoFieldOrEmpty(void *info, M2C_UNK *key) {
     return value;
 }
 
-s32 SocketHasPendingData(s32 a) {
+/* Whether the given socket has data waiting to be received. */
+s32 SocketHasPendingData(s32 socket) {
     s32 ghiSocketCanRecv(s32);
-    return ghiSocketCanRecv(a);
+    return ghiSocketCanRecv(socket);
 }
 
 /* Find the "\final\" terminator of a GameSpy gpi info message in a buffer of

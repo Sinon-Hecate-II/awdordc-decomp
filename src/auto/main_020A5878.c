@@ -413,9 +413,11 @@ void ChargeUnitMoveFuel(u8 *unit, s32 moveCost) {
  M2C_FIELD(unit,u8 *,MAP_UNIT_FUEL)=(u8)((fuel&~MAP_UNIT_FUEL_MASK)|cost);
 }
 
-void func_020a64ec(void) {
-    M2C_UNK BeginUnitMove();
-    BeginUnitMove();
+/* Tail-call thunk: start the active unit-move controller along the movement
+ * command stream at `commands` (see BeginUnitMove). */
+void BeginUnitMoveThunk(s32 commands) {
+    void BeginUnitMove(s32);
+    BeginUnitMove(commands);
 }
 
 #pragma scheduling off

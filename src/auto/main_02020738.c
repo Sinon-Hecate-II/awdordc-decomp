@@ -654,8 +654,9 @@ s32 SocketReadableBytes(void *sock) {
     return readable;
 }
 
-s32 AlignSize4(s32 arg0) {
-    return (arg0 + 3) & ~3;
+/* Round `size` up to the next multiple of 4. */
+s32 AlignSize4(s32 size) {
+    return (size + 3) & ~3;
 }
 
 /* Put a socket object on the socket layer's list of active sockets (a singly

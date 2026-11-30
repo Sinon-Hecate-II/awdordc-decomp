@@ -191,9 +191,11 @@ M2C_UNK UpdateAndDraw3DSpriteActor(void *sprite, s32 fadeArg) {
     DrawSpriteActor(sprite);
 }
 
-void func_02089310(void) {
+/* Tail-call thunk: update a sprite actor's fade and slide, then draw it
+ * (forwards to UpdateAndDraw3DSpriteActor). */
+M2C_UNK UpdateAndDraw3DSpriteActorThunk(void *sprite, s32 fadeArg) {
     M2C_UNK UpdateAndDraw3DSpriteActor();
-    UpdateAndDraw3DSpriteActor();
+    return UpdateAndDraw3DSpriteActor(sprite, fadeArg);
 }
 
 
@@ -317,9 +319,11 @@ else DrawFrameBorder((s16)(M2C_FIELD(p,s16 *,0x5e)+M2C_FIELD(p,s16 *,0x38)),(s16
 gCur3DSpriteEngine=old;
 }
 #pragma pop
-void func_020896e4(void) {
+/* Tail-call thunk: interpolate the frame-border sprite toward its target and
+ * draw it (forwards to func_0208946c). */
+void DrawFrameBorderSpriteThunk(void *sprite) {
     void func_0208946c();
-    func_0208946c();
+    func_0208946c(sprite);
 }
 
 /* Create a frame-border sprite of `owner`'s and initialise it, if it was created. */

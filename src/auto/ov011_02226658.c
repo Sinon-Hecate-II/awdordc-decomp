@@ -9,7 +9,7 @@ u32 func_ov011_02226658(void *arg0) {
     M2C_UNK DeleteSpriteObject(void *);
     u8 Sprite_ResumeAnimation(void *);
     s32 EaseInterpolate(s32, s32, M2C_UNK, s32, s32);
-    M2C_UNK func_ov011_022257b4(void *);
+    M2C_UNK IntroMenu_ShowStepLabel(void *);
     M2C_UNK DrawIntroMenuLabel(void *);
     M2C_UNK func_ov011_0222588c(void *);
     s32 func_ov011_02225a18(void *);
@@ -114,7 +114,7 @@ u32 func_ov011_02226658(void *arg0) {
             temp_r0_3 = func_ov011_02225a18(arg0);
             switch (temp_r0_3) {                    /* irregular */
             case 1:
-                func_ov011_022257b4(arg0);
+                IntroMenu_ShowStepLabel(arg0);
                 temp_r1 = M2C_FIELD(arg0, u8 *, 0x34);
                 M2C_FIELD(arg0, u8 *, 0x34) = ((temp_r1 & ~0xF0) | ((u32)((u8)(((u32)(temp_r1<<24)>>28)+1)<<28)>>24));
                 M2C_FIELD(arg0, s32 *, 0x4C) = (s32) (M2C_FIELD(arg0, s32 *, 0x4C) + 0x10);

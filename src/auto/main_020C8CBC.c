@@ -336,9 +336,11 @@ void SetHeldDirection(s32 selector, s32 direction) {
     M2C_FIELD(&gHeldDirections, u8 *, selector) = direction;
 }
 
-u8 GetHeldDirection(s32 arg0) {
+/* Direction held on cursor input channel `channel` (0 or 1), as a direction code
+ * + 1 (0 = none). Set by SetHeldDirection, cleared by ClearHeldDirections. */
+u8 GetHeldDirection(s32 channel) {
     extern M2C_UNK gHeldDirections;
-    return M2C_FIELD(&gHeldDirections, u8 *, arg0);
+    return M2C_FIELD(&gHeldDirections, u8 *, channel);
 }
 
 /* Resolves the direction held on cursor input channel `channel` into the code a

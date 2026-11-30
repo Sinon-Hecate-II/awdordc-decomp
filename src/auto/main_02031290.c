@@ -328,9 +328,11 @@ s32 Wfc_IsUsbApCode(M2C_UNK code) {
     return 0;
 }
 
-void func_0203181c(s32 arg0, u8 *dst) {
-    void func_0203197c(u8 *, u8 *);
-    func_0203197c((u8 *)arg0 + 0xC, dst);
+/* Scrambles the 13-byte connection code that begins 0xC bytes into the WFC
+ * friend code at `code` (a friend record's code block) and writes it to `dst`. */
+void Wfc_ScrambleFriendCode(s32 code, u8 *dst) {
+    void Wfc_ScrambleConnectionCode(u8 *, u8 *);
+    Wfc_ScrambleConnectionCode((u8 *)code + 0xC, dst);
 }
 
 #pragma push
@@ -403,7 +405,7 @@ void Wfc_ComputeFriendCodeHash(M2C_UNK *code, M2C_UNK out) {
     MI_CpuCopy8(digest + 3, (void *)out, 0xD);
 }
 
-void func_0203197c(u8 *src, u8 *dst) {
+void Wfc_ScrambleConnectionCode(u8 *src, u8 *dst) {
     u8 tmp[0x10];
     extern signed char *data_020fb23c[];
     extern u8 data_020ea908[];
@@ -593,9 +595,12 @@ s32 GetPlayerRecordTypeWord(u32 *record) {
     return PLAYER_RECORD_TYPE_MASK & ((u32) *record >> PLAYER_RECORD_TYPE_SHIFT);
 }
 
+/* Kind (a PLAYER_RECORD_KIND_* value) of the player record the caller passes in
+ * r0: the low two bits of the record's type word.  Declared with no parameter
+ * because the record is forwarded to GetPlayerRecordTypeWord through r0. */
 s32 GetPlayerRecordKind(void) {
     s32 GetPlayerRecordTypeWord();
-    return GetPlayerRecordTypeWord() & 3;
+    return GetPlayerRecordTypeWord() & PLAYER_RECORD_KIND_MASK;
 }
 
 /* True when the player record at `record` is a profile record (its kind is

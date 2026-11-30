@@ -530,69 +530,91 @@ void SetMapEditorMode(s32 page) {
     }
 }
 
+/* Return the currently selected palette page in the map editor. */
 u8 GetMapEditorMode(void) {
     extern u8 gMapEditorState;
     return gMapEditorState;
 }
 
-void SetMapEditorTool(s32 arg0) {
+/* Select the tool the map editor applies to the cursor's cell (one of
+ * MAP_EDITOR_TOOL_*). */
+void SetMapEditorTool(s32 tool) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 9) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TOOL) = tool;
 }
 
+/* The tool the map editor currently applies to the cursor's cell (MAP_EDITOR_TOOL_*). */
 u8 GetMapEditorTool(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 9);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TOOL);
 }
 
+/* The unit kind the map editor's unit brush places (MAP_EDITOR_UNIT_KIND). */
 s32 GetMapEditorUnitKind(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 8);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_KIND);
 }
 
+/* The 1-based owner the map editor's unit brush places units for
+ * (MAP_EDITOR_UNIT_OWNER). */
 s32 GetMapEditorUnitOwner(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 7);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_OWNER);
 }
 
+/* The unit flags (the low nibble of the placed unit record's byte 0x0b) the map
+ * editor's unit brush places (MAP_EDITOR_UNIT_FLAGS). */
 s32 GetMapEditorUnitFlags(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 6);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_FLAGS);
 }
 
-void SetMapEditorUnitKind(s32 arg0) {
+/* Select the unit kind the map editor's unit brush places
+ * (MAP_EDITOR_UNIT_KIND). */
+void SetMapEditorUnitKind(s32 unitKind) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 8) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_KIND) = unitKind;
 }
 
-void SetMapEditorUnitOwner(s32 arg0) {
+/* Select the 1-based owner the map editor's unit brush places units for
+ * (MAP_EDITOR_UNIT_OWNER). */
+void SetMapEditorUnitOwner(s32 unitOwner) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 7) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_OWNER) = unitOwner;
 }
 
-void SetMapEditorUnitFlags(s32 arg0) {
+/* Select the unit state (the low nibble of the placed unit record's byte 0x0b)
+ * the map editor's unit brush places (MAP_EDITOR_UNIT_FLAGS). */
+void SetMapEditorUnitFlags(s32 unitFlags) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 6) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_UNIT_FLAGS) = unitFlags;
 }
 
+/* The terrain kind the map editor's terrain brush paints (MAP_EDITOR_TERRAIN_KIND). */
 u8 GetMapEditorTerrainKind(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 3);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TERRAIN_KIND);
 }
 
+/* The owner (bits 5..7) the map editor's terrain brush paints
+ * (MAP_EDITOR_TERRAIN_OWNER). */
 u8 GetMapEditorTerrainOwner(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 1);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TERRAIN_OWNER);
 }
 
-void SetMapEditorTerrainKind(s32 arg0) {
+/* Select the terrain kind (bits 0..4) the map editor's terrain brush paints
+ * (MAP_EDITOR_TERRAIN_KIND). */
+void SetMapEditorTerrainKind(s32 terrainKind) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 3) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TERRAIN_KIND) = terrainKind;
 }
 
-void SetMapEditorTerrainOwner(s32 arg0) {
+/* Select the owner (bits 5..7) the map editor's terrain brush paints
+ * (MAP_EDITOR_TERRAIN_OWNER). */
+void SetMapEditorTerrainOwner(s32 terrainOwner) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 1) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_TERRAIN_OWNER) = terrainOwner;
 }
 
 /* Snapshot every player's live unit count (PLAYER_REC_UNIT_COUNT) into the
@@ -614,9 +636,11 @@ void CachePlayerUnitCounts(void) {
     } while (player < MAX_PLAYERS);
 }
 
-s32 GetCachedPlayerUnitCount(s32 arg0) {
+/* Unit count cached for player `player` by CachePlayerUnitCounts (per-player
+ * snapshot of the map's live unit counts, used while editing a map). */
+s32 GetCachedPlayerUnitCount(s32 player) {
     extern M2C_UNK gPlayerUnitCounts;
-    return M2C_FIELD(&gPlayerUnitCounts, u8 *, arg0);
+    return M2C_FIELD(&gPlayerUnitCounts, u8 *, player);
 }
 
 /* Recount the map's properties into the per-owner grid (gEditorUnitCounts) and
@@ -636,9 +660,10 @@ s32 GetEditorUnitCategoryCount(s32 categoryIndex, s32 playerBand) {
     return GetUnitCategoryCount(&gEditorUnitCounts, categoryIndex, playerBand);
 }
 
+/* Total owned properties on the edited map, cached by CacheEditorPropertyCount. */
 u8 MapEditor_GetPropertyCount(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 4);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_PROPERTY_COUNT);
 }
 
 /* Assign the map editor's players to sides: every player slot starts unassigned
@@ -695,14 +720,18 @@ void RefreshMapEditor(void) {
     AssignPlayerTeams();
 }
 
+/* Whether the map being edited differs from the one it was loaded from
+ * (MAP_EDITOR_MODIFIED). */
 u8 MapEditor_IsMapModified(void) {
     extern u8 gMapEditorState;
-    return M2C_FIELD(&gMapEditorState, u8 *, 5);
+    return M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_MODIFIED);
 }
 
-void MapEditor_SetMapModified(s32 arg0) {
+/* Mark the map as edited, or clear the flag once the edit has been saved
+ * (MAP_EDITOR_MODIFIED). */
+void MapEditor_SetMapModified(s32 modified) {
     extern u8 gMapEditorState;
-    M2C_FIELD(&gMapEditorState, u8 *, 5) = arg0;
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_MODIFIED) = modified;
 }
 
 /* Load the map editor's explosion sprite sheet: reset the effect sprite pool,

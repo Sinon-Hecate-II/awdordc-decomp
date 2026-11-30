@@ -218,7 +218,7 @@ void Ov001_InitSound(void) {
     void InitSoundDriver(void);
     M2C_UNK InitSoundArchive(s32, s32);
     M2C_UNK Sound_InitArchiveChannels(s32);
-    M2C_UNK func_0202acb0(s32);
+    M2C_UNK Sound_ClearPlayerVoice(s32);
     s32 Ov001_AddTask(s32, void (*)(void), s32, s32);
     s32 fileSize;
 
@@ -227,7 +227,7 @@ void Ov001_InitSound(void) {
     InitSoundDriver();
     InitSoundArchive(gOv001SoundState, M2C_FIELD(gOv001SoundState, s32 *, OV001_SOUND_FILE));
     Sound_InitArchiveChannels(0);
-    func_0202acb0(gOv001SoundState + OV001_SOUND_PLAYER);
+    Sound_ClearPlayerVoice(gOv001SoundState + OV001_SOUND_PLAYER);
     M2C_FIELD(gOv001SoundState, s32 *, OV001_SOUND_TASK) = Ov001_AddTask(0, func_ov001_021850ac, 0, 200);
 }
 

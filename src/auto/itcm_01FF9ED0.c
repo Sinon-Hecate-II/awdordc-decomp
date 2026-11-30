@@ -57,9 +57,11 @@ void Update3DSpriteVram(void) {
     gCur3DSpriteEngine = savedEngine;
 }
 #pragma opt_common_subs reset
-s32 GetSpriteLayerHead(s32 arg0) {
+/* The first 3D sprite of the engine's layer `layer` (one of DS3D_LAYER_COUNT
+ * per-layer lists), or NULL when the layer is empty. */
+s32 GetSpriteLayerHead(s32 layer) {
     extern s32 g3DSpriteLayerLists[];
-    return g3DSpriteLayerLists[arg0];
+    return g3DSpriteLayerLists[layer];
 }
 
 /* True when the sprite PARENT value `parent` is a layer index rather than a
@@ -616,22 +618,26 @@ void DeleteSpriteObjectsWithZ(s32 z) {
     } while (i < DS3D_SPRITE_COUNT);
 }
 
-void IncrementSpriteChildCount(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x31) = (u8) (M2C_FIELD(arg0, u8 *, 0x31) + 1);
+/* Count one more child on a 3D sprite object. */
+void IncrementSpriteChildCount(void *sprite) {
+    M2C_FIELD(sprite, u8 *, DS3D_SPRITE_CHILD_COUNT) = (u8) (M2C_FIELD(sprite, u8 *, DS3D_SPRITE_CHILD_COUNT) + 1);
 }
 
-void DecrementSpriteChildCount(void *arg0) {
-    M2C_FIELD(arg0, u8 *, 0x31) = (u8) (M2C_FIELD(arg0, u8 *, 0x31) - 1);
+/* Drop one child from a 3D sprite object. */
+void DecrementSpriteChildCount(void *sprite) {
+    M2C_FIELD(sprite, u8 *, DS3D_SPRITE_CHILD_COUNT) = (u8) (M2C_FIELD(sprite, u8 *, DS3D_SPRITE_CHILD_COUNT) - 1);
 }
 
-u32 GetSpriteParent(void *arg0) {
-    u32 var_r0;
+/* Return a 3D sprite's parent object, or NULL when its parent field holds a
+ * layer index (0..12) rather than a sprite object. */
+u32 GetSpriteParent(void *sprite) {
+    u32 parent;
 
-    var_r0 = M2C_FIELD(arg0, u32 *, 0x18);
-    if (var_r0 <= 0xCU) {
-        var_r0 = 0;
+    parent = M2C_FIELD(sprite, u32 *, DS3D_SPRITE_PARENT);
+    if (parent <= 0xC) {
+        parent = 0;
     }
-    return var_r0;
+    return parent;
 }
 
 /* Stop counting `sprite` as a child object of its parent: when it is attached to

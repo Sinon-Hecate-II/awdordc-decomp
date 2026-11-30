@@ -227,9 +227,12 @@ void UpdateTerrainAnimOffsets(void) {
     }
 }
 #pragma scheduling reset
-s32 GetTerrainAnimOffset(s32 arg0) {
+/* The packed x/y tile offset of animated terrain kind `animKind` (x in the low
+ * half of the word, y in the high half), refreshed every frame by
+ * UpdateTerrainAnimOffsets. */
+s32 GetTerrainAnimOffset(s32 animKind) {
     extern s32 gTerrainAnimOffsets[];
-    return gTerrainAnimOffsets[arg0];
+    return gTerrainAnimOffsets[animKind];
 }
 
 /* Install `handler` as the HBlank (scanline) interrupt handler, enable that
