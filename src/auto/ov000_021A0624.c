@@ -101,14 +101,14 @@ M2C_FIELD(gAiState,u8 *,AI_STATE_ACTION)=0;
 }
 
 /* The value the AI assigns to a unit of kind `kind` for `player`: its build cost
- * scaled by the player's cost rate (func_020a886c, in percent) plus the 100%
+ * scaled by the player's cost rate (GetPlayerCostRate, in percent) plus the 100%
  * base. */
 s32 GetAiUnitKindValue(s32 player, s32 unused, s32 kind) {
     s32 GetUnitKindBuildCost(s32);
-    s32 func_020a886c(s32, s32);
+    s32 GetPlayerCostRate(s32, s32);
     s32 Divide(s32, s32);
     s32 cost = GetUnitKindBuildCost(kind);
-    return Divide(cost * (func_020a886c(player, 0) + 100), 100);
+    return Divide(cost * (GetPlayerCostRate(player, 0) + 100), 100);
 }
 
 /* Value the AI assigns to a map unit: the unit's stat-block value plus the

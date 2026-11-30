@@ -11,16 +11,22 @@ void func_02000954(s32 value, s32 *dest, s32 size) {
     }
 }
 #pragma opt_strength_reduction reset
+/* Empty autoload callback. Mb_LoadProgramImage patches this function's address in
+ * a loaded multiboot image with the ARM `bx lr` opcode, so the image's autoload
+ * list entry does nothing and control returns to the caller. */
 void AutoloadCallback(void) {
 
 }
 
+/* Empty function (a bare `bx lr`); no caller or patch site references it, so its
+ * purpose is not recoverable -- kept as a placeholder. */
 void func_02000b98(void) {
 
 }
 
-void func_02000b9c(void) {
-
+/* Empty boot-region stub: its shipped body is a single `bx lr`. Callers hand it
+ * a code address that the no-op ignores. */
+void Main_Noop(void) {
 }
 
 extern void InitGameEngine(void);

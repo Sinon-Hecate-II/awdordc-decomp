@@ -22,9 +22,11 @@ static inline int FindTextIndex(void *p) {
     return result;
 }
 
-void func_ov007_0221e004(void) {
-    M2C_UNK func_ov007_0221c718();
-    func_ov007_0221c718();
+/* Class-script action thunk: forward the glyph-keyboard object-name label in r0
+ * to its per-frame update. */
+void MapEditorKeyboard_UpdateObjectLabelEntry(void *label) {
+    void MapEdit_UpdateObjectLabel(void *);
+    MapEdit_UpdateObjectLabel(label);
 }
 
 /* Types one glyph into the map editor's text line. A combining voiced or
@@ -368,8 +370,10 @@ loop_1:
     HideAllSpriteSlots();
 }
 
-void func_ov007_0221ec34(void) {
-    M2C_UNK DeleteMainWallpaperSprites();
+/* Class-script action thunk: forward to deleting the main-screen wallpaper
+ * sprites. */
+void DeleteMainWallpaperSpritesEntry(void) {
+    M2C_UNK DeleteMainWallpaperSprites(void);
     DeleteMainWallpaperSprites();
 }
 

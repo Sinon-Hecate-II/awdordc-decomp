@@ -394,7 +394,7 @@ s32 Sound_LoadGroup(s32 groupId) {
 
 /* Rewind the music player's recorded heap state by the requested frame count, clamping the new position to zero. */
 void RewindMusicPlayerHeapByFrames(s32 frames) {
-    M2C_UNK func_0202c778(M2C_UNK);
+    M2C_UNK Sound_GetHeapSectionIndex(M2C_UNK);
     M2C_UNK func_0202c6a4(M2C_UNK, s32);
     extern M2C_UNK gSoundDriverState;
 
@@ -405,7 +405,7 @@ void RewindMusicPlayerHeapByFrames(s32 frames) {
         M2C_UNK playerFrames;
         s32 targetFrames;
 
-        playerFrames = func_0202c778(M2C_FIELD(&gSoundDriverState, M2C_UNK *, SOUND_STATE_PLAYER));
+        playerFrames = Sound_GetHeapSectionIndex(M2C_FIELD(&gSoundDriverState, M2C_UNK *, SOUND_STATE_PLAYER));
         if (playerFrames == 0) {
             return;
         }

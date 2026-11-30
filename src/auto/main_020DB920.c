@@ -118,39 +118,51 @@ M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|=2;
 gCur3DSpriteEngine=savedEngine;
 }
 
+/* Thunk: draw the link-mode player-list panel, forwarded to
+ * DrawLinkPlayerListPanel. */
 void DrawLinkPlayerListPanelThunk(void) {
     M2C_UNK DrawLinkPlayerListPanel();
     DrawLinkPlayerListPanel();
 }
 
-void func_020dbd0c(void) {
+/* Entry thunk: draw the link-mode player-list panel for the entity passed in r0,
+ * forwarded to DrawLinkPlayerListPanel. */
+void DrawLinkPlayerListPanelThunk4(void) {
     DrawLinkPlayerListPanel();
 }
 
+/* Thunk: draw the online-mode player-list panel, forwarded to
+ * DrawOnlinePlayerListPanel. */
 void DrawOnlinePlayerListPanelThunk(void) {
     M2C_UNK DrawOnlinePlayerListPanel();
     DrawOnlinePlayerListPanel();
 }
 
-void func_020dbd24(void) {
+/* Entry thunk: draw the online player-list panel for the entity passed in r0. */
+void DrawOnlinePlayerListPanelEntry(void) {
+    M2C_UNK DrawOnlinePlayerListPanel();
     DrawOnlinePlayerListPanel();
 }
 
-void func_020dbd30(void) {
+/* Entry thunk: draw the online player-list panel, forwarded to DrawOnlinePlayerListPanelThunkAlt. */
+void DrawOnlinePlayerListPanelThunkAltEntry(void) {
     M2C_UNK DrawOnlinePlayerListPanelThunkAlt();
     DrawOnlinePlayerListPanelThunkAlt();
 }
 
+/* Entry thunk: draw the online player-list panel, forwarded to DrawOnlinePlayerListPanelThunkAlt. */
 void DrawOnlinePlayerListPanelThunkAlt2(void) {
     DrawOnlinePlayerListPanelThunkAlt();
 }
 
-void DrawPlayerListPanelThunk(void *arg0) {
-    DrawPlayerListPanel(arg0);
+/* Thunk: draw the communication player-list panel for the given panel entity. */
+void DrawPlayerListPanelThunk(void *panel) {
+    DrawPlayerListPanel(panel);
 }
 
-void DrawPlayerListPanelThunkAlt(void *arg0) {
-    DrawPlayerListPanel(arg0);
+/* Second thunk: draw the communication player-list panel for the given panel entity. */
+void DrawPlayerListPanelThunkAlt(void *panel) {
+    DrawPlayerListPanel(panel);
 }
 
 /* Step the player-list panel's scroll animation and shift the main engine's
@@ -203,39 +215,48 @@ void UpdatePlayerListPanelScrollAlt(void *panel) {
     gCur3DSpriteEngine = savedEngine;
 }
 
-void func_020dbe68(void *arg0) {
+/* Entry thunk: step the second player-list view's scroll for the given panel. */
+void UpdatePlayerListPanelScrollAltEntry(void *panel) {
     void UpdatePlayerListPanelScrollAlt(void *);
-    UpdatePlayerListPanelScrollAlt(arg0);
+    UpdatePlayerListPanelScrollAlt(panel);
 }
 
-void UpdatePlayerListPanelScrollThunk(void *arg0) {
+/* Entry thunk: step the player-list view's scroll for the given panel. */
+void UpdatePlayerListPanelScrollThunk(void *panel) {
     void UpdatePlayerListPanelScroll(void *);
-    UpdatePlayerListPanelScroll(arg0);
+    UpdatePlayerListPanelScroll(panel);
 }
 
-void UpdatePlayerListPanelScrollThunkAlt(void *arg0) {
-    UpdatePlayerListPanelScroll(arg0);
+/* Entry thunk: step the player-list view's scroll for the given panel. */
+void UpdatePlayerListPanelScrollThunkAlt(void *panel) {
+    UpdatePlayerListPanelScroll(panel);
 }
 
-void func_020dbe8c(void *arg0) {
-    UpdatePlayerListPanelScrollAlt(arg0);
+/* Entry thunk: step the second player-list view's scroll for the given panel. */
+void UpdatePlayerListPanelScrollAltEntry2(void *panel) {
+    UpdatePlayerListPanelScrollAlt(panel);
 }
 
-void func_020dbe98(void *arg0) {
-    UpdatePlayerListPanelScrollAlt(arg0);
+/* Entry thunk: step the second player-list view's scroll for the given panel. */
+void UpdatePlayerListPanelScrollAltEntry3(void *panel) {
+    UpdatePlayerListPanelScrollAlt(panel);
 }
 
-void func_020dbea4(void *arg0) {
-    func_020dbe68(arg0);
+/* Entry thunk: step the second player-list view's scroll for the given panel,
+ * forwarded through UpdatePlayerListPanelScrollAltEntry. */
+void UpdatePlayerListPanelScrollAltEntry4(void *panel) {
+    UpdatePlayerListPanelScrollAltEntry(panel);
 }
 
-void func_020dbeb0(void *arg0) {
-    func_020dbe68(arg0);
+/* Entry thunk: step the second player-list view's scroll for the given panel,
+ * forwarded through UpdatePlayerListPanelScrollAltEntry (alias 5). */
+void UpdatePlayerListPanelScrollAltEntry5(void *panel) {
+    UpdatePlayerListPanelScrollAltEntry(panel);
 }
 
 #pragma push
 #pragma opt_lifetimes off
-M2C_UNK func_020dbebc(void *arg0) {
+M2C_UNK SetupVersusRankMenuAlt(void *arg0) {
 extern void **gCur3DSpriteEngine, **g3DSpriteEngineMain;
 extern M2C_UNK data_0212d358, data_0212d360, data_0212d370, gVersusRankRowTemplate;
 M2C_UNK Clear3DSpriteLayer(s32), SetFileDirectory(void *);
@@ -435,21 +456,29 @@ void *entity;
       return flags; }
 }
 #pragma opt_instruction_scheduling reset
-void func_020dc5e4(void *arg0) {
-    M2C_UNK func_020dbebc(void *);
-    func_020dbebc(arg0);
+/* Entry thunk: set up the versus-rank player-list menu for the entity passed in
+ * r0, forwarded to SetupVersusRankMenuAlt. */
+void SetupVersusRankMenuEntry(void *entity) {
+    M2C_UNK SetupVersusRankMenuAlt(void *);
+    SetupVersusRankMenuAlt(entity);
 }
 
-void func_020dc5f0(void *arg0) {
-    func_020dbebc(arg0);
+/* Second entry thunk: set up the versus-rank player-list menu for the entity
+ * passed in r0, forwarded to SetupVersusRankMenuAlt. */
+void SetupVersusRankMenuEntry2(void *entity) {
+    SetupVersusRankMenuAlt(entity);
 }
 
-void func_020dc5fc(void) {
+/* Third entry thunk: set up the versus-rank player-list menu for the entity
+ * passed in r0. */
+void SetupVersusRankMenuEntry3(void) {
     M2C_UNK SetupVersusRankMenu();
     SetupVersusRankMenu();
 }
 
-void func_020dc608(void) {
+/* Fourth entry thunk: set up the versus-rank player-list menu for the entity
+ * passed in r0. */
+void SetupVersusRankMenuEntry4(void) {
     SetupVersusRankMenu();
 }
 

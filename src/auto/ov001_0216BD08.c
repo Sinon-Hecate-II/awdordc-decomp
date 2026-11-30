@@ -2,6 +2,7 @@
 #pragma ipa off
 #include "common.h"
 #include "ov001_room.h"
+#include "wfc.h"
 extern unsigned char data_ov001_0218fd40[];
 extern unsigned char gBuiltinWifiKey[];
 typedef struct PacketWork { signed char a; short b,c; unsigned short pad; unsigned char type,zero; short len; int value; } PacketWork;
@@ -263,7 +264,9 @@ len=Ov001SwapEndian16(*(u16 *)(p+2))+4;remaining=remaining-len;p=p+len;
 {struct RoomFlags {u8 pad[0x30]; volatile s32 flags;}; struct RoomFlags *state=(struct RoomFlags *)gRoomState; state->flags=state->flags|flags;}
 return 0;
 }
-unsigned int func_ov001_0216c510(unsigned int x) { unsigned int result = 0; if (x & 0x10) result = 1; return result; }
+/* Whether a WFC record's flag word marks a built-in connection code
+ * (WFC_RECORD_FLAG_CONNECTION, bit 4 of WFC_RECORD_FLAGS). */
+unsigned int Wfc_IsConnectionCode(unsigned int flags) { unsigned int result = 0; if (flags & WFC_RECORD_FLAG_CONNECTION) result = 1; return result; }
 
 /* Send one of the room protocol's three request kinds: announce the kind's
  * request type and hand the state/session/context on to its request builder.

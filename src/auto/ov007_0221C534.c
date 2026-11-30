@@ -91,7 +91,7 @@ void MapEditor_LoadMapData(s32 mapId) {
 }
 
 #pragma opt_strength_reduction off
-void func_ov007_0221c718(void *self){
+void MapEdit_UpdateObjectLabel(void *self){
 extern void *gKeyState;
 extern void *gTouchState;
 extern void *gCur3DSpriteEngine;
@@ -143,9 +143,11 @@ M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|=2;
 gCur3DSpriteEngine=old;
 }
 #pragma opt_strength_reduction reset
-void func_ov007_0221cd5c(void) {
-    void func_ov007_0221c718();
-    func_ov007_0221c718();
+/* Class-script action thunk: forward the object-name label in r0 to its
+ * per-frame update. */
+void MapEdit_UpdateObjectLabelEntry(void *label) {
+    void MapEdit_UpdateObjectLabel(void *);
+    MapEdit_UpdateObjectLabel(label);
 }
 
 /* Show the map editor's softkey bar in the region the softkey button selected: store that
@@ -248,8 +250,10 @@ void MapEditor_PlaySelectSound(void) {
     PlaySoundEffect(SOUND_MENU_SELECT);
 }
 
-void func_ov007_0221cffc(void) {
-    void func_ov007_0221c718();
-    func_ov007_0221c718();
+/* Class-script action thunk: update the map-edit object label by forwarding the
+ * label sprite to MapEdit_UpdateObjectLabel. */
+void MapEdit_UpdateObjectLabelEntry2(void *label) {
+    void MapEdit_UpdateObjectLabel(void *);
+    MapEdit_UpdateObjectLabel(label);
 }
 

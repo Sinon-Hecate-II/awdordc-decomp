@@ -120,12 +120,14 @@ M2C_FIELD(sprite,u16 *,0x68)=bounds[0];M2C_FIELD(sprite,u16 *,0x6a)=bounds[1];M2
 }
 }
 
-void func_ov003_021e82f0(s32 arg0, s32 arg1, s8 arg2) {
-    M2C_FIELD((arg0 + arg1), s8 *, 0xA) = arg2;
+/* Set waypoint-list slot `slot` to CO option `option`. */
+void SetWaypointSlotOption(s32 list, s32 slot, s8 option) {
+    M2C_FIELD((list + slot), s8 *, WAYPOINT_LIST_SLOT_OPTIONS) = option;
 }
 
-u8 func_ov003_021e82fc(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + arg1), u8 *, 0xA);
+/* CO option chosen for waypoint-list slot `slot`. */
+u8 GetWaypointSlotOption(s32 list, s32 slot) {
+    return M2C_FIELD((list + slot), u8 *, WAYPOINT_LIST_SLOT_OPTIONS);
 }
 
 /* Returns nonzero when the waypoint list's per-slot option counters are not all

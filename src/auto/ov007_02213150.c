@@ -108,16 +108,20 @@ u8 MapEditor_IsCustomMap(void) {
     return custom;
 }
 
-s32 func_ov007_02213358(void) {
-    return 2;
+/* Number of palette pages the map editor switches between: terrain and units. */
+s32 MapEditor_GetPageCount(void) {
+    return MAP_EDITOR_PAGE_COUNT;
 }
 
-void func_ov007_02213360(void) {
+/* Tail-call thunk: spawn the map-start sprite (MapStart_SpawnSprite) from the map
+ * editor's action table. */
+void MapStart_SpawnSpriteEntry(void) {
     M2C_UNK MapStart_SpawnSprite();
     MapStart_SpawnSprite();
 }
 
-void func_ov007_0221336c(void) {
+// Tail-call entry thunk: rebuilds the map editor screen after a map reload.
+void MapEditor_ReloadMapEntry(void) {
     M2C_UNK MapEditor_ReloadMap();
     MapEditor_ReloadMap();
 }

@@ -418,7 +418,9 @@ s32 RequestLocalWfcMatch(s32 names, s32 nameCount, s32 type, s32 flagsOut, s32 c
     return 1;
 }
 
-s32 func_ov009_022258f8(void) {
+/* Local WFC match query status: the local-wireless request finishes
+ * synchronously, so it is never reported as still running. */
+s32 IsLocalWfcMatchRunning(void) {
     return 0;
 }
 
@@ -429,12 +431,17 @@ void Ov009_RequestWfcMatch(void *request) {
     RequestLocalWfcMatch(M2C_FIELD(request, s32 *, MATCH_REQUEST_NAMES), M2C_FIELD(request, s32 *, MATCH_REQUEST_NAME_COUNT), M2C_FIELD(request, s32 *, MATCH_REQUEST_TYPE), M2C_FIELD(request, s32 *, MATCH_REQUEST_TIMEOUT), M2C_FIELD(request, s32 *, MATCH_REQUEST_FLAGS));
 }
 
-void func_ov009_02225928(void) {
-    M2C_UNK func_ov009_022258f8();
-    func_ov009_022258f8();
+/* Entry thunk: report whether the local WFC match query is running (tail-call
+ * thunk; always 0 for the local match request). */
+void IsLocalWfcMatchRunningEntry(void) {
+    M2C_UNK IsLocalWfcMatchRunning();
+    IsLocalWfcMatchRunning();
 }
 
-void func_ov009_02225934(void) {
+/* Middle step of the local-wireless match-request node's class script (class
+ * slot +0x24): the node has nothing to do between firing the query and reading
+ * its status, so this step is intentionally empty. */
+void Ov009_LocalMatchRequestWaitStep(void) {
 
 }
 
@@ -561,7 +568,9 @@ void SpawnLinkPlayerInfoAnnounce(M2C_UNK owner) {
     }
 }
 
-void func_ov009_02225b7c(void) {
+/* Non-deleting destructor of the link actor object (slot 0 of gLinkActorVtbl):
+ * the actor owns nothing to tear down, so it does nothing. */
+void LinkActor_Destructor(void) {
 
 }
 
@@ -616,7 +625,9 @@ s32 DestroyLinkReceiver(s32 receiver) {
     return receiver;
 }
 
-void func_ov009_02225c44(void) {
+/* Non-deleting destructor of the link start-request node (slot 0 of
+ * gLinkStartRequestVtbl): the node owns nothing, so it is empty. */
+void LinkStartRequest_Destructor(void) {
 
 }
 
@@ -628,6 +639,8 @@ s32 LinkStartRequest_Delete(s32 request) {
     return request;
 }
 
+/* Non-deleting destructor of the link player-announce node (slot 0 of
+ * gLinkPlayerAnnounceVtbl): the node owns nothing, so it is empty. */
 void LinkPlayerAnnounce_Destructor(void) {
 
 }
@@ -640,6 +653,9 @@ s32 LinkPlayerAnnounce_Delete(s32 announce) {
     return announce;
 }
 
+/* Non-deleting destructor of the link connect-request node (slot 0 of
+ * gLinkConnectRequestVtbl): the node owns nothing to tear down, so it does
+ * nothing. */
 void LinkConnectRequest_Destroy(void) {
 
 }
@@ -653,6 +669,8 @@ s32 LinkConnectRequest_Delete(s32 request) {
     return request;
 }
 
+/* Non-deleting destructor of the local match-request node (slot 0 of
+ * gLocalMatchRequestVtbl): the node owns nothing, so it is empty. */
 void LocalMatchRequest_Destructor(void) {
 
 }
@@ -665,6 +683,9 @@ s32 LocalMatchRequest_Delete(s32 request) {
     return request;
 }
 
+/* Non-deleting destructor of the link player-info announce node (slot 0 of
+ * gLinkPlayerInfoAnnounceVtbl): the node owns nothing to tear down, so it does
+ * nothing. */
 void LinkPlayerInfoAnnounce_Destructor(void) {
 
 }
@@ -706,7 +727,8 @@ s32 func_ov009_02225ce0(s32 arg0, s32 expectedPhase) {
     }
 }
 
-void func_ov009_02225d14(void) {
+/* Entry thunk: detach the sprite from its parent (the sprite is already in r0). */
+void DetachSpriteFromParentEntry(void) {
     M2C_UNK DetachSpriteFromParent();
     DetachSpriteFromParent();
 }
@@ -822,7 +844,9 @@ void RefreshLinkMessageText(void *layer) {
     DeleteLinkResultSprite();
 }
 
-void func_ov009_02225f44(void) {
+/* Delete callback of the link status-label's class script (state 5 of
+ * gLinkStatusLabelClass): the label owns nothing extra, so it is empty. */
+void LinkStatusLabel_DeleteCallback(void) {
 
 }
 
@@ -899,7 +923,10 @@ void CreateLinkStatusLabels(void *host) {
     CreateLinkMatchNameLabel(-1, M2C_FIELD(host, u16 *, TEXT_LAYER_VALUE), host);
 }
 
-void func_ov009_022260d8(void) {
+/* Delete callback of the link match-name label's class script (state 11 of
+ * gLinkMatchNameLabelClass, the counterpart of LinkStatusLabel_DeleteCallback):
+ * the label owns nothing extra, so it is empty. */
+void LinkMatchNameLabel_DeleteCallback(void) {
 
 }
 
@@ -918,7 +945,8 @@ void StartLinkStatusSplitTransitions(void *sprite) {
     M2C_FIELD(sprite, u8 *, 0x34) = (u8) (M2C_FIELD(sprite, u8 *, 0x34) | 2);
 }
 
-void func_ov009_02226148(void) {
+/* Entry thunk: turn off the map-confirm prompt (tail-call thunk). */
+void DisableMapConfirmEntry(void) {
     M2C_UNK DisableMapConfirm();
     DisableMapConfirm();
 }

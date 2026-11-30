@@ -196,12 +196,12 @@ void Ov001_UpdateMatchSetupMenu(void) {
     M2C_UNK SleepMilliseconds(s32);
     void Ov001_HandleMatchSetupPage2Choice(void);
     void Ov001_HandleMatchSetupMenuInput(void);
-    void func_ov001_0217ff30(void);
+    void Ov001_MatchSetupMenuNoop(void);
     void Ov001_HandleMatchSetupBack(void);
     SleepMilliseconds(10);
     Ov001_HandleMatchSetupPage2Choice();
     Ov001_HandleMatchSetupMenuInput();
-    func_ov001_0217ff30();
+    Ov001_MatchSetupMenuNoop();
     Ov001_HandleMatchSetupBack();
 }
 
@@ -222,7 +222,9 @@ void Ov001_HandleMatchSetupMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_0217ff30(void) {
+/* Empty idle hook the match-setup popup runs every frame between its input
+ * handler and its back-choice handler; intentionally empty in this build. */
+void Ov001_MatchSetupMenuNoop(void) {
 
 }
 
@@ -400,13 +402,15 @@ void Ov001_MatchSetupAdvanceFadeDone(void) {
 /* Frame step of the match-setup save-delay stage: tick the 120-frame wait,
  * then run the stage's empty end-of-step hook. */
 void Ov001_MatchSetupSaveDelayStep(void) {
-    void func_ov001_021802e8(void);
+    void Ov001_MatchSetupSaveDelayNoop(void);
     void Ov001_TickMatchSetupSaveDelay(void);
     Ov001_TickMatchSetupSaveDelay();
-    func_ov001_021802e8();
+    Ov001_MatchSetupSaveDelayNoop();
 }
 
-void func_ov001_021802e8(void) {
+/* Empty end-of-step hook the match-setup save-delay stage runs after ticking its
+ * 120-frame wait each frame; intentionally empty in this build. */
+void Ov001_MatchSetupSaveDelayNoop(void) {
 
 }
 
@@ -550,12 +554,12 @@ void Ov001_UpdateOptionPage2Menu(void) {
     M2C_UNK SleepMilliseconds(s32);
     void Ov001_HandleOptionPage2Choice();
     void Ov001_HandleOptionPage2MenuInput(void);
-    void func_ov001_02180604(void);
+    void Ov001_UpdateOptionPage2NoOp(void);
     void Ov001_HandleOptionPage2Back(void);
     SleepMilliseconds(10);
     Ov001_HandleOptionPage2Choice();
     Ov001_HandleOptionPage2MenuInput();
-    func_ov001_02180604();
+    Ov001_UpdateOptionPage2NoOp();
     Ov001_HandleOptionPage2Back();
 }
 
@@ -575,7 +579,10 @@ void Ov001_HandleOptionPage2MenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_02180604(void) {
+/* Empty per-frame hook that Ov001_UpdateOptionPage2Menu runs between the page's
+ * input pass and its back handling; intentionally empty in this build (the twin
+ * of Ov001_UpdateOptionPage1NoOp). */
+void Ov001_UpdateOptionPage2NoOp(void) {
 
 }
 

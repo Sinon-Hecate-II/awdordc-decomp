@@ -387,7 +387,9 @@ void LoadSaveSlotProgress(s32 slot)
   }
 }
 #pragma pop
-void func_020e4b24(void) {
+/* Intentionally empty hook run at the end of func_020beabc once the loaded
+ * settings snapshot has been copied back into the live global settings. */
+void OnSettingsRestoredNoOp(void) {
 
 }
 

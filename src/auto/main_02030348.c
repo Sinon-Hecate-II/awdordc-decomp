@@ -31,6 +31,8 @@ s32 Wfc_GetStepResultError(u32 stepResult) {
     }
 }
 
+/* Error code reported when the WFC connection step failed to establish the link
+ * (step result 4): the link error code the UI shows. */
 s32 Wfc_GetLinkError(void) {
     return -6;
 }

@@ -386,7 +386,7 @@ if(IsPlayerHuman(id)&&!IsMapEditorMode())AddRecordFunds(12,income);
  * for unit kinds that do not pay fuel. */
 s32 GetUnitMoveFuelCost(u8 *unit, s32 cost) {
     extern s32 *gCurrentMap;
-    s32 func_020a85c0(u32);
+    s32 UnitKindPaysNoFuel(u32);
     s32 GetPlayerFuelRate(s32);
     s32 player, fuel;
     if (unit) {
@@ -394,7 +394,7 @@ s32 GetUnitMoveFuelCost(u8 *unit, s32 cost) {
         else player = ((s32)unit - (s32)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS)) / 14;
         player = (player >> MAP_UNIT_OWNER_SHIFT) + 1;
     } else player = 0;
-    if (func_020a85c0((u32)(unit[MAP_UNIT_KIND] << 26) >> 26)) return 0;
+    if (UnitKindPaysNoFuel((u32)(unit[MAP_UNIT_KIND] << 26) >> 26)) return 0;
     fuel = GetPlayerFuelRate(player) * cost;
     player = (u32)(unit[MAP_UNIT_FUEL] << 25) >> 25;
     if (fuel > player) fuel = player;

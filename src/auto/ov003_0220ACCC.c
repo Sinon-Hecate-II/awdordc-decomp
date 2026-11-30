@@ -112,7 +112,7 @@ if(!ScrollBar_IsGrabbed(M2C_FIELD(menu,void **,MENU_MUSIC_SLIDER)))ScrollBar_Han
 if(ScrollBar_IsGrabbed(M2C_FIELD(menu,void **,MENU_MUSIC_SLIDER))&&!IsMenuSplitPairRow0(menu,Ov003_GetSelectedRowIndex(menu)))SpriteCellListSelectTile(M2C_FIELD(menu,void **,MENU_SELECTED_UNIT),11);
 if(ScrollBar_IsGrabbed(M2C_FIELD(menu,void **,MENU_SFX_SLIDER))&&!IsMenuSplitPairRow1(menu,Ov003_GetSelectedRowIndex(menu)))SpriteCellListSelectTile(M2C_FIELD(menu,void **,MENU_SELECTED_UNIT),12);
 if(!ScrollBar_IsGrabbed(M2C_FIELD(menu,void **,MENU_MUSIC_SLIDER))&&!ScrollBar_IsGrabbed(M2C_FIELD(menu,void **,MENU_SFX_SLIDER)))SpriteCellListUpdateTouch(M2C_FIELD(menu,void **,MENU_SELECTED_UNIT));
-oldRow=Ov003_GetSelectedRowIndex(menu);touchRow=func_ov003_0220bf68(M2C_FIELD(menu,void **,MENU_SELECTED_UNIT));
+oldRow=Ov003_GetSelectedRowIndex(menu);touchRow=Ov003_GetSelectedUnitClickedTile(M2C_FIELD(menu,void **,MENU_SELECTED_UNIT));
 if((active&&(M2C_FIELD(gKeyState,u16 *,0)&(KEY_A|KEY_START))&&!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))||oldRow==touchRow-11){Ov003_ActivateUnitListEntry(menu,(u16)oldRow);active=0;}
 else if((active&&(M2C_FIELD(gKeyState,u16 *,0)&KEY_B)&&!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))||MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_CONFIRM))){
 PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_CONFIRM));Ov003_ConfirmRowValue(menu,(u16)oldRow);PlaySoundEffect(SOUND_MENU_CANCEL);active=0;
@@ -148,8 +148,9 @@ if(!IsMenuActionRunning(menu)&&M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))PlaySoun
 M2C_FIELD(menu,u8 *,MENU_FLAGS)&=~32;
 }
 #pragma opt_common_subs reset
-s16 ScrollBar_GetValue(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0x12);
+/* Current scroll value of a generic scroll bar. */
+s16 ScrollBar_GetValue(void *bar) {
+    return M2C_FIELD(bar, s16 *, SCROLLBAR_VALUE);
 }
 
 /* Animate the unit-list menu's six button sprites (MENU_BUTTONS) by one frame. */

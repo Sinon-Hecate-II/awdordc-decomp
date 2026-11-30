@@ -207,8 +207,9 @@ void SetNetError(s32 code, s32 detail) {
     }
 }
 
-s32 GetHeapBlockHeader(s32 arg0) {
-    return arg0 - 0x20;
+/* Header of the heap block whose user data starts at `block`. */
+s32 GetHeapBlockHeader(s32 block) {
+    return block - HEAP_BLOCK_HEADER;
 }
 
 /* Stamp a fresh allocator block's header (magic tag and user-data size) and

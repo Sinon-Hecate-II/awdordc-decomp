@@ -188,8 +188,9 @@ TableMapSafe(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTION_TABLE),gti2FailTableCo
 gGt2ClosingConnections=0;
 }
 
-u16 GT2SocketPort(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 8);
+/* The local port a GT2 socket is bound to (GT2_SOCKET_PORT). */
+u16 GT2SocketPort(void *socket) {
+    return M2C_FIELD(socket, u16 *, GT2_SOCKET_PORT);
 }
 
 /* Bytes still free in a connection's send buffer. */
@@ -198,12 +199,15 @@ s32 gti2GetConnectionSendFreeSpace(void *connection) {
     return sendBuffer->size - sendBuffer->len;
 }
 
-s32 GT2SocketHandle(s32 *arg0) {
-    return *arg0;
+/* GameSpy GT2 gt2SocketGetHandle: the OS socket handle owned by the GT2 socket. */
+s32 GT2SocketHandle(void *socket) {
+    return M2C_FIELD(socket, s32 *, GT2_SOCKET_HANDLE);
 }
 
-void Gt2SocketSetUnrecognizedCallback(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x30) = arg1;
+/* GameSpy GT2 gt2SocketSetUnrecognizedMessageCallback: install the handler for
+ * raw packets that no connection claims. */
+void Gt2SocketSetUnrecognizedCallback(void *socket, s32 callback) {
+    M2C_FIELD(socket, s32 *, GT2_SOCKET_UNRECOGNIZED_CALLBACK) = callback;
 }
 
 /* GameSpy GT2: attach the caller's data word to a connection (the connection

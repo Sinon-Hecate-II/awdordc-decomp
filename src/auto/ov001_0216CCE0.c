@@ -79,9 +79,12 @@ void Ov001MemCopy(s32 dest, s32 src, s32 size) {
  MI_CpuCopy8(src, dest, size);
 }
 
-void Ov001MemClear(s32 arg0, s32 arg1) {
- void MI_CpuFill8(s32, u8);
- MI_CpuFill8(arg0, (u8)arg1);
+/* Zero `size` bytes at `dest`, forwarding to the SDK's MI_CpuFill8: the fill
+ * value is the second argument and `size` is the implicit third argument that
+ * passes through to the callee unchanged. */
+void Ov001MemClear(s32 dest, s32 value) {
+    void MI_CpuFill8(s32, u8);
+    MI_CpuFill8(dest, (u8)value);
 }
 
 /* Receive up to `length` bytes on `socket` with `flags` and report the sender in
@@ -116,25 +119,29 @@ void Ov001_SendToAddress(s32 socket, s32 buffer, s32 length, s32 flags, GhiSocke
     GhiSocketSendTo(socket, buffer, length, flags, address);
 }
 
-void func_ov001_0216ce68(void) {
-
+/* Empty placeholder: a no-op the room protocol never calls. */
+void Ov001_Noop(void) {
 }
 
 #pragma thumb on
-void func_ov001_0216ce6c(void) {
-    void SocketCreate(void);
-    SocketCreate();
+/* Tail-call thunk to the socket layer's create (open a socket). */
+s32 Ov001_SocketCreate(s32 domain, s32 type, s32 protocol) {
+    s32 SocketCreate(s32, s32, s32);
+    return SocketCreate(domain, type, protocol);
 }
 
-void func_ov001_0216ce74(M2C_UNK arg0, void *arg1, u8 arg2) {
-    void SocketBindAddress(M2C_UNK, void *);
-    M2C_FIELD(arg1, u8 *, 0) = arg2;
-    SocketBindAddress(arg0, arg1);
+/* Bind `socket` to `address`, storing the caller's `addressLength` in the
+ * address's length byte first (the byte the socket layer validates). */
+void Ov001_BindAddress(s32 socket, GhiSocketAddress *address, s32 addressLength) {
+    void SocketBindAddress(s32, GhiSocketAddress *);
+    address->len = (u8) addressLength;
+    SocketBindAddress(socket, address);
 }
 
-void func_ov001_0216ce80(void) {
-    void SocketCloseVeneer(void);
-    SocketCloseVeneer();
+/* Close `socket`; ov001's tail-call veneer over SocketCloseVeneer. */
+s32 Ov001_SocketClose(s32 socket) {
+    s32 SocketCloseVeneer(s32);
+    return SocketCloseVeneer(socket);
 }
 
 /* Reverse the byte order of a 32-bit value (big-endian <-> little-endian). */
@@ -202,15 +209,17 @@ u16 Ov001GetRandomSeed(void) {
     M2C_FIELD(&gRoomState, u32 *, OV001_ROOM_RANDOM_STATE) = next;
     return ((next >> 16) * 0x7FFF) >> 16;
 }
-void func_ov001_0216cf8c(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0) = 0;
-    M2C_FIELD(arg0, s16 *, 4) = 0;
-    M2C_FIELD(arg0, s16 *, 6) = 0;
+/* Clear a poll descriptor: no fd, no requested or reported events. */
+void Ov001_ClearPollFd(PollFd *pollFd) {
+    pollFd->fd = 0;
+    pollFd->events = 0;
+    pollFd->revents = 0;
 }
 
-void func_ov001_0216cf98(s32 arg0, void *arg1) {
-    M2C_FIELD(arg1, s32 *, 0) = arg0;
-    M2C_FIELD(arg1, s16 *, 4) = 1;
+/* Prepare a poll descriptor for `fd` that waits for the socket to become readable. */
+void Ov001_InitPollFdRead(s32 fd, PollFd *pollFd) {
+    pollFd->fd = fd;
+    pollFd->events = POLL_FD_READ;
 }
 
 /* Fill a WFC connection record's code from a length-prefixed room code: clear
@@ -330,9 +339,10 @@ s32 func_ov001_0216d394(void *arg0,s32 *arg1){
  return result;
 }
 #pragma pop
-void func_ov001_0216d564(void) {
-    void SleepMilliseconds(void);
-    SleepMilliseconds();
+/* Tail-call thunk: sleep the current thread for `milliseconds`. */
+void Ov001_SleepMilliseconds(s32 milliseconds) {
+    void SleepMilliseconds(s32);
+    SleepMilliseconds(milliseconds);
 }
 
 /* Forward `value` to the room protocol's optional installed callback (the

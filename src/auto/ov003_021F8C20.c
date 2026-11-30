@@ -18,7 +18,7 @@ static inline u8 IsUnavailable92(s32 id) {
     return result;
 }
 
-void func_ov003_021f8c20(void *arg0) {
+void Ov003_ApplyMapSelectState(void *arg0) {
     void *GetLocalNetworkPlayerRecord();
     M2C_UNK PlaySoundEffect(s32);
     s32 GetSpriteAnimValue(void *);

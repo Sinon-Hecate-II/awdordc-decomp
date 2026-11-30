@@ -215,7 +215,7 @@ s32 IsLinkHost(void);
 u16 GetConnectedPlayers(void);
 s8 GetLinkLocalPlayerId(void);
 void func_ov009_02224fec(s32,s32,s32,s32,u32,s32);
-void *func_ov009_0222132c(u32,s32);
+void *AllocLinkBuffer(u32,s32);
 M2C_UNK MI_CpuFill8(void *,s32,s32);
 void WriteLinkPacketHeader(void *,u8,u8,u8,s32,u32,u16);
 extern M2C_UNK gLinkActorClass,gLinkState,data_ov009_02226980,data_ov009_022269b0;
@@ -241,7 +241,7 @@ if(type<16){s32 low=(u32)(p[5]<<28)>>28;s32 high=(u32)(p[5]<<24)>>28;
 u32 irq=*(volatile u16 *)0x04000208; void *list;void *node; s32 payload;payload=size?arg2+12:0;
 *(volatile u16 *)0x04000208=0;
 list=(u8 *)&data_ov009_02226980+low*12;
-node=func_ov009_0222132c(size+16,32);
+node=AllocLinkBuffer(size+16,32);
 if(node==0){u16 old=*(volatile u16 *)0x04000208;*(volatile u16 *)0x04000208=irq;}
 else{
 MI_CpuFill8(node,0,16);
@@ -254,7 +254,7 @@ M2C_FIELD(list,s32 *,8)++;
 u32 irq=*(volatile u16 *)0x04000208; void *list;void *node; s32 payload;payload=size?arg2+12:0;
 *(volatile u16 *)0x04000208=0;
 list=(u8 *)&data_ov009_022269b0+low*12;
-node=func_ov009_0222132c(size+16,32);
+node=AllocLinkBuffer(size+16,32);
 if(node==0){u16 old=*(volatile u16 *)0x04000208;*(volatile u16 *)0x04000208=irq;}
 else{
 MI_CpuFill8(node,0,16);
@@ -270,8 +270,10 @@ callback=M2C_FIELD(&gLinkState,M2C_UNK (**)(u8,s32,u16),0x40);
 if(callback)callback(arg1,arg2,arg3);
 }
 #pragma pop
-void func_ov009_02223a24(void) {
-    M2C_UNK RestartLinkSession();
+/* Restart the link session after a remote peer stops reporting in (the
+ * timed-out player is not needed by the restart). */
+void RestartLinkSessionAfterPeerTimeout(u8 player) {
+    void RestartLinkSession(void);
     RestartLinkSession();
 }
 
@@ -666,6 +668,8 @@ void RequestConnectedPlayers(void) {
     QueueHostLinkPacket(LINK_MSG_CONNECT_REQUEST, 0, 0, 1);
 }
 
+/* Return this console's link player record (gLinkLocalPlayerInfo), the
+ * LINK_PLAYER_ANNOUNCE_SIZE-byte slot the link announces and stores. */
 M2C_UNK *GetLinkLocalPlayerInfo(void) {
     extern M2C_UNK gLinkLocalPlayerInfo;
     return &gLinkLocalPlayerInfo;
@@ -738,9 +742,11 @@ s32 SetLinkEventHandler(s32 handler) {
     return previous;
 }
 
-void func_ov009_02224158(void) {
-    M2C_UNK WFC_GetLinkStatusValue();
-    WFC_GetLinkStatusValue();
+/* The Download Play link's status value (the WFC link status used to pick the
+ * link signal sprite). */
+u16 GetLinkStatusValue(void) {
+    u16 WFC_GetLinkStatusValue(void);
+    return WFC_GetLinkStatusValue();
 }
 
 /* Set the mask of player slots with a live link connection in the link

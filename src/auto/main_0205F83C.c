@@ -446,13 +446,13 @@ ghiSendTo(M2C_FIELD(a,s32 *,32),buf,n,0,addr,8);
 }
 #pragma opt_propagation reset
 void func_02060398(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5) {
-    M2C_UNK func_0204926c();
+    M2C_UNK GpiInitNoop();
     s32 func_020496a4(M2C_UNK, M2C_UNK);
     extern s32 data_0213db84;
     if ((arg3 == 0) && (data_0213db84 != 1)) {
         return;
     }
-    func_0204926c();
+    GpiInitNoop();
     M2C_FIELD(arg0, s32 *, 0) = arg2;
     M2C_FIELD(arg0, s32 *, 4) = arg1;
     M2C_FIELD(arg0, s32 *, 0x40) = 0;
@@ -464,8 +464,10 @@ void func_02060398(void *arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5)
     QueryQueue_Reset(arg0 + 8);
 }
 #pragma opt_common_subs reset
-void func_0206040c(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x28) = arg1;
+/* Set the address of the master server the QR2 query engine accepts replies from
+ * (SB_LIST_MASTER_ADDRESS); the browser passes the address its connect reply gave. */
+void Qr2Query_SetMasterAddress(void *list, s32 address) {
+    M2C_FIELD(list, s32 *, SB_LIST_MASTER_ADDRESS) = address;
 }
 
 /* Empty both query queues of a server-browser list: the detail queries still
@@ -577,7 +579,9 @@ void Qr2Query_HandleTextReply(void *list, void *server, void *reply, s32 unused)
         list, 0, server, M2C_FIELD(list, s32 *, SB_LIST_QUERY_DATA));
 }
 
-s32 func_02060670(void *a,void *b,void *c,s32 d) {
+/* Mode-1 (server-side) reply handler of the browser's query receive loop: the
+ * datagram is consumed without being parsed, so the loop stops scanning records. */
+s32 Qr2Query_AcceptReply(void *list, void *server, void *packet, s32 length) {
     return 1;
 }
 
@@ -596,7 +600,7 @@ check_mode: if(mode)goto found;
 if(peer==M2C_FIELD(p,u32 *,0x28)&&(M2C_FIELD(q,u8 *,0x15)&2)&&M2C_FIELD(q,u32 *,8)==ip&&M2C_FIELD(q,u16 *,12)==M2C_FIELD(addr,u16 *,2))goto found;
 continue;
 found:
-if(mode){if(!func_02060670(p,q,buf,n))continue;break;}
+if(mode){if(!Qr2Query_AcceptReply(p,q,buf,n))continue;break;}
 else{if(M2C_FIELD(p,s32 *,0)==1)func_020604d8(p,q,buf,n);else Qr2Query_HandleTextReply(p,q,buf,n);break;}
 }
 }

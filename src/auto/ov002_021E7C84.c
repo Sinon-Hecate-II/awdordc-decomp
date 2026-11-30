@@ -529,12 +529,14 @@ void func_ov002_021e8738(void *view) {
     ReplaceSlotSound(M2C_FIELD(view, u8 *, 0x27), M2C_FIELD(view, u8 *, 0x2b));
 }
 
-void func_ov002_021e8898(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x1E) = arg1;
+/* Set the x of a battle unit view's gauge/effect sprite. */
+void SetUnitViewX(void *view, s16 x) {
+    M2C_FIELD(view, s16 *, UNIT_VIEW_X) = x;
 }
 
-void StopUnitViewShake(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x26) = 0;
+/* Begin the unit view's screenshake sequence from its first offset pair. */
+void StartUnitViewShake(void *view) {
+    M2C_FIELD(view, s8 *, UNIT_VIEW_SHAKE_INDEX) = 0;
 }
 
 /* Advances a unit view's screenshake by one pair of offsets: writes the pair

@@ -287,7 +287,7 @@ s32 BoundedStringLength(s8 *string, s32 maxLength) {
    not ready, so a list is only created while networking is up. */
 void SBServerListInit(void *list,void *gameName,void *secretKey,void *gameVersion,s32 queryPort,s32 force,s32 callback,s32 instance){
 extern u8 sSbAssertSlistNotNull[],sSbServerListInitName[],sSbAssertCallbackNotNull[];extern s32 gDnsQueryState[];extern M2C_UNK sSbEmptyString;
-void AssertFailed(void*,void*,void*,s32);s32 GetStringInternTable(s32);void StringCopy(void*,void*);void SBServerListSetError(void*,void*);s32 GetSystemTickMilliseconds(void);void SetRandSeed(s32);void func_0204926c(void);
+void AssertFailed(void*,void*,void*,s32);s32 GetStringInternTable(s32);void StringCopy(void*,void*);void SBServerListSetError(void*,void*);s32 GetSystemTickMilliseconds(void);void SetRandSeed(s32);void GpiInitNoop(void);
 if(!list)AssertFailed(sSbAssertSlistNotNull,sSbFileName,sSbServerListInitName,0x11c);
 if(!force && gDnsQueryState[0]!=1)return;
 M2C_FIELD(list,s32*,SB_SLIST_STATE)=SB_SLIST_STATE_IDLE;SBServerListInitVectors(list);GetStringInternTable((s32)list);
@@ -300,7 +300,7 @@ M2C_FIELD(list,s32*,0x7c)=0;M2C_FIELD(list,s32*,0x80)=0;M2C_FIELD(list,s32*,8)=0
 M2C_FIELD(list,s32*,0x484)=-1;M2C_FIELD(list,s32*,0x480)=0;
 M2C_FIELD(list,s32*,0x4a4)=0;M2C_FIELD(list,s32*,SB_SLIST_QUERY_PORT)=queryPort;
 SBServerListSetError(list,&sSbEmptyString);M2C_FIELD(list,s32*,0x5cc)=0;
-SetRandSeed(GetSystemTickMilliseconds());func_0204926c();
+SetRandSeed(GetSystemTickMilliseconds());GpiInitNoop();
 }
 
 /* Check the master server's reply sitting in the list's receive buffer: when it

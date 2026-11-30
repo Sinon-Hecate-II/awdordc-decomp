@@ -10,7 +10,7 @@ extern u8 gUnitKindFlags[], gAiRangeBitmap[];
 extern void **gCurrentMap;extern void *gAiCommandState;extern s8 gTerrainPropertyType[];
 s32 IsAllyUnitAtCell(s16,s16);s32 IsTerrainOnUnitTeam(s32,s32,s32);
 s32 GetTerrainDefenseFromStars(s32,s32,s32);s32 Divide(s32,s32);
-s32 IsCellInPlayerMoveRange(s32,s32,s32);s32 IsCaptureTargetAt(void *,s32,s32);s32 func_ov000_021a93a8(void *,s32,s32);
+s32 IsCellInPlayerMoveRange(s32,s32,s32);s32 IsCaptureTargetAt(void *,s32,s32);s32 IsCaptureTargetAtAlt(void *,s32,s32);
 void *base,*cell; s32 moveCost,score,terrain,threat;
 if(x<0||y<0||x>=M2C_FIELD(*gCurrentMap,u16 *,MAP_WIDTH)||y>=M2C_FIELD(*gCurrentMap,u16 *,MAP_HEIGHT))return -1;
 if(IsAllyUnitAtCell((s16)x,(s16)y))return -1;
@@ -33,7 +33,7 @@ score+=(Divide(GetTerrainDefenseFromStars(M2C_FIELD(base,u16 *,MAP_CURRENT_PLAYE
 if(IsCellInPlayerMoveRange(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER),x,y))score+=0x200;
 score+=(0x300-threat)<<10;
 if(!gTerrainPropertyType[terrain]&&IsCaptureTargetAt(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x100000;
-if(func_ov000_021a93a8(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x200000;
+if(IsCaptureTargetAtAlt(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x200000;
 if(threat<20)score+=0x400000;
 return score;
 }
@@ -104,7 +104,7 @@ s32 ScoreMoveTile(s32 x,s32 y){
 extern void **gCurrentMap;extern void *gAiCommandState;extern s8 gTerrainPropertyType[];
 s32 IsAllyUnitAtCell(s16,s16);s32 IsTerrainOnUnitTeam(s32,s32,s32);
 s32 GetTerrainDefenseFromStars(s32,s32,s32);s32 Divide(s32,s32);
-s32 IsCellInPlayerMoveRange(s32,s32,s32);s32 IsCaptureTargetAt(void *,s32,s32);s32 func_ov000_021a93a8(void *,s32,s32);
+s32 IsCellInPlayerMoveRange(s32,s32,s32);s32 IsCaptureTargetAt(void *,s32,s32);s32 IsCaptureTargetAtAlt(void *,s32,s32);
 void *base,*cell; s32 moveCost,score,terrain,threat;
 /* Score a tile as a movement destination for the AI unit under the cursor:
    remaining movement, terrain value, threat and positional preferences. */
@@ -125,7 +125,7 @@ score+=(Divide(GetTerrainDefenseFromStars(M2C_FIELD(base,u16 *,MAP_CURRENT_PLAYE
 if(IsCellInPlayerMoveRange(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER),x,y))score+=0x200;
 score+=(0x300-threat)<<10;
 if(!gTerrainPropertyType[terrain]&&IsCaptureTargetAt(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x100000;
-if(func_ov000_021a93a8(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x200000;
+if(IsCaptureTargetAtAlt(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),x,y)==1)score+=0x200000;
 if(threat<20)score+=0x400000;
 return score;
 }

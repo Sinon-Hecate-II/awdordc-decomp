@@ -264,12 +264,12 @@ void SendServiceAvailabilityQuery(void) {
 
 /* Sets up a DNS query for service availability for the given service name. */
 void InitServiceAvailabilityQuery(s8 *serviceName) {
-    s32 StringCopy(); s32 func_0204926c(); s32 StringFormat(); s32 ghiSocket(); s32 StringLength(); s32 MemCopy();
+    s32 StringCopy(); s32 GpiInitNoop(); s32 StringFormat(); s32 ghiSocket(); s32 StringLength(); s32 MemCopy();
     extern M2C_UNK gServiceNameBuffer, gOverrideDnsName, gServiceAvailabilityFormat, gDnsServerAddress, gDnsQueryNameBuffer;
     s8 hostNameBuffer[64]; s32 hasOverride, dnsNameLength;
     StringCopy(&gServiceNameBuffer, serviceName);
     M2C_FIELD(&gDnsQueryState, s32 *, 4) = -1;
-    func_0204926c(&gDnsQueryState);
+    GpiInitNoop(&gDnsQueryState);
     hasOverride = M2C_FIELD(&gOverrideDnsName, s8 *, 0);
     if (!hasOverride) StringFormat(hostNameBuffer, &gServiceAvailabilityFormat, serviceName);
     if (!ResolveServiceHostAddress(hasOverride ? (s8 *)&gOverrideDnsName : hostNameBuffer, 0x6cfc, &gDnsServerAddress)) return;
@@ -409,8 +409,9 @@ void Vector_Free(s32 *a) {
     gpiFree(vector);
 }
 
-s32 Vector_GetCount(s32 *arg0) {
-    return *arg0;
+/* GameSpy darray ArrayLength: the number of items in the Vector. */
+s32 Vector_GetCount(Vector *vector) {
+    return vector->count;
 }
 
 /* GameSpy darray ArrayNth: the address of item `index` in the Vector, asserting

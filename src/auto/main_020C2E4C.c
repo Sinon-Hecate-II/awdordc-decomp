@@ -312,6 +312,7 @@ void *DestroyOccupationEffect(void *arg0) {
     return arg0;
 }
 
+/* Non-deleting destructor: owns nothing, so it is intentionally empty. */
 void HeapObject_Destroy(void) {
 
 }

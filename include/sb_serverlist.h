@@ -12,6 +12,7 @@
 #define SB_LIST_WAITING     0x14  /* s32[3]: the waiting queries (head, tail, count at +0x1C) */
 #define SB_LIST_WAITING_COUNT 0x1C /* s32 queued queries still waiting to be sent */
 #define SB_LIST_QUERY_SOCKET 0x20 /* s32 UDP socket the QR2 queries are sent from, -1 when closed */
+#define SB_LIST_MASTER_ADDRESS 0x28 /* s32 IPv4 address of the master server; a reply whose source matches it is accepted for the record it addresses */
 #define SB_LIST_ON_QUERY_DONE 0x44 /* void (*)(void *list, s32 event, void *server, void *instance): a pending query got its reply */
 #define SB_LIST_QUERY_DATA  0x48  /* void *instance passed to SB_LIST_ON_QUERY_DONE */
 #define SB_LIST_FIELDS      0x2C  /* u8[SB_LIST_MAX_FIELDS]: key ids asked of the master */
@@ -44,6 +45,7 @@
 #define SB_SLIST_CRYPT       0x4bc /* GsCryptState of the session's GameSpy stream cipher (qr2.h) */
 #define SB_SLIST_QUERY_PORT  0x4b8 /* s32 port the master is queried on */
 #define SB_SLIST_DEFAULT_PORT 0x4a8 /* u16 port a server record uses when it carries none (from the connect reply) */
+#define SB_SLIST_MASTER_ADDRESS 0x4a0 /* s32 IPv4 address of the master server, copied from its connect reply (reported to the app as event 6, which hands it to the QR2 query layer) */
 #define SB_SLIST_CALLBACK    0x488 /* void (*)(list, event, server, instance) */
 #define SB_SLIST_INSTANCE    0x494 /* void *instance passed to SB_SLIST_CALLBACK */
 #define SB_SLIST_SORT_FIELD  0x498 /* char[] key the server list is sorted on */

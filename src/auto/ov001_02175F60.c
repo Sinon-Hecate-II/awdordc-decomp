@@ -88,9 +88,10 @@ void Ov001_SetProfileScreenCallback(void (*callback)(s32)) {
     M2C_FIELD(gOv001ProfileBlock, s32 *, OV001_PROFILE_BLOCK_CALLBACK) = (s32) callback;
 }
 
-void Ov001_AdvanceProfileSetup(void) {
-    M2C_UNK Ov001_AdvanceLinkState();
-    Ov001_AdvanceLinkState();
+/* Advance the WFC profile's link state (tail-call thunk). */
+s32 Ov001_AdvanceProfileSetup(void) {
+    s32 Ov001_AdvanceLinkState(void);
+    return Ov001_AdvanceLinkState();
 }
 
 /* The player message copied into the profile work block from MultiBoot_GetPlayerInfo
@@ -178,12 +179,12 @@ void Ov001_OpenOptionPage(void) {
     s32 func_ov001_021711e0(s32, s32, void *, void *, void *, s32);
     void Ov001_StoreOptionPageState(void *);
     void Ov001_AllocWhBuffer(s32);
-    void func_ov001_0217656c(void);
+    void Ov001_FreeWhBuffer(void);
     extern M2C_UNK gOv001OptionPageState;
     s32 stateSize = 0xC;
 
     gOv001OptionPageState = Ov001_Alloc(stateSize, stateSize - 0x10);
-    if (func_ov001_021711e0(0xF, 0x40, Ov001_StoreOptionPageState, Ov001_AllocWhBuffer, func_ov001_0217656c, 0x800) != 1) {
+    if (func_ov001_021711e0(0xF, 0x40, Ov001_StoreOptionPageState, Ov001_AllocWhBuffer, Ov001_FreeWhBuffer, 0x800) != 1) {
         SystemHalt();
     }
     SleepMilliseconds(0xA);
@@ -253,7 +254,9 @@ void Ov001_AllocWhBuffer(M2C_UNK bufferSize) {
     Ov001_Alloc(bufferSize, 0x20);
 }
 
-void func_ov001_0217656c(void) {
+/* Wi-Fi session free callback: release the packet buffer that
+ * Ov001_AllocWhBuffer allocated. */
+void Ov001_FreeWhBuffer(void) {
     M2C_UNK Ov001_FreeHeapBlock();
     Ov001_FreeHeapBlock();
 }
@@ -566,6 +569,8 @@ if(!KeyHeld(KEY_RIGHT))return;
 Ov001_MoveChoiceSelection(2);
 }
 #pragma opt_strength_reduction reset
+/* Per-frame idle hook of the ov001 Wi-Fi menu: intentionally empty.  The menu's
+ * update step calls it between reading input and acting on the choice. */
 void Ov001_WifiMenuNoop(void) {
 
 }

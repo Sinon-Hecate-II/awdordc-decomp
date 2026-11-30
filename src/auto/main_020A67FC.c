@@ -57,7 +57,9 @@ void ResetMapUnits(void) {
     M2C_FIELD(*gCurrentMap, s32 *, MAP_CURSOR_UNIT) = 0;
 }
 #pragma peephole on
-void func_020a694c(void) {
+/* Intentionally empty hook in the turn-start sequence, called after the weather
+ * reset and before the turn repair pass; the game has nothing to do here. */
+void TurnStartNoOp(void) {
 
 }
 
@@ -302,7 +304,9 @@ M2C_UNK *GetUnitIconAuxTileTable(void) {
     return &gUnitIconAuxTiles;
 }
 
-s32 func_020a7290(void) {
+/* Number of tiles in the shared unit icon tile block (its byte size is this
+ * count times the 32 bytes of a 4bpp tile). */
+s32 GetUnitIconTileCount(void) {
     return 0x78;
 }
 

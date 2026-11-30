@@ -153,7 +153,7 @@ s32 func_ov007_02217d30(void *arg0) {
 #pragma opt_propagation off
 #pragma scheduling off
 #pragma opt_strength_reduction off
-void func_ov007_02217f8c(void *arg0) {
+void MapEditor_InitPalettePanel(void *arg0) {
     M2C_UNK SetFileDirectory(M2C_UNK *);
     M2C_UNK LoadDecompressedFileTo(s32, s32);
     M2C_UNK LoadFileToSpriteBuffer(M2C_UNK *, M2C_UNK, M2C_UNK);

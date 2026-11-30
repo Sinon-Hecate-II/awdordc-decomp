@@ -348,6 +348,8 @@ void OpenUsernameScreen(void) {
     CreateSpriteFromClass(&gUsernameScreenClass, 7);
 }
 
-s32 func_ov000_02171768(s32 arg0) {
-    return (arg0 * 0x10) + 0x430;
+// Returns the tile id of status icon `index` in the battle-setup icon sheet;
+// each icon occupies 16 consecutive tiles starting at 0x430.
+s32 GetRuleStatusIconTile(s32 index) {
+    return (index * 0x10) + 0x430;
 }

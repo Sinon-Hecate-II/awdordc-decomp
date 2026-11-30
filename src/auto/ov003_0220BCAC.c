@@ -2,6 +2,7 @@
 #include "common.h"
 #include "ds3dsprite.h"
 #include "ov003_menu.h"
+#include "sprite_grid.h"
 
 #pragma push
 #pragma opt_propagation off
@@ -90,8 +91,11 @@ void func_ov003_0220bcac(void *arg0) {
     } else {q=M2C_FIELD(p,s32 *,0x38);val=M2C_FIELD(p,s32 *,0x34);if(val<=q){q=M2C_FIELD(p,s32 *,0x3C);if(val>=q)q=val;}M2C_FIELD(p,s32 *,0x34)=q;}
 }
 #pragma opt_propagation reset
-s8 func_ov003_0220bf68(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 0xB);
+/* The tile id of the cell the player last tapped in the selected unit's cell list
+ * (SPRITE_CELL_LIST_CLICK_ID), -1 when none was tapped; the unit-list rows encode
+ * their row index as tile id row + 11. */
+s8 Ov003_GetSelectedUnitClickedTile(void *unitList) {
+    return M2C_FIELD(unitList, s8 *, SPRITE_CELL_LIST_CLICK_ID);
 }
 
 /* Clear sprite layer 1 of the top-screen 3D sprite engine and mark that layer
@@ -334,17 +338,23 @@ void RunPendingMenuAction(void *arg0) {
     return;
 }
 
-void func_ov003_0220c6a4(void) {
+/* Tail-call thunk to the unit-list menu's scene setup: build the menu's sprites,
+ * palettes and buttons (func_ov003_022066d8), forwarding the menu object in r0. */
+void Ov003_SetupUnitListMenuEntry(void) {
     M2C_UNK func_ov003_022066d8();
     func_ov003_022066d8();
 }
 
-void func_ov003_0220c6b0(void) {
+/* Tail-call thunk to the unit-list menu's scene draw/update (func_ov003_02209310),
+ * forwarding the menu object already in r0. */
+void Ov003_DrawUnitListMenuEntry(void) {
     M2C_UNK func_ov003_02209310();
     func_ov003_02209310();
 }
 
-void func_ov003_0220c6bc(void) {
+/* Tail-call thunk to the unit-list menu's per-frame logic update (Ov003_UpdateMenu),
+ * forwarding the menu object already in r0. */
+void Ov003_UpdateUnitListMenuEntry(void) {
     M2C_UNK Ov003_UpdateMenu();
     Ov003_UpdateMenu();
 }

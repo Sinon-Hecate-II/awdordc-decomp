@@ -517,7 +517,10 @@ s32 MapSelectScrollSprite_Delete(s32 sprite) {
     return sprite;
 }
 
-void func_020af744(void) {
+/* Non-deleting destructor of the map-select scroll sprite (gMapSelectScrollSpriteVtbl
+ * slot 0): the sprite owns no resources, so there is nothing to release.  The
+ * vtable's slot 1 holds the deleting twin, MapSelectScrollSprite_Delete. */
+void MapSelectScrollSprite_Destroy(void) {
 
 }
 
@@ -530,7 +533,9 @@ s32 WallpaperSprite_Delete(s32 sprite) {
     return sprite;
 }
 
-void func_020af75c(void) {
+/* Non-deleting destructor of the wallpaper sprite (gWallpaperSpriteVtbl slot 0):
+ * it owns nothing, so it does nothing.  WallpaperSprite_Delete is slot 1. */
+void WallpaperSprite_Destroy(void) {
 
 }
 

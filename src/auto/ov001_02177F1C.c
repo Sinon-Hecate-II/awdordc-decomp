@@ -103,17 +103,20 @@ void Ov001_WaitProfileSetupFadeIn(void) {
 /* Per-frame step of the WFC profile screen: run the screen's two frame hooks
  * (empty placeholders in this build). */
 void Ov001_ProfileScreenStep(void) {
-    void func_ov001_02178104(void);
-    void func_ov001_02178108(void);
-    func_ov001_02178104();
-    func_ov001_02178108();
+    void Ov001_ProfileScreenNoOp1(void);
+    void Ov001_ProfileScreenNoOp2(void);
+    Ov001_ProfileScreenNoOp1();
+    Ov001_ProfileScreenNoOp2();
 }
 
-void func_ov001_02178104(void) {
+/* First per-frame hook of the ov001 WFC profile screen; intentionally empty in this build. */
+void Ov001_ProfileScreenNoOp1(void) {
 
 }
 
-void func_ov001_02178108(void) {
+/* Empty per-frame hook the WFC profile screen step runs after its first idle
+ * hook; the original gives it no body. */
+void Ov001_ProfileScreenNoOp2(void) {
 
 }
 
@@ -249,10 +252,10 @@ void Ov001_ProfileSavedWaitIconRow(void) {
  * run the popup's (empty) idle hook, and close it once its button is chosen. */
 void Ov001_ProfileSavedIconRowStep(void) {
     void Ov001_HandleProfileSavedPopupInput(void);
-    void func_ov001_02178394(void);
+    void Ov001_ProfileSavedIconRowNoOp(void);
     void Ov001_HandleProfileSavedChoice(void);
     Ov001_HandleProfileSavedPopupInput();
-    func_ov001_02178394();
+    Ov001_ProfileSavedIconRowNoOp();
     Ov001_HandleProfileSavedChoice();
 }
 
@@ -267,7 +270,8 @@ void Ov001_HandleProfileSavedPopupInput(void) {
     Ov001_LatchIconRowSelection(OV001_PROFILE_SAVED_BUTTON);
 }
 
-void func_ov001_02178394(void) {
+/* Per-frame row-update hook of the WFC profile-saved popup step; intentionally empty in this build. */
+void Ov001_ProfileSavedIconRowNoOp(void) {
 
 }
 
@@ -380,10 +384,10 @@ void Ov001_WfcEraseMessageWaitIconRow(void) {
  * row's input, run its (empty) update hook, then act on the choice it reports. */
 void Ov001_UpdateWfcEraseMessageIconRow(void) {
     void Ov001_HandleWfcEraseMessageInput(void);
-    void func_ov001_021785b4(void);
+    void Ov001_WfcEraseMessageIconRowNoOp(void);
     void Ov001_HandleWfcEraseMessageChoice(void);
     Ov001_HandleWfcEraseMessageInput();
-    func_ov001_021785b4();
+    Ov001_WfcEraseMessageIconRowNoOp();
     Ov001_HandleWfcEraseMessageChoice();
 }
 
@@ -396,9 +400,9 @@ void Ov001_HandleWfcEraseMessageInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-/* Empty per-frame row update hook the Wi-Fi erase-in-progress message step calls
- * between its input and choice handlers; the original gives it no body. */
-void func_ov001_021785b4(void) {
+/* Empty per-frame row-update hook the Wi-Fi erase-in-progress message step calls
+ * between its input and choice handlers; intentionally empty in this build. */
+void Ov001_WfcEraseMessageIconRowNoOp(void) {
 
 }
 
@@ -552,6 +556,8 @@ void Ov001_HandleWfcEraseMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
+/* Empty per-frame row-update hook the Wi-Fi data-erase menu step calls
+ * between its input and choice handlers; intentionally empty in this build. */
 void Ov001_WfcEraseMenuNoop(void) {
 
 }
@@ -692,6 +698,8 @@ void Ov001_ProfileResultDelayStep(void) {
     Ov001_ProfileResultNoop();
 }
 
+/* Empty per-frame idle hook the WFC profile-result hold step runs after
+ * advancing its delay timer; the original gives it no body. */
 void Ov001_ProfileResultNoop(void) {
 
 }
@@ -809,10 +817,10 @@ void Ov001_ProfileReturnWaitIconRow(void) {
  * the popup's (empty) idle hook, and act on the choice once one is latched. */
 void Ov001_UpdateMessageMenu(void) {
     void Ov001_HandleMessageMenuInput(void);
-    void func_ov001_02178da0(void);
+    void Ov001_MessageMenuNoop(void);
     void Ov001_MessageChoiceStep(void);
     Ov001_HandleMessageMenuInput();
-    func_ov001_02178da0();
+    Ov001_MessageMenuNoop();
     Ov001_MessageChoiceStep();
 }
 
@@ -828,7 +836,9 @@ void Ov001_HandleMessageMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_02178da0(void) {
+/* Empty per-frame idle hook the Wi-Fi settings message popup step runs between
+ * its input and choice handlers; the original gives it no body. */
+void Ov001_MessageMenuNoop(void) {
 
 }
 

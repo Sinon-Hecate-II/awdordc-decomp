@@ -263,7 +263,7 @@ void RefreshMapView(void) {
 /* Sets up the screen render target and dispatches the map/render callbacks. */
 M2C_UNK RefreshMapViewRender(void) {
     void (*callback)(void);
-    void func_0207a668(void);
+    void MapView_NoOp(void);
     void func_02076980(s32, s32, s32, s32);
     void func_0207843c(s32, s32, s32, s32);
     extern M2C_UNK *gCurrentMap;
@@ -285,7 +285,7 @@ M2C_UNK RefreshMapViewRender(void) {
     if (callback != NULL) {
         callback();
     }
-    func_0207a668();
+    MapView_NoOp();
     func_02076980(0, 0, 48, 40);
     func_0207843c(0, 0, 48, 40);
 }
@@ -503,12 +503,14 @@ u8 IsTerrainKindAtTile(s32 x, s32 y, s32 terrainKind) {
  return IsTerrainKind(M2C_FIELD(map+(x+M2C_FIELD(map+y*2,u16 *,MAP_ROW_OFFSETS)),u8 *,MAP_CELL_TERRAIN),terrainKind);
 }
 
-s32 ShiftTerrainOwnerBits(s32 arg0) {
-    return arg0 >> 5;
+/* Owner index (0 = neutral) of a terrain byte, whose top three bits hold it. */
+s32 ShiftTerrainOwnerBits(s32 terrain) {
+    return terrain >> MAP_PROPERTY_TILE_OWNER_SHIFT;
 }
 
-s32 MaskTerrainOwnerBits(s32 arg0) {
-    return arg0 & 0xE0;
+/* Keep only the owner bits (player << 5) of a terrain byte. */
+s32 MaskTerrainOwnerBits(s32 terrain) {
+    return terrain & MAP_TERRAIN_OWNER_MASK;
 }
 
 /* Extract the owner index from a terrain byte by keeping its top three bits and shifting them down. */

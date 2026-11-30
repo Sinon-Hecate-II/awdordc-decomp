@@ -54,6 +54,8 @@ s32 DeleteLinkAnnounceRefresher(s32 refresher) {
     return refresher;
 }
 
+/* Non-deleting destructor of the link announce refresher (slot 0 of
+ * gLinkAnnounceRefresherVtable): the refresher owns nothing, so it is empty. */
 void LinkAnnounceRefresherDestructor(void) {
 
 }
@@ -66,10 +68,14 @@ s32 LinkResultSprite_Delete(s32 sprite) {
     return sprite;
 }
 
+/* Non-deleting destructor of the link-result sprite (slot 0 of
+ * gLinkResultSpriteVtbl): the sprite owns nothing, so it is empty. */
 void LinkResultSprite_Destructor(void) {
 
 }
 
+/* Non-deleting destructor of the link status label CreateLinkStatusLabel builds
+ * (slot 0 of gLinkStatusLabelVTable): the label owns nothing, so it is empty. */
 void LinkStatusLabel_Destroy(void) {
 
 }

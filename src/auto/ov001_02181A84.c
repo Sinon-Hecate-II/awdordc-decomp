@@ -142,16 +142,16 @@ void Ov001_WaitIconRowSelection(void) {
 }
 
 extern void Ov001_HandleIconMenuInput(void);
-extern void func_ov001_02181ee4(void);
+extern void Ov001_IconMenuNoop(void);
 extern void Ov001_ApplyIconMenuChoice(void);
 /* Per-frame step of the ov001 icon menu: read the icon row's input, let its
  * update hook run, then carry out the icon the player chose. */
 void Ov001_IconMenuIconRowStep(void) {
     void Ov001_HandleIconMenuInput(void);
-    void func_ov001_02181ee4(void);
+    void Ov001_IconMenuNoop(void);
     void Ov001_ApplyIconMenuChoice(void);
     Ov001_HandleIconMenuInput();
-    func_ov001_02181ee4();
+    Ov001_IconMenuNoop();
     Ov001_ApplyIconMenuChoice();
 }
 
@@ -209,7 +209,9 @@ void Ov001_HandleIconMenuInput(void) {
     func_ov001_021820f0(2);
 }
 
-void func_ov001_02181ee4(void) {
+/* Empty per-frame idle hook of the ov001 icon menu, run between its input
+ * handler and its choice handler; intentionally empty in this build. */
+void Ov001_IconMenuNoop(void) {
 
 }
 
@@ -463,23 +465,29 @@ void Ov001_WaitWfcConnectFadeIn(void) {
 /* Step that runs once the Wi-Fi connect screen's fade-in has finished: run the
  * screen's three (empty) idle hooks. */
 void Ov001_WfcConnectFadeDone(void) {
-    void func_ov001_021824bc(void);
-    void func_ov001_021824c0(void);
-    void func_ov001_021824c4(void);
-    func_ov001_021824bc();
-    func_ov001_021824c0();
-    func_ov001_021824c4();
+    void Ov001_WfcConnectIdleNoOp1(void);
+    void Ov001_WfcConnectIdleNoOp2(void);
+    void Ov001_WfcConnectIdleNoOp3(void);
+    Ov001_WfcConnectIdleNoOp1();
+    Ov001_WfcConnectIdleNoOp2();
+    Ov001_WfcConnectIdleNoOp3();
 }
 
-void func_ov001_021824bc(void) {
+/* First of the Wi-Fi connect screen's three empty idle hooks, run every frame by
+ * Ov001_WfcConnectFadeDone; intentionally empty in this build. */
+void Ov001_WfcConnectIdleNoOp1(void) {
 
 }
 
-void func_ov001_021824c0(void) {
+/* Second of the Wi-Fi connect screen's three empty idle hooks, run every frame by
+ * Ov001_WfcConnectFadeDone; intentionally empty in this build. */
+void Ov001_WfcConnectIdleNoOp2(void) {
 
 }
 
-void func_ov001_021824c4(void) {
+/* Last of the Wi-Fi connect screen's three empty idle hooks, run every frame by
+ * Ov001_WfcConnectFadeDone; intentionally empty in this build. */
+void Ov001_WfcConnectIdleNoOp3(void) {
 
 }
 
@@ -632,6 +640,8 @@ void Ov001_UpdateWfcSuccessScreen(void) {
     Ov001_WfcSuccessScreenNoOp();
 }
 
+/* Empty extra update hook the Wi-Fi success screen runs each frame after its
+ * timeout/next-step logic; intentionally empty in this build. */
 void Ov001_WfcSuccessScreenNoOp(void) {
 
 }

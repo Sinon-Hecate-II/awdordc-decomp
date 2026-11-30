@@ -8,15 +8,15 @@
  * and hand over to the step that fades the menu out towards the WFC connect
  * screen. */
 void Ov001_CloseSaveSlotMenuStep(void) {
-    void func_ov001_02182a88(void);
-    void func_ov001_02182a8c(void);
+    void Ov001_SaveSlotMenuNoOp1(void);
+    void Ov001_SaveSlotMenuNoOp2(void);
     M2C_UNK Ov001_PlaySound(M2C_UNK);
     M2C_UNK Ov001_CloseRegionMenu();
     s32 Ov001_GetRegionMenuSelection();
     void Ov001_FadeOutSaveSlotMenu(void);
 
-    func_ov001_02182a88();
-    func_ov001_02182a8c();
+    Ov001_SaveSlotMenuNoOp1();
+    Ov001_SaveSlotMenuNoOp2();
     if (Ov001_GetRegionMenuSelection() != 0) return;
     Ov001_PlaySound(OV001_SOUND_CONFIRM);
     Ov001_CloseRegionMenu();
@@ -24,9 +24,13 @@ void Ov001_CloseSaveSlotMenuStep(void) {
     Ov001_SetStepCallback((M2C_UNK *)&Ov001_FadeOutSaveSlotMenu);
 }
 
-void func_ov001_02182a88(void) {}
+/* Intentionally empty per-frame hook of the ov001 save-slot menu step (the first
+ * of a pair of such hooks). */
+void Ov001_SaveSlotMenuNoOp1(void) {
 
-void func_ov001_02182a8c(void) {}
+}
+
+void Ov001_SaveSlotMenuNoOp2(void) {}
 
 /* Save-slot menu fade-out step: wait until the region menu has fully closed, then
  * fade the main screen out to white over its BG2 and OBJ planes and hand over to
@@ -123,6 +127,9 @@ void Ov001_UpdateWfcConnectDone(void) {
     Ov001_WfcConnectDoneNoOp();
 }
 
+/* Intentionally empty per-frame hook of the ov001 Wi-Fi connection-complete
+ * screen: the step has no extra update work beyond Ov001_TickWfcConnectDoneDelay,
+ * but keeps this call so every screen step has the same shape. */
 void Ov001_WfcConnectDoneNoOp(void) {
 
 }
@@ -254,10 +261,10 @@ void Ov001_WaitWfcConnectIconRow(void) {
  * the screen's (empty) idle hook run, then apply the row's choice. */
 void Ov001_WfcConnectIconRowStep(void) {
  void Ov001_HandleWfcConnectMenuInput(void);
- void func_ov001_02182f08(void);
+ void Ov001_WfcConnectMenuNoOp(void);
  void Ov001_ApplyWfcMenuSelection(void);
  Ov001_HandleWfcConnectMenuInput();
- func_ov001_02182f08();
+ Ov001_WfcConnectMenuNoOp();
  Ov001_ApplyWfcMenuSelection();
 }
 
@@ -273,7 +280,9 @@ void Ov001_HandleWfcConnectMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_02182f08(void) {
+/* Intentionally empty per-frame idle hook of the Wi-Fi connect screen's icon
+ * row: runs between the input handler and the choice handler every frame. */
+void Ov001_WfcConnectMenuNoOp(void) {
 
 }
 
@@ -472,10 +481,10 @@ void Ov001_UsbConnectWaitIconRow(void) {
  * player backs out of it. */
 void Ov001_UpdateConnectionWait(void) {
     void Ov001_HandleConnectionWaitInput(void);
-    void func_ov001_021832c8(void);
+    void Ov001_ConnectionWaitNoOp(void);
     void Ov001_CancelConnectionWait(void);
     Ov001_HandleConnectionWaitInput();
-    func_ov001_021832c8();
+    Ov001_ConnectionWaitNoOp();
     Ov001_CancelConnectionWait();
 }
 
@@ -492,7 +501,9 @@ void Ov001_HandleConnectionWaitInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_021832c8(void) {
+/* Intentionally empty per-frame idle hook of the Wi-Fi connection-wait screen:
+ * runs between the input handler and the cancellation handler every frame. */
+void Ov001_ConnectionWaitNoOp(void) {
 
 }
 
@@ -828,7 +839,7 @@ void Ov001_CreateScrollBar(s32 kind, s32 track, s32 x, s32 y, s32 handlePos) {
     extern void *gOv001Scrollbar;
     extern u8 gOv001ScrollBarSpriteIds[];
     void *Ov001_Alloc(s32, s32);
-    void func_ov001_0218b2bc(s32, s32, void *);
+    void SetPoint16(s32, s32, void *);
     M2C_UNK Ov001_CreateSprite(M2C_UNK, M2C_UNK, M2C_UNK);
     void Ov001_MoveSpriteLayout(M2C_UNK, s32, s32, s32);
     void Ov001_SetSpritePalette(M2C_UNK, s32, s32);
@@ -843,7 +854,7 @@ void Ov001_CreateScrollBar(s32 kind, s32 track, s32 x, s32 y, s32 handlePos) {
     *(u8 *)((char *)p + OV001_SCROLLBAR_KIND) = (u8)kind;
     *(u8 *)((char *)gOv001Scrollbar + OV001_SCROLLBAR_TRACK) = (u8)track;
     *(u8 *)((char *)gOv001Scrollbar + OV001_SCROLLBAR_HANDLE_POS) = (u8)handlePos;
-    func_ov001_0218b2bc(x, y, (char *)gOv001Scrollbar + OV001_SCROLLBAR_X);
+    SetPoint16(x, y, (char *)gOv001Scrollbar + OV001_SCROLLBAR_X);
     t = Ov001_CreateSprite(0, gOv001ScrollBarSpriteIds[kind], 1);
     *(M2C_UNK *)gOv001Scrollbar = t;
     Ov001_MoveSpriteLayout(*(M2C_UNK *)gOv001Scrollbar, -1, x, y + handlePos);
@@ -879,7 +890,12 @@ u8 Ov001_GetScrollBarEvent(void) {
     return M2C_FIELD(gOv001Scrollbar, u8 *, OV001_SCROLLBAR_EVENT);
 }
 
-void Ov001_UpdateScrollbarHandle(void) { M2C_UNK Ov001_SetScrollbarHandlePos(); Ov001_SetScrollbarHandlePos(); }
+/* Move the ov001 friend-roster scroll bar's handle to `handlePos` (a pixel
+ * offset along the track); forwards to Ov001_SetScrollbarHandlePos. */
+void Ov001_UpdateScrollbarHandle(s32 handlePos) {
+    M2C_UNK Ov001_SetScrollbarHandlePos(s32);
+    Ov001_SetScrollbarHandlePos(handlePos);
+}
 
 /* Clear the ov001 friend-roster scroll bar's blocked flag so its update task
  * starts handling touches again. */

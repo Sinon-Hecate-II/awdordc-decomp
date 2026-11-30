@@ -63,7 +63,7 @@ void func_ov000_0217e8c4(s32 x, s32 y, u8 *state, u8 *dir1, u8 *dir2) {
     s32 GetTerrainPropertyFlagsAt(s32, s32);
     s32 AreUnitIdsOnSameTeam(s32, s32);
     s32 IsCaptureTargetAt(void *, s32, s32);
-    s32 func_ov000_021a93a8(void *, s32, s32);
+    s32 IsCaptureTargetAtAlt(void *, s32, s32);
     s32 GetUnitDamagePercent(s32, s32);
     s32 GetUnitMoveRange(s32, s32);
     s32 GetUnitMaxAttackRange(s32, s32);
@@ -97,7 +97,7 @@ void func_ov000_0217e8c4(s32 x, s32 y, u8 *state, u8 *dir1, u8 *dir2) {
         return;
     case 22:
         if (IsCaptureTargetAt(sel, x, y) == 1
-            || func_ov000_021a93a8(M2C_FIELD(*gCurrentMap, u8 **, 0x52d0), x, y) == 1) {
+            || IsCaptureTargetAtAlt(M2C_FIELD(*gCurrentMap, u8 **, 0x52d0), x, y) == 1) {
             if (!(M2C_FIELD(M2C_FIELD(*gCurrentMap, u8 **, 0x52d0), u16 *, 4) & 0x20)) {
                 *state = 0xa;
             }

@@ -9,11 +9,11 @@
  * and the terrain block, then load the four players' army palettes into OBJ
  * palettes 4..7 and the current player's palette into OBJ palette 3. */
 void UploadBattleMapGraphics(void){
-s32 func_020a7290(void);void *GetUnitIconTileTable(void);void *GetUnitIconAuxTileTable(void);
+s32 GetUnitIconTileCount(void);void *GetUnitIconTileTable(void);void *GetUnitIconAuxTileTable(void);
 M2C_UNK MI_CpuCopy32(M2C_UNK *,s32,M2C_UNK);void CopyToObjPaletteShadow(void *,s32,s32);void LoadPlayerArmyPalette(s32);
 extern void *gCur3DSpriteEngine;extern void *gCurrentMap;extern u8 gArmyPalettes[];
 s32 tileBytes;void *engine;
-tileBytes=func_020a7290()<<5;engine=M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0x10);
+tileBytes=GetUnitIconTileCount()<<5;engine=M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0x10);
 MI_CpuCopy32(GetUnitIconTileTable(),engine+0x25c0,tileBytes);
 engine=M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0x10)+0x4e0;
 MI_CpuCopy32(GetUnitIconAuxTileTable(),engine+0x3000,0x3c0);
@@ -195,11 +195,13 @@ void func_020b19d0(s32 player, s32 colour) {
     QueueMainOBJExtPaletteCopy(data_020f3c20, ((row2 + (M2C_FIELD((u8 *)M2C_FIELD(gCurrentMap, void **, 0) + playerOffset, u8 *, PLAYER_ARMY_INDEX_OFF) - 1)) << 5) + 0x121E, 2, 0);
 }
 
-void func_020b1a84(void) {
+/* Intentionally empty palette-upload stub; nothing in this build calls it. */
+void PaletteUploadNoOp1(void) {
 
 }
 
-void func_020b1a88(void) {
+/* Intentionally empty palette-upload stub; nothing in this build calls it. */
+void PaletteUploadNoOp2(void) {
 
 }
 
@@ -240,12 +242,14 @@ u8 SpriteSlotHasFlags(void *slot, s32 flags) {
     return (u8) (M2C_FIELD(slot, u16 *, SPRITE_SLOT_FLAGS) & flags);
 }
 
-void SetSpriteSlotState(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 3) = arg1;
+/* Set the press state (SPRITE_SLOT_STATE_*) of a touchable sprite slot. */
+void SetSpriteSlotState(void *slot, s8 state) {
+    M2C_FIELD(slot, s8 *, SPRITE_SLOT_STATE) = state;
 }
 
-u8 GetSpriteSlotState(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 3);
+/* Touch/press state (SPRITE_SLOT_STATE_*) of a sprite slot. */
+u8 GetSpriteSlotState(void *slot) {
+    return M2C_FIELD(slot, u8 *, SPRITE_SLOT_STATE);
 }
 
 /* Deactivates the sprite slots and resets the manager's focus, screen and pause state. */

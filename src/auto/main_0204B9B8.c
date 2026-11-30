@@ -373,7 +373,7 @@ if(path==0)return 0;return 1;
 void func_0204c738(void *arg0) {
     GHIConnection *connection = arg0;
     void ghiCallProgressCallback(void *, s32, s32);
-    void func_0204926c(void);
+    void GpiInitNoop(void);
     s32 ghiParseURL(void *);
     s32 ghiInetAddr(s32);
     void *ghiResolveHostname(s32);
@@ -382,7 +382,7 @@ void func_0204c738(void *arg0) {
     void *hostEntry;
 
     ghiCallProgressCallback(connection, 0, 0);
-    func_0204926c();
+    GpiInitNoop();
     if (!ghiParseURL(connection)) {
         connection->completed = 1;
         connection->result = GHTTP_RESULT_PARSE_URL_FAILED;

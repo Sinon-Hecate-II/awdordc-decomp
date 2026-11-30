@@ -15,9 +15,10 @@ struct ScreenConfigFields1194 { u16 a,b,c,d,e,f; };
  * entry claims it, later entries see it set. */
 #define OV004_ENDING_SEEN_FLAG 0x60
 
-void func_ov004_02211200(void) {
-    M2C_UNK func_ov000_0216a7fc();
-    func_ov000_0216a7fc();
+/* Tail-call thunk: run the map's first event-script list (script slot +0x00). */
+void Ov004_RunMapEventScriptSlot0(void) {
+    s32 RunMapEventScriptSlot0(void);
+    RunMapEventScriptSlot0();
 }
 
 /* ov004 map-event sprite handler: wait while a dialog is open, then resume the
@@ -42,8 +43,9 @@ void CreateMapEventSprite(M2C_UNK owner) {
     CreateSpriteObject(&data_ov004_02218c00, owner);
 }
 
-void func_ov004_02211260(void) {
-    M2C_UNK RunEndingEvent();
+/* Tail-call thunk: run the final map's ending event (script slot MAP_EVENT_ENDING). */
+void Ov004_RunEndingEvent(void) {
+    s32 RunEndingEvent(void);
     RunEndingEvent();
 }
 
@@ -113,7 +115,7 @@ void Ov004_DestroyUraPlaneEffect(void) {
     StopSlotSound(0, 0x1E);
 }
 
-M2C_UNK func_ov004_02211374(void *arg0) {
+M2C_UNK Ov004_UpdateUraPlaneEffect(void *arg0) {
     extern s32 gCur3DSpriteEngine;
     extern s32 g3DSpriteEngineSub;
     extern s32 g3DSpriteEngineMain;
@@ -248,7 +250,9 @@ skip_update:
     return 0;
 }
 
-void func_ov004_02211740(void) {
+/* The ura-plane effect's empty default action (class-script slot 0x06): this
+ * build intentionally does nothing, but callers still run through it per step. */
+void Ov004_UraPlaneEffectNoOpHandler(void) {
 
 }
 
@@ -489,23 +493,26 @@ config[4]=e;config[5]=f;
     gCur3DSpriteEngine = temp_r8;
 }
 
-void func_ov004_02211ee8(void) {
-    void Ov004_InitUraPlaneEffect();
-    Ov004_InitUraPlaneEffect();
+/* Entry thunk: reset the ura-plane effect on the carried effect object (tail-call thunk). */
+void Ov004_InitUraPlaneEffectEntry(void *effect) {
+    void Ov004_InitUraPlaneEffect(void *);
+    Ov004_InitUraPlaneEffect(effect);
 }
 
-void func_ov004_02211ef4(void) {
-    void Ov004_DestroyUraPlaneEffect();
+/* Entry thunk: tear down the ura_plane aircraft effect. */
+void Ov004_DestroyUraPlaneEffectEntry(void) {
     Ov004_DestroyUraPlaneEffect();
 }
 
-void func_ov004_02211f00(void) {
-    M2C_UNK func_ov004_02211374();
-    func_ov004_02211374();
+/* Entry thunk: run the ura_plane effect's per-frame update on `effect`. */
+void Ov004_UpdateUraPlaneEffectEntry(void *effect) {
+    Ov004_UpdateUraPlaneEffect(effect);
 }
 
-void func_ov004_02211f0c(void) {
-    func_ov004_02211740();
+/* Class-script no-op action of the ura-plane effect (slot 0x06): the effect has
+ * nothing to do, so the entry forwards to the empty default handler. */
+void Ov004_UraPlaneEffectNoOpEntry(void) {
+    Ov004_UraPlaneEffectNoOpHandler();
 }
 
 /* Create the ura_plane effect sprite in layer 7 and load the "ura_plane" asset set

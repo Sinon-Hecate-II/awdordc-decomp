@@ -208,14 +208,17 @@ void Ov010_UpdateMatchQuery(void *label) {
     GotoSpriteAnimationLabel(label, 0x10);
 }
 
-void func_ov010_0222b074(void) {
-    M2C_UNK Ov010Online_EndSession();
+/* Tail-call thunk: tear down the online (Wi-Fi) session. */
+void Ov010Online_EndSessionEntry(void) {
+    void Ov010Online_EndSession(void);
     Ov010Online_EndSession();
 }
 
-void func_ov010_0222b080(void) {
-    M2C_UNK func_ov010_02228714();
-    func_ov010_02228714();
+/* Entry thunk: poll for the online session's end, forwarding to
+ * Wfc_PollSessionEndThunk. */
+void Wfc_PollSessionEndThunkEntry(void) {
+    M2C_UNK Wfc_PollSessionEndThunk();
+    Wfc_PollSessionEndThunk();
 }
 
 /* Keep the online label's animation paused while the WFC session is still up, then
@@ -351,7 +354,9 @@ void func_ov010_0222b314(void *entity) {
     GotoSpriteAnimationLabel(entity, 2);
 }
 
-void func_ov010_0222b414(void) {
+/* Intentionally empty stub among the ov010 entity-sprite animation helpers;
+ * nothing calls it. */
+void Ov010EntitySpriteNoOp(void) {
 
 }
 

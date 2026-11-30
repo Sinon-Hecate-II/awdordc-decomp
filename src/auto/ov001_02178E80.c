@@ -120,14 +120,14 @@ void Ov001_WaitProfileChoiceMenu(void) {
  * it records option 0 (with sound 7) or option 1 (sound 0xE), clears the profile
  * screen callback, closes the region menu and hands the step to the fade-out. */
 void Ov001_ProfileChoiceStep(void) {
-    void func_ov001_02179164(void);
-    void func_ov001_02179168(void);
+    void Ov001_ProfileChoiceNoOp1(void);
+    void Ov001_ProfileChoiceNoOp2(void);
     void Ov001_ProfileFadeOutStep(void);
     extern s8 gOv001ProfileChoice;
     s32 selection;
 
-    func_ov001_02179164();
-    func_ov001_02179168();
+    Ov001_ProfileChoiceNoOp1();
+    Ov001_ProfileChoiceNoOp2();
     selection = Ov001_GetRegionMenuSelection();
     switch (selection) {
     case 0:
@@ -145,11 +145,13 @@ void Ov001_ProfileChoiceStep(void) {
     Ov001_SetStepCallback((M2C_UNK *)&Ov001_ProfileFadeOutStep);
 }
 
-void func_ov001_02179164(void) {
+/* First empty per-frame hook of the ov001 profile choice step; intentionally empty in this build. */
+void Ov001_ProfileChoiceNoOp1(void) {
 
 }
 
-void func_ov001_02179168(void) {
+/* Second empty per-frame hook of the ov001 profile choice step; intentionally empty in this build. */
+void Ov001_ProfileChoiceNoOp2(void) {
 
 }
 
@@ -321,6 +323,8 @@ void Ov001_HandleWfcEraseResultMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
+/* Empty per-frame hook the WFC-erase result menu step calls between its input
+ * and choice handlers; intentionally empty in this build. */
 void Ov001_WfcEraseResultMenuNoop(void) {
 
 }
@@ -517,7 +521,7 @@ void Ov001_StartWirelessSetupTask(void) {
 /* Poll a pending online battle connection and, on success, hand off to the appropriate follow-up handler. */
 void Ov001_PollWirelessSetup(void) {
     void Ov001_HandleWirelessSetupInput(void);
-    void func_ov001_02179a04(void);
+    void Ov001_WirelessSetupNoOp(void);
     void Ov001_CancelWirelessSetupTask(void);
     s32 Ov001_UpdateWirelessSetup(void);
     void Ov001_WaitForWirelessConnection(void);
@@ -530,7 +534,7 @@ void Ov001_PollWirelessSetup(void) {
     extern u8 gOv001WirelessState;
     s32 pending;
     Ov001_HandleWirelessSetupInput();
-    func_ov001_02179a04();
+    Ov001_WirelessSetupNoOp();
     Ov001_CancelWirelessSetupTask();
     switch (Ov001_UpdateWirelessSetup()) {
     case 0:
@@ -570,7 +574,9 @@ void Ov001_HandleWirelessSetupInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_02179a04(void) {
+/* Empty per-frame hook the local-wireless setup polling and wait steps call
+ * between their input and cancel handlers; intentionally empty in this build. */
+void Ov001_WirelessSetupNoOp(void) {
 
 }
 
@@ -707,7 +713,7 @@ void Ov001_WaitForWirelessConnection(void) {
     u8 *state;
 
     Ov001_HandleWirelessSetupInput();
-    func_ov001_02179a04();
+    Ov001_WirelessSetupNoOp();
     Ov001_CancelWirelessSetupTask();
     state = &gOv001WirelessState;
     M2C_FIELD(state, u16 *, OV001_WIRELESS_TIMER) = M2C_FIELD(state, u16 *, OV001_WIRELESS_TIMER) + 1;
@@ -785,6 +791,8 @@ void Ov001_SaveScreenDelayStep(void) {
     Ov001_SaveScreenDelayNoop();
 }
 
+/* Empty per-frame hook the ov001 save screen hold step runs after advancing its
+ * delay timer; intentionally empty in this build. */
 void Ov001_SaveScreenDelayNoop(void) {
 
 }

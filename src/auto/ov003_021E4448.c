@@ -25,7 +25,10 @@ i++;
 CreateMapTransferPanel(arg0,M2C_FIELD(arg0,void **,0x68),M2C_FIELD(arg0,void **,0x6c));
 }
 
-void func_ov003_021e450c(void) {
+/* Non-deleting destructor of the scene view's map-pick selection interface
+ * (slot 0 of gMapPickSelectionIfaceVTable): the interface owns nothing, so this
+ * is intentionally empty; its deleting twin frees the object. */
+void MapPickSelectionIface_Destroy(void) {
 
 }
 
@@ -79,7 +82,8 @@ void Ov003_SceneView_CallInit(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), 0xC)(scene);
 }
 
-void func_ov003_021e4624(void) {
+/* Class-script action: redraw the scene view's unit-preview panel (tail-call thunk). */
+void Ov003_RedrawSceneUnitPreview(void) {
     M2C_UNK func_ov003_021e2518();
     func_ov003_021e2518();
 }
@@ -118,7 +122,9 @@ void Ov003_ShowSceneView(void *scene) {
     M2C_FIELD(scene, s8 *, 0x39) = 1;
 }
 
-void func_ov003_021e46bc(void) {
+/* Class-script action of the ov003 map-transfer scene view: run the
+ * map-select/confirm screen's per-frame handler on the carried scene object. */
+void Ov003_SceneView_CallMapTransferConfirm(void) {
     M2C_UNK func_ov003_021e2628();
     func_ov003_021e2628();
 }
@@ -186,12 +192,15 @@ u8 Ov003_IsSceneViewTweenRunning(void *view) {
     return running;
 }
 
-void func_ov003_021e47a4(void) {
+/* Class-script action of the ov003 map-transfer scene view: build the view by
+ * forwarding the carried scene object to its init handler. */
+void Ov003_SceneView_CallMapTransferBuild(void) {
     void func_ov003_021e4448();
     func_ov003_021e4448();
 }
 
-void func_ov003_021e47b0(void) {
+/* Class-script action: drop downloaded maps that duplicate campaign maps (tail-call thunk). */
+void Ov003_RemoveDownloadedCampaignMapsAction(void) {
     void RemoveDownloadedCampaignMaps();
     RemoveDownloadedCampaignMaps();
 }
@@ -240,7 +249,8 @@ u32 Ov003_UpdateMapTransferAvailability(void *view) {
     return (u32)((u32)M2C_FIELD(view, u8 *, 0x60) << 24) >> 31;
 }
 
-void func_ov003_021e48dc(void) {
+/* Class-script action of the ov003 scene view: mark the scene ready. */
+void Ov003_SceneView_CallSetSceneReady(void) {
     M2C_UNK Ov003_SetSceneReady();
     Ov003_SetSceneReady();
 }

@@ -264,19 +264,24 @@ s32 ResultsBackground_Delete(s32 background) {
     return background;
 }
 
-void func_ov005_0221fe3c(void) {
+/* Non-freeing destructor of the results-screen background object (slot 0 of
+ * gResultsBackgroundVtbl): the object owns no separate allocation, so this does
+ * nothing. ResultsBackground_Delete is its deleting twin. */
+void ResultsBackground_Destroy(void) {
 
 }
 
 /* Deleting destructor of an empty class (its non-deleting twin
- * func_ov005_0221fe54 does nothing): free the object, then return it. */
+ * Ov005_EmptyClass_Destroy does nothing): free the object, then return it. */
 s32 func_ov005_0221fe40(s32 object) {
     M2C_UNK MemFree();
     MemFree();
     return object;
 }
 
-void func_ov005_0221fe54(void) {
+/* Non-deleting destructor of an empty ov005 class, paired with the deleting
+ * twin func_ov005_0221fe40: the object owns nothing, so this does nothing. */
+void Ov005_EmptyClass_Destroy(void) {
 
 }
 
@@ -387,6 +392,9 @@ void *ResultsScreen_Destroy(void *screen) {
     return screen;
 }
 
+/* Non-freeing destructor of the results effect sprite (slot 0 of
+ * gResultEffectSpriteVtbl): the sprite owns no separate allocation, so this does
+ * nothing. ResultEffectSprite_Delete is its deleting twin. */
 void ResultEffectSprite_Destroy(void) {
 
 }
@@ -400,7 +408,9 @@ s32 ResultEffectSprite_Delete(s32 sprite) {
     return sprite;
 }
 
-void func_ov005_02220000(void) {
+/* Intentionally empty ov005 results-screen stub: no vtable in the results unit
+ * points at it and nothing in this build calls it. */
+void Ov005_ResultsNoOp(void) {
 
 }
 

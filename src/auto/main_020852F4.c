@@ -652,8 +652,11 @@ s32 QueueReceivedLinkCommand(u8 source, void *message, s32 messageSize) {
     AppendLinkCommand((u8 *)&gLinkCommandQueues + LINK_COMMAND_QUEUE_STRIDE * source, (s32)((u8 *)message + LINK_COMMAND_HEADER_SIZE), (u16)(messageSize - LINK_COMMAND_HEADER_SIZE), 0);
 }
 
-void func_02085ca8(void) {
-
+/* Default per-frame update virtual of the base 3D-sprite class (vtable slot
+ * +0x8); subclasses override it and most base classes that do not need an
+ * update inherit this empty implementation. Shared by the link listener/
+ * sender/receiver and scene-base vtables. */
+void SpriteBase_EmptyUpdate(void) {
 }
 
 /* Deleting destructor of the link player-data listener: restore the link layer's
@@ -711,7 +714,9 @@ s32 LinkBlockSender_Delete(s32 sender) {
     return sender;
 }
 
-void func_02085d60(void) {
+/* Non-deleting destructor of the link block sender (gLinkBlockSenderVtbl slot
+ * 0): the sender owns nothing to release, so it is empty. */
+void LinkBlockSender_Destroy(void) {
 
 }
 

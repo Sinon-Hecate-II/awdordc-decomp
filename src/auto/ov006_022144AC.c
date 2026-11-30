@@ -4,7 +4,7 @@
 #include "ov006_map_transfer.h"
 
 #pragma optimization_level 3
-void func_ov006_022144ac(void *arg0) {
+void Ov006_BattleSaveScreen_Show(void *arg0) {
 extern void *gCur3DSpriteEngine,*g3DSpriteEngineMain;
 extern u8 gMapCodeString[],data_ov006_022183cc[],data_ov006_022183ce[],data_ov006_02218728[],data_ov006_02218730[],data_ov006_02218740[],data_ov006_02218750[],data_ov006_02218764[];
 u64 ParseFriendCodeDigitsThunk(void *);void CreateBattleSaveSlotForPlayer(s32,u32,u32);
@@ -15,7 +15,7 @@ void LoadFileSectionToSpriteBuffer(void *,s32,s32,s32);void SetTileRectPalette(s
 s32 LoadSpriteResource(s32,s32,s32,s32);void Clear3DSpriteLayerVram(s32);void LoadScenePanelPalette(s32);
 s32 GetUiColor(s32);void Load3DSpritePattern(s32,s32,s32,s32);void Set3DSpriteDrawCallback(void *,void *);void Show3DSprite(void *);void Show3DSpriteSlide(void *);
 u32 GetBattleSlotType(s16);
-void func_ov006_02215010(void);
+void Ov006_BattleSaveScreen_Draw(void);
 u16 text[13];u16 *volatile p0,*volatile p1,*volatile p2,*volatile p3,*volatile p4,*volatile p5;
 MenuSprite_02213e98 **sprites;void *savedEngine; s32 id,tile;u64 code;
 if(IsMapConfirmEnabled()){
@@ -57,7 +57,7 @@ LoadSpriteResource(1,0,5,M2C_FIELD(gCur3DSpriteEngine,s32 *,0x1c)+0x37c0);
 Load3DSpritePattern(0x3e40,1,GetUiColor(9),2);
 Load3DSpritePattern(0x4240,1,GetUiColor(12),2);
 gCur3DSpriteEngine=savedEngine;
-Set3DSpriteDrawCallback(arg0,func_ov006_02215010);
+Set3DSpriteDrawCallback(arg0,Ov006_BattleSaveScreen_Draw);
 sprites=M2C_FIELD(arg0,void **,0x3c);
 Show3DSprite(sprites[0]);Show3DSprite(sprites[1]);Show3DSprite(sprites[2]);Show3DSprite(sprites[3]);Show3DSprite(sprites[4]);Show3DSprite(sprites[5]);
 {MenuSprite_02213e98 **toggle=M2C_FIELD(arg0,void **,0x3c);
@@ -99,38 +99,50 @@ break;
 Sprite_ResumeAnimation(arg0);
 }
 #pragma optimization_level reset
-void func_ov006_02215010(void) {
-    M2C_UNK func_ov006_02212184();
-    func_ov006_02212184();
+/* Draw callback of the ov006 battle-save screen: render the screen's save-slot
+ * list (the screen object is already in r0). */
+void Ov006_BattleSaveScreen_Draw(void) {
+    void func_ov006_02212184(void);
+    ((void (*)())func_ov006_02212184)();
 }
 
-void func_ov006_0221501c(void) {
-    M2C_UNK func_ov006_02211200();
-    func_ov006_02211200();
+/* Entry thunk: build the battle-save screen's wallpaper and background sprites. */
+void CreateScreenSpritesEntry(void *screen) {
+    CreateScreenSprites(screen);
 }
 
-void func_ov006_02215028(void) {
-    M2C_UNK func_ov006_02211388();
-    func_ov006_02211388();
+/* Action of the ov006 battle-save screen: build and show the battle-record
+ * panel (six unit sprites plus the player's name, rank and favourite group);
+ * the screen object is already in r0. */
+void Ov006_BattleSaveScreen_ShowBattleRecord(void) {
+    void func_ov006_02211388(void);
+    ((void (*)())func_ov006_02211388)();
 }
 
-void func_ov006_02215034(void) {
+/* Empty step of the battle-save screen's animation script (gFriendCodeEntryDef):
+ * a "call the entry's callback" state with this function as its data, so the
+ * script advances without doing anything. */
+void Ov006_BattleSaveScreen_ScriptNoOp(void) {
 
 }
 
-void func_ov006_02215038(void) {
-    M2C_UNK ShowFriendCodePrompt();
-    ShowFriendCodePrompt();
+/* Entry thunk: draw the friend-code prompt on the battle-save screen. */
+void ShowFriendCodePromptEntry(void *owner) {
+    ShowFriendCodePrompt(owner);
 }
 
-void func_ov006_02215044(void) {
-    M2C_UNK CreateLocalBattleSaveSprite();
-    CreateLocalBattleSaveSprite();
+/* Action of the ov006 battle-save screen: create the sprite for the local
+ * save slot (the screen object is already in r0). */
+void Ov006_BattleSaveScreen_CreateLocalSaveEntry(void) {
+    void CreateLocalBattleSaveSprite(void);
+    ((void (*)())CreateLocalBattleSaveSprite)();
 }
 
-void func_ov006_02215050(void) {
-    M2C_UNK CreateLocalBattleLoadSprite();
-    CreateLocalBattleLoadSprite();
+/* Action of the ov006 battle-save screen: create the sprite for the local
+ * load slot (the screen object is already in r0). */
+void Ov006_BattleSaveScreen_CreateLocalLoadEntry(void) {
+    void CreateLocalBattleLoadSprite(void);
+    ((void (*)())CreateLocalBattleLoadSprite)();
 }
 
 /* Erase the battle save the screen's selected slot summary (+0x4C, slot id at
@@ -172,18 +184,24 @@ void UpdatePanelRevealTween(void *panel) {
     UpdateSpriteAnimation(tween);
 }
 
-void func_ov006_022150e0(void) {
-    M2C_UNK func_ov006_02213e98();
-    func_ov006_02213e98();
+/* Entry thunk: hide the battle-save screen's menu (tail-call thunk; the screen
+ * object is already in r0). */
+void Ov006_BattleSaveScreen_HideMenuEntry(void) {
+    M2C_UNK Ov006_BattleSaveScreen_HideMenu();
+    Ov006_BattleSaveScreen_HideMenu();
 }
 
-void func_ov006_022150ec(void) {
+/* Entry thunk: open the battle-save screen's map-code entry panel (the screen
+ * object is already in r0). */
+void OpenMapCodeEntryScreenEntry(void) {
     M2C_UNK OpenMapCodeEntryScreen();
     OpenMapCodeEntryScreen();
 }
 
-void func_ov006_022150f8(void) {
-    ((M2C_UNK (*)())func_ov006_022144ac)();
+/* Entry thunk: build and show the battle-save screen (the screen object is
+ * already in r0). */
+void Ov006_BattleSaveScreen_ShowEntry(void) {
+    ((M2C_UNK (*)())Ov006_BattleSaveScreen_Show)();
 }
 
 void func_ov006_02215104(s32 spriteId) {
@@ -228,7 +246,9 @@ M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)=M2C_FIELD(gCur3DSpriteEngine,u8 *,0x46)|
 gCur3DSpriteEngine=savedEngine;
 }
 
-u8 func_ov006_022153f4(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x34);
+/* Whether the battle-save screen has finished its save operation: set after the
+ * local battle save is created (Ov006_BattleSaveScreen_Show) or erased. */
+u8 Ov006_BattleSaveScreen_IsSaveFinished(void *screen) {
+    return M2C_FIELD(screen, u8 *, 0x34);
 }
 

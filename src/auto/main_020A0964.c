@@ -442,8 +442,10 @@ void DrawUnitMovePath(s32 arg0, s32 arg1) {
     return;
 }
 #pragma pop
-void func_020a1508(void) {
-
+/* Init callback of the direction-marker sprite (gDirectionMarkerSpriteClass
+ * +0x14; its per-frame update is DrawDirectionMarker at +0x1C). The release
+ * build has nothing to set up here, so it is empty. */
+void InitDirectionMarker(void) {
 }
 
 /* Draw callback of a cursor direction marker: draws the arrow tile that shows

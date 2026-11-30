@@ -497,14 +497,14 @@ return size;
  * were already fine. */
 s32 CheckSaveAndWfcProfile(M2C_UNK arg0)
 {
-  M2C_UNK func_02000b9c(s32);
+  M2C_UNK Main_Noop(s32);
   s32 VerifySaveBlock(M2C_UNK);
   M2C_UNK CreateWfcProfile(M2C_UNK);
   s32 IsWfcProfileEmpty();
   u32 saveStatus;
   s32 profileCreated;
   profileCreated = 0;
-  func_02000b9c(0x02000C34);
+  Main_Noop(0x02000C34);
   saveStatus = (u32) VerifySaveBlock(arg0);
   if (IsWfcProfileEmpty() != 0)
   {
@@ -551,8 +551,10 @@ u64 GetNasPlayerCode(void *record) {
     return ((u64) codeHigh << 32) | codeLow;
 }
 
-s32 GetNasRecordCheckWord(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+/* The 32-bit check word of a 12-byte NAS player/key record (its +0x08 word,
+ * PLAYER_RECORD_CHECK_WORD). */
+s32 GetNasRecordCheckWord(void *record) {
+    return M2C_FIELD(record, s32 *, PLAYER_RECORD_CHECK_WORD);
 }
 
 /* Return a player record's 64-bit player code (PLAYER_RECORD_CODE). */
@@ -565,8 +567,10 @@ u64 GetPlayerCodeValue(void *record) {
     return ((u64) codeHigh << 32) | codeLow;
 }
 
-s32 GetProfileRecordId(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* The GameSpy profile id stored in a PLAYER_RECORD_KIND_PROFILE player record
+ * (the record's +0x04 word, PLAYER_RECORD_ID). */
+s32 GetProfileRecordId(void *record) {
+    return M2C_FIELD(record, s32 *, PLAYER_RECORD_ID);
 }
 
 /* Set a NAS player record's 43-bit player code: its high 11 bits go into the type
@@ -576,17 +580,23 @@ void SetNasPlayerCode(void *record, s32 codeLow, M2C_UNK codeHigh) {
     M2C_FIELD(record, s32 *, 4) = codeLow;
 }
 
-void func_02031dfc(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+/* Store a NAS player record's check word (PLAYER_RECORD_CHECK_WORD at +0x08):
+ * the second half of the record's id, a counter over the id's player code and
+ * seed. GetNasRecordCheckWord reads it back. */
+void SetNasRecordCheckWord(void *record, u32 checkWord) {
+    M2C_FIELD(record, u32 *, PLAYER_RECORD_CHECK_WORD) = checkWord;
 }
 
-void SetPlayerCodeValue(void *arg0, s32 arg1, s32 arg2) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
-    M2C_FIELD(arg0, s32 *, 8) = arg2;
+/* Store the 64-bit player code of a PLAYER_RECORD_KIND_CODE record: its low word
+ * in PLAYER_RECORD_CODE (the high word at +0x08 is the code's checksum). */
+void SetPlayerCodeValue(void *record, s32 codeLow, s32 codeHigh) {
+    M2C_FIELD(record, s32 *, PLAYER_RECORD_CODE) = codeLow;
+    M2C_FIELD(record, s32 *, PLAYER_RECORD_CODE + 4) = codeHigh;
 }
 
-void SetProfileRecordId(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 4) = arg1;
+/* Store the GameSpy profile id of a PLAYER_RECORD_KIND_PROFILE player record. */
+void SetProfileRecordId(void *record, s32 profileId) {
+    M2C_FIELD(record, s32 *, PLAYER_RECORD_ID) = profileId;
 }
 
 /* The 21-bit type word of the player record whose first word is at `record`:
@@ -615,9 +625,11 @@ s32 IsPlayerRecordJoined(void *record) {
     return 0;
 }
 
-void GetPlayerRecordType(void) {
+/* Get the kind (a PLAYER_RECORD_KIND_* value) of the player record whose pointer
+   the caller passes in r0; forwards to GetPlayerRecordKind, which reads it. */
+s32 GetPlayerRecordType(void *record) {
     M2C_UNK GetPlayerRecordKind();
-    GetPlayerRecordKind();
+    return GetPlayerRecordKind();
 }
 
 #pragma optimization_level 2

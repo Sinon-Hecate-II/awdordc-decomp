@@ -115,8 +115,9 @@ case 25:M2C_FIELD(M2C_FIELD(list,void **,0xdc),u16 *,0x68)=list[0xe4]+list[7];M2
 M2C_FIELD(list,s32 *,0xe0)=FindObjectByZ(action);
 }
 
-u8 GetWaypointSlotOwner(s32 arg0, s32 arg1) {
-    return M2C_FIELD((arg0 + arg1), u8 *, 0x74);
+/* Player id owning waypoint-list slot `slot` (WAYPOINT_NO_PLAYER when unowned). */
+u8 GetWaypointSlotOwner(s32 list, s32 slot) {
+    return M2C_FIELD((list + slot), u8 *, WAYPOINT_LIST_IDS);
 }
 
 /* Whether waypoint-list slot `slot` has no player assigned to it yet (its owner
@@ -132,8 +133,9 @@ u8 IsWaypointSlotEmpty(s32 list, s32 slot) {
     return empty;
 }
 
-u8 GetWaypointSlotIndex(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 7);
+/* Index of the waypoint-list slot the player currently has selected. */
+u8 GetWaypointSlotIndex(void *list) {
+    return M2C_FIELD(list, u8 *, WAYPOINT_LIST_SELECTED);
 }
 
 /* Whether the waypoint list's slot belongs to the local player: the slot's owner
@@ -158,8 +160,9 @@ s32 IsWaypointSlotLocalPlayer(s32 list, s32 slot) {
     return 0;
 }
 
-u8 func_ov003_021e7450(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 8);
+/* Option chosen for the waypoint list's currently selected slot. */
+u8 GetWaypointOption(void *list) {
+    return M2C_FIELD(list, u8 *, WAYPOINT_LIST_OPTION);
 }
 
 /* Ov003 waypoint-list slot update: refresh the slot sprite's cell while the slot
@@ -184,8 +187,9 @@ void RefreshWaypointSlotSprite(void *list, s32 slot, s32 groupFirst) {
     RemoveSpriteCell(sprite, 1);
 }
 
-s8 func_ov003_021e74a4(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 4);
+/* Number of slots the waypoint list currently has in use (WAYPOINT_LIST_COUNT). */
+s8 GetWaypointListCount(void *list) {
+    return M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT);
 }
 
 /* Re-initialize a 26-slot waypoint/segment list. Each slot (p+i*4, +0x78) is a

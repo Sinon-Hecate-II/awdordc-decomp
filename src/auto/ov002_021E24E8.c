@@ -167,15 +167,21 @@ void Ov002_ClearEffectNodesWithScript(void *node, s32 scriptIndex) {
     }
 }
 
-void func_ov002_021e298c(void) {
+/* Free-entry vtable slot (+0x00) of the base effect-node class: the generic effect
+ * node owns no resource of its own to release, so this is intentionally empty. */
+void BaseEffectNodeFreeEntry(void) {
 
 }
 
-void func_ov002_021e2990(void) {
+/* Per-frame update vtable slot (+0x04) of the base effect-node class: the
+ * generic node has no update of its own, so this is intentionally empty. */
+void BaseEffectNodeUpdate(void) {
 
 }
 
-s32 func_ov002_021e2994(void) {
+/* "At limit" vtable slot (+0x08) of the base effect-node class: the generic
+ * effect node never reaches a variant limit, so this always reports 0. */
+s32 BaseEffectNodeAtLimit(void) {
     return 0;
 }
 
@@ -192,12 +198,12 @@ void SetEffectNodePaletteFlash(void *node, s32 frames) {
     SetEffectNodeFlash(M2C_FIELD((u8 *)&gUnitViewSlots + bank * 44, s32 *, row * 4), frames, (&data_ov002_021f3046 + bank * 100)[row * 8]);
 }
 
-/* Effect-script command 18: stop the screenshake of the unit view the effect
+/* Effect-script command 18: start the screenshake of the unit view the effect
  * node's palette/effect bank selects. */
-void Ov002_ClearEffectNodeUnitViewShake(void *node) {
-    void StopUnitViewShake(void *);
+void Ov002_StartEffectNodeUnitViewShake(void *node) {
+    void StartUnitViewShake(void *);
     extern M2C_UNK gUnitViews;
-    StopUnitViewShake((void *)((M2C_FIELD(node, u8 *, FX_NODE_PALETTE) * UNIT_VIEW_SIZE) + (s32) &gUnitViews));
+    StartUnitViewShake((void *)((M2C_FIELD(node, u8 *, FX_NODE_PALETTE) * UNIT_VIEW_SIZE) + (s32) &gUnitViews));
 }
 
 /* Effect-script action (opcode 26): create the effect disc of the unit model

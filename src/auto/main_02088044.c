@@ -627,8 +627,9 @@ void Set3DSpriteSlideTarget(void *sprite, s32 targetX, s32 targetY) {
     M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_TARGET_Y) = targetY;
 }
 
-void Set3DSpriteSlideLength(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x4E) = arg1;
+/* Set a 3D sprite's forward slide length, in frames. */
+void Set3DSpriteSlideLength(void *sprite, s32 length) {
+    M2C_FIELD(sprite, s8 *, SPRITE_ACTOR_SLIDE_LEN) = length;
 }
 
 /* Set a 3D sprite's slide origin: the (startX, startY) point the slide begins
@@ -638,8 +639,9 @@ void Set3DSpriteSlideStart(void *sprite, s16 startX, s32 startY) {
     M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_START_Y) = startY;
 }
 
-void Set3DSpriteSlideBackLength(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x4F) = arg1;
+/* Set a 3D sprite's reverse slide length, in frames. */
+void Set3DSpriteSlideBackLength(void *sprite, s32 length) {
+    M2C_FIELD(sprite, s8 *, SPRITE_ACTOR_SLIDE_BACK_LEN) = length;
 }
 
 /* Set both ends of a 3D sprite's slide: the destination (targetX, targetY) and

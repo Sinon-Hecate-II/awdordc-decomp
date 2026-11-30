@@ -166,11 +166,11 @@ return out;
  * one is not installed yet, then configures the stack from the saved setup and
  * creates the socket layer.  Returns 0 when the network was already up. */
 s32 NetworkInit(s32 allocator) {
-    M2C_UNK func_02000b9c(s32);
+    M2C_UNK Main_Noop(s32);
     s32 NetworkInitSocketLayer();
     void NetworkInitStack(void);
     extern s32 gNetAllocator;
-    func_02000b9c(0x02000BF4);
+    Main_Noop(0x02000BF4);
     if (gNetAllocator != 0) {
         return 0;
     }

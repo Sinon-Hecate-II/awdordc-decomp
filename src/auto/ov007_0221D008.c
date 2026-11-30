@@ -170,9 +170,11 @@ void MapEditTextPlaySelectSound(void) {
     PlaySoundEffect(SOUND_MENU_SELECT);
 }
 
-void func_ov007_0221dcd4(void) {
-    M2C_UNK func_ov007_0221c718();
-    func_ov007_0221c718();
+/* Class-script action thunk: forward the text-entry object-name label in r0 to
+ * its per-frame update. */
+void MapEditText_UpdateObjectLabelEntry(void *label) {
+    void MapEdit_UpdateObjectLabel(void *);
+    MapEdit_UpdateObjectLabel(label);
 }
 
 /* Confirm/cancel handler of the map editor's text-entry softkeys. Cancel (0x69)

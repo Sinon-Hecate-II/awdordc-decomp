@@ -246,9 +246,11 @@ void WhPushEvent(s32 event, s32 unused) {
     }
 }
 
-void WhEventTimerCallback(M2C_UNK arg0) {
-    void WhPushEvent(M2C_UNK, M2C_UNK);
-    WhPushEvent(arg0, 0);
+/* OS timer callback installed by the WH connection wait: pushes the argument the
+ * timer hands it as a WH event so the link event loop wakes up. */
+void WhEventTimerCallback(s32 event) {
+    void WhPushEvent(s32, s32);
+    WhPushEvent(event, 0);
 }
 
 #pragma opt_propagation off
@@ -553,9 +555,11 @@ void WhBroadcastLocalIp(s32 socket, s32 length, s32 flags) {
 }
 
 #pragma thumb on
-void func_ov001_0216ea84(s32 a,s32 unused,s32 b,s32 c) {
-void WhBroadcastLocalIp(s32,s32,s32);
-WhBroadcastLocalIp(a,b,c);
+/* Callback entry for WhBroadcastLocalIp: forwards the socket, payload length and
+ * flags, dropping the caller's context argument (the second parameter). */
+void WhBroadcastLocalIpThunk(s32 socket, s32 context, s32 length, s32 flags) {
+    void WhBroadcastLocalIp(s32, s32, s32);
+    WhBroadcastLocalIp(socket, length, flags);
 }
 
 /* Verify a wrapped WH packet and return its payload: read the big-endian type and

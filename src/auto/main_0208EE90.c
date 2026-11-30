@@ -143,8 +143,10 @@ u16 Crc16(u8 *arg0, s32 arg1) {
     return (u16)crc;
 }
 #pragma opt_common_subs reset
-void func_0208f478(void) {
-
+/* Non-deleting destructor of the base 3D-sprite class (g3DSpriteVtable slot 0):
+ * the base sprite owns nothing to release, so it does nothing. Its deleting
+ * twin is the free-and-return destructor at 0x0208f47c. */
+void G3DSprite_Destroy(void) {
 }
 
 /* Deleting destructor of an empty class: free the object, then return it. */
@@ -154,6 +156,8 @@ s32 func_0208f47c(s32 object) {
     return object;
 }
 
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f494). */
 void func_0208f490(void) {
 
 }
@@ -165,6 +169,8 @@ s32 func_0208f494(s32 object) {
     return object;
 }
 
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f4ac). */
 void func_0208f4a8(void) {
 
 }
@@ -176,6 +182,8 @@ s32 func_0208f4ac(s32 object) {
     return object;
 }
 
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f4c4). */
 void func_0208f4c0(void) {
 
 }
@@ -310,12 +318,14 @@ void CreateFrontEndSequenceSprite(M2C_UNK owner) {
     }
 }
 
-void func_0208f758(void) {
+/* Non-deleting destructor of the front-end sequence sprite
+ * (gFrontEndSequenceVtable slot 0): it owns nothing to release, so it is empty. */
+void FrontEndSequence_Destroy(void) {
 
 }
 
 /* Deleting destructor of an empty class: free the object, then return it. */
-s32 func_0208f75c(s32 object) {
+s32 FrontEndSequence_Delete(s32 object) {
     M2C_UNK MemFree();
     MemFree(object);
     return object;
@@ -606,7 +616,7 @@ void SpawnSoundEffectAtTile(s32 soundId, s32 tileX, s32 tileY, s32 delay) {
  * player and configure it. */
 void InitSound(void) {
     void OpenSoundPlayer(void);
-    void func_0208fc4c(void);
+    void InitSoundNoOp(void);
     extern M2C_UNK gMusicSequencePlayer, gSoundEffectPlayer, gMusicSoundPlayer, gSoundEffectSlotHandles, gSoundDriverState, gSoundFrameIds;
     extern s32 gFrameCounter;
     s32 i;
@@ -628,13 +638,16 @@ void InitSound(void) {
         ++i;
     } while (i < SOUND_PLAYED_MAX);
     OpenSoundPlayer();
-    func_0208fc4c();
+    InitSoundNoOp();
     LoadMainSoundData();
-    func_0208fc4c();
+    InitSoundNoOp();
     Sound_InitVolumes();
     Sound_PushPlayerHeapSection();
 }
-void func_0208fc4c(void) {
+/* Intentional no-op step of InitSound: the release build has nothing to do
+ * here, but the start-up sequence still calls it before and after loading the
+ * main sound data. */
+void InitSoundNoOp(void) {
 
 }
 

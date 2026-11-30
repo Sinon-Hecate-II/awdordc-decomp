@@ -34,11 +34,16 @@ void UnitMove_TickHoldTimer(void *move) {
     M2C_FIELD(move, u16 *, UNIT_MOVE_PHASE) = (u16) (M2C_FIELD(move, u16 *, UNIT_MOVE_PHASE) - 1);
 }
 
-void func_ov000_02169068(void) {
+/* Unit-move state handler for UNIT_MOVE_STATE_NONE (detached, gUnitMoveStateHandlers[0]):
+ * intentionally empty; UnitMove_Update skips state 0 entirely. */
+void UnitMove_StateNone(void) {
 
 }
 
-void func_ov000_0216906c(void) {
+/* Unit-move state handler for UNIT_MOVE_STATE_IDLE (attached, not yet stepping,
+ * gUnitMoveStateHandlers[1]): intentionally empty; the controller waits here
+ * until UnitMove_ReadCommand sets it walking. */
+void UnitMove_StateIdle(void) {
 
 }
 
@@ -243,7 +248,7 @@ void BeginUnitMove(s32 commands) {
 void StartUnitMove(void *move, s32 commands){
 s32 IsUnitSubmerged(void *);s32 IsUnitVisibleToTeamB(void *);s32 IsDialogActive(void);void StepMapViewToTile(s32,s32);s32 IsPlayerHuman(u32);void SetUnitMoveActiveFlag(void);
 extern u8 gBattleEndState[];
-s32 CountMovePathSteps(volatile s8 *);s32 MovePathEndsInAttack(s8 *);int IsMovePathValid(int,int,const signed char *);void CopyMovePath(void *,void *);void StepUnitMove(void);
+s32 CountMovePathSteps(volatile s8 *);s32 MovePathEndsInAttack(s8 *);int IsMovePathValid(int,int,const signed char *);void CopyMovePath(void *,void *);void PlayUnitStepSoundEntry(void);
 s8 *path=(s8*)commands;
 s32 x=M2C_FIELD(move,s16 *,UNIT_MOVE_X)/16,y=M2C_FIELD(move,s16 *,UNIT_MOVE_Y)/16;u8 ok;
 if(CountMovePathSteps(path)==0 && MovePathEndsInAttack(path)==0)return;
@@ -259,7 +264,7 @@ if(M2C_FIELD(move,u8 *,UNIT_MOVE_ACTIVE))StepMapViewToTile(x,y);
 if(IsPlayerHuman(M2C_FIELD((void*)*gCurrentMap,u16 *,MAP_CURRENT_PLAYER)))AddRecordValue(15,CountMovePathSteps(path));
 CopyMovePath(path,(u8*)move+UNIT_MOVE_COMMANDS);
 SetUnitMoveActiveFlag();
-((void(*)(void*))StepUnitMove)(move);
+((void(*)(void*))PlayUnitStepSoundEntry)(move);
 }
 
 /* Create a unit-move controller at tile (tileX, tileY) for a unit of `owner` and
@@ -345,7 +350,9 @@ loop:
  goto loop;
 }
 
-void func_ov000_02169800(void) {
+/* Intentionally empty; nothing references it (a stray unit-move no-op placed
+ * just before CopyMovePath). */
+void CopyMovePathNoOp(void) {
 
 }
 
@@ -384,7 +391,9 @@ void CopyMovePath(void *arg0, void *arg1)
   goto loop;
 }
 
-void func_ov000_02169850(void) {
+/* Intentionally empty; nothing references it (a stray unit-move no-op just after
+ * CopyMovePath, the twin of CopyMovePathNoOp before it). */
+void CopyMovePathNoOp2(void) {
 
 }
 
@@ -436,7 +445,9 @@ void MoveUnitRecordAlongPath(u8 *p,s8 *q) {
  }
 }
 #pragma opt_dead_code reset
-void func_ov000_02169a24(void) {
+/* Intentionally empty; nothing references it (a stray unit-move no-op placed
+ * just before DrawUnitMoveSprite). */
+void DrawUnitMoveSpriteNoOp(void) {
 
 }
 
@@ -627,7 +638,8 @@ s32 GetUnitMoveAnimFileId(u8 kind) {
     return M2C_FIELD(gUnitMoveAnimFileIds,s32 *,GetUnitVariantIndex(kind,1)*UNIT_MOVE_SOUND_RECORD_SIZE);
 }
 
-void StepUnitMove(void) {
+/* Entry thunk: play the moving unit's step sound for the move controller passed in r0. */
+void PlayUnitStepSoundEntry(void) {
     M2C_UNK PlayUnitStepSound();
     PlayUnitStepSound();
 }

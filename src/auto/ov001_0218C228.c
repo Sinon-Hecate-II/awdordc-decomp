@@ -327,8 +327,10 @@ void *Ov001_AddTaskNode(s32 group, s32 callback, s32 arg, s32 priority, u8 ownsA
     return node;
 }
 
-void Ov001_SetSlideStep(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 8) = arg1;
+/* Set task node `task`'s callback (Ov001TaskNode.callback) to `step`, so the node
+ * runs `step` as its next step; the slide animations chain themselves this way. */
+void Ov001_SetSlideStep(Ov001TaskNode *task, void (*step)(void)) {
+    task->callback = (void (*)(void *, s32))step;
 }
 
 /* Queue `message` in task group `group`'s pending-message queue, for the group's
@@ -339,9 +341,11 @@ void Ov001_PostTaskMessage(s32 group, u32 message) {
     Ov001_QueuePush(OV001_TASKS[group].pendingNodes, message);
 }
 
-void Ov001_ReturnTaskNodeVeneer(void) {
-    M2C_UNK Ov001_ReturnTaskNode();
-    Ov001_ReturnTaskNode();
+/* Tail-call veneer for Ov001_ReturnTaskNode: forward the task group (r0) and node
+ * (r1) to recycle the node. */
+M2C_UNK Ov001_ReturnTaskNodeVeneer(s32 group, Ov001TaskNode *node) {
+    M2C_UNK Ov001_ReturnTaskNode(s32, Ov001TaskNode *);
+    return Ov001_ReturnTaskNode(group, node);
 }
 
 /* Recycle task node `node` of task group `group`: free the argument buffer it

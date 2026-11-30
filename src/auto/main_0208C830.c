@@ -64,7 +64,9 @@ void UpdatePaletteFade(void *arg0) {
     if (fade->flags & DS3D_FADE_DELETE) DeleteSpriteObject(arg0);
 }
 
-void func_0208c9ec(void) {
+/* Destructor of the palette-fade sprite class: the sprite owns no resources, so
+ * there is nothing to delete. */
+void DeletePaletteFadeSprite(void) {
 
 }
 
@@ -73,8 +75,10 @@ void InitPaletteFadeSpriteHandler(void *self) {
     InitPaletteFadeSprite(self);
 }
 
-void func_0208c9fc(void) {
-    func_0208c9ec();
+/* Class-script delete handler of the palette-fade sprite: the sprite owns no
+ * resources, so the delete action is a no-op. */
+void DeletePaletteFadeSpriteHandler(void *sprite) {
+    DeletePaletteFadeSprite();
 }
 
 /* Update handler of the palette-fade sprite class: advance the object's fade by

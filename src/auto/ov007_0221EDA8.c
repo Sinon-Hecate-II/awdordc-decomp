@@ -221,24 +221,32 @@ block_82:
     PlaySoundEffect(0x10019);
 }
 #pragma pop
-void func_ov007_0221f220(void) {
-    M2C_UNK DrawMapEditList();
-    DrawMapEditList();
+/* Class-script action of the ov007 map editor's entry list: forward the list
+ * object to DrawMapEditList to draw its highlight frame and object-name rows. */
+void MapEditList_DrawEntry(MapEditList *list) {
+    void DrawMapEditList(MapEditList *);
+    DrawMapEditList(list);
 }
 
-void func_ov007_0221f22c(void) {
-    M2C_UNK MapEditorInitScreen();
-    MapEditorInitScreen();
+/* Class-script action thunk: forward the map-editor list object in r0 to the
+ * screen initialization. */
+void MapEditorInitScreenEntry(void *list) {
+    void MapEditorInitScreen(void *);
+    MapEditorInitScreen(list);
 }
 
-void func_ov007_0221f238(void) {
-    M2C_UNK MapEditorInitGlyphKeyboard();
-    MapEditorInitGlyphKeyboard();
+/* Class-script action thunk: forward the map-editor list object in r0 to the
+ * glyph-keyboard initialization. */
+void MapEditorInitGlyphKeyboardEntry(void *list) {
+    void MapEditorInitGlyphKeyboard(void *);
+    MapEditorInitGlyphKeyboard(list);
 }
 
-void func_ov007_0221f244(void) {
-    M2C_UNK MapEditorFreeGlyphKeyboard();
-    MapEditorFreeGlyphKeyboard();
+/* Class-script action of the ov007 map editor: forward the editor object to
+ * MapEditorFreeGlyphKeyboard to tear down its glyph keyboard. */
+void MapEditor_FreeGlyphKeyboardEntry(void *editor) {
+    void MapEditorFreeGlyphKeyboard(void *);
+    MapEditorFreeGlyphKeyboard(editor);
 }
 
 /* Class-script action of the ov007 map editor's name-entry list: forward to the
@@ -248,9 +256,11 @@ void Ov007_MapEditList_CallInput(void **list) {
     M2C_FIELD(*list, void (**)(void *), 8)(list);
 }
 
-void func_ov007_0221f264(void) {
-    M2C_UNK func_ov007_0221ec34();
-    func_ov007_0221ec34();
+/* Class-script action of the ov007 map editor: forward to deleting the
+ * main-screen wallpaper sprites. */
+void MapEditor_DeleteWallpaperEntry(void) {
+    void DeleteMainWallpaperSpritesEntry(void);
+    DeleteMainWallpaperSpritesEntry();
 }
 
 /* Create the map editor's name-entry list: build its list widget of the current

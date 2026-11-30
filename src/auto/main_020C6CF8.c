@@ -244,8 +244,9 @@ s32 GetMenuCenteredX(s32 widthTiles) {
     return ((s32) (offset + (offset >> 0x1F)) >> 1) * 8;
 }
 
+/* Screen y the battle and carried-unit menus are laid out at. */
 s32 GetMenuTopY(void) {
-    return 0x10;
+    return MENU_TOP_Y;
 }
 
 /* Clamp a value to the range [min, max]: values below min return min, values

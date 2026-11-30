@@ -661,9 +661,10 @@ void CloseTextPanel(s32 panel) {
     }
 }
 
-void func_ov001_0218b2bc(s16 arg0, s16 arg1, void *arg2) {
-    M2C_FIELD(arg2, s16 *, 0) = arg0;
-    M2C_FIELD(arg2, s16 *, 2) = arg1;
+/* Store the 2D point (x, y) into the two 16-bit words at `point`. */
+void SetPoint16(s16 x, s16 y, void *point) {
+    M2C_FIELD(point, s16 *, 0) = x;
+    M2C_FIELD(point, s16 *, 2) = y;
 }
 
 /* Fill the four 16-bit window-rect words `rect` that SetWindowRect takes with

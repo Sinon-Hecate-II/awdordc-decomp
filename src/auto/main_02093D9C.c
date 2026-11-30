@@ -751,13 +751,13 @@ void SetScenePanelFaceUnlessMessageBox(s32 panelIndex, s32 faceId, s32 expressio
 
 /* Scene-panel operation: give scene panel `panelIndex` the army (colour) `army`,
  * unless a message box is up: a dialog owns the panels, so the change is dropped.
- * Forwards to func_02097aa8, a no-op stub in this build, so it changes nothing. */
+ * Forwards to SetScenePanelArmy, a no-op stub in this build, so it changes nothing. */
 void SetScenePanelArmyUnlessMessageBox(s32 panelIndex, s32 army) {
-    M2C_UNK func_02097aa8(s32, s32);
+    M2C_UNK SetScenePanelArmy(s32, s32);
     if (IsMessageBoxActive() != 0) {
         return;
     }
-    func_02097aa8(panelIndex, army);
+    SetScenePanelArmy(panelIndex, army);
 }
 
 /* Set scene panel `panelIndex` to `mode`, unless a message box is up: while one
@@ -811,14 +811,14 @@ void HidePanelFaceUnlessMessageBox(s32 faceIndex) {
 }
 
 /* Dialog-script guard: while no message box is up, forward the script's four
- * operands to the scene-panel face operation func_02097410 (a no-op stub in
+ * operands to the scene-panel face operation ScenePanelFaceOpNoOp (a no-op stub in
  * this build, so this command does nothing). */
 void CallScenePanelFaceOp(M2C_UNK faceIndex, M2C_UNK value1, M2C_UNK value2, M2C_UNK value3) {
-    M2C_UNK func_02097410(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
+    M2C_UNK ScenePanelFaceOpNoOp(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     if (IsMessageBoxActive() != 0) {
         return;
     }
-    func_02097410(faceIndex, value1, value2, value3);
+    ScenePanelFaceOpNoOp(faceIndex, value1, value2, value3);
 }
 
 /* Update one scene-panel face slot (portrait slot, face id, expression) through

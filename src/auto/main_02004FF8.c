@@ -327,8 +327,9 @@ void OSi_EnableCardInterrupt(void) {
     *(u16 *)REG_EXMEMCNT |= 0x800;
 }
 
-u16 OSi_GetLockOwnerId(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 4);
+/* Return the lock id owning `lock`, or 0 when the lock word is free. */
+u16 OSi_GetLockOwnerId(OSLockWord *lock) {
+    return lock->ownerId;
 }
 
 int __clz(unsigned int);
@@ -563,7 +564,7 @@ s32 OS_IsThreadAvailable(void) {
 /* Initializes a managed memory-block object (obj) backed by buffer (buf) of (bufLen) bytes, with priority (priority) and callback (callback); registers it in the global block list. */
 void TaskCreate(void *obj,void *callback,s32 owner,u8 *buf,u32 bufLen,s32 priority) {
 s32 OS_DisableInterrupts(void); s32 OS_RestoreInterrupts(s32);
-void InitThreadContext(); void func_02006198();
+void InitThreadContext(); void SetThreadExitCallback();
 void CpuFill(s32,void *,s32); void TaskExitCurrent(void);
 s32 state; s32 id; u8 *base;
 state=OS_DisableInterrupts();
@@ -584,7 +585,7 @@ M2C_FIELD(obj,s32 *,4)=owner;
 M2C_FIELD(obj,void (**)(void),0x3c)=TaskExitCurrent;
 CpuFill(0,base+4,bufLen-8);
 M2C_FIELD(obj,s32 *,0x8c)=M2C_FIELD(obj,s32 *,0x88)=M2C_FIELD(obj,s32 *,0x84)=0;
-func_02006198(obj,0);
+SetThreadExitCallback(obj,0);
 M2C_FIELD(obj,s32 *,0x78)=0;
 M2C_FIELD(obj,s32 *,0x80)=0;
 M2C_FIELD(obj,s32 *,0x7c)=0;

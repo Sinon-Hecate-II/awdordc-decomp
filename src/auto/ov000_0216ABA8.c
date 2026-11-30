@@ -107,7 +107,10 @@ s32 IsMapEventConditionMet(void) {
     } else return 0;
 }
 #pragma optimization_level reset
-s32 func_ov000_0216b154(void) {
+/* Whether a battle-preview target of this GetTileTargetKind value is always shown
+ * taking a fixed 1 damage.  The game applies no such rule, so this is always 0. */
+s32 IsFixedOneDamageTarget(s32 targetKind) {
+    (void)targetKind;
     return 0;
 }
 

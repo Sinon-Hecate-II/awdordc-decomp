@@ -11,9 +11,9 @@ s32 LoadResourceArchive(void *archiveData, s32 pool, s32 loadExtra) {
     s32 FileRead(void *, void *, u32);
     s32 FileSeek(void *, u32, s32);
     void *Sound_AllocDataBlock(s32 *, s32, s32, s32, s32);
-    extern M2C_UNK func_0202c488;
-    extern M2C_UNK func_0202c494;
-    extern M2C_UNK func_0202c4a0;
+    extern M2C_UNK ResourceArchive_ClearObjectBlock;
+    extern M2C_UNK ResourceArchive_ClearDataBlock;
+    extern M2C_UNK ResourceArchive_ClearExtraBlock;
     ResourceArchive *archive = (ResourceArchive *)archiveData;
     void *objectBuffer;
     void *dataBuffer;
@@ -28,7 +28,7 @@ s32 LoadResourceArchive(void *archiveData, s32 pool, s32 loadExtra) {
         return 0;
     }
     if (pool != 0) {
-        objectBuffer = Sound_AllocDataBlock((s32 *)pool, archive->objectSize, (s32)&func_0202c488, (s32)archive, 0);
+        objectBuffer = Sound_AllocDataBlock((s32 *)pool, archive->objectSize, (s32)&ResourceArchive_ClearObjectBlock, (s32)archive, 0);
         archive->objectBlock = objectBuffer;
         if (objectBuffer == 0) {
             return 0;
@@ -40,7 +40,7 @@ s32 LoadResourceArchive(void *archiveData, s32 pool, s32 loadExtra) {
         if (bytesRead != archive->objectSize) {
             return 0;
         }
-        dataBuffer = Sound_AllocDataBlock((s32 *)pool, archive->dataSize, (s32)&func_0202c494, (s32)archive, 0);
+        dataBuffer = Sound_AllocDataBlock((s32 *)pool, archive->dataSize, (s32)&ResourceArchive_ClearDataBlock, (s32)archive, 0);
         archive->dataBlock = dataBuffer;
         if (dataBuffer == 0) {
             return 0;
@@ -55,7 +55,7 @@ s32 LoadResourceArchive(void *archiveData, s32 pool, s32 loadExtra) {
         if (loadExtra != 0) {
             extraSize = archive->extraSize;
             if (extraSize != 0) {
-                extraBuffer = Sound_AllocDataBlock((s32 *)pool, extraSize, (s32)&func_0202c4a0, (s32)archive, 0);
+                extraBuffer = Sound_AllocDataBlock((s32 *)pool, extraSize, (s32)&ResourceArchive_ClearExtraBlock, (s32)archive, 0);
                 archive->extraBlock = extraBuffer;
                 if (extraBuffer == 0) {
                     return 0;
@@ -340,13 +340,23 @@ s32 SetLoadedArchiveFile(s32 fileId, s32 data) {
     return (s32)slot;
 }
 
-void func_0202c488(M2C_UNK arg0, M2C_UNK arg1, void *arg2) {
-    M2C_FIELD(arg2, s32 *, 0x8C) = 0;
+/* Free callback for a resource archive's loaded object-table block: clear the
+ * archive's cached objectBlock pointer once the heap frees the block. */
+void ResourceArchive_ClearObjectBlock(void *payload, s32 size, ResourceArchive *archive, s32 index) {
+    archive->objectBlock = 0;
 }
 
-void func_0202c494(s32 a,s32 b,void *p) {M2C_FIELD(p,s32 *,0x84)=0;}
+/* Free callback for a resource archive's loaded data block: clear the archive's
+ * cached dataBlock pointer once the heap frees the block. */
+void ResourceArchive_ClearDataBlock(void *payload, s32 size, ResourceArchive *archive, s32 index) {
+    archive->dataBlock = 0;
+}
 
-void func_0202c4a0(s32 a,s32 b,void *p){M2C_FIELD(p,s32 *,0x88)=0;}
+/* Free callback for a resource archive's loaded optional extra section: clear the
+ * archive's cached extraBlock pointer once the heap frees the block. */
+void ResourceArchive_ClearExtraBlock(void *payload, s32 size, ResourceArchive *archive, s32 index) {
+    archive->extraBlock = 0;
+}
 
 /* Aligns the buffer and creates a sound heap with its first allocation section. */
 u32 Sound_CreateHeap(s32 buffer, s32 size) {
@@ -472,8 +482,10 @@ void func_0202c6a4(void *p, s32 count) {
     Sound_CreateHeapSection(p);
 }
 
-s32 func_0202c778(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 0xC) - 1;
+/* Return the index of the sound heap's current (topmost) section, i.e. its
+ * section count less one. */
+s32 Sound_GetHeapSectionIndex(void *heap) {
+    return M2C_FIELD(heap, u16 *, SOUND_HEAP_SECTION_COUNT) - 1;
 }
 
 /* Bytes the sound player's frame heap can still hand out: the largest block it can

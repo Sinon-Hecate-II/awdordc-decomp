@@ -494,8 +494,9 @@ void *Find3DSpriteByClassAndZ(s32 spriteClass, u16 z) {
     return 0;
 }
 
-void SetSpriteZ(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x2E) = arg1;
+/* Set the depth word of a 3D sprite object (orders it against the other sprites). */
+void SetSpriteZ(void *sprite, s16 z) {
+    M2C_FIELD(sprite, s16 *, DS3D_SPRITE_Z) = z;
 }
 
 /* Jump a 3D sprite's animation to the state labelled `label`: scan the object's
@@ -526,12 +527,14 @@ void Set3DSpriteClass(void *sprite, s32 spriteClass) {
     M2C_FIELD(sprite, s32 *, DS3D_SPRITE_UPDATE_CB) = 0;
 }
 
-void Set3DSpriteDeleteCallback(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xC) = arg1;
+/* Set the function the 3D sprite engine runs while `sprite` is destroyed. */
+void Set3DSpriteDeleteCallback(void *sprite, s32 callback) {
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_DELETE_CB) = callback;
 }
 
-void Set3DSpriteDrawCallback(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x14) = arg1;
+/* Install the callback a 3D sprite object runs during its draw pass. */
+void Set3DSpriteDrawCallback(void *sprite, void (*callback)(void *)) {
+    *(void (**)(void *))((u8 *)sprite + DS3D_SPRITE_DRAW_CB) = callback;
 }
 
 /* Run `callback` on every live 3D sprite object in the pool that is of class

@@ -98,11 +98,15 @@ s32 SpriteState_DeleteSelf(void) {
     return 0;
 }
 
-s32 func_0209cd5c(void) {
+/* 3D-sprite state handler: do nothing, leaving the state cursor on the current
+ * entry, and stop the run until the next frame (returns 0). */
+s32 SpriteState_Stop(void) {
     return 0;
 }
 
-s32 func_0209cd64(void) {
+/* 3D-sprite animation-state placeholder handler: does nothing and reports the
+ * state machine's "carry on" result. */
+s32 SpriteState_NoOp(void) {
     return 1;
 }
 

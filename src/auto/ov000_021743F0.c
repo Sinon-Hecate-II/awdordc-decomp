@@ -12,7 +12,7 @@ void Ov000_InfoWindow_Update(Ov000MenuState *menu) {
 extern void **gCurrentMap; extern void *gCur3DSpriteEngine; extern void *g3DSpriteEngineSub; extern Ov000MenuState *gOv000InfoWindow; extern u8 gProductionMenuScreenClass[];
 int GetMapInputState(void); int FindObjectByClass(void *); s32 GetCellTerrainId(s32,s32);
 void Ov000_InfoWindow_SetUnitFlags(void *); void Ov000_InfoWindow_ClearUnitFlags(void *); void Ov000_InfoWindow_ShowTerrain(void *,s32); void Ov000_InfoWindow_OpenCell(void *,s32,s32);
-void Ov000_InfoPanel_Refresh(void *); void func_ov000_02172654(void *); void func_ov000_02172648(void *); void Ov000_StatsWindow_Reset(void *); void func_ov000_02175234(void *); void func_ov000_02175230();
+void Ov000_InfoPanel_Refresh(void *); void func_ov000_02172654(void *); void RemoveMapViewSpritesEntry(void *); void Ov000_StatsWindow_Reset(void *); void func_ov000_02175234(void *); void Ov000_StatsWindow_CloseNoOp();
 s32 x=M2C_FIELD(*gCurrentMap,s16 *,0x52c2), y=M2C_FIELD(*gCurrentMap,s16 *,0x52c4);
 void *saved=gCur3DSpriteEngine; s32 mode;
 gCur3DSpriteEngine=g3DSpriteEngineSub;
@@ -80,7 +80,7 @@ if(menu->refresh){menu->refresh=0;Ov000_InfoPanel_Refresh(menu->panel);}
 func_ov000_02172654(menu->panel);
 if(menu->pendingState){
 if(menu->pendingState==OV000_INFO_NO_TERRAIN){menu->state=menu->pendingState;menu->pendingState=0;M2C_FIELD(menu->panel,s32 *,4)=1;}
-else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;func_ov000_02172648(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
+else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;RemoveMapViewSpritesEntry(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
 }break;
 case 3:
 M2C_FIELD(menu->panel,u8 *,0x15)=1;
@@ -88,14 +88,14 @@ if(menu->refresh){menu->refresh=0;Ov000_InfoPanel_Refresh(menu->panel);}
 func_ov000_02172654(menu->panel);
 if(menu->pendingState){
 if(menu->pendingState==OV000_INFO_TERRAIN){menu->state=menu->pendingState;menu->pendingState=0;M2C_FIELD(menu->panel,s32 *,4)=1;}
-else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;func_ov000_02172648(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
+else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;RemoveMapViewSpritesEntry(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
 }break;
 case 4:
 if(menu->refresh){menu->refresh=0;Ov000_StatsWindow_Reset(menu->statsWindow);}
 func_ov000_02175234(menu->statsWindow);
 if(menu->pendingState!=0&&menu->pendingState!=OV000_INFO_UNIT_STATS){
 menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;
-func_ov000_02175230(menu->statsWindow);M2C_FIELD(menu->panel,s32 *,0)=M2C_FIELD(menu->statsWindow,s32 *,0)&255;
+Ov000_StatsWindow_CloseNoOp(menu->statsWindow);M2C_FIELD(menu->panel,s32 *,0)=M2C_FIELD(menu->statsWindow,s32 *,0)&255;
 }break;
 }
 gCur3DSpriteEngine=saved;
@@ -216,7 +216,8 @@ void Ov000_InfoWindow_LoadGlobalAssets(void) {
     Ov000_InfoWindow_LoadAssets(gOv000InfoWindow);
 }
 
-void func_ov000_02174c00(void) {
+/* Entry thunk: delete the wallpaper sprites of every 3D engine (forwards to the main module). */
+void DeleteWallpaperSpritesOnAllEnginesEntry(void) {
     M2C_UNK DeleteWallpaperSpritesOnAllEngines();
     DeleteWallpaperSpritesOnAllEngines();
 }
@@ -261,7 +262,7 @@ void Ov000_InfoWindow_Tick(void) {
  * itself, forget it, and delete the info window's and the map view's sprites.
  * Does nothing when no window is open. */
 void Ov000_InfoWindow_Destroy(void) {
-    void func_ov000_021743ec(void *);
+    void Ov000_InfoWindow_DestroyNoOp(void *);
     void Ov000_InfoWindow_FreePanels(void *);
     M2C_UNK MemFree(s32);
     void DeleteSpriteObjectsOfClass(void *);
@@ -270,7 +271,7 @@ void Ov000_InfoWindow_Destroy(void) {
     extern M2C_UNK gOv000InfoWindowSpriteClass;
     void *window;
     if (Ov000_InfoWindow_Exists() == 0) return;
-    func_ov000_021743ec(gOv000InfoWindow);
+    Ov000_InfoWindow_DestroyNoOp(gOv000InfoWindow);
     window = gOv000InfoWindow;
     if (window != 0) {
         Ov000_InfoWindow_FreePanels(window);
@@ -462,7 +463,9 @@ void Ov000_StatsWindow_Reset(void *arg0) {
     gCur3DSpriteEngine = savedEngine;
 }
 
-void func_ov000_02175230(void) {
+/* Intentionally empty: leaving the unit-statistics window needs no teardown
+ * (Ov000_StatsWindow_Reset rebuilds it the next time it is entered). */
+void Ov000_StatsWindow_CloseNoOp(void *window) {
 
 }
 

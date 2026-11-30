@@ -280,7 +280,7 @@ s32 GetFavouriteRecordTextId(s32 recordIndex) {
 /* Run the map's first event-script list (script slot +0x00) with no arguments;
  * returns nonzero when a condition of the event matched.  Nothing yet says which
  * map event that slot is. */
-s32 func_ov000_0216a7fc(void) {
+s32 RunMapEventScriptSlot0(void) {
     s32 EvalScriptConditions(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32);
     s32 *GetMapEventScript();
     s32 *eventScript;
@@ -442,7 +442,7 @@ s32 RunBattleEndEvent(void) {
 
 /* Run the map's ending event (script slot MAP_EVENT_ENDING, +0x24), the one the
  * final campaign map's ending sprite runs while the ending scene plays (state 7,
- * func_ov004_02211260); returns nonzero when a condition of the event matched. */
+ * Ov004_RunEndingEvent); returns nonzero when a condition of the event matched. */
 s32 RunEndingEvent(void) {
     s32 script;
     void *eventScript;

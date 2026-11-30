@@ -21,7 +21,7 @@ static inline void DisableMenuSprite_02213e98(MenuSprite_02213e98 *s) {
 void Hide3DSpriteSlide(void *);
 u32 GetBattleSlotType(s16);
 /* Updates menu state and sprite frames based on selection */
-void func_ov006_02213e98(void *arg0) {
+void Ov006_BattleSaveScreen_HideMenu(void *arg0) {
  void *p = M2C_FIELD(arg0, void **, 0x48);
  MenuSprite_02213e98 **sprites;
  M2C_FIELD(p, s16 *, 14) = 0;

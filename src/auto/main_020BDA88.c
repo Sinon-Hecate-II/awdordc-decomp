@@ -261,7 +261,8 @@ void *GetSaveRecordBuffer(void) {
     return gSaveRecordBuffer;
 }
 
-void func_020be12c(void) {
+/* Intentionally empty stub in the save-record section; nothing in this build calls it. */
+void SaveRecordNoOp(void) {
 
 }
 

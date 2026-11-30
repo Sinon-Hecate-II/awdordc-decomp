@@ -173,6 +173,9 @@ u64 U32DivideRem(u32 n, u32 d) { if (!d) return ((u64)d<<32)|n; return ((u64)(n%
 
 M2C_UNK RuntimeDoubleDivide(M2C_UNK arg0, M2C_UNK arg1) { (void)arg0; (void)arg1; return 0; }
 
+/* Empty function (a bare `bx lr`) among the C runtime's floating-point and
+ * division helpers; nothing in the game calls or references it, so its purpose is
+ * not recoverable and it is kept as a placeholder. */
 void func_02072a3c(void) {
 
 }

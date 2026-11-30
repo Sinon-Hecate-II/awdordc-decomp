@@ -209,24 +209,31 @@ case 7:SetTextById(M2C_FIELD(panel,s32 *,0x58),0x47000015);break;
 case 8:SetTextById(M2C_FIELD(panel,s32 *,0x58),0x47000018);break;
 }}
 
-void func_ov003_02202380(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x12) = arg1;
+/* Set the base tile index (TEXT_SPRITE_BASE_TILE) a scene-view text label's glyph
+ * run starts at. */
+void Ov003_SetLabelBaseTile(void *label, s16 baseTile) {
+    M2C_FIELD(label, s16 *, TEXT_SPRITE_BASE_TILE) = baseTile;
 }
 
-void func_ov003_02202388(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x16) = arg1;
+/* Set how many tiles one glyph advances a scene-view text label's tile index. */
+void Ov003_SetLabelGlyphTileStep(void *label, s8 tileStep) {
+    M2C_FIELD(label, s8 *, TEXT_SPRITE_TILE_STEP) = tileStep;
 }
 
-void func_ov003_02202390(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+/* Set the glyph cell width (TEXT_SPRITE_W) of a scene-view text label. */
+void Ov003_SetLabelGlyphWidth(void *label, s8 width) {
+    M2C_FIELD(label, s8 *, TEXT_SPRITE_W) = width;
 }
 
-void func_ov003_02202398(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x21) = arg1;
+/* Set the OBJ palette row a scene-view text label draws its glyphs with. */
+void Ov003_SetLabelGlyphPalette(void *label, s8 palette) {
+    M2C_FIELD(label, s8 *, TEXT_SPRITE_PALETTE) = palette;
 }
 
-void func_ov003_022023a0(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x17) = arg1;
+/* Set the pixels the pen advances per glyph (TEXT_SPRITE_ADVANCE) of a scene-view
+ * text label. */
+void Ov003_SetLabelGlyphAdvance(void *label, s8 advance) {
+    M2C_FIELD(label, s8 *, TEXT_SPRITE_ADVANCE) = advance;
 }
 
 /* Set the three flag bits at 5..7 of a scene-view label's +0x28 byte; the low
@@ -236,8 +243,10 @@ void Ov003_SetLabelGlyphPriority(void *label, s32 priority) {
     M2C_FIELD(label, u8 *, 0x28) = (M2C_FIELD(label, u8 *, 0x28) & ~0xE0) | ((u32)((u8)priority << 29) >> 24);
 }
 
-void func_ov003_022023c4(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x24) = arg1;
+/* Set the sprite descriptor (TEXT_SPRITE_DESC) a scene-view text label draws each
+ * glyph with. */
+void Ov003_SetLabelGlyphDesc(void *label, void *descriptor) {
+    M2C_FIELD(label, void **, TEXT_SPRITE_DESC) = descriptor;
 }
 
 /* Set the scene-view label's three +0x20 flag bits 5..7 (its flags.third
@@ -254,13 +263,15 @@ void LoadSetupSpriteImage(M2C_UNK family, M2C_UNK index, M2C_UNK destination) {
     LoadSpriteResource(family, 0, index, destination);
 }
 
-void func_ov003_022023fc(void) {
-    M2C_UNK GetCurrentMapPlayerCount();
-    GetCurrentMapPlayerCount();
+/* Veneer for GetCurrentMapPlayerCount: return the current map's player count. */
+M2C_UNK GetCurrentMapPlayerCountVeneer(void) {
+    M2C_UNK GetCurrentMapPlayerCount(void);
+    return GetCurrentMapPlayerCount();
 }
 
-s32 func_ov003_02202408(s32 arg0) {
-    return (s32) (arg0 << 0xD) >> 0x10;
+/* Convert a pixel X offset to a tile column (8x8 tiles), i.e. divide by eight. */
+s32 Ov003_PixelXToTileX(s32 pixels) {
+    return (s32) (pixels << 0xD) >> 0x10;
 }
 
 /* Refresh the setup menu's network state packet from the local player's record,
@@ -290,7 +301,7 @@ void Ov003_HideSetupPanelSprites(void *panel) {
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-void func_ov003_022024a8(void *arg0) {
+void Ov003_DrawSetupMapPlayers(void *arg0) {
     void AddSprite(u16, u8, u16, void *, s32);
     s32 GetCurrentMapPlayerCount(void);
     void UpdateSpriteAnimation(void *);
@@ -393,7 +404,7 @@ void func_ov003_022024a8(void *arg0) {
 }
 #pragma opt_common_subs on
 #pragma opt_strength_reduction on
-void func_ov003_0220277c(void *arg0) {
+void Ov003_BattleSetupScene_Update(void *arg0) {
     void Ov003_UpdateSetupPanelSprites(void *);
     M2C_UNK MenuSpriteIsClicked(M2C_UNK);
     M2C_UNK PressWaypointSprite(M2C_UNK);

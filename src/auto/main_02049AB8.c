@@ -319,18 +319,26 @@ void ghiCallPostCallback(GHIConnection *connection) {
     connection->postCallback(connection->request, connection->postOffset, connection->postLength, connection->postIndex, Vector_GetCount((s32)connection->postItems), connection->callbackParam);
 }
 
+/* Platform hook of the GameSpy ghttp library, run once when its first user
+ * initialises it (ghttpInit): a bare `bx lr` in the shipped build. */
 void ghiInitialize(void) {
 
 }
 
+/* Platform cleanup hook of the GameSpy ghttp library, run once when its last
+ * user shuts it down (ghttpCleanup): a bare `bx lr` in the shipped build. */
 void ghiCleanup(void) {
 
 }
 
+/* Platform hook of the GameSpy ghttp library guarding its library state; a bare
+ * `bx lr` in the shipped build (no locking). */
 void ghiLockMutex(void) {
 
 }
 
+/* Platform hook of the GameSpy ghttp library releasing the lock ghiLockMutex
+ * takes; a bare `bx lr` in the shipped build (no locking). */
 void ghiUnlockMutex(void) {
 
 }

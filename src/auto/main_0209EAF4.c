@@ -307,15 +307,23 @@ void RunSelectedCursorUnitEvent(void) {
     RunCursorUnitEvent(M2C_FIELD(*gCurrentMap, s32 *, MAP_CURSOR_UNIT));
 }
 
-void func_0209f384(void) {
-
+/* Empty script callback of the full battle-preview sequence (the class function
+ * table gBattlePreviewFullDef at +0x94, just before the pass that loads
+ * resource 2 and starts the preview). One of three identical hooks; the release
+ * build has nothing to do here. */
+void BattlePreviewFullNoOp1(void) {
 }
 
+/* Empty intentionally-no-op stub in the battle-preview code (one of three
+ * consecutive ones at 0x0209f384/0x0209f388/0x0209f38c); nothing in this build
+ * calls it. */
 void func_0209f388(void) {
 
 }
 
-void func_0209f38c(void) {
+/* Empty intentionally-no-op callback slot in the battle-preview-full class table
+ * (gBattlePreviewFullDef +0xF4); nothing in this build calls it. */
+void BattlePreviewFullNoOp3(void) {
 
 }
 

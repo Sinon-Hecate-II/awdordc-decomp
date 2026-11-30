@@ -395,6 +395,9 @@ s32 Sound_OpenMemorySource(void *player, s32 soundId) {
     return 1;
 }
 
+/* Release callback for a memory-backed sound source (SOUND_HANDLE_RELEASE_CB):
+ * the sample data lives in the already-loaded archive memory, which the player
+ * does not own, so there is nothing to release -- a no-op. */
 void Sound_ReleaseMemorySource(void) {
 
 }
@@ -407,8 +410,10 @@ s32 Sound_ReadMemorySource(void *player, s32 destination, s32 byteCount, s32 sou
     return byteCount;
 }
 
+/* Close callback for a memory-backed sound source (SOUND_HANDLE_CLOSE_CB): the
+ * sample data is the already-loaded archive memory the player does not own, so
+ * there is nothing to close -- a no-op. */
 void Sound_CloseMemorySource(void) {
-
 }
 
 #pragma opt_common_subs off

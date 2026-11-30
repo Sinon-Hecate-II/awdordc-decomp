@@ -63,7 +63,8 @@ void WriteUnitKindTileQuad(s32 tileBuf, s32 column, s32 row, M2C_UNK unitKind, u
     func_0207a3b0(tileBuf + (column * 2) + (row << 6), unitKind, palette, flag, (s32) extraFlag, 0, 0, 0, 0, 0, 0);
 }
 
-void func_0207a668(void) {
+/* Empty map-view hook run after the view's +0x04 callback: a no-op in this build. */
+void MapView_NoOp(void) {
 
 }
 

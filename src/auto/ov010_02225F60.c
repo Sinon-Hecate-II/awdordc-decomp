@@ -24,7 +24,7 @@ while(first!=last) { ov010CallMember(first,&copy); first+=12; }
 s32 Ov010_InitVoiceChat(void) {
     extern M2C_UNK gVoiceChatLink, data_ov010_0222ee98, data_ov010_0222ee78;
     void VoiceLink_HandleEvent();
-    void func_ov010_02225f54();
+    void VoiceChat_ReceivePacketCallback();
     s32 GetOnlineTransportPlayerId();
     s32 StartVoiceChatStream(s32);
     s32 func_ov010_02225640(void *);
@@ -54,7 +54,7 @@ s32 Ov010_InitVoiceChat(void) {
     if (!func_ov010_02225640(&data_ov010_0222ee78)) {
         return 0;
     }
-    Ov010_SetVoiceChatCallback(func_ov010_02225f54);
+    Ov010_SetVoiceChatCallback(VoiceChat_ReceivePacketCallback);
     VoiceChat_SetSampleNormalization(1);
     M2C_FIELD(&gVoiceChatLink, s32 *, 4) = 0;
     StartStreamSoundChannels();
@@ -66,8 +66,9 @@ s32 Ov010_InitVoiceChat(void) {
     return 1;
 }
 
+/* Per-frame entry thunk: advance the voice-chat stream by tail-calling VoiceChat_Tick. */
 void TickVoiceStream(void) {
-    M2C_UNK VoiceChat_Tick();
+    void VoiceChat_Tick(void);
     VoiceChat_Tick();
 }
 
@@ -112,9 +113,11 @@ void Ov010_ShutdownVoiceChat(void) {
     ((VoiceChatLink *)&gVoiceChatLink)->streamBuffer = 0;
 }
 
-s32 AllocAlignedBuffer() {
-    M2C_UNK AllocGameHeap();
-    AllocGameHeap();
+/* Allocate a size-byte buffer aligned to `alignment` from the game heap
+ * (tail-call thunk; forwards to AllocGameHeap). */
+s32 AllocAlignedBuffer(s32 size, s32 alignment) {
+    s32 AllocGameHeap(s32, s32);
+    return AllocGameHeap(size, alignment);
 }
 
 /* Free an allocation made by AllocAlignedBuffer (a NULL block is left alone). */
@@ -138,7 +141,8 @@ s32 SetWebRequestError(s32 error) {
     return previous;
 }
 
-void func_ov010_02226130(void) {
+/* Entry thunk: poll the online web transaction (tail-call thunk). */
+void PollWebTransactionEntry(void) {
     M2C_UNK PollWebTransaction();
     PollWebTransaction();
 }
@@ -486,9 +490,10 @@ s32 IsProfileSyncOverdueAlt(void) {
     return overdue;
 }
 
-void Ov010_GetWebTransactionStatus(void) {
-    M2C_UNK GetWebTransactionStatus();
-    GetWebTransactionStatus();
+/* Entry thunk: read the online web transaction's status (tail-call thunk). */
+s32 Ov010_GetWebTransactionStatus(void) {
+    s32 GetWebTransactionStatus(void);
+    return GetWebTransactionStatus();
 }
 
 /* Number of online players (the player records) reported by the last web
@@ -580,6 +585,8 @@ s32 FinishWebRegisterRequest(void) {
     return result;
 }
 
+/* Non-deleting destructor of the online register-waiting sprite (slot 0 of
+ * sOv010RegisterSpriteVtable): the sprite owns nothing, so this is empty. */
 void Ov010RegisterSprite_Destructor(void) {
 
 }

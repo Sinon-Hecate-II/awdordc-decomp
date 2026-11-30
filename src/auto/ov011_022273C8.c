@@ -241,6 +241,8 @@ void CreateIntroMenu(M2C_UNK owner) {
     InitIntroMenu(menu);
 }
 
+/* Non-deleting destructor of an ov011 intro-menu entry sprite (slot 0 of
+ * gIntroMenuEntryVTable, installed by SpawnIntroMenuEntry): it owns nothing to release. */
 void IntroMenuEntry_Destroy(void) {
 
 }

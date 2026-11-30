@@ -513,9 +513,11 @@ void UpdateAuroraEffect(void *effect) {
     CreateAnimatedMapSprite(&gAuroraSmokeName, tileX, tileY, 16, power, 1, effect);
 }
 #pragma opt_common_subs reset
-void ApplyAuroraPendingDamage(void) {
-    M2C_UNK ApplyPendingDamage();
-    ApplyPendingDamage();
+/* Aurora strike class-slot callback: forwards the carried strike object to
+ * ApplyPendingDamage so the strike's staged damage is applied. */
+void ApplyAuroraPendingDamage(void *strike) {
+    s32 ApplyPendingDamage(void *);
+    ApplyPendingDamage(strike);
 }
 
 /* Start handler of the Aurora strike effect task (gAuroraEffectClass +0x2C):
@@ -539,7 +541,6 @@ void StageAuroraEffect(void *effect) {
     extern M2C_UNK gAuroraAimSprite, gAuroraSmokeSprite, gAuroraDamageSprite, gAuroraSprite;
     void AuroraBombardTargets(void *);
     void UpdateAuroraEffect(void *);
-    void ApplyAuroraPendingDamage(void);
 
     s32 stage = M2C_FIELD(effect, s16 *, 0x56);
     s32 x, y, power;

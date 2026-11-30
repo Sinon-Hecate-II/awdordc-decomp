@@ -21,9 +21,9 @@ void InitCardArchive(s32 device) {
     s32 RegisterArchiveName(void *, M2C_UNK, M2C_UNK);
     void SetArchiveCallback(void *, s32, s32);
     s32 ConfigureArchiveLayout(void *, s32, s32, s32, s32, s32, void *, void *);
-    s32 func_0200bd9c(void);
-    s32 func_0200bd94(void);
-    s32 func_0200bd20(void);
+    s32 MultibootArchiveCommand(void);
+    s32 ReadCardArchiveUnavailable(void);
+    s32 WriteCardArchiveBlock(void);
     s32 CardArchiveCommand(s32, s32);
     s32 ReadCardArchiveBlock(void *, void *, s32, s32);
     extern FSCardArchiveWork gCardArchiveWork;
@@ -47,9 +47,9 @@ void InitCardArchive(s32 device) {
         M2C_FIELD(&gCardArchiveWork, s32 *, 0xc) = 0;
         M2C_FIELD(&gCardArchiveWork, s32 *, 0x10) = -1;
         M2C_FIELD(&gCardArchiveWork, s32 *, 0x14) = 0;
-        SetArchiveCallback(&gCardArchive, (s32)func_0200bd9c, -1);
+        SetArchiveCallback(&gCardArchive, (s32)MultibootArchiveCommand, -1);
         ConfigureArchiveLayout(&gCardArchive, 0, 0, 0, 0, 0,
-                      (void *)func_0200bd94, (void *)func_0200bd20);
+                      (void *)ReadCardArchiveUnavailable, (void *)WriteCardArchiveBlock);
         return;
     }
 
@@ -61,7 +61,7 @@ void InitCardArchive(s32 device) {
             u32 fat = base[0x82]; /* ROM header FAT offset */
             if (fat != (u32)-1 && fat != 0) {
                 ConfigureArchiveLayout(&gCardArchive, 0, (s32)fat, (s32)base[0x83], (s32)fnt, (s32)base[0x81],
-                              (void *)ReadCardArchiveBlock, (void *)func_0200bd20);
+                              (void *)ReadCardArchiveBlock, (void *)WriteCardArchiveBlock);
             }
         }
     }

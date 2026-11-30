@@ -95,7 +95,7 @@ void HandleServerListEvent(s32 list, s32 event, s32 server) {
     s32 SBServerGetIp();
     s32 SBServerGetPort();
     s32 SetConnectionState();
-    void func_020436d8();
+    void ServerAddedNoop();
     s32 EvaluateMatchmakingSessions();
     s32 SelectMatchmakingSession();
     s32 SBServerGetIntValue();
@@ -127,7 +127,7 @@ void HandleServerListEvent(s32 list, s32 event, s32 server) {
 
     switch (event) {
     case SB_LIST_EVENT_SERVER_ADDED:
-        func_020436d8(server);
+        ServerAddedNoop(server);
         conn = GetConnection();
         M2C_FIELD(conn, u64 *, CONN_SESSION_BROWSE_DEADLINE) = GetSystemTick() + CONN_BROWSE_TIMEOUT_TICKS;
         break;
@@ -266,8 +266,9 @@ cleanup:
     M2C_FIELD(&gConnectionMgr, s32 *, CONN_MGR_BROWSER_DEPTH) = depth - 1;
 }
 #pragma opt_propagation reset
-void func_020436d8(void) {
-
+/* Empty callback run when the server browser adds a server (SB_LIST_EVENT_SERVER_ADDED):
+ * a placeholder that does nothing. */
+void ServerAddedNoop(void) {
 }
 
 #pragma opt_strength_reduction off
@@ -405,10 +406,15 @@ void Qr2AppendGameKey(s32 key, void *query) {
     }
 }
 
-void Qr2AppendIndex1Noop(void) {
+/* QR2 indexed-key-group 1 append callback (QR2_CB_APPEND_IDX1): this game's
+ * state record has no indexed key values, so nothing is appended to the query. */
+void Qr2AppendIndex1Noop(s32 key, s32 index, void *query, void *ctx) {
 
 }
 
+/* No-op QR2 indexed-append callback (QR2_CB_APPEND_IDX2): a mode-2 query has no
+ * per-repeat keys, so the indexed append adds nothing.  Passed to
+ * Qr2_CreateConnection along with the other mode callbacks. */
 void Qr2AppendIndex2Noop(void) {
 
 }
@@ -441,6 +447,7 @@ void Qr2CollectKeys(s32 mode, u8 *keyList) {
         if (*player) Qr2AppendKeyId(keyList, *player);
 }
 
+/* QR2 repeat-count callback: a query that is not to be repeated, count 0. */
 s32 Qr2RepeatCountNone(void) {
     return 0;
 }
@@ -511,7 +518,9 @@ void Qr2OnReceiveState(s32 packetAddress, u32 packetBytes) {
     }
 }
 
-void func_02043e0c(void) {
+/* No-op NAT-negotiation event callback (NATNEG_PEER_EVENT): the peer's progress
+ * events (NATNEG_STATE_*) are ignored.  Passed to NatNeg_BeginNegotiation. */
+void NatNegEventNoop(s32 event, s32 data) {
 
 }
 

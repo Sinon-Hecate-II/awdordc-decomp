@@ -199,7 +199,7 @@ void ResultScoreRow_SlideOut(void *row) {
 /* Draws the three result-screen scores (at +0x3C/+0x40/+0x44) and their total as
  * right-to-left decimal digit 3D sprites, rows at y 0x12/0x26/0x3a/0x50, shifted
  * horizontally by the scroll value at +0x38. */
-M2C_UNK func_ov005_0221b114(void *arg0) {
+M2C_UNK ResultScoreRow_DrawScores(void *arg0) {
     extern void *gCur3DSpriteEngine;
     extern u8 gSpriteDesc8x8[];
     M2C_UNK DivMod(s32, s32, s32 *, s32 *);
@@ -273,14 +273,16 @@ M2C_UNK func_ov005_0221b114(void *arg0) {
     return number3;
 }
 
-void func_ov005_0221b424(void) {
-    M2C_UNK ResultScoreRow_SlideIn();
-    ResultScoreRow_SlideIn();
+/* Class-script action thunk: forward the result score row in r0 to its slide-in animation. */
+void ResultScoreRow_SlideInEntry(void *row) {
+    void ResultScoreRow_SlideIn(void *);
+    ResultScoreRow_SlideIn(row);
 }
 
-void func_ov005_0221b430(void) {
-    void ResultScoreRow_CountUp();
-    ResultScoreRow_CountUp();
+/* Class-script action thunk: forward the result score row in r0 to its per-frame count-up. */
+void ResultScoreRow_CountUpEntry(void *row) {
+    void ResultScoreRow_CountUp(void *);
+    ResultScoreRow_CountUp(row);
 }
 
 /* Create the result screen's slide transition object: a slide of the slide class
@@ -311,24 +313,28 @@ void CreateResultSlideObject(void *owner) {
     M2C_FIELD(slide, s32 *, 0x34) = (s32) M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, 0x38);
 }
 
-void func_ov005_0221b4a8(void) {
+/* Class-script action thunk: refresh the results screen's page sprite. */
+void RefreshResultPageSpriteEntry(void) {
     void RefreshResultPageSprite(void);
     RefreshResultPageSprite();
 }
 
-void func_ov005_0221b4b4(void) {
-    void ResultScreenDismissStep();
-    ResultScreenDismissStep();
+/* Class-script action thunk: forward the sprite in r0 to the results screen's dismiss step. */
+void ResultScreenDismissStepEntry(void *sprite) {
+    void ResultScreenDismissStep(void *);
+    ResultScreenDismissStep(sprite);
 }
 
-void func_ov005_0221b4c0(void) {
-    void ResultScoreRow_SlideOut();
-    ResultScoreRow_SlideOut();
+/* Class-script action thunk: forward the result score row in r0 to its slide-out animation. */
+void ResultScoreRow_SlideOutEntry(void *row) {
+    void ResultScoreRow_SlideOut(void *);
+    ResultScoreRow_SlideOut(row);
 }
 
-void func_ov005_0221b4cc(void) {
-    M2C_UNK func_ov005_0221b114();
-    func_ov005_0221b114();
+/* Class-script action thunk: forward the result score row in r0 to draw its digit sprites. */
+M2C_UNK ResultScoreRow_DrawScoresEntry(void *row) {
+    M2C_UNK ResultScoreRow_DrawScores(void *);
+    return ResultScoreRow_DrawScores(row);
 }
 
 void Tick3DSpriteAnimation(void *animState) {

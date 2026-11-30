@@ -32,7 +32,7 @@ typedef struct Node21ae8 {s32 next;u32 header[3];} Node21ae8;
 typedef struct Descriptor21ae8 {u32 word;u8 type;PacketBits215a4 flags;u16 mask;u32 length;} Descriptor21ae8;
 typedef struct Receive21ae8 {u8 pad[0x34];struct {u32 offset;s32 packet;} channels[4];} Receive21ae8;
 extern Queue21ae8 data_ov009_02226980[],data_ov009_022269b0[];
-s32 func_ov009_0222132c(s32,s32);
+s32 AllocLinkBuffer(s32,s32);
 s32 WriteLinkPacketHeader(s32,s32,u32,u32,s32,u32,u16);
 #pragma opt_propagation off
 #pragma opt_common_subs off
@@ -42,20 +42,24 @@ static inline void Pop21ae8(u8 channel,s32 packet){s32 p,next;u32 old=SwapIME215
 WriteLinkPacketHeader(packet,M2C_FIELD(p,u8 *,8),M2C_FIELD(p,PacketBits215a4 *,9).low,M2C_FIELD(p,PacketBits215a4 *,9).high,p+16,M2C_FIELD(p,u32 *,12),M2C_FIELD(p,u16 *,10));
 next=M2C_FIELD(p,s32 *,0);q->head=next;if(!next)q->tail=0;
 FreeLinkBlock(p,M2C_FIELD(p,u32 *,12)+16);q->count--;SwapIME215a4(old);}
-static inline void Push21ae8(Queue21ae8 *queue,s32 channel,s32 packet){s32 p;u32 old=SwapIME215a4(0);p=func_ov009_0222132c(M2C_FIELD(packet,u32 *,8)+16,32);if(!p){SwapIME215a4(old);return;}MI_CpuFill8(p,0,16);
+static inline void Push21ae8(Queue21ae8 *queue,s32 channel,s32 packet){s32 p;u32 old=SwapIME215a4(0);p=AllocLinkBuffer(M2C_FIELD(packet,u32 *,8)+16,32);if(!p){SwapIME215a4(old);return;}MI_CpuFill8(p,0,16);
 WriteLinkPacketHeader(p+4,M2C_FIELD(packet,u8 *,4),M2C_FIELD(packet,PacketBits215a4 *,5).low,M2C_FIELD(packet,PacketBits215a4 *,5).high,packet+12,M2C_FIELD(packet,u32 *,8),M2C_FIELD(packet,u16 *,6));
 if(!queue[channel].head){queue[channel].tail=p;queue[channel].head=p;}else {M2C_FIELD(p,s32 *,0)=queue[channel].head;queue[channel].head=p;}queue[channel].count++;SwapIME215a4(old);}
 
 #pragma opt_common_subs reset
 #pragma opt_propagation reset
-void SetLinkPhase(void) {
-    M2C_UNK SetLinkPhaseRaw();
-    SetLinkPhaseRaw();
+/* Forward the requested link phase (a LINK_PHASE_* value) to SetLinkPhaseRaw,
+ * which writes it into the link state. */
+void SetLinkPhase(s32 phase) {
+    void SetLinkPhaseRaw(s32);
+    SetLinkPhaseRaw(phase);
 }
 
-s32 func_ov009_0222132c(s32 size,s32 align) {
-    M2C_UNK AllocGameHeap();
-    return AllocGameHeap();
+/* Allocate a size-byte link buffer aligned to `align` bytes from the game
+ * heap (tail-call thunk; forwards to AllocGameHeap). */
+s32 AllocLinkBuffer(s32 size, s32 align) {
+    s32 AllocGameHeap(s32, s32);
+    return AllocGameHeap(size, align);
 }
 
 /* Free a link packet block (`size` is not used by the allocator). */
@@ -126,7 +130,7 @@ void func_ov009_02221424(void *arg0) {
  s32 FX_Div(s32,s32);
  s32 Divide(s32,s32);
  s32 IsLinkPacketQueued(s32);
- M2C_UNK func_ov009_02223a24(u8);
+ M2C_UNK RestartLinkSessionAfterPeerTimeout(u8);
  s32 GetConnectedPlayers();
  M2C_UNK QueueLinkPacket(s32,void *,s32,u16);
  s32 GetLinkLocalPlayerId();
@@ -149,7 +153,7 @@ void func_ov009_02221424(void *arg0) {
  { void *entry=arg0+player*4;
  count=M2C_FIELD(entry,s32 *,0x3c)+1;
  M2C_FIELD(entry,s32 *,0x3c)=count; }
- if(count>timeoutLimit) {func_ov009_02223a24(player); ((s32 *)(arg0+0x3c))[player]=0;}
+ if(count>timeoutLimit) {RestartLinkSessionAfterPeerTimeout(player); ((s32 *)(arg0+0x3c))[player]=0;}
  }else ((s32 *)(arg0+0x3c))[player]=0;
  player++;
  }while(player<4);

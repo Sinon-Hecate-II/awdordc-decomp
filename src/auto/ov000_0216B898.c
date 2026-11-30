@@ -127,29 +127,38 @@ flag3=*(u16 **)gCur3DSpriteEngine;*flag3=*flag3|0x80;
 flag4=*(u16 **)gCur3DSpriteEngine;*flag4=*flag4|0x100;
 }
 
-void func_ov000_0216c1c4(void) {
+/* Entry thunk: run the army info window's panel setup (load the panel graphics and
+ * the map-name text), forwarding the window object in r0 to func_ov000_0216b194. */
+void ArmyInfo_InitPanelEntry(void *window) {
     M2C_UNK func_ov000_0216b194();
-    func_ov000_0216b194();
+    func_ov000_0216b194(window);
 }
 
-void func_ov000_0216c1d0(void) {
+/* Tail-call thunk: enter the army info view (EnterArmyInfoView) from the view's
+ * action table. */
+void EnterArmyInfoViewEntry(void) {
     void EnterArmyInfoView(void);
     EnterArmyInfoView();
 }
 
-void func_ov000_0216c1dc(void) {
+/* Tail-call thunk: exit the army info view (ExitArmyInfoView) from the view's
+ * action table. */
+void ExitArmyInfoViewEntry(void) {
     void ExitArmyInfoView();
     ExitArmyInfoView();
 }
 
-void func_ov000_0216c1e8(void) {
+// Tail-call thunk: draw the army info window's panel and contents for this frame.
+void ArmyInfo_DrawWindowEntry(void) {
     void func_ov000_0216b898();
     func_ov000_0216b898();
 }
 
-void func_ov000_0216c1f4(void) {
-    void ArmyInfo_UpdateWindow();
-    ArmyInfo_UpdateWindow();
+/* Tail-call thunk: per-frame update of the army info window
+ * (ArmyInfo_UpdateWindow), forwarding the window object in r0. */
+void ArmyInfo_UpdateWindowEntry(void *window) {
+    void ArmyInfo_UpdateWindow(void *);
+    ArmyInfo_UpdateWindow(window);
 }
 
 /* Builds the ov000 army info window for the player whose turn it is: a UI node

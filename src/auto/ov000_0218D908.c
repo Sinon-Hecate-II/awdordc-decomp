@@ -34,7 +34,7 @@ void func_ov000_0218d908(void) {
     s32 IsCurrentPlayerUnit(s16);
     s32 CanUnitAttackKind(void *, s32);
     s32 IsCaptureTargetAt(void *, s32, s32);
-    s32 func_ov000_021a93a8(void *, s32, s32);
+    s32 IsCaptureTargetAtAlt(void *, s32, s32);
     s32 IsAllyUnitAtCell(s16, s16);
     s32 func_ov000_02178778(s16, s16);
     s32 func_ov000_02178e84(s16, s16);
@@ -78,7 +78,7 @@ void func_ov000_0218d908(void) {
                         goto nextTile;
                     }
                 }
-                if (!IsCaptureTargetAt(M2C_FIELD(*gCurrentMap, void **, 0x52d0), x, y) && !func_ov000_021a93a8(M2C_FIELD(*gCurrentMap, void **, 0x52d0), x, y)) goto nextTile;
+                if (!IsCaptureTargetAt(M2C_FIELD(*gCurrentMap, void **, 0x52d0), x, y) && !IsCaptureTargetAtAlt(M2C_FIELD(*gCurrentMap, void **, 0x52d0), x, y)) goto nextTile;
                 if (IsAllyUnitAtCell((s16)x, (s16)y)) goto nextTile;
                 if (func_ov000_02178778((s16)x, (s16)y) == 1) goto nextTile;
                 if (!func_ov000_02178e84((s16)x, (s16)y)) goto nextTile;
@@ -228,7 +228,7 @@ SetMapCursor((s16)bestY,(s16)bestX,4,(u8)temp,0);
  * at the best candidate with the join action. */
 void SelectJoinTarget(void) {
 extern void **gCurrentMap; extern u16 gPlayerUnitIdBase[];
-M2C_UNK BuildUnitMoveRange(s32); s32 CanUnitsJoin(void *,void *); s32 func_ov000_021a93a8(void *,s32,s32); s32 IsUnitSelected(void *); s32 IsFootUnitKind(s32); void func_ov000_0218dda4(void); M2C_UNK SetMapCursor(s16,s16,s32,u8,s32);
+M2C_UNK BuildUnitMoveRange(s32); s32 CanUnitsJoin(void *,void *); s32 IsCaptureTargetAtAlt(void *,s32,s32); s32 IsUnitSelected(void *); s32 IsFootUnitKind(s32); void func_ov000_0218dda4(void); M2C_UNK SetMapCursor(s16,s16,s32,u8,s32);
 s32 targetX=-1,targetY=-1,bestScore=0,unitId; u8 *candidate; s32 offset; void *map; u8 *acting; s32 candidateHealth,actingHealth,score;
 map=*gCurrentMap; acting=M2C_FIELD(map,u8 **,MAP_CURSOR_UNIT);
 if (((u32)(M2C_FIELD(acting,u16 *,MAP_UNIT_HEALTH)<<25)>>25)>50) return;
@@ -246,7 +246,7 @@ acting=M2C_FIELD(map,u8 **,MAP_CURSOR_UNIT);
 if(acting==candidate)goto next;
 if(M2C_FIELD(candidate,u16 *,MAP_UNIT_FLAGS)&8)goto next;
 if(!CanUnitsJoin(acting,candidate))goto next;
-if(func_ov000_021a93a8(candidate,M2C_FIELD(candidate,u8 *,MAP_UNIT_X),M2C_FIELD(candidate,u8 *,MAP_UNIT_Y))==1)goto next;
+if(IsCaptureTargetAtAlt(candidate,M2C_FIELD(candidate,u8 *,MAP_UNIT_X),M2C_FIELD(candidate,u8 *,MAP_UNIT_Y))==1)goto next;
 if(IsUnitSelected(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT))){
 candidateHealth=(u32)(M2C_FIELD(candidate,u16 *,MAP_UNIT_HEALTH)<<25)>>25;
 actingHealth=(u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),u16 *,MAP_UNIT_HEALTH)<<25)>>25;

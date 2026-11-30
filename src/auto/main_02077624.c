@@ -168,7 +168,7 @@ void SetMapViewDefaultLight(void) {
 void InitBattleMapGraphics(void) {
     void Map_BeginFrame(void);
     void SetMapViewDefaultLight(void);
-    void func_02077eb8(void);
+    void InitBattleMapGraphicsNoOp(void);
     void func_02077ebc(void);
     void ResetMapViewCamera(void *);
     void InitDefaultMapCamera(void);
@@ -177,7 +177,7 @@ void InitBattleMapGraphics(void) {
 
     Map_BeginFrame();
     SetMapViewDefaultLight();
-    func_02077eb8();
+    InitBattleMapGraphicsNoOp();
     func_02077ebc();
     ResetMapViewCamera((void *)(*gCurrentMap + MAP_VIEW_ZOOM));
     InitDefaultMapCamera();
@@ -327,8 +327,9 @@ void Map_BeginFrame(void) {
     }
 }
 
-void func_02077eb8(void) {
-
+/* Intentional no-op step in InitBattleMapGraphics: the sequence calls it
+ * unconditionally, but the release build has nothing to do here. */
+void InitBattleMapGraphicsNoOp(void) {
 }
 
 /* Loads and prepares the animation/texture data tables used at startup. */

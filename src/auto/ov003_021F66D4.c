@@ -45,7 +45,7 @@ void Ov003_AcknowledgeLinkSync(M2C_UNK sprite) {
  * the scene's map-list display update. */
 void Ov003_RefreshMapListDisplay(void *scene) {
     M2C_UNK Hide3DSpriteSlide(s32);
-    M2C_UNK func_ov003_021f8c20(void *);
+    M2C_UNK Ov003_ApplyMapSelectState(void *);
     void *parts;
 
     parts = M2C_FIELD(scene, void **, 0x68);
@@ -55,11 +55,11 @@ void Ov003_RefreshMapListDisplay(void *scene) {
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 0xC));
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 0x10));
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 0x14));
-    func_ov003_021f8c20(scene);
+    Ov003_ApplyMapSelectState(scene);
 }
 
 #pragma opt_instruction_scheduling off
-void func_ov003_021f676c(UnkUnitOv003 *arg0) {
+void Ov003_MapList_Update(UnkUnitOv003 *arg0) {
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineMain, *g3DSpriteEngineSub;
     extern u8 gSpriteDesc64x32[8];
     extern u8 data_ov003_0220fe00[28];

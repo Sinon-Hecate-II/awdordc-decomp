@@ -272,10 +272,17 @@ void gpiSleep(s32 milliseconds) {
     SleepMilliseconds(milliseconds);
 }
 
-void func_0204926c(void) {
+/* Empty GameSpy startup hook (a bare `bx lr`): every network component that
+ * initializes (GPI connection, GT2 socket, QR2 socket, GHI request host lookup,
+ * server-list and service-availability setup) calls it, but the shipped body has
+ * no effect and any context argument it is handed is ignored. */
+void GpiInitNoop(void) {
 
 }
 
+/* Empty GameSpy teardown hook (a bare `bx lr`): called at the end of GT2 socket
+ * and QR2 connection cleanup, which sometimes pass it the receive buffer. The
+ * shipped body does nothing, so the argument is ignored. */
 void func_02049270(void) {
 
 }

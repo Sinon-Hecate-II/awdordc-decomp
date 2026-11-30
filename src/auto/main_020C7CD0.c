@@ -184,8 +184,9 @@ s32 GetCampaignMapName(s32 mapId) {
     return GetLocalizedText(0xC00002EC);
 }
 
-s32 GetCampaignMapIndex(s32 arg0) {
-    return arg0 - 0xE1;
+/* Index of campaign map `mapId` in the campaign map header table. */
+s32 GetCampaignMapIndex(s32 mapId) {
+    return mapId - MAP_ID_CAMPAIGN_FIRST;
 }
 
 /* How many players the campaign map `mapId` is saved for, or 0 when its slot

@@ -170,22 +170,26 @@ void NetStackWaitIdle(void) {
     }
 }
 
-void func_0201a260(void) {
+/* Default no-op callback for the network stack's optional slots: the packet
+ * allocator (NETSTACK_ALLOC), the packet free (NETSTACK_FREE) and the upkeep
+ * callback (NETSTACK_UPDATE) are pointed here when the caller supplies none. */
+void NetStackNoOpCallback(void) {
 
 }
 
-s32 func_0201a264(void) {
+/* Default NETSTACK_POLL callback: report the link as always up. */
+s32 NetStackPollAlwaysUp(void) {
     return 1;
 }
 
 void func_0201a26c(void *arg0) {
-    void func_02000b9c(s32);
+    void Main_Noop(s32);
     unsigned long long GetSystemTick(void);
     void GetMacAddress(s32);
     void TaskCreate(void *, void *, s32, void *, s32, s32);
     void TaskWake(s32);
-    s32 func_0201a264(void);
-    void func_0201a260(void);
+    s32 NetStackPollAlwaysUp(void);
+    void NetStackNoOpCallback(void);
     void NetReceiveThreadMain(void);
     void func_0201dd08(void);
     extern s32 gNetStack;
@@ -196,7 +200,7 @@ void func_0201a26c(void *arg0) {
     extern s32 gNetworkTask;
     extern s32 data_021382c0;
 
-    func_02000b9c(0x2000bdc);
+    Main_Noop(0x2000bdc);
 
     {
         u32 lo; s32 hi;
@@ -218,8 +222,8 @@ hi=M2C_FIELD(arg0,s32 *,0x18);lo=M2C_FIELD(arg0,u32 *,0x14);
             M2C_FIELD((u8 *)&gNetStack, s32 *, 0x14) = v4;
             M2C_FIELD((u8 *)&gNetStack, s32 *, 0x40) = M2C_FIELD(arg0,s32 *,8);
         } else {
-            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x14) = (s32)func_0201a260;
-            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x40) = (s32)func_0201a260;
+            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x14) = (s32)NetStackNoOpCallback;
+            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x40) = (s32)NetStackNoOpCallback;
         }
     }
 
@@ -235,7 +239,7 @@ hi=M2C_FIELD(arg0,s32 *,0x18);lo=M2C_FIELD(arg0,u32 *,0x14);
 
     {
         s32 fc = M2C_FIELD(arg0, s32 *, 0xc);
-        if (fc == 0) fc = (s32)func_0201a260;
+        if (fc == 0) fc = (s32)NetStackNoOpCallback;
         M2C_FIELD((u8 *)&gNetStack, s32 *, 0x18) = fc;
     }
 
@@ -244,7 +248,7 @@ hi=M2C_FIELD(arg0,s32 *,0x18);lo=M2C_FIELD(arg0,u32 *,0x14);
         if (f10 != 0) {
             M2C_FIELD((u8 *)&gNetStack, s32 *, 0x48) = f10;
         } else {
-            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x48) = (s32)func_0201a264;
+            M2C_FIELD((u8 *)&gNetStack, s32 *, 0x48) = (s32)NetStackPollAlwaysUp;
         }
     }
 

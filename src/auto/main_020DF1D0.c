@@ -335,36 +335,43 @@ void LinkMenuPageFlipUpdate(void *menu) {
  }
 }
 #pragma opt_common_subs reset
+/* Entry thunk for the link lobby menu's per-frame update (tail-call thunk). */
 void LinkLobbyMenuUpdateEntry(void) {
-    M2C_UNK func_020debf4();
-    func_020debf4();
+    M2C_UNK LinkLobbyMenuUpdate();
+    LinkLobbyMenuUpdate();
 }
 
+/* Entry thunk for the link lobby menu's per-frame update (tail-call thunk). */
 void LinkLobbyMenuUpdateEntry2(void) {
-    func_020debf4();
+    LinkLobbyMenuUpdate();
 }
 
-void func_020e014c(void *arg0) {
-    LinkMenuUpdate(arg0);
+/* Entry thunk: run the link menu's per-frame update on `menu` (tail-call thunk). */
+void LinkMenuUpdateEntry(void *menu) {
+    LinkMenuUpdate(menu);
 }
 
-void func_020e0158(void *arg0) {
-    LinkMenuUpdate(arg0);
+/* Entry thunk: run the link menu's per-frame update on `menu` (tail-call thunk). */
+void LinkMenuUpdateEntry2(void *menu) {
+    LinkMenuUpdate(menu);
 }
 
-void OnlineMenuUpdateEntry(void *arg0) {
-    void LinkMenuReadyUpdate(void *);
-    LinkMenuReadyUpdate(arg0);
+/* Entry thunk: run the online (link-ready) menu's per-frame update on `menu`. */
+void OnlineMenuUpdateEntry(void *menu) {
+    LinkMenuReadyUpdate(menu);
 }
 
-void func_020e0170(void *arg0) {
-    LinkMenuReadyUpdate(arg0);
+/* Entry thunk: run the link/online menu's ready-state update on `menu` (tail-call thunk). */
+void OnlineMenuUpdateEntry2(void *menu) {
+    LinkMenuReadyUpdate(menu);
 }
 
+/* Entry thunk: run the link menu's page-flip per-frame update on `menu` (tail-call thunk). */
 void LinkMenuPageFlipUpdateEntry(void *menu) {
     LinkMenuPageFlipUpdate(menu);
 }
 
+/* Entry thunk: run the link menu's page-flip per-frame update on `menu`. */
 void LinkMenuPageFlipUpdateEntry2(void *menu) {
     LinkMenuPageFlipUpdate(menu);
 }

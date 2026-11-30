@@ -90,7 +90,9 @@ M2C_FIELD(arg0,u16 *,0x48)|=2;
 PlaySoundEffect(0x1000d);Sprite_ResumeAnimation(arg0);
 }
 
-void func_020dd97c(void) {
+/* Intentionally empty unit-preview handler: the no-action preview mode's entry
+ * thunks (UnitPreviewNoOpEntry/Entry2) forward here and nothing happens. */
+void UnitPreviewNoOpHandler(void) {
 
 }
 
@@ -146,45 +148,58 @@ M2C_FIELD(arg0,u16 *,0x48)|=2;
 PlaySoundEffect(0x1000d);Sprite_ResumeAnimation(arg0);
 }
 
-void func_020dde30(void) {
+/* Entry thunk: run the unit-deploy menu's input handler for the entity passed in r0. */
+void UnitDeployMenuInputEntry(void) {
     void UnitDeployMenuInput();
     UnitDeployMenuInput();
 }
 
-void func_020dde3c(void) {
+/* Entry thunk: run the unit-preview menu's input handler for the entity passed in r0. */
+void UnitPreviewMenuInputEntry(void) {
     void UnitPreviewMenuInput();
     UnitPreviewMenuInput();
 }
 
-void func_020dde48(void) {
+/* Second entry thunk: run the unit-preview menu's input handler for the entity passed in r0. */
+void UnitPreviewMenuInputEntry2(void) {
     void UnitPreviewMenuInput();
     UnitPreviewMenuInput();
 }
 
-void func_020dde54(void) {
-    func_020dd97c();
+/* Entry thunk for the unit-preview mode that has no action: forwards to the
+ * empty default handler. */
+void UnitPreviewNoOpEntry(void) {
+    UnitPreviewNoOpHandler();
 }
 
-void func_020dde60(void) {
-    func_020dd97c();
+/* Entry thunk for a unit-preview mode with no action: the call chain ends at the
+   empty handler UnitPreviewNoOpHandler. */
+void UnitPreviewNoOpEntry2(void) {
+    UnitPreviewNoOpHandler();
 }
 
-void func_020dde6c(void) {
+/* Entry thunk: run the unit-deploy menu's input handler for the entity passed in r0. */
+void UnitDeployMenuInputEntry2(void) {
     void UnitDeployMenuInput();
     UnitDeployMenuInput();
 }
 
-void func_020dde78(void) {
+/* Entry thunk: run the unit-deploy menu's input handler for the entity passed in r0. */
+void UnitDeployMenuInputEntry3(void) {
     void UnitDeployMenuInput();
     UnitDeployMenuInput();
 }
 
-void func_020dde84(void) {
-    func_020dde30();
+/* Thunk forwarding to UnitDeployMenuInputEntry: runs the unit-deploy menu's
+ * input handler. */
+void UnitDeployMenuInputEntryThunk(void) {
+    UnitDeployMenuInputEntry();
 }
 
-void func_020dde90(void) {
-    func_020dde30();
+/* Chain thunk: run the unit-deploy menu's input handler for the entity passed in
+   r0, forwarded through UnitDeployMenuInputEntry to UnitDeployMenuInput. */
+void UnitDeployMenuInputEntryThunk2(void) {
+    UnitDeployMenuInputEntry();
 }
 
 /* Hides the unit preview menu: deactivates every sprite slot, centres the slot
@@ -217,7 +232,9 @@ M2C_UNK HideUnitPreviewScene(UnitMenu *menu) {
     return AdvanceLinkRequestToPending();
 }
 
-void func_020ddf04(void) {
+/* Intentionally empty unit-preview handler: the second no-action preview mode's
+ * entry thunks (UnitPreviewNoOpEntry3/Entry4) forward here and nothing happens. */
+void UnitPreviewNoOpHandler2(void) {
 
 }
 
@@ -250,45 +267,56 @@ M2C_UNK HideUnitDeployScene(UnitMenu *menu) {
     return start;
 }
 
-void func_020ddf6c(void) {
+/* Entry thunk: hide the unit-deploy scene for the menu passed in r0. */
+void HideUnitDeploySceneEntry(void) {
     M2C_UNK HideUnitDeployScene();
     HideUnitDeployScene();
 }
 
-void func_020ddf78(void) {
+/* Entry thunk: hide the unit-preview scene for the menu passed in r0. */
+void HideUnitPreviewSceneEntry(void) {
     M2C_UNK HideUnitPreviewScene();
     HideUnitPreviewScene();
 }
 
-void func_020ddf84(void) {
+/* Second entry thunk: hide the unit-preview scene for the menu passed in r0. */
+void HideUnitPreviewSceneEntry2(void) {
     M2C_UNK HideUnitPreviewScene();
     HideUnitPreviewScene();
 }
 
-void func_020ddf90(void) {
-    func_020ddf04();
+/* Entry thunk for a unit-preview mode that has no action: forwards to the
+ * empty default handler. */
+void UnitPreviewNoOpEntry3(void) {
+    UnitPreviewNoOpHandler2();
 }
 
-void func_020ddf9c(void) {
-    func_020ddf04();
+/* Entry thunk for a unit-preview mode that has no action: forwards to the
+ * empty default handler. */
+void UnitPreviewNoOpEntry4(void) {
+    UnitPreviewNoOpHandler2();
 }
 
-void func_020ddfa8(void) {
+/* Second entry thunk: hide the unit-deploy scene for the menu passed in r0. */
+void HideUnitDeploySceneEntry2(void) {
     M2C_UNK HideUnitDeployScene();
     HideUnitDeployScene();
 }
 
-void func_020ddfb4(void) {
+/* Third entry thunk: hide the unit-deploy scene for the menu passed in r0. */
+void HideUnitDeploySceneEntry3(void) {
     M2C_UNK HideUnitDeployScene();
     HideUnitDeployScene();
 }
 
-void func_020ddfc0(void) {
-    func_020ddf6c();
+/* Dispatch thunk: hide the unit-deploy scene for the menu passed in r0. */
+void HideUnitDeploySceneEntryThunk2(void) {
+    HideUnitDeploySceneEntry();
 }
 
-void func_020ddfcc(void) {
-    func_020ddf6c();
+/* Thunk forwarding to HideUnitDeploySceneEntry: hides the unit-deploy scene. */
+void HideUnitDeploySceneEntryThunk(void) {
+    HideUnitDeploySceneEntry();
 }
 
 /* Prepares the ov009 3D unit preview: switches to the main screen's engine,

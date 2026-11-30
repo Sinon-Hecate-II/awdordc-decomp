@@ -24,6 +24,9 @@ void Ov001_HandleFriendListMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
+/* Empty per-frame idle hook of the ov001 Wi-Fi friend-list screen, run between
+ * its input handler and its back-choice handler; intentionally empty in this
+ * build. */
 void Ov001_FriendListNoop(void) {
 
 }
@@ -336,6 +339,8 @@ void Ov001_HandleRegionMenuInput(void) {
     Ov001_MoveMenuRegion(2);
 }
 
+/* Empty per-frame hook that Ov001_UpdateRegionMenu runs between the access-point
+ * menu's input pass and its choice handler; intentionally empty in this build. */
 void Ov001_RegionMenuNoop(void) {
 
 }

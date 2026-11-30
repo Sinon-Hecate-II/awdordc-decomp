@@ -102,7 +102,7 @@ s32 ghiFreeConnection(void *connection) {
     M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
     M2C_UNK ghiSocketShutdown(s32, M2C_UNK); M2C_UNK ghiCloseSocket(s32);
     void ghiFreeBuffer(void *); void ghiPostCleanup(void *);
-          s32 func_0204b688(void *); void ghiPostFree();
+          s32 ghiPostGetAutoFree(); void ghiPostFree();
     GHIConnection *conn = (GHIConnection *)connection;
 
     if (!connection) AssertFailed(&data_020fd0a4, &ghiAssertFile, &data_020fd024, 0xb3);
@@ -129,7 +129,7 @@ s32 ghiFreeConnection(void *connection) {
     ghiFreeBuffer(&conn->decryptBuffer);
     ghiFreeBuffer(&conn->bodyBuffer);
     if (conn->postItems) ghiPostCleanup(conn);
-    if (conn->postData && func_0204b688(conn->postData)) {
+    if (conn->postData && ghiPostGetAutoFree(conn->postData)) {
         ghiPostFree(conn->postData);
         conn->postData = 0;
     }
@@ -401,8 +401,9 @@ void ghiPumpConnections(void) {
     ghiForEachConnection((M2C_UNK *)ghiPumpConnection);
 }
 
-s32 func_0204b688(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x10);
+/* GameSpy ghttp ghPostGetAutoFree: nonzero when the request should free the post once it has been sent. */
+s32 ghiPostGetAutoFree(GHIPost *post) {
+    return post->autoFree;
 }
 
 /* Free a POST source: release the vector holding its multipart parts, then the

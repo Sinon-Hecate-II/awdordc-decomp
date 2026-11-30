@@ -208,7 +208,7 @@ void *Ov010_AllocBlock(s32,u32,u32);
 void Ov010_FreeBlock(s32,void *,u32);
 s32 QueueOnlineLinkPacket(u8,void *,s32,u16);
 void SetOnlinePlayerRecord(s32,void *);
-M2C_UNK func_ov010_02228cbc();
+M2C_UNK DisconnectPeerSlotEntry();
 void MI_CpuCopy8(void *,void *,u32);
 void MI_CpuFill8(void *,s32,u32);
 extern M2C_UNK gOv010OnlineSession;
@@ -292,7 +292,7 @@ s=M2C_FIELD(state,void **,0x24);
 if(s)M2C_FIELD(s,u16 *,2)|=1<<chan;
 break;
 case 9:
-func_ov010_02228cbc((u8)chan);
+DisconnectPeerSlotEntry((u8)chan);
 break;
 }
 {s32 (*cb)(u8,void *)=M2C_FIELD(state,s32 (**)(u8,void *),0x1c);
@@ -421,9 +421,11 @@ cb=M2C_FIELD(&gOv010OnlineSession,void (**)(s32,void *,s32),0x2c); if(cb)cb(a,b,
 cb=M2C_FIELD(&gOv010OnlineSession,void (**)(s32,void *,s32),0x4c); if(cb)cb(a,b,c);
 }
 #pragma opt_common_subs reset
-void DisconnectOnlinePeer(void) {
-    M2C_UNK func_ov010_02228cbc();
-    func_ov010_02228cbc();
+/* Tail-call thunk: disconnect player slot `peerId`, forwarding it to
+ * DisconnectPeerSlotEntry. */
+void DisconnectOnlinePeer(u8 peerId) {
+    s32 DisconnectPeerSlotEntry(s32);
+    DisconnectPeerSlotEntry(peerId);
 }
 
 #pragma opt_common_subs off

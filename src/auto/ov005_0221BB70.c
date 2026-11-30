@@ -81,7 +81,7 @@ void ResultScreenDismissStepCopy(M2C_UNK sprite) {
 }
 
 #pragma scheduling on
-void func_ov005_0221bcb0(void *arg0) {
+void TickBattleResultsRows(void *arg0) {
     extern void *gCur3DSpriteEngine;
     extern M2C_UNK gBattleResults;
     s32 EaseInterpolate(s32, s32, s32, s32, s32);
@@ -173,7 +173,7 @@ M2C_FIELD(arg0,s32 *,0x34)=0;
 DeleteSpriteObject(arg0);
 }
 #pragma opt_common_subs off
-int func_ov005_0221c150(void *arg0) {
+int DrawResultsPlayerRows(void *arg0) {
 void AddFaceSpriteTile(s32,s16,s16,u16,s32,s32);
 void AddSprite(u16,u8,u16,void *,s32);
 extern M2C_UNK gCoState,gCoPlayerSlots,gBattleResults,data_02101f4c,gSpriteDesc64x16;
@@ -273,19 +273,22 @@ M2C_FIELD(*(void **)gCur3DSpriteEngine,u16 *,0x42)=-M2C_FIELD(arg0,s32 *,0x44);
 M2C_FIELD(*(void **)gCur3DSpriteEngine,u16 *,0x40)=-M2C_FIELD(arg0,s32 *,0x44);
 }
 #pragma opt_common_subs reset
-void func_ov005_0221c9c0(void) {
-    M2C_UNK Tick3DSpriteAnimation();
-    Tick3DSpriteAnimation();
+/* Class-script action thunk: forward the animation state in r0 to Tick3DSpriteAnimation. */
+void Tick3DSpriteAnimationEntry(void *animState) {
+    void Tick3DSpriteAnimation(void *);
+    Tick3DSpriteAnimation(animState);
 }
 
-void func_ov005_0221c9cc(void) {
-    M2C_UNK TickCoVictorySplit();
-    TickCoVictorySplit();
+/* Class-script action thunk: forward the animation state in r0 to TickCoVictorySplit. */
+void TickCoVictorySplitEntry(void *animState) {
+    void TickCoVictorySplit(void *);
+    TickCoVictorySplit(animState);
 }
 
-void func_ov005_0221c9d8(void) {
-    void StartCoVictoryQuote();
-    StartCoVictoryQuote();
+/* Class-script action thunk: forward the screen object in r0 to StartCoVictoryQuote. */
+void StartCoVictoryQuoteEntry(M2C_UNK screen) {
+    void StartCoVictoryQuote(M2C_UNK);
+    StartCoVictoryQuote(screen);
 }
 
 /* Results-screen step: hold the sprite's animation while any message or text
@@ -327,22 +330,27 @@ void CreateResultSlideSprite(void *owner) {
     M2C_FIELD(slide, s32 *, 0x34) = (s32) M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, 0x38);
 }
 
-void func_ov005_0221ca70(void) {
-    M2C_UNK RefreshResultPageSpriteCopy();
+/* Class-script action thunk: refresh the results screen's page sprite. */
+void RefreshResultPageSpriteCopyEntry(void) {
+    M2C_UNK RefreshResultPageSpriteCopy(void);
     RefreshResultPageSpriteCopy();
 }
 
-void func_ov005_0221ca7c(void) {
-    void ResultScreenDismissStepCopy();
-    ResultScreenDismissStepCopy();
+/* Class-script action thunk: forward the sprite in r0 to the duplicated result-screen dismiss step. */
+void ResultScreenDismissStepCopyEntry(M2C_UNK sprite) {
+    void ResultScreenDismissStepCopy(M2C_UNK);
+    ResultScreenDismissStepCopy(sprite);
 }
 
-void func_ov005_0221ca88(void *arg0) {
-    func_ov005_0221bcb0(arg0);
+/* Class-script action thunk: forward the animation state in r0 to TickBattleResultsRows. */
+void TickBattleResultsRowsEntry(void *state) {
+    void TickBattleResultsRows(void *);
+    TickBattleResultsRows(state);
 }
 
-void func_ov005_0221ca94(void) {
-    M2C_UNK func_ov005_0221c150();
-    func_ov005_0221c150();
+/* Class-script action thunk: forward the results object in r0 to DrawResultsPlayerRows. */
+void DrawResultsPlayerRowsEntry(void *screen) {
+    int DrawResultsPlayerRows(void *);
+    DrawResultsPlayerRows(screen);
 }
 

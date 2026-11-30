@@ -90,7 +90,7 @@ void SnapshotGameSettings(SaveSettingsSnapshot *save) {
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma scheduling off
-void func_020e4b24(void);
+void OnSettingsRestoredNoOp(void);
 #pragma opt_strength_reduction off
 #pragma scheduling on
 #pragma opt_common_subs off
@@ -129,7 +129,7 @@ void func_020beabc(SaveSettingsSnapshot *save) {
     *(SaveBytes35 *)&gCampaignMapPlayed = save->listData[1];
     *(SaveBytes35 *)&gCampaignMapCleared = save->listData[2];
     *(SaveBytes7 *)&gCampaignMapSaved = save->listFooter;
-    func_020e4b24();
+    OnSettingsRestoredNoOp();
 }
 #pragma opt_loop_invariants reset
 #pragma opt_common_subs reset

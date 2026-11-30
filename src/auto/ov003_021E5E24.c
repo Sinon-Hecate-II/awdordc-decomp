@@ -96,7 +96,8 @@ void func_ov003_021e6234(void *obj) {
     SetTextSpriteValue(M2C_FIELD(obj, s32 *, 0x58), GetReceivedMapDisplayValue());
 }
 
-void func_ov003_021e635c(void) {
+/* Class-script action: redraw the ov003 map-info scene (tail-call thunk). */
+void Ov003_RedrawMapInfoScene(void) {
     M2C_UNK func_ov003_021e583c();
     func_ov003_021e583c();
 }
@@ -136,7 +137,9 @@ void Ov003_ShowMapInfoScene(void *scene) {
     M2C_FIELD(scene, s8 *, 0x39) = 1;
 }
 
-void func_ov003_021e6404(void) {
+/* Class-script action of the ov003 map-info scene: run its confirm-input
+ * handler on the carried scene object. */
+void Ov003_MapInfoScene_CallConfirmInput(void) {
     M2C_UNK Ov003_MapInfoConfirmInput();
     Ov003_MapInfoConfirmInput();
 }
@@ -147,8 +150,10 @@ void Ov003_MapInfoScene_CallHide(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), OV003_SCENE_VT_HIDE)(scene);
 }
 
-void func_ov003_021e6424(void *arg0) {
-    if (M2C_FIELD(arg0, u8 *, 0x60)) return;
+/* Map-info scene interface method: do nothing while the battle map's A-button
+ * confirm prompt is disabled (the scene caches that state in its +0x60 flag). */
+void Ov003_MapInfoScene_SkipIfConfirmDisabled(void *scene) {
+    if (M2C_FIELD(scene, u8 *, 0x60)) return;
 }
 
 /* Class-script action of the ov003 map-info scene: forward to the scene object's
@@ -179,7 +184,8 @@ u8 Ov003_IsMapInfoSceneTweenRunning(void *scene) {
     return running;
 }
 
-void func_ov003_021e6470(void) {
+/* Class-script action: show the ov003 map-list scene. */
+void Ov003_MapListScene_ShowAction(void) {
     M2C_UNK Ov003_ShowMapListScene();
     Ov003_ShowMapListScene();
 }
@@ -498,7 +504,10 @@ s32 Ov003SceneChild_Delete(s32 object) {
     return object;
 }
 
-void func_ov003_021e6b04(s32 arg0) {
+/* Class-vtable action of the ov003 map-info scene at the slot the battle scene
+ * uses for OpenWaypointPanel; this scene has no waypoint panel, so it does
+ * nothing. */
+void Ov003_MapInfoScene_OpenPanelNoOp(void *scene) {
 
 }
 
@@ -591,16 +600,16 @@ void func_ov003_021e6c3c(void *p) {
 }
 
 #pragma opt_peephole off
-void func_ov003_021e6c4c(s32 arg0) {
-    ((void(*)(s32))func_ov003_021e6b04)(arg0 - 52);
+void Ov003_MapInfoScene_OpenPanelAction(s32 arg0) {
+    ((void(*)(s32))Ov003_MapInfoScene_OpenPanelNoOp)(arg0 - 52);
 }
 #pragma opt_peephole reset
-void func_ov003_021e5c8c(s32);
-void func_ov003_021e6c5c(s32 arg0) { func_ov003_021e5c8c((s32)((char *)arg0 - 52)); }
+void Ov003_MapInfoScene_ResumeAnimationEntry(s32);
+void func_ov003_021e6c5c(s32 arg0) { Ov003_MapInfoScene_ResumeAnimationEntry((s32)((char *)arg0 - 52)); }
 
 void func_ov003_021e6c6c(void *arg0) {
-    void func_ov003_021e6424(void *);
-    ((void (*)(void *))func_ov003_021e6424)((char *)arg0 + 0xFFFFFFCC);
+    void Ov003_MapInfoScene_SkipIfConfirmDisabled(void *);
+    ((void (*)(void *))Ov003_MapInfoScene_SkipIfConfirmDisabled)((char *)arg0 + 0xFFFFFFCC);
 }
 
 void func_ov003_021e6c7c(void *arg0) {

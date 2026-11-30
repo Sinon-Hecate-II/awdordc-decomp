@@ -123,7 +123,9 @@ M2C_FIELD(dst+n,u8 *,-1)=0;
 return dst+n;
 }
 
-void gpiLogMessage(s32 a, ...) {}
+/* GameSpy gpi logging hook: a no-op that accepts the connection context, a
+ * message descriptor and optional arguments and discards them all. */
+void gpiLogMessage(s32 context, ...) {}
 
 /* Handle a server error reply ("\error\<code>\errmsg\<text>"): store the code
    and the message on the connection and, when asked to, report the error to the

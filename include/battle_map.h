@@ -181,7 +181,8 @@ typedef struct DirectionMarker {
 #define MAP_RULE_DEFEAT_BY_HQ 0x02 /* MAP_BATTLE_RULES: lose when the player's HQ has been lost */
 #define MAP_RULE_DEFEAT_BY_ROUT 0x01 /* MAP_BATTLE_RULES: lose when the player's army has been routed */
 #define MAP_RULE_DEFEAT_BY_ROUT_HUMAN 0x10 /* MAP_BATTLE_RULES: the rout rule applies to human players */
-#define MAP_VIEW_ZOOM       0x6ef8 /* s16 view zoom: 0 and 128 are the two levels */
+#define MAP_VIEW_ZOOM       0x6ef8 /* map offset of the view block callers pass as their view pointer */
+#define MAP_VIEW_ZOOM_VALUE 0x0E   /* s16 zoom fraction inside the view block: 0 zoomed in, 128 zoomed out */
 /* The eye position (view+0x10..0x18, UpdateMapViewEye) is the view's zoom-scaled
  * offset plus the map scroll converted to view units: MAP_VIEW_EYE_CELL units per
  * map cell, half a cell in from the map's corner. */
@@ -199,6 +200,7 @@ typedef struct DirectionMarker {
 /* Values stored in the map's weather fields. */
 enum { WEATHER_CLEAR = 0, WEATHER_RAIN = 1, WEATHER_SNOW = 2, WEATHER_SANDSTORM = 3 };
 #define WEATHER_OPTION_RANDOM 4 /* the weather menu's random option: clear weather in auto-change mode */
+#define MAP_WEATHER_UNSET    0xFE /* a map-data weather byte outside 0..3; a transition into it shows rain */
 #define MAP_WEATHER         0x5158 /* u8 current weather (0 clear, 1 rain, 2 snow, 3 sandstorm) */
 #define MAP_WEATHER_CLEAR     0 /* MAP_WEATHER: no weather */
 #define MAP_WEATHER_RAIN      1 /* MAP_WEATHER: rain */
@@ -921,6 +923,7 @@ enum {
  * points clamped to the player's dual-power cost. */
 #define PLAYER_CO_METER_SHIFT 21 /* bits 21..31 of PLAYER_REC_SPRITE: CO power meter points */
 #define PLAYER_CO_METER_MASK  0x1FFFFF /* the low 21 bits of PLAYER_REC_SPRITE, kept when the meter is rewritten */
+#define CO_METER_POINTS_PER_STAR 10 /* meter points one CO-power star costs (GetCoPowerMeterPointsPerStar); GetCoPowerMeterCost scales a power's star cost by it */
 #define PLAYER_SPRITE_SET_MASK 0x3000 /* bits 12..13 of PLAYER_REC_SPRITE: the sprite set/variant its unit views use */
 
 /* The PLAYER_REC_SPRITE word read as its bitfields: the player's army id (the row

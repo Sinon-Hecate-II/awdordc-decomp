@@ -36,7 +36,7 @@ StepMapViewToTile(M2C_FIELD(state,u8 *,0x2d),M2C_FIELD(state,u8 *,0x2e));
 }
 if(IsMapViewScrolling())return;
 PlayPlayerMusic(M2C_FIELD(*gCurrentMap,u16 *,0x52a4));
-RefreshMapCursorCellCache();BeginWeatherResetTransition();func_020a694c();ApplyTurnRepairs();RefreshMapView();
+RefreshMapCursorCellCache();BeginWeatherResetTransition();TurnStartNoOp();ApplyTurnRepairs();RefreshMapView();
 M2C_FIELD(*gCurrentMap,u16 *,0x52b0)=7;
 }
 
@@ -255,7 +255,7 @@ void FinishBattle(void) {
     M2C_UNK OpenMapSelectScreen();
     M2C_UNK CreateEndingScreen();
     M2C_UNK SetMapConfigMode1();
-    M2C_UNK func_020d8cc8();
+    M2C_UNK FreePlayBattleEndNoOp();
     s32 IsFinalCampaignMap();
     extern s32 gSaveSlotSummary;
     extern M2C_UNK gBattleEndState;
@@ -279,7 +279,7 @@ void FinishBattle(void) {
             } else {
                 SetMapConfigMode1();
             }
-            func_020d8cc8();
+            FreePlayBattleEndNoOp();
             ResetBattleEndState();
             return;
         }
@@ -557,7 +557,7 @@ case 5:UpdateMapTargetCursor();break;
 case 6:UpdateMapCommandReplay();break;
 case 7:UpdateMapCursorReturn();break;
 case 8:UpdateMapSelectionCursor();break;
-case 9:func_020d54b4();break;
+case 9:MapInputMode9NoOp();break;
 case 10:UpdateMapCursorSettle();break;
 }
 }

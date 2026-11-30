@@ -26,7 +26,9 @@ s32 func_ov000_02197814(void *unitA, void *unitB, s32 bonus) {
     return 1;
 }
 
-void func_ov000_0219798c(void) {
+/* Intentionally empty step run by BuildAiInfluenceMaps and
+ * BuildPlayerInfluenceMaps right after func_ov000_02197990; does nothing in this build. */
+void BuildInfluenceMapsNoOp(void) {
 
 }
 

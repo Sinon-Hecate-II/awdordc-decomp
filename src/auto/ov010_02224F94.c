@@ -270,7 +270,7 @@ v=a[i+3]+b[i+3];if(v>32767)v=32767;else if(v< -32768)v=-32768;out[i+3]=v;
 }
 
 s32 func_ov010_02225640(void *arg) {
-    void func_02000b9c(s32);
+    void Main_Noop(s32);
     s32 VoiceLink_InitPacketPool(void *, u32);
     M2C_UNK VoiceLink_ResetPacketPool();
     s32 VoiceLink_Init(void *);
@@ -282,7 +282,7 @@ s32 func_ov010_02225640(void *arg) {
     s32 kind;
     u8 b;
     s32 t;
-    func_02000b9c(0x2000c6c);
+    Main_Noop(0x2000c6c);
     if (!arg) return 0;
     if (M2C_FIELD(&gVoiceChatSession, s32 *, 8) != 0) return 1;
     kind = M2C_FIELD(arg, s32 *, 8);
@@ -697,7 +697,9 @@ void VoiceLink_HandleEvent(s32 unused, u32 event, VoiceLinkContext *context) {
     }
 }
 
-void func_ov010_02225f54(void) {
-    M2C_UNK VoiceChat_ReceivePacket();
-    VoiceChat_ReceivePacket();
+/* Voice-chat receive callback (OV010_SESSION_VOICE_CALLBACK): forward one received
+ * voice-chat packet to VoiceChat_ReceivePacket (tail-call thunk). */
+void VoiceChat_ReceivePacketCallback(s32 peer, void *packet, s32 length) {
+    s32 VoiceChat_ReceivePacket(s32, s32, s32);
+    VoiceChat_ReceivePacket(peer, (s32) packet, length);
 }

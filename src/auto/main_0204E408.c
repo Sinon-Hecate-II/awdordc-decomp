@@ -155,7 +155,7 @@ if(!gpiCreateBuddyTable((void **)&connection)){gpiFree(connection);connection=0;
 connection->unk420=0;for(i=0;i<6;i++){connection->pairs[i].first=0;connection->pairs[i].second=0;}
 connection->ownedBlock=0;gpiLogMessage((void **)&connection,gGpiLogInitialize);
 result=gpiResetConnection((void **)&connection);if(result){gpiFreeConnection((void **)&connection);return result;}
-func_0204926c();GetSystemTickMilliseconds();SetRandSeed();*out=connection;return 0;}
+GpiInitNoop();GetSystemTickMilliseconds();SetRandSeed();*out=connection;return 0;}
 
 /* Tear down a gpi connection: disconnect it (sending the logout command when it
  * is still logged in), release its owned block and buddy-status table, then free

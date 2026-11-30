@@ -1,5 +1,6 @@
 /* 28 functions from 0x02026164 to 0x020270B4 (main), found by ds-decomp. */
 #include "common.h"
+#include "md5.h"
 
 #pragma scheduling off
 void RC4_Init(u8 *state,const u8 *key,s32 keylen) {
@@ -287,8 +288,11 @@ void BigNumSquare(u16 *dst, u16 *src, s32 n) {
     }
 }
 #pragma opt_propagation reset
-u64 func_020267b0(u16 *arg0) {
-    return (u64)*arg0 << 32;
+/* Return the 64-bit divisor estimate for a one-limb big-number divisor: the top
+ * limb sits in the high word so it lines up with the dividend window that
+ * U64Divide reads (see BigNumDivMod). */
+u64 BigNumDivisorTop1(u16 *top) {
+    return (u64)*top << 32;
 }
 
 /* Read the two top 16-bit limbs of a big-number divisor for the division
@@ -324,7 +328,7 @@ else {
 MI_CpuCopy8((s32)a,(s32)(q+i),na*2);
 if(nb>2){bytes=nb*2;divisor=func_020267cc(b+nb-1);}
 else if(nb>1){bytes=nb*2;divisor=((u64(*)(volatile u16 *))BigNumDivisorTop2)(b+nb-1);}
-else {bytes=nb*2;divisor=func_020267b0(b+nb-1);}
+else {bytes=nb*2;divisor=BigNumDivisorTop1(b+nb-1);}
 if(i<n) do {
 MemMove((s32)(q+1),(s32)q,(n*2-1)*2);
 digit=U64Divide(func_020267e0((u8 *)r+bytes),divisor);
@@ -603,18 +607,24 @@ void BigNumToBytes(u8 *bytes, u16 *limbs, s32 byteCount) {
     }
 }
 
-void MD5ContextInit(void) {
-    M2C_UNK MD5Init();
-    MD5Init();
+/* Initialise an MD5 context for hashing: set the chaining state and clear the
+ * message bit count; forwards to the digest implementation MD5Init. */
+void MD5ContextInit(MD5Context *context) {
+    void MD5Init(MD5Context *);
+    MD5Init(context);
 }
 
-void MD5ContextUpdate(void) {
-    M2C_UNK MD5Update();
-    MD5Update();
+/* MD5 hash step: append `length` bytes at `data` to the MD5 `context`, the
+ * context-based entry that forwards to the digest implementation MD5Update. */
+void MD5ContextUpdate(void *context, void *data, u32 length) {
+    void MD5Update(void *, void *, u32);
+    MD5Update(context, data, length);
 }
 
-void MD5ContextFinal(void) {
-    M2C_UNK MD5Final();
-    MD5Final();
+/* Finish the MD5 digest: write the 16-byte digest of `context` to `digest` and
+ * clear the context; forwards to the digest implementation MD5Final. */
+void MD5ContextFinal(void *digest, MD5Context *context) {
+    void MD5Final(void *, MD5Context *);
+    MD5Final(digest, context);
 }
 

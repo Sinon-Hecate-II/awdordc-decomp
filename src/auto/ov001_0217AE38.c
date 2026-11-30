@@ -387,6 +387,8 @@ break;
 RedrawNameEntryText();UpdateNameEntryCursor();
 }
 
+/* Empty per-frame hook the name-entry keyboard step runs after handling a key;
+ * intentionally empty in this build. */
 void Ov001_KeyboardInputEnd(void) {
 
 }

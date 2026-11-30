@@ -312,13 +312,15 @@ void OpenMapEditorMenu(void) {
     CreateSpriteFromClass(&gMapEditorMenuClass, 7);
 }
 
-void func_ov007_022144d4(void) {
-    M2C_UNK DeleteMapMenuSprites();
+/* Class-script action thunk: close the map editor's current menu sprites. */
+void DeleteMapMenuSpritesEntry2(void) {
+    M2C_UNK DeleteMapMenuSprites(void);
     DeleteMapMenuSprites();
 }
 
-void func_ov007_022144e0(void) {
-    M2C_UNK DeleteMapMenuSprites();
+/* Class-script action thunk: close the map editor's current menu sprites. */
+void DeleteMapMenuSpritesEntry(void) {
+    M2C_UNK DeleteMapMenuSprites(void);
     DeleteMapMenuSprites();
 }
 
@@ -414,8 +416,9 @@ void MapEditor_MarkCursorUnit(void) {
     DeleteMapMenuSprites();
 }
 
-void func_ov007_0221470c(void) {
-    M2C_UNK DeleteMapMenuSprites();
+/* Class-script action thunk: close the map editor's current menu sprites. */
+void DeleteMapMenuSpritesEntry3(void) {
+    M2C_UNK DeleteMapMenuSprites(void);
     DeleteMapMenuSprites();
 }
 

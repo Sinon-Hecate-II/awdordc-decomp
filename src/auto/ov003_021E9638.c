@@ -49,16 +49,20 @@ void SetSpriteActorPositionAndSize(void *sprite, s16 x, s16 y, s32 width, s32 he
     SetSpriteActorRect(sprite, x, y, width, height);
 }
 
-void func_ov003_021e97fc(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x58) = arg1;
+/* Enable or disable the highlight tile row a frame-border sprite draws. */
+void SetFrameActorHighlight(void *sprite, s8 highlight) {
+    M2C_FIELD(sprite, s8 *, FRAME_ACTOR_HIGHLIGHT) = highlight;
 }
 
-void func_ov003_021e9804(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x59) = 0;
+/* Stop the pulsing highlight animation of a frame-border sprite; its static
+ * highlight tile row (FRAME_ACTOR_HIGHLIGHT) stays on. */
+void ClearFrameActorPulse(void *sprite) {
+    M2C_FIELD(sprite, u8 *, FRAME_ACTOR_PULSE) = 0;
 }
 
-void func_ov003_021e9810(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x3E) = arg1;
+/* Set the texture row (in device tiles) a sprite actor draws its graphics from. */
+void SetSpriteActorTileRow(void *sprite, s16 tileRow) {
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_TILE_ROW) = tileRow;
 }
 
 /* Set a sprite actor's OBJ palette row: bits 18..25 of its palette word. */
@@ -290,8 +294,9 @@ u8 IsWaypointPanelWide(void *panel) {
     return wide;
 }
 
-s8 func_ov003_021e9c24(void *arg0) {
-    return M2C_FIELD(M2C_FIELD(arg0, void **, 0x6C), s8 *, 4);
+/* Number of waypoint slots in use by the panel's list (0..26). */
+s8 GetWaypointSlotCount(void *panel) {
+    return M2C_FIELD(M2C_FIELD(panel, void **, WAYPOINT_PANEL_MENU_OFFSET), s8 *, WAYPOINT_LIST_COUNT);
 }
 
 /* Whether the waypoint panel is in its compact layout: bits 2-3 of the panel
@@ -372,8 +377,10 @@ u8 IsWaypointPanelAdjustingCounter(void *panel) {
     return var_r0;
 }
 
-void func_ov003_021e9e4c(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x59) = 1;
+/* Start the pulsing highlight animation of a frame-border sprite (requires its
+ * static highlight row, FRAME_ACTOR_HIGHLIGHT, to be on). */
+void SetFrameActorPulse(void *sprite) {
+    M2C_FIELD(sprite, u8 *, FRAME_ACTOR_PULSE) = 1;
 }
 
 /* Whether the waypoint panel's slot option menu is open (state nibble 2). */

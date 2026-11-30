@@ -326,8 +326,10 @@ loop_46:
     M2C_FIELD(arg0, s16 *, 0x4E) = 0;
 }
 #pragma opt_instruction_scheduling reset
-void func_ov004_022188b8(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 0x39) = 1;
+/* Mark the campaign map-progress view as shown (the scene object's +0x39 shown
+ * flag), the class-script action run once its sprites are in place. */
+void MapView_MarkShown(void *view) {
+    M2C_FIELD(view, s8 *, 0x39) = 1;
 }
 
 /* Called when the battle map view is entered: play the mission sound, save the

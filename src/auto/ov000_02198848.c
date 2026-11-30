@@ -101,7 +101,7 @@ void BuildAiInfluenceMaps(void) {
     s32 IsSameTeam(u16, s32);
     void ClearAiInfluenceMaps(void);
     void func_ov000_02197990(void);
-    void func_ov000_0219798c(void);
+    void BuildInfluenceMapsNoOp(void);
     void AddPlayerThreatInfluence(u8);
     extern s32 *gCurrentMap;
     extern void *gAiCommandState;
@@ -128,7 +128,7 @@ void BuildAiInfluenceMaps(void) {
     flags->ready = 1;
     ClearAiInfluenceMaps();
     func_ov000_02197990();
-    func_ov000_0219798c();
+    BuildInfluenceMapsNoOp();
     for (player = 1; player < 5; player++) {
         if (IsPlayerActive(player) != 0 &&
             IsSameTeam(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER), player) == 0) {
@@ -192,7 +192,7 @@ void BuildThreatMapAgainstKind14(void) {
     s32 IsPlayerActive(s32);
     s32 IsSameTeam(u16, s32);
     void func_ov000_02197990(void);
-    void func_ov000_0219798c(void);
+    void BuildInfluenceMapsNoOp(void);
     void AddThreatAgainstKind14(u8);
     extern s32 *gCurrentMap;
     u16 savedPlayer;
@@ -200,7 +200,7 @@ void BuildThreatMapAgainstKind14(void) {
     savedPlayer = M2C_FIELD(*gCurrentMap, u16 *, MAP_ACTIVE_PLAYER);
     ClearAiInfluenceMaps();
     func_ov000_02197990();
-    func_ov000_0219798c();
+    BuildInfluenceMapsNoOp();
     for (player = 1; player < MAX_PLAYERS; player++) {
         if (IsPlayerActive(player) != 0 && IsSameTeam(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER), player) == 0) {
             AddThreatAgainstKind14(player);
@@ -280,7 +280,7 @@ void BuildMoveRangeThreatMapAgainstKind14(void) {
     s32 IsPlayerActive(s32);
     s32 IsSameTeam(u16, s32);
     void func_ov000_02197990(void);
-    void func_ov000_0219798c(void);
+    void BuildInfluenceMapsNoOp(void);
     void AddMoveRangeThreatAgainstKind14(u8);
     extern s32 *gCurrentMap;
     u16 savedPlayer;
@@ -288,7 +288,7 @@ void BuildMoveRangeThreatMapAgainstKind14(void) {
     savedPlayer = M2C_FIELD(*gCurrentMap, u16 *, MAP_ACTIVE_PLAYER);
     ClearAiInfluenceMaps();
     func_ov000_02197990();
-    func_ov000_0219798c();
+    BuildInfluenceMapsNoOp();
     for (player = 1; player < MAX_PLAYERS; player++) {
         if (IsPlayerActive(player) != 0 && IsSameTeam(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER), player) == 0) {
             AddMoveRangeThreatAgainstKind14(player);
@@ -353,7 +353,7 @@ void BuildThreatMapAgainstKind6(void) {
     s32 IsPlayerActive(s32);
     s32 IsSameTeam(u16, s32);
     void func_ov000_02197990(void);
-    void func_ov000_0219798c(void);
+    void BuildInfluenceMapsNoOp(void);
     void AddThreatAgainstKind6(u8);
     extern s32 *gCurrentMap;
     u16 savedPlayer;
@@ -361,7 +361,7 @@ void BuildThreatMapAgainstKind6(void) {
     savedPlayer = M2C_FIELD(*gCurrentMap, u16 *, MAP_ACTIVE_PLAYER);
     ClearAiInfluenceMaps();
     func_ov000_02197990();
-    func_ov000_0219798c();
+    BuildInfluenceMapsNoOp();
     for (player = 1; player < MAX_PLAYERS; player++) {
         if (IsPlayerActive(player) != 0 && IsSameTeam(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER), player) == 0) {
             AddThreatAgainstKind6(player);

@@ -4,31 +4,32 @@
 #include "sound.h"
 #include "ds3dsprite.h"
 #include "waypoint_panel.h"
+#include "ov003_scene.h"
 
 
 #pragma push
 #pragma scheduling off
 void func_ov003_021eaed0(void *arg0) {
 s32 Link_ReceivePacket(void *,s32);void *GetLocalNetworkPlayerRecord();s32 GetLocalPlayerIdForOverlay();
-s8 func_ov003_021e9c24(void *);void func_ov003_021ea4a8(void *,s32);
+s8 GetWaypointSlotCount(void *);void func_ov003_021ea4a8(void *,s32);
 s32 IsWaypointPanelWide(void *),IsWaypointPanelCompact(void *);
-u8 GetLocalPlayerWaypointSlot(void *);u8 func_ov003_021e82fc(s32,s32);s32 IsWaypointSlotEmpty(s32,s32);
+u8 GetLocalPlayerWaypointSlot(void *);u8 GetWaypointSlotOption(s32,s32);s32 IsWaypointSlotEmpty(s32,s32);
 s32 AreNetworkPlayerRecordsReady(void);s32 IsWaypointPanelTwoPlayerMap(void *);
 u8 IsMenuEnabled(void *);void DisableMenuSprite(void *),EnableMenuSprite(void *),PressWaypointSprite(void *);
 u8 IsWaypointPanelIdle(void *);s32 IsWaypointPanelOptionsOpen(void *);
 void SetWaypointPanelMode(void *,s32);void Link_SendPacket(void *,s32);
-u8 func_ov003_021ebc88(void *);void func_ov003_021e9e4c(void *);
+u8 IsFrameActorPulsing(void *);void SetFrameActorPulse(void *);
 u8 GetWaypointSlotOptionCounter(s32,s32);void func_ov003_021ebca4(s32,s32,s32);
 s32 GetWaypointSlotOwner(s32,s32);s8 GetWaypointSlotCoIcon(void *,s32);
-void func_ov003_021e82f0(s32,s32,s32);u8 GetWaypointSlotIndex(s32);
-void func_ov003_021ebde8(void *,s8,s8);
-void func_ov003_021e9804(void *),UpdateWaypointSelectSprites(void *);
+void SetWaypointSlotOption(s32,s32,s32);u8 GetWaypointSlotIndex(s32);
+void SetBattlePanelIcon(void *,s8,s8);
+void ClearFrameActorPulse(void *),UpdateWaypointSelectSprites(void *);
 s32 MenuSpriteIsClicked(void *);u8 GetSelectedWaypointSlotId(s32);
-void HandleWaypointPanelCancel(void *,s32);s32 func_ov003_021e74a4(s32);
+void HandleWaypointPanelCancel(void *,s32);s32 GetWaypointListCount(s32);
 void ToggleWaypointSlotVariant(s32,s32);void StepCounterDown(s32,s32,s32);
 s32 IsWaypointPanelAdjustingCounter(void *);void ApplyWaypointMenuAction(void *,u32),func_ov003_021ed27c(void *,u8);
 void StepCounterUp(s32,s32,s32);
-void Ov003_UpdateWaypointSlotButtons(s32);s32 IsWaypointSlotClicked(s32),func_ov003_021ed8c4(s32),IsWaypointSlotPressed(s32),func_ov003_021ed8e8(s32);
+void Ov003_UpdateWaypointSlotButtons(s32);s32 IsWaypointSlotClicked(s32),GetWaypointClickedSlot(s32),IsWaypointSlotPressed(s32),GetWaypointPressedSlot(s32);
 void UpdateWaypointSelection(void *,u8),SetWaypointPanelState(void *,s32),func_ov003_021eccd4(void *),func_ov003_021ed8f0(void *,s32,u8);
 s32 InRange(s32,s32,s32);s32 IsTimerDisplayExpired(void *);
 extern void *gTouchState;extern u16 *gKeyState;
@@ -38,12 +39,12 @@ void *remote;s32 player,current,desired;u8 j,i;s8 count;
 if(!Link_ReceivePacket(packet,36))return;
 remote=GetLocalNetworkPlayerRecord();if(!remote)return;
 player=GetLocalPlayerIdForOverlay();
-count=func_ov003_021e9c24(arg0);
+count=GetWaypointSlotCount(arg0);
 func_ov003_021ea4a8(arg0,(u32)(M2C_FIELD(arg0,u8 *,0x3a)<<31)>>31);
 if(IsWaypointPanelWide(arg0)){
-packet[13]=func_ov003_021e82fc(M2C_FIELD(arg0,s32 *,0x6c),GetLocalPlayerWaypointSlot(M2C_FIELD(arg0,void **,0x6c)));
+packet[13]=GetWaypointSlotOption(M2C_FIELD(arg0,s32 *,0x6c),GetLocalPlayerWaypointSlot(M2C_FIELD(arg0,void **,0x6c)));
 if(IsSessionHost()){
-for(j=0;j<count;j++){if(IsWaypointSlotEmpty(M2C_FIELD(arg0,s32 *,0x6c),j))packet[j+18]=func_ov003_021e82fc(M2C_FIELD(arg0,s32 *,0x6c),j);}
+for(j=0;j<count;j++){if(IsWaypointSlotEmpty(M2C_FIELD(arg0,s32 *,0x6c),j))packet[j+18]=GetWaypointSlotOption(M2C_FIELD(arg0,s32 *,0x6c),j);}
 if(((s32(*)(void *))AreNetworkPlayerRecordsReady)(arg0)){
 if(IsWaypointPanelTwoPlayerMap(arg0)){M2C_FIELD(*(void **)arg0,s32 (**)(void *),0x1c)(arg0);return;}
 packet[8]=1;
@@ -61,13 +62,13 @@ M2C_FIELD(packet,s32 *,24)=1;Link_SendPacket(packet,36);return;
 }
 if(IsWaypointPanelCompact(arg0)){
 if(IsSessionHost()){
-if(!func_ov003_021ebc88(M2C_FIELD(arg0,void **,0x58)))func_ov003_021e9e4c(M2C_FIELD(arg0,void **,0x58));
+if(!IsFrameActorPulsing(M2C_FIELD(arg0,void **,0x58)))SetFrameActorPulse(M2C_FIELD(arg0,void **,0x58));
 for(j=0;j<count;j++)packet[j+14]=GetWaypointSlotOptionCounter(M2C_FIELD(arg0,s32 *,0x6c),j);
 }
 if(M2C_FIELD(remote,u8 *,8)==0){
 PlaySoundEffect(0x1000f);SetWaypointPanelMode(arg0,0);
 Show3DSpriteSlide(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,4));
-func_ov003_021e9e4c(M2C_FIELD(arg0,void **,0x58));
+SetFrameActorPulse(M2C_FIELD(arg0,void **,0x58));
 if(IsSessionGuest())Show3DSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),s32 *,0));
 Link_SendPacket(packet,36);return;
 }
@@ -80,13 +81,13 @@ if(current!=desired){PlaySoundEffect(0x10011);func_ov003_021ebca4(M2C_FIELD(arg0
 }
 if(player==GetWaypointSlotOwner(M2C_FIELD(arg0,s32 *,0x6c),i))continue;
 if(IsSessionHost() && IsWaypointSlotEmpty(M2C_FIELD(arg0,s32 *,0x6c),i))continue;
-{s32 co=(s8)func_ov003_021e82fc(M2C_FIELD(arg0,s32 *,0x6c),i);
+{s32 co=(s8)GetWaypointSlotOption(M2C_FIELD(arg0,s32 *,0x6c),i);
 desired=GetWaypointSlotCoIcon(arg0,i);
 if(co!=desired){
 PlaySoundEffect(0x10011);desired=(u8)desired;
-func_ov003_021e82f0(M2C_FIELD(arg0,s32 *,0x6c),i,desired);
+SetWaypointSlotOption(M2C_FIELD(arg0,s32 *,0x6c),i,desired);
 M2C_FIELD(arg0,u8 *,0x3a)|=8;
-if(i==GetWaypointSlotIndex(M2C_FIELD(arg0,s32 *,0x6c)))((void (*)(void *,s32,s32))func_ov003_021ebde8)(M2C_FIELD(arg0,void **,0x40),i,desired);
+if(i==GetWaypointSlotIndex(M2C_FIELD(arg0,s32 *,0x6c)))((void (*)(void *,s32,s32))SetBattlePanelIcon)(M2C_FIELD(arg0,void **,0x40),i,desired);
 }
 }
 }
@@ -95,7 +96,7 @@ if(M2C_FIELD(remote,s32 *,4)){M2C_FIELD(*(void **)arg0,s32 (**)(void *),0x20)(ar
 if((u32)(M2C_FIELD(arg0,u8 *,0x39)<<30)>>31)return;
 if(IsWaypointPanelWide(arg0) && M2C_FIELD(packet,s32 *,24)){
 if(!IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)))EnableMenuSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));
-if(func_ov003_021ebc88(M2C_FIELD(arg0,void **,0x58)))func_ov003_021e9804(M2C_FIELD(arg0,void **,0x58));
+if(IsFrameActorPulsing(M2C_FIELD(arg0,void **,0x58)))ClearFrameActorPulse(M2C_FIELD(arg0,void **,0x58));
 UpdateWaypointSelectSprites(M2C_FIELD(arg0,void **,0x64));
 if(IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0))){PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));}
 if(M2C_FIELD(gTouchState,u8 *,0x12))return;
@@ -108,7 +109,7 @@ UpdateWaypointSelectSprites(M2C_FIELD(arg0,void **,0x64));
 if(IsMenuEnabled(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0)) && MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0))){
 PressWaypointSprite(M2C_FIELD(M2C_FIELD(arg0,void **,0x64),void **,0));HandleWaypointPanelCancel(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
 }
-for(i=0;i<func_ov003_021e74a4(M2C_FIELD(arg0,s32 *,0x6c));i++){
+for(i=0;i<GetWaypointListCount(M2C_FIELD(arg0,s32 *,0x6c));i++){
 if(ready && MenuSpriteIsClicked(M2C_FIELD((u8 *)M2C_FIELD(arg0,void **,0x64)+i*4,void **,8))){
 ToggleWaypointSlotVariant(M2C_FIELD(arg0,s32 *,0x6c),i);PressWaypointSprite(M2C_FIELD((u8 *)M2C_FIELD(arg0,void **,0x64)+i*4,void **,8));PlaySoundEffect(0x10011);ready=0;
 }else if(ready && MenuSpriteIsClicked(M2C_FIELD((u8 *)M2C_FIELD(arg0,void **,0x64)+i*4,void **,24))){
@@ -128,9 +129,9 @@ Ov003_UpdateWaypointSlotButtons(M2C_FIELD(arg0,s32 *,0x6c));
 action=GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c));
 slot=GetWaypointSlotIndex(M2C_FIELD(arg0,s32 *,0x6c));
 if(ready && IsWaypointSlotClicked(M2C_FIELD(arg0,s32 *,0x6c))){
-ApplyWaypointMenuAction(arg0,(u8)func_ov003_021ed8c4(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
+ApplyWaypointMenuAction(arg0,(u8)GetWaypointClickedSlot(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;
 }else{
-if(IsWaypointSlotPressed(M2C_FIELD(arg0,s32 *,0x6c)))func_ov003_021ed27c(arg0,(u8)func_ov003_021ed8e8(M2C_FIELD(arg0,s32 *,0x6c)));
+if(IsWaypointSlotPressed(M2C_FIELD(arg0,s32 *,0x6c)))func_ov003_021ed27c(arg0,(u8)GetWaypointPressedSlot(M2C_FIELD(arg0,s32 *,0x6c)));
 }
 if(!touch){
 if(ready && (keys&1)){ApplyWaypointMenuAction(arg0,GetSelectedWaypointSlotId(M2C_FIELD(arg0,s32 *,0x6c)));ready=0;}
@@ -154,7 +155,7 @@ else if(InRange(action,21,24)){StepCounterUp(M2C_FIELD(arg0,s32 *,0x6c),slot,1);
 }
 if(IsLinkSessionActive()){
 if(!Link_ReceivePacket(send,36))return;
-send[13]=func_ov003_021e82fc(M2C_FIELD(arg0,s32 *,0x6c),GetLocalPlayerWaypointSlot(M2C_FIELD(arg0,void **,0x6c)));
+send[13]=GetWaypointSlotOption(M2C_FIELD(arg0,s32 *,0x6c),GetLocalPlayerWaypointSlot(M2C_FIELD(arg0,void **,0x6c)));
 Link_SendPacket(send,36);
 }
 if(!IsMapListCategory3())return;
@@ -284,8 +285,9 @@ void EnableMenuSprite(void *sprite) {
     M2C_FIELD(sprite, s8 *, MENU_SPRITE_TIMER) = 0;
 }
 
-u8 func_ov003_021ebc88(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x59);
+/* Whether a frame-border sprite's highlight is currently pulsing. */
+u8 IsFrameActorPulsing(void *sprite) {
+    return M2C_FIELD(sprite, u8 *, FRAME_ACTOR_PULSE);
 }
 
 /* The option counter value kept for waypoint-list slot `slot`. */
@@ -353,9 +355,10 @@ s8 GetWaypointSlotCoIcon(void *panel, s32 slot) {
     return (s8)GetPlayerCoIconIndex((u8)GetPlayerCoId(slot + 1));
 }
 
-void func_ov003_021ebde8(void *arg0, s8 arg1, s8 arg2) {
-    M2C_FIELD(arg0, s8 *, 0x10) = arg1;
-    M2C_FIELD(arg0, s8 *, 0x11) = arg2;
+/* Point the CO panel record at player slot `slot` and show its CO icon `icon`. */
+void SetBattlePanelIcon(void *panelRecord, s8 slot, s8 icon) {
+    M2C_FIELD(panelRecord, u8 *, BATTLE_PANEL_CURRENT) = slot;
+    M2C_FIELD(panelRecord, u8 *, BATTLE_PANEL_ICON) = icon;
 }
 
 /* Close the waypoint panel: mark it closed, play the cancel sound, hide its

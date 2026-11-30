@@ -23,7 +23,7 @@ static inline void SetOverlay004Layer4(Overlay004ScreenFlags *flags) { flags->la
 static inline s32 SpriteTile124(s32 tile) { extern s32 gCur3DSpriteEngine; return (tile >> ((u32)(*(u16 *)*(void **)gCur3DSpriteEngine <<17)>>30))&1023; }
 
 #pragma opt_propagation off
-void func_ov004_022120c0(void *arg0) {
+void Ov004_InitBattleStartWindow(void *arg0) {
     M2C_UNK Apply3DSpriteLayout();
     M2C_UNK SetFileDirectory();
     M2C_UNK LoadDecompressedFileTo();

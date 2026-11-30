@@ -96,7 +96,7 @@ s32 gti2FindConnection(void *socket, s32 address, s32 port) {
 #pragma push
 #pragma scheduling off
 s32 gti2CreateSocket(void **a, char *b, s32 c, s32 d, s32 e) {
-void func_0204926c(void);
+void GpiInitNoop(void);
 s32 gt2StringToAddress(char *,s32 *,u16 *);
 M2C_UNK gpiMalloc(s32);
 void MemSet(void *,s32,s32);
@@ -114,7 +114,7 @@ s32 addr;
 s32 len;
 void *p;
 s32 swapped;
-func_0204926c();
+GpiInitNoop();
 if(d==0)d=0x10000;
 if(c==0)c=0x10000;
 if(!gt2StringToAddress(b,&addr,&port))return 4;
@@ -155,8 +155,9 @@ if(M2C_FIELD(socket,s32 *,GT2_SOCKET_CALLBACKS)!=0){M2C_FIELD(socket,s32 *,GT2_S
 ghiCloseSocket(M2C_FIELD(socket,s32 *,GT2_SOCKET_HANDLE));TableFree(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTION_TABLE));Vector_Free(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTIONS));gpiFree(socket);func_02049270();
 }
 
-void gti2SocketSetConnectAttempt(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+/* Set the callback an incoming connection attempt on `socket` is reported to. */
+void gti2SocketSetConnectAttempt(void *socket, void (*connectAttempt)(void)) {
+    M2C_FIELD(socket, void (**)(void), GT2_SOCKET_CONNECT_ATTEMPT) = connectAttempt;
 }
 
 /* Allocates a GT2 connection object (gti2CreateConnection zeroes and fills it). */

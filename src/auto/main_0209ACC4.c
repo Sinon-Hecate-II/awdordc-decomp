@@ -246,7 +246,7 @@ void func_0209b084(void *entity) {
     M2C_UNK DeleteSpriteObjectsOfClass(M2C_UNK *);
     void Clear3DSpriteLayer(u8);
     void DeleteTelopWindow(void);
-    void func_02097768(void);
+    void MessageBoxTeardownNoOp(void);
     extern s32 gCur3DSpriteEngine, g3DSpriteEngineSub, g3DSpriteEngineMain;
     extern M2C_UNK data_02102eac, data_02102e74;
 
@@ -284,7 +284,7 @@ void func_0209b084(void *entity) {
 
     if (M2C_FIELD(entity, u8 *, 0x5c) & 0x8) {
         DeleteTelopWindow();
-        func_02097768();
+        MessageBoxTeardownNoOp();
     }
 }
 #pragma optimization_level reset

@@ -731,8 +731,8 @@ s32 RequestRemoveLinkEventListener(void) {
 /* Allocate a link packet buffer of `size` bytes, aligned to 0x20; the returned
  * pointer is the packet the link layer fills in. */
 s32 AllocLinkPacket(u32 size) {
-    M2C_UNK func_ov009_0222132c(M2C_UNK, M2C_UNK);
-    return func_ov009_0222132c(size, 0x20);
+    M2C_UNK AllocLinkBuffer(M2C_UNK, M2C_UNK);
+    return AllocLinkBuffer(size, 0x20);
 }
 
 /* Free a link packet block: its 12-byte header plus the payload it carries. */
@@ -763,7 +763,7 @@ s32 QueueHostLinkPacket(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK IsLinkHost(void);
     M2C_UNK GetConnectedPlayers(void);
     M2C_UNK GetLinkLocalPlayerId(void);
-    M2C_UNK func_ov009_0222132c(M2C_UNK, M2C_UNK);
+    M2C_UNK AllocLinkBuffer(M2C_UNK, M2C_UNK);
     M2C_UNK MI_CpuFill8(void *, s32, s32);
     void *WriteLinkPacketHeader(void *, s8, s32, s32, s32, s32, u16);
     extern M2C_UNK gLinkState;
@@ -789,7 +789,7 @@ s32 QueueHostLinkPacket(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
         saved = previous;
     }
 
-    ptr = (void *)func_ov009_0222132c((M2C_UNK)(arg2 + 0x10), 0x20);
+    ptr = (void *)AllocLinkBuffer((M2C_UNK)(arg2 + 0x10), 0x20);
     if (ptr == 0) {
         u32 previous = saved;
         (void)*(volatile u16 *)0x04000208;
@@ -822,7 +822,7 @@ s32 QueueLinkPacket(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
     M2C_UNK IsLinkHost(void);
     M2C_UNK GetConnectedPlayers(void);
     M2C_UNK GetLinkLocalPlayerId(void);
-    M2C_UNK func_ov009_0222132c(M2C_UNK, M2C_UNK);
+    M2C_UNK AllocLinkBuffer(M2C_UNK, M2C_UNK);
     M2C_UNK MI_CpuFill8(void *, s32, s32);
     void *WriteLinkPacketHeader(void *, s8, s32, s32, s32, s32, u16);
     extern M2C_UNK gLinkState;
@@ -848,7 +848,7 @@ s32 QueueLinkPacket(s8 arg0, s32 arg1, s32 arg2, s32 arg3) {
         saved = previous;
     }
 
-    ptr = (void *)func_ov009_0222132c((M2C_UNK)(arg2 + 0x10), 0x20);
+    ptr = (void *)AllocLinkBuffer((M2C_UNK)(arg2 + 0x10), 0x20);
     if (ptr == 0) {
         u32 previous = saved;
         (void)*(volatile u16 *)0x04000208;
@@ -882,7 +882,7 @@ extern "C" s32 func_ov009_02224fec(s8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 si
     M2C_UNK IsLinkHost(void);
     M2C_UNK GetConnectedPlayers(void);
     M2C_UNK GetLinkLocalPlayerId(void);
-    M2C_UNK func_ov009_0222132c(M2C_UNK, M2C_UNK);
+    M2C_UNK AllocLinkBuffer(M2C_UNK, M2C_UNK);
     M2C_UNK MI_CpuFill8(void *, s32, s32);
     void *WriteLinkPacketHeader(void *, s8, s32, s32, s32, s32, u16);
     extern M2C_UNK gLinkState;
@@ -900,7 +900,7 @@ extern "C" s32 func_ov009_02224fec(s8 arg0, s32 arg1, s32 arg2, s32 arg3, s32 si
     {
     Ov009InterruptGuard guard;
 
-    ptr = (void *)func_ov009_0222132c(size + 0x10, 0x20);
+    ptr = (void *)AllocLinkBuffer(size + 0x10, 0x20);
     if (ptr == 0) {
         goto done;
     }

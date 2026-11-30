@@ -324,7 +324,9 @@ void HidePanelFace(s32 faceIndex) {
     UpdateScenePanelPalette(panel);
 }
 
-void func_02097410(void) {
+/* Scene-panel face operation the dialog scripts forward to through
+ * CallScenePanelFaceOp; it does nothing in this build. */
+void ScenePanelFaceOpNoOp(s32 faceIndex, s32 value1, s32 value2, s32 value3) {
 
 }
 
@@ -481,7 +483,9 @@ loop_17:
     SetMenuCursor(-1);
 }
 
-void func_02097768(void) {
+/* Empty tail of the message-box/dialog entity teardown: the release build has
+ * nothing more to do after DeleteTelopWindow, but the sequence still calls it. */
+void MessageBoxTeardownNoOp(void) {
 
 }
 
@@ -645,8 +649,10 @@ void HighlightScenePanelFace(s32 faceIndex) {
     UpdateScenePanelPalette(panel);
 }
 
-void func_02097aa8(void) {
-
+/* Give scene panel `panelIndex` the army (colour) `army`. This is a no-op stub
+ * in the release build (SetScenePanelArmyUnlessMessageBox forwards to it), so it
+ * ignores both arguments and changes nothing. */
+void SetScenePanelArmy(s32 panelIndex, s32 army) {
 }
 
 /* Clears the interior rows (all but the top and bottom border) of a scene

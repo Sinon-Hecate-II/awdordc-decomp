@@ -19,7 +19,7 @@ s32 MoveDestinationScore(s32 x, s32 y, u8 *unit) {
     s32 GetTerrainDefenseFromStars(s32, s32, s32);
     s32 Divide(s32, s32);
     s32 IsCaptureTargetAt(void *, s32, s32);
-    s32 func_ov000_021a93a8(void *, s32, s32);
+    s32 IsCaptureTargetAtAlt(void *, s32, s32);
     s32 score = 0;
     s32 indirectThreat;
     void *map;
@@ -48,7 +48,7 @@ s32 MoveDestinationScore(s32 x, s32 y, u8 *unit) {
             score += 0x10000;
         }
     }
-    if (func_ov000_021a93a8(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), x, y) == 1) {
+    if (IsCaptureTargetAtAlt(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), x, y) == 1) {
         score += 0x20000;
     }
     return score;

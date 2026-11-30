@@ -727,7 +727,9 @@ s32 GetSpriteScriptDuration(void *arg0) {
     }
 }
 #pragma pop
-void func_02091abc(void) {
+/* Intentionally empty sprite-animation-script stub (the first of a pair, next to
+ * SpriteScriptNoOp2); nothing in this build calls it. */
+void SpriteScriptNoOp1(void) {
 
 }
 
@@ -885,6 +887,8 @@ void ApplyScenePanelPalette(s32 palette, s32 highlighted) {
     DimPalette(M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_PALETTES) + ((palette << 5) & ~1));
 }
 
+/* Return the 3D sprite/panel manager state block (g3DSpriteManager), whose
+ * DS3D_MANAGER_* fields drive the message panels, dialogs and screen modes. */
 M2C_UNK *Get3DSpriteManager(void) {
     extern M2C_UNK g3DSpriteManager;
     return &g3DSpriteManager;

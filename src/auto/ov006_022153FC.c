@@ -158,7 +158,7 @@ children:;
     return arg0;
 }
 #pragma scheduling reset
-M2C_UNK func_ov006_022157a0(void *arg0) {
+M2C_UNK FriendCodeKeypad_DrawKey(void *arg0) {
     extern void *gKeyState;
     extern u16 **gCur3DSpriteEngine;
     extern u16 **g3DSpriteEngineSub;
@@ -378,9 +378,11 @@ void FriendCodeKeypad_PlayFocusSound(void)
   PlaySoundEffect(SOUND_MENU_SELECT);
 }
 
-void func_ov006_02215b78(void) {
-    M2C_UNK func_ov006_022157a0();
-    func_ov006_022157a0();
+/* Class-script action thunk for the keypad's clear/delete keys: draw the focused
+ * key by forwarding the key event in r0 to FriendCodeKeypad_DrawKey. */
+void FriendCodeKeypad_DrawEraseKeyEntry(void *key) {
+    M2C_UNK FriendCodeKeypad_DrawKey(void *);
+    FriendCodeKeypad_DrawKey(key);
 }
 
 void func_ov006_02215b84(u8 *arg0) {
@@ -493,9 +495,10 @@ void FriendCodeEntry_SelectSound(void) {
     PlaySoundEffect(SOUND_MENU_SELECT);
 }
 
-void func_ov006_02215dd8(void) {
-    M2C_UNK func_ov006_022157a0();
-    func_ov006_022157a0();
+/* Class-script action thunk: forward the keypad key in r0 to FriendCodeKeypad_DrawKey. */
+void FriendCodeKeypad_DrawKeyEntry(void *key) {
+    M2C_UNK FriendCodeKeypad_DrawKey(void *);
+    FriendCodeKeypad_DrawKey(key);
 }
 
 /* D-pad navigation for the friend-code keypad's action keys: up selects DELETE,
@@ -610,7 +613,7 @@ void PlayFriendCodeSelectSound(void) {
 extern u16 **gCur3DSpriteEngine;
 extern u16 **g3DSpriteEngineMain;
 #pragma optimization_level 2
-void func_ov006_0221619c(void *arg0) {
+void FriendCodeEntry_DrawPanel(void *arg0) {
 M2C_UNK DrawFrameBorderPulse(s16,s16,s32,s32,s32,s32);
 s32 GetSpriteAnimValue(s32);M2C_UNK SetTextSpriteValue(void *,s32);M2C_UNK DrawTextSprite(void *);M2C_UNK SetSpriteSlotScroll(s32,s32);
 extern u16 **gCur3DSpriteEngine;extern u16 **g3DSpriteEngineMain;extern s8 gFriendCodeInput[];

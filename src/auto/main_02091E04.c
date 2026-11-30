@@ -128,6 +128,8 @@ void Mark3DSpriteLayer3Dirty(void) {
     M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) | DS3D_DIRTY_LAYER3);
 }
 
+/* Dirty marker for 3D sprite layer 4 in Get3DSpriteLayerDirtyMarker: layer 4 has
+ * no tile data to rebuild, so there is nothing to flag. */
 void Mark3DSpriteLayerNoneDirty(void) {
 
 }
@@ -259,6 +261,7 @@ s32 MapScriptEndDialogSequence(void) {
     return 0;
 }
 
+/* Map-script placeholder step: performs no action and reports 0 (still not done). */
 s32 func_020921c4(void) {
     return 0;
 }

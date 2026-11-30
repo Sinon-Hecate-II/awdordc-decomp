@@ -47,7 +47,8 @@ void LoadProductionMenuScreen(u8 *screen) {
  CreateMenuUnitSprite(screen);
 }
 
-void func_020b9dc8(void) {
+/* Intentionally empty stub between the production menu screen's load and unload handlers; nothing in this build calls it. */
+void ProductionMenuNoOp(void) {
 
 }
 
@@ -55,7 +56,7 @@ void func_020b9dc8(void) {
  * layers, let the map view resume through its restore callback, then retire the
  * menu's remaining sprites. */
 void UnloadProductionMenuScreen(void) {
- void ClearTerrainLayerTiles(void); void Clear3DSpriteLayer(s32); void func_0207a668(void); void CloseAllActiveSpriteSlots(void);
+ void ClearTerrainLayerTiles(void); void Clear3DSpriteLayer(s32); void MapView_NoOp(void); void CloseAllActiveSpriteSlots(void);
  extern void **gCurrentMap;
  extern void *gCur3DSpriteEngine;
  void (*restoreMapView)(void);
@@ -64,7 +65,7 @@ void UnloadProductionMenuScreen(void) {
  M2C_FIELD(gCur3DSpriteEngine,u8 *,DS3D_ENGINE_DIRTY)|=DS3D_DIRTY_LAYER2;
  restoreMapView=M2C_FIELD(M2C_FIELD(gCurrentMap,void **,4),void (**)(void),4);
  if(restoreMapView) restoreMapView();
- func_0207a668(); CloseAllActiveSpriteSlots();
+ MapView_NoOp(); CloseAllActiveSpriteSlots();
 }
 
 /* Report whether `player` may build a unit of `kind`: the map must not have

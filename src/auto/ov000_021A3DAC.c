@@ -450,7 +450,7 @@ s32 IsGroupUnitRatioOk(s32 groupIndex, s32 unitKind) {
  * value, must cover the price. */
 u8 CanReservePurchaseFunds(s32 price) {
     s32 Divide(s32, M2C_UNK);
-    s32 func_020a886c(u16, M2C_UNK);
+    s32 GetPlayerCostRate(u16, M2C_UNK);
     extern void **gCurrentMap;
     extern void *gAiState;
     s32 income;
@@ -474,7 +474,7 @@ u8 CanReservePurchaseFunds(s32 price) {
     if (price > (s32) ((income * 2) - armyValue)) {
         return 0U;
     }
-    if ((s32) (price + Divide((func_020a886c(player, 0) + 0x64) * 0x7D0, 0x64)) < (s32) ((M2C_FIELD(record, s32 *, PLAYER_REC_FUNDS) + M2C_FIELD(record, s32 *, PLAYER_REC_INCOME)) - armyValue)) {
+    if ((s32) (price + Divide((GetPlayerCostRate(player, 0) + 0x64) * 0x7D0, 0x64)) < (s32) ((M2C_FIELD(record, s32 *, PLAYER_REC_FUNDS) + M2C_FIELD(record, s32 *, PLAYER_REC_INCOME)) - armyValue)) {
         result = 1;
     } else {
         result = 0;

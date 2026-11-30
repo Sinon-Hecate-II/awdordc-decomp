@@ -394,7 +394,7 @@ void InitResultsScreenGraphics(void *arg0) {
     LoadFaceTextureAndPaletteAt(temp_r4, temp_r1, 0x7100, 4);
 }
 #pragma scheduling reset
-void func_ov005_02219a24(void *p){
+void AnimateResultPaletteFadeIn(void *p){
 extern s32 data_027e01d8;
 s32 i,v; u32 a,b;
 if(M2C_FIELD(p,s32 *,0x60)<=0){Sprite_ResumeAnimationRepeat(p);return;}
@@ -412,7 +412,7 @@ M2C_FIELD(p,s32 *,0x5c)=0;Sprite_ResumeAnimation(p);
 
 #pragma push
 #pragma opt_instruction_scheduling off
-void func_ov005_02219aec(void *p){
+void AnimateResultPaletteFadeOut(void *p){
 extern s32 data_027e01d8;
 s32 i,v; u32 a,b;
 if(M2C_FIELD(p,s32 *,0x64)<=0){Sprite_ResumeAnimationRepeat(p);return;}
@@ -428,14 +428,17 @@ M2C_FIELD(p,s32 *,0x5c)=0;Sprite_ResumeAnimation(p);
 }
 }
 #pragma pop
-void func_ov005_02219bb4(void) {
-    void func_ov005_02219a24();
-    func_ov005_02219a24();
+/* Class-script action thunk: advance the result screen's palette fade-in. */
+void AnimateResultPaletteFadeInEntry(void *obj) {
+    void AnimateResultPaletteFadeIn(void *);
+    AnimateResultPaletteFadeIn(obj);
 }
 
-void func_ov005_02219bc0(void) {
-    void func_ov005_02219aec();
-    func_ov005_02219aec();
+/* Sprite-script entry thunk: forward the result-screen transition object in r0 to
+ * the per-frame palette fade-out step. */
+void AnimateResultPaletteFadeOutEntry(void) {
+    void AnimateResultPaletteFadeOut();
+    AnimateResultPaletteFadeOut();
 }
 
 /* Advances the result screen's background reveal: over 16 frames it slides the page
@@ -484,14 +487,18 @@ AddSprite((u16)(columnX&xMask),screenY,(u16)((tileMask&(tileBase>>boundary))|0xe
 }
 }
 
-void func_ov005_02219e40(void) {
-    void AnimateResultSlide();
-    AnimateResultSlide();
+/* Class-script action thunk: forward the result-screen transition object in r0 to
+ * the per-frame slide step. */
+void AnimateResultSlideEntry(void *obj) {
+    void AnimateResultSlide(void *);
+    AnimateResultSlide(obj);
 }
 
-void func_ov005_02219e4c(void) {
-    void DrawResultSlideBand();
-    DrawResultSlideBand();
+/* Class-script action thunk: forward the result-screen slide object in r0 to
+ * DrawResultSlideBand. */
+void DrawResultSlideBandEntry(void *obj) {
+    void DrawResultSlideBand(void *);
+    DrawResultSlideBand(obj);
 }
 
 #pragma opt_strength_reduction off

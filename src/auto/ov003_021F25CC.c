@@ -291,7 +291,7 @@ void InitMapSelectScreen(s32 arg0) {
     s32 IsLinkSessionActive(void);
     void CreateSubScreenLinkIndicator(void);
     void SetOv003SceneTextY(s32);
-    void func_ov003_021f2e98(s32);
+    void Ov003_AdvanceMapSelectState(s32);
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineSub, *g3DSpriteEngineMain;
     extern M2C_UNK data_ov003_0220fcb4;
     extern M2C_UNK data_ov003_0220fca8;
@@ -382,12 +382,12 @@ void InitMapSelectScreen(s32 arg0) {
         CreateSubScreenLinkIndicator();
     }
     SetOv003SceneTextY(0x6E0);
-    func_ov003_021f2e98(arg0);
+    Ov003_AdvanceMapSelectState(arg0);
     *(u8 *)((u8 *)arg0 + 0x34) = 3;
 }
 
 /* Advance the cursor/movement state machine for the current entry. */
-void func_ov003_021f2e98(s32 entry) {
+void Ov003_AdvanceMapSelectState(s32 entry) {
  M2C_UNK AddSceneObjectChild(); M2C_UNK GotoSpriteAnimationLabel(M2C_UNK,M2C_UNK);
  void Sprite_ResumeAnimation(s32); s32 IsOv003SceneActive(void); void Ov003_CreateScreenTransition(void);
  s32 GetMapConfirmState(void); void EnableMapConfirm(void); void DisableMapConfirm(void);
@@ -446,8 +446,10 @@ void func_ov003_021f2e98(s32 entry) {
  return;
  }
 }
-void func_ov003_021f34d8(void) {
-    ((void (*)())InitMapSelectScreen)();
+/* Tail-call thunk: forwards the map-select screen object in r0 to
+ * InitMapSelectScreen. */
+void InitMapSelectScreenEntry(s32 arg0) {
+    ((void (*)(s32))InitMapSelectScreen)(arg0);
 }
 
 /* Applies the map-select confirm state to the map, and in a link session on the
@@ -494,8 +496,10 @@ void RefreshMapSelectLinkState(s32 entry) {
     GotoSpriteAnimationLabel(entry, 5);
 }
 
-void func_ov003_021f35a4(void) {
-    void func_ov003_021f2e98();
-    func_ov003_021f2e98();
+/* Tail-call thunk: advance the map-select cursor/movement state machine for the
+ * entry already in r0 (Ov003_AdvanceMapSelectState). */
+void Ov003_AdvanceMapSelectStateEntry(s32 entry) {
+    void Ov003_AdvanceMapSelectState(s32);
+    Ov003_AdvanceMapSelectState(entry);
 }
 

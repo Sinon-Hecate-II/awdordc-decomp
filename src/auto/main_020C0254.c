@@ -244,7 +244,7 @@ void CloseCarriedUnitListMenu(void *menu) {
     void UpdateListMenu(void);
     void CloseCarriedUnitListSprites();
     void ResetMapViewLayers(void);
-    M2C_UNK func_0207a668();
+    M2C_UNK MapView_NoOp();
     M2C_UNK ReleaseMapViewHold();
     extern void *gCurrentMap;
     void (*callback)(void);
@@ -253,7 +253,7 @@ void CloseCarriedUnitListMenu(void *menu) {
     ResetMapViewLayers();
     callback = M2C_FIELD(M2C_FIELD(gCurrentMap, void **, 4), void (**)(void), 4);
     if (callback != NULL) callback();
-    func_0207a668();
+    MapView_NoOp();
     ReleaseMapViewHold();
 }
 
@@ -280,6 +280,7 @@ u8 IsCarriedUnitListOpen(void) {
     return open;
 }
 
+/* Carried-unit list menu predicate: this build stubs it to always return 0. */
 s32 func_020c05e8(void) {
     return 0;
 }
@@ -710,7 +711,8 @@ void ResetMapPreviewLayerFrame(void *sprite) {
     M2C_FIELD(sprite, s16 *, MAP_PREVIEW_SPRITE_FRAME) = 0;
 }
 
-void func_020c1190(void) {
+/* Intentionally empty stub in the map-preview layer section; nothing in this build calls it. */
+void MapPreviewLayerNoOp(void) {
 
 }
 

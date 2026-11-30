@@ -121,9 +121,11 @@ void Ov003SceneView_CancelMapSelect(Ov003SceneView *view) {
     Sprite_ResumeAnimation(view);
 }
 
-void func_ov003_021e3708(void) {
-    M2C_UNK Sprite_ResumeAnimation();
-    Sprite_ResumeAnimation();
+/* Tail-call thunk: resume the animation of the sprite already in r0
+ * (Sprite_ResumeAnimation). */
+void Sprite_ResumeAnimationEntry(void *sprite) {
+    M2C_UNK Sprite_ResumeAnimation(void *);
+    Sprite_ResumeAnimation(sprite);
 }
 
 #pragma push

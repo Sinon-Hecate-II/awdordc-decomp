@@ -186,8 +186,10 @@ s32 func_02062cf8(M2C_UNK context, u8 *data, s32 size) {
     return result;
 }
 
-void SBServerListSetError(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x4AC) = arg1;
+/* Record the error message the master reported for the list (SB_SLIST_ERROR,
+ * NULL while there is none). */
+void SBServerListSetError(void *list, char *error) {
+    M2C_FIELD(list, char **, SB_SLIST_ERROR) = error;
 }
 
 s32 SBServerListProcessConnectReply(void *a){

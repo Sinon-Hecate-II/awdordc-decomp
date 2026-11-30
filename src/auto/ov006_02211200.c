@@ -47,7 +47,7 @@ static inline u8 Visible02211388(void *p){return M2C_FIELD(M2C_FIELD(p,void **,0
 
 
 #pragma optimization_level 3
-void func_ov006_02211200(void *arg0) {
+void CreateScreenSprites(void *arg0) {
 M2C_UNK Apply3DSpriteBanks();
 M2C_UNK GX_SetBankForObjExtPalette(M2C_UNK);
 M2C_UNK GX_ReleaseBankGrantForBGExtPalette();

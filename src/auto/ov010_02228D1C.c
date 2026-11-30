@@ -415,6 +415,7 @@ s32 SetOnlineMessageHandler(s32 handler) {
     return previous;
 }
 
+// Tail-call thunk: forwards the online session's leave check to the shared helper.
 s32 Ov010Online_CanLeaveSession(void) {
     s32 CanLeaveOnlineSession();
     return CanLeaveOnlineSession();
@@ -638,6 +639,7 @@ result=M2C_FIELD(b,s32 *,8)+12;
 return result;
 }
 
+// Tail-call thunk: online transport's player id resolves to the local player id.
 s32 GetOnlineTransportPlayerId(void) {
     s32 GetLocalPlayerId();
     return GetLocalPlayerId();
@@ -657,6 +659,7 @@ u16 GetOnlinePeerMask(void) {
     return (u16)GetOnlinePlayerMask();
 }
 
+/* Number of players in a DS local/wireless link session (always two). */
 s32 GetLinkPlayerCount(void) {
     return 2;
 }
@@ -706,7 +709,9 @@ QueueOnlineLinkPacket(ONLINE_PACKET_PLAYER_STATUS,&gLocalPlayerStatus,ONLINE_PLA
 return 1;
 }
 
-M2C_UNK *GetLocalPlayerStatus(void) {
+/* The local player's online status record (gLocalPlayerStatus), a 44-byte
+ * ONLINE_PLAYER_RECORD. */
+void *GetLocalPlayerStatus(void) {
     extern M2C_UNK gLocalPlayerStatus;
     return &gLocalPlayerStatus;
 }

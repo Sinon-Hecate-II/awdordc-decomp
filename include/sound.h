@@ -271,6 +271,7 @@ enum {
  * below 0x02000000 is an offset from the object itself), followed by one word
  * per entry giving where that entry's bytes start in the file (the next entry's
  * word, or the file size for the last entry, is where they end). */
+#define PACKED_TABLE_ENTRY_COUNT 0x38 /* s32 entries in a packed table (a wave archive or the bank/animation table) */
 #define WAVE_ARCHIVE_COUNT     0x38 /* s32 number of entries */
 #define WAVE_ARCHIVE_ENTRIES   0x3C /* s32[count] per-entry data pointers (then the offsets) */
 #define WAVE_ARCHIVE_POINTER_BASE 0x02000000 /* packed-table values at or above this are main-RAM pointers; below it they are offsets into the archive */

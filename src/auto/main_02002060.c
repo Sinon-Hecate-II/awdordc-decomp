@@ -60,6 +60,10 @@ void func_020021c0(s32 *a, s32 *b) {
  b[0]=(s32)((P*a[0]+(1LL<<44))>>45); b[1]=(s32)((P*a[1]+(1LL<<44))>>45); b[2]=(s32)((P*a[2]+(1LL<<44))>>45); }
 }
 
+/* Empty function (a bare `bx lr`) called from the system/display init paths --
+ * after GX_SetVBlankIrq(0) in Ov001_InitCore and after InitTimerQueue in the
+ * graphics init func_020e4378. It does nothing in this build; purpose not
+ * recoverable -- kept as a placeholder. */
 void func_020022d8(void) {
 
 }

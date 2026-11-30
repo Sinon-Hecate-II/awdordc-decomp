@@ -140,8 +140,8 @@ void FormatMatchmakingMessage(M2C_UNK text, s32 playerId, s32 capacity, s32 mode
 s32 func_0203ecb0(s32 mode, s32 sessionId, s32 data) {
     s32 SBServerHasPrivateAddress(void *);
     s32 SBServerGetIp(s32 *);
-    s32 func_020617b4(void *);
-    s32 func_02060c90(void *);
+    s32 SBServerListGetMasterAddress(void *);
+    s32 SBServerGetPrivateIp(void *);
     u16 SBServerGetQueryPort(void *);
     s32 GetLocalIpAddressNetworkOrder(void);
     u16 SBServerGetPort(void *);
@@ -169,11 +169,11 @@ s32 func_0203ecb0(s32 mode, s32 sessionId, s32 data) {
         sessionId = ((u32)high << 16) | low;
         if (SBServerHasPrivateAddress((void *)data)) {
             value = SBServerGetIp((s32 *)data);
-            if (value != func_020617b4(M2C_FIELD(GetConnection(), void **, 0xe4))) {
+            if (value != SBServerListGetMasterAddress(M2C_FIELD(GetConnection(), void **, 0xe4))) {
                 deferred = 1;
             } else {
                 s = GetConnection();
-                M2C_FIELD(s + index * 4, s32 *, 0x210) = func_02060c90((void *)data);
+                M2C_FIELD(s + index * 4, s32 *, 0x210) = SBServerGetPrivateIp((void *)data);
                 s = GetConnection();
                 M2C_FIELD(s + index * 2, u16 *, 0x290) = SBServerGetQueryPort((void *)data);
                 deferred = result;
@@ -247,7 +247,7 @@ s32 StartPeerConnect(void *arg0) {
     s32 gt2AddressToString(s32, M2C_UNK, M2C_UNK);
     s32 NatNeg_BeginNegotiation(s32, s32, u8, M2C_UNK *, M2C_UNK *, void *);
     M2C_UNK SBServerListSendNATNegotiation(s32, s32, u16, s32);
-    extern M2C_UNK func_02043e0c;
+    extern M2C_UNK NatNegEventNoop;
     void OnPeerConnect(s32,s32,s32,void *);
     s32 result;
     s32 retries;
@@ -262,7 +262,7 @@ s32 StartPeerConnect(void *arg0) {
     }
     retries = 0;
 loop_4:
-    result = NatNeg_BeginNegotiation(GT2SocketHandle(*M2C_FIELD(GetConnection(), s32 **, CONN_SESSION_GT2_SOCKET)), attempt->natNeg, attempt->isJoin, &func_02043e0c, (M2C_UNK *)&OnPeerConnect, attempt);
+    result = NatNeg_BeginNegotiation(GT2SocketHandle(*M2C_FIELD(GetConnection(), s32 **, CONN_SESSION_GT2_SOCKET)), attempt->natNeg, attempt->isJoin, &NatNegEventNoop, (M2C_UNK *)&OnPeerConnect, attempt);
     if (result == 0) {
         return result;
     }

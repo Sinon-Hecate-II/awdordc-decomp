@@ -49,9 +49,11 @@ void Ov001_AllocWirelessWork(M2C_UNK size) {
     Ov001_Alloc(size, 0x20);
 }
 
-void Ov001_FreeWirelessWork(void) {
-    M2C_UNK Ov001_FreeHeapBlock();
-    Ov001_FreeHeapBlock();
+/* Wireless worker free callback: return the block allocated by
+ * Ov001_AllocWirelessWork to the overlay heap. */
+void Ov001_FreeWirelessWork(s32 block) {
+    void Ov001_FreeHeapBlock(s32);
+    Ov001_FreeHeapBlock(block);
 }
 
 /* Run the ov001 front end (title and menu screens) on the caller's work buffer

@@ -287,6 +287,8 @@ void Ov010Online_OnPeerJoined(s32 slot, s32 data) {
     callback(slot, data);
 }
 
+/* Empty acknowledgment callback handed to RequestMatchStart by
+ * Ov010Online_RequestMatchStart; the original build gives it no body. */
 void Ov010Online_MatchStartNoop(void) {
 
 }
@@ -399,11 +401,14 @@ s32 GetNetErrorCode(void) {
     GetNetErrorVeneer(&error[1], &error[0]);
 }
 
-void GetNetErrorVeneer(void) {
-    M2C_UNK GetNetError();
-    GetNetError();
+/* Entry thunk: fetch the pending network error, forwarding its detail and type
+ * output pointers (already in r0/r1) through to GetNetError. */
+void GetNetErrorVeneer(s32 *outParam, s32 *outType) {
+    s32 GetNetError(s32 *, s32 *);
+    GetNetError(outParam, outType);
 }
 
+/* Veneer: clear the network error unless it is the fatal code (tail-call thunk). */
 void ClearNetErrorVeneer(void) {
     M2C_UNK ClearNetError();
     ClearNetError();
@@ -489,9 +494,11 @@ s32 Ov010Online_WaitForConnection(void) {
     return 1;
 }
 
-M2C_UNK Ov010Online_OpenHttpConnection(M2C_UNK arg0) {
-    M2C_UNK OpenWfcHttpConnectionThunk(M2C_UNK);
-    return OpenWfcHttpConnectionThunk(arg0);
+/* Entry thunk: open the WFC HTTP connection with `timeout` (0 picks the default)
+ * for the ov010 online session; returns 1 once the attempt is under way. */
+s32 Ov010Online_OpenHttpConnection(s32 timeout) {
+    s32 OpenWfcHttpConnectionThunk(s32);
+    return OpenWfcHttpConnectionThunk(timeout);
 }
 
 /* Step the matchmaking HTTP request: return 1 while it is still running, else
@@ -549,8 +556,10 @@ void Ov010MatchmakingSprite_Update(void *sprite) {
     Sprite_ResumeAnimation(sprite);
 }
 
-void func_ov010_02228714(void) {
-    M2C_UNK Wfc_PollSessionEnd();
+/* Entry thunk: poll the WFC session's shutdown, dropping the result; used by the
+ * online label's session-end action. */
+void Wfc_PollSessionEndThunk(void) {
+    s32 Wfc_PollSessionEnd(void);
     Wfc_PollSessionEnd();
 }
 
@@ -905,12 +914,16 @@ void CreateOnlineDepartureObject(M2C_UNK owner) {
     CreateSpriteObject(&gOnlineDepartureSpriteClass, owner);
 }
 
-void func_ov010_02228cbc(void) {
-    M2C_UNK DisconnectPeerSlot();
-    DisconnectPeerSlot();
+/* Entry thunk: disconnect the player/peer whose slot is in r0, forwarding it to
+ * DisconnectPeerSlot. */
+s32 DisconnectPeerSlotEntry(s32 playerId) {
+    s32 DisconnectPeerSlot(s32);
+    return DisconnectPeerSlot(playerId);
 }
 
-void func_ov010_02228cc8(void) {
+/* Entry thunk: return the ov010 online session's link signal grade, forwarding to
+ * WFC_GetLinkSignalLevelThunk. */
+void Ov010Online_GetLinkSignalLevel(void) {
     M2C_UNK WFC_GetLinkSignalLevelThunk();
     WFC_GetLinkSignalLevelThunk();
 }

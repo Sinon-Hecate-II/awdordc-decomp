@@ -127,8 +127,9 @@ void AddCoPowerMeterPointsIfEnabled(s32 player, s32 points) {
     AddCoPowerMeterPoints(player, points);
 }
 
+/* Meter points one star of a player's CO power meter is worth. */
 s32 GetCoPowerMeterPointsPerStar(void) {
-    return 0xA;
+    return CO_METER_POINTS_PER_STAR;
 }
 
 /* Whether a player's CO power is charged: CO powers must be enabled for the map,
@@ -341,7 +342,8 @@ void RestockUnit(s32 unit) {
     RefillUnitFuel(unit, 0);
 }
 
-void func_020a30bc(void) {
+/* Intentionally empty scripted-action stub; nothing in this build calls it. */
+void UnitScriptNoOp(void) {
 
 }
 
@@ -634,14 +636,14 @@ void CreatePlayerArmyDisplayPanel(s16 player) {
     M2C_FIELD(CreateSpriteObject(&gPlayerArmyDisplayPanelClass), s16 *, 0x6C) = player;
 }
 
-s32 NormalizeWeather(s32 arg0) {
-    s32 var_r0;
-
-    var_r0 = arg0;
-    if (var_r0 == 0xFE) {
-        var_r0 = 1;
+/* Normalize a weather value for the weather transition sprite: the map-data
+   marker MAP_WEATHER_UNSET is shown as rain, any other value passes through. */
+s32 NormalizeWeather(s32 weather) {
+    s32 normalized = weather;
+    if (normalized == MAP_WEATHER_UNSET) {
+        normalized = WEATHER_RAIN;
     }
-    return var_r0;
+    return normalized;
 }
 
 /* Apply a weather change to the map: store the change sprite's weather id in the

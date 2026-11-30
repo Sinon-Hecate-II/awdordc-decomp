@@ -111,6 +111,8 @@ void *ScrollBar_Destroy(void *bar) {
     return bar;
 }
 
+/* Non-deleting destructor of a scroll bar's thumb (slot 0 of the thumb vtable):
+ * the thumb owns no resources of its own, so it is intentionally empty. */
 void ScrollBarThumb_Destroy(void) {
 
 }

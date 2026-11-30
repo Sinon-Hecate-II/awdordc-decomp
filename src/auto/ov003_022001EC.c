@@ -97,15 +97,24 @@ void *DestroyOv003Object(Ov003Object *obj) {
     return obj;
 }
 
+/* Non-freeing destructor of the ov003 paged map list (slot 0 of
+ * gOv003MapListVTable): the list owns no heap of its own, so this does nothing.
+ * Ov003MapList_Delete is its deleting twin. */
 void Ov003MapList_Destroy(void) {
 
 }
 
+/* Non-freeing destructor of the ov003 battle-setup option-list list widget (slot
+ * 0 of gOv003OptionListVTable): the list owns no separate allocation, so this
+ * does nothing. Ov003OptionList_Delete is its deleting twin. */
 void Ov003OptionList_Destroy(void) {
 
 }
 
-void func_ov003_022003e4(void) {
+/* Non-freeing destructor of the ov003 option-list scroll widget (slot 0 of
+ * gOv003OptionListScrollVTable): the widget owns no separate allocation, so this
+ * does nothing. Ov003OptionListScroll_Delete is its deleting twin. */
+void Ov003OptionListScroll_Destroy(void) {
 
 }
 

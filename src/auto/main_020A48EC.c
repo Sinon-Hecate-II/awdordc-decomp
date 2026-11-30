@@ -147,10 +147,16 @@ void AppendSelectionEntry(s32 x, s32 y, s32 unitId, s32 orderType) {
     gSelectionQueueCount++;
 }
 
+/* Horizontal offset from an order record's stored tile to the centre of the 3x3
+ * area it covers: an area order is recorded one tile up and left of its centre,
+ * so the centre is one tile to the right. */
 s32 GetOrderCenterOffsetX(void) {
     return 1;
 }
 
+/* Vertical offset from an order record's stored tile to the centre of the 3x3
+ * area it covers: an area order is recorded one tile up and left of its centre,
+ * so the centre is one tile down. */
 s32 GetOrderCenterOffsetY(void) {
     return 1;
 }

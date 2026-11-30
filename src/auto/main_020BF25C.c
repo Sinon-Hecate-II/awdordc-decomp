@@ -108,7 +108,8 @@ s32 i;u8 *army=(u8 *)&gMovementCostTable;
 i=0;do{if(mapId==M2C_FIELD(army,u16 *,ARMY_DATA_UNLOCK_MAP))SetCoUnlocked(i,1);i++;army+=ARMY_DATA_SIZE;}while(i<CO_COUNT);
 }
 
-void func_020bf858(void) {
+/* No-op: intentionally empty hook called by the battle-cursor update routines. */
+void BattleCursorNoOp(void) {
 
 }
 

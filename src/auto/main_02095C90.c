@@ -112,7 +112,9 @@ void CloseTelopWindow(void) {
     gCur3DSpriteEngine = savedEngine;
 }
 
-void func_02095f90(void) {
+/* Empty no-op in the telop (caption) window code; no source calls it in this
+ * build. */
+void TelopWindowNoOp(void) {
 
 }
 

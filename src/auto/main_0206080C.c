@@ -219,8 +219,9 @@ double SBServerGetFloatValue(GpiPlayer *server, s32 key, double def) {
     return def;
 }
 
-s32 SBServerGetIp(s32 *arg0) {
-    return *arg0;
+/* GameSpy SBServerGetIp: the server's address as the record received it. */
+s32 SBServerGetIp(GpiPlayer *server) {
+    return server->ip;
 }
 
 /* GameSpy SBServerGetPort: the server's query port in host byte order (the
@@ -229,8 +230,9 @@ u16 SBServerGetPort(GpiPlayer *server) {
     return SwapPair60E(server->port);
 }
 
-u16 SBServerGetPortNBO(void *arg0) {
-    return M2C_FIELD(arg0, u16 *, 4);
+/* GameSpy SBServerGetPortNBO: the server's port as stored, in network byte order. */
+u16 SBServerGetPortNBO(GpiPlayer *server) {
+    return server->port;
 }
 
 /* GameSpy SBServerHasPrivateAddress: true when the server record carries its own
@@ -242,8 +244,10 @@ s32 SBServerHasPrivateAddress(GpiPlayer *server) {
     return 0;
 }
 
-s32 func_02060c90(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 8);
+/* GameSpy SBServerGetPrivateIp: the address the server reports for its queries
+ * (used when it announced a private/NAT address). */
+s32 SBServerGetPrivateIp(GpiPlayer *server) {
+    return server->address;
 }
 
 /* Return the query port of server record `server` (GpiPlayer.queryPort, kept in
@@ -255,12 +259,16 @@ u16 SBServerGetQueryPort(GpiPlayer *server) {
     return (u16) ((u8) ((s32) port >> 8) | ((port << 8) & 0xFF00));
 }
 
-void SBServerSetNext(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x20) = arg1;
+/* Set the record's queue link: the next server in a query queue or on the
+ * browser's chain of removed servers. */
+void SBServerSetNext(GpiPlayer *server, GpiPlayer *next) {
+    server->next = next;
 }
 
-s32 SBServerGetNext(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x20);
+/* GameSpy SBServerGetNext: the next server on the record's queue link (the
+ * browser's removed-server chain or a query queue). */
+GpiPlayer *SBServerGetNext(GpiPlayer *server) {
+    return server->next;
 }
 
 /* True when a key from a QR2 reply is an ordinary server field: the reply's
@@ -385,8 +393,10 @@ void CompareServerKeys(s32 *keyA, s32 *keyB) {
     StringCompareNoCase(*keyA, *keyB);
 }
 
-s32 SBServerGetPing(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x1C);
+/* GameSpy SBServerGetPing: the server's round-trip time in milliseconds (while
+ * its detail query is still queued, the time the query was sent). */
+s32 SBServerGetPing(GpiPlayer *server) {
+    return server->ping;
 }
 
 /* Allocates a server record for the address the browser saw it at, with an empty
@@ -405,8 +415,9 @@ void *SBServerNew(s32 unused,s32 ip,s32 port){
  server->queryPort=0;return server;
 }
 
-void gpiPlayerSetFlags(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x15) = arg1;
+/* Set a gpi player record's flags byte (GpiPlayer.flags at +0x15). */
+void gpiPlayerSetFlags(GpiPlayer *player, u8 flags) {
+    player->flags = flags;
 }
 
 /* Store the address a gpi player record reports for queries (GpiPlayer.address)
@@ -416,16 +427,19 @@ void gpiPlayerSetAddress(GpiPlayer *player, s32 address, s16 port) {
     player->queryPort = port;
 }
 
-void gpiPlayerSetValue(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x10) = arg1;
+/* Set a gpi player record's optional value field (GpiPlayer.value at +0x10). */
+void gpiPlayerSetValue(GpiPlayer *player, s32 value) {
+    player->value = value;
 }
 
-void gpiPlayerSetState(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x14) = arg1;
+/* Set a gpi player record's state byte (GpiPlayer.state, GPI_PLAYER_STATE_* bits). */
+void gpiPlayerSetState(GpiPlayer *player, u8 state) {
+    player->state = state;
 }
 
-u8 gpiPlayerGetState(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0x14);
+/* Read a gpi player record's state byte (GpiPlayer.state, GPI_PLAYER_STATE_* bits). */
+u8 gpiPlayerGetState(GpiPlayer *player) {
+    return player->state;
 }
 
 /* Whether `server` is the server pointer the QR2 reply parser keeps at offset 4
@@ -444,7 +458,7 @@ s32 func_02061168(s32 server) {
  * detail query; once a pending server finishes it clears the pending query. */
 void Qr2ServerEventCallback(void *serverList,u32 event,void *server,void *self){
 void Qr2Query_StartServerQuery(void *,void *,s32,s32);
-void func_0206040c(void *,s32);
+void Qr2Query_SetMasterAddress(void *,s32);
 s32 Vector_GetCount(s32);
 M2C_UNK SBServerListDisconnect(void *);
 s32 queryFlag;
@@ -469,7 +483,7 @@ if(!Vector_GetCount(M2C_FIELD(serverList,s32 *,4))||!M2C_FIELD(self,s32 *,0x10))
 M2C_FIELD(self,void (**)(void *,s32,void *,s32),0x630)(self,4,0,M2C_FIELD(self,s32 *,0x634));break;
 case 5:
 M2C_FIELD(self,void (**)(void *,s32,void *,s32),0x630)(self,5,0,M2C_FIELD(self,s32 *,0x634));break;
-case 6:func_0206040c(self,M2C_FIELD(self,s32 *,0x4ec));break;
+case 6:Qr2Query_SetMasterAddress(self,M2C_FIELD(self,s32 *,0x4ec));break;
 }
 if(!server)return;
 if(M2C_FIELD(server,s32 *,0)!=M2C_FIELD(self,s32 *,0x628))return;
@@ -648,7 +662,10 @@ void SBServerListSort(s32 browser, s32 descending, s32 field, s32 sortKind) {
     SBServerListSortServers(browser + SB_LIST_QUERY, descending, field, sortKind);
 }
 
-s32 func_020617b4(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x4EC);
+/* Server-browser accessor: the master server's IPv4 address
+ * (SB_SLIST_MASTER_ADDRESS of the list record, which starts SB_LIST_QUERY bytes
+ * into the browser object). */
+s32 SBServerListGetMasterAddress(s32 browser) {
+    return M2C_FIELD(browser + SB_LIST_QUERY, s32 *, SB_SLIST_MASTER_ADDRESS);
 }
 

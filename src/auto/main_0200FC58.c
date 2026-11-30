@@ -190,7 +190,7 @@ fail:M2C_FIELD(p,s32 *,0x18)=M2C_FIELD(p,s32 *,4)=0;M2C_FIELD(gSaveDeviceState,s
  * and destination in chunks (through a bounce buffer for reads), then wakes the waiting thread
  * and calls the completion callback. */
 void RunTransferTask(void *arg0) {
-    void func_02000b9c(s32);
+    void Main_Noop(s32);
     void OS_WakeupThread(void *);
     void DC_InvalidateRange(void *, s32);
     void TaskWake(void *);
@@ -217,7 +217,7 @@ void RunTransferTask(void *arg0) {
     mode = M2C_FIELD(arg0, u32 *, 0x34);
     retries = M2C_FIELD(arg0, s32 *, 0x30);
     chunk = 0x100;
-    func_02000b9c(0x02000BC4);
+    Main_Noop(0x02000BC4);
     if (type == 0xB) {
         chunk = SaveDevice_GetTransferChunk();
     }
@@ -286,7 +286,7 @@ done:
 s32 SaveDevice_Transfer(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 arg5, s32 arg6, s32 arg7, s32 arg8) {
     extern void *gSaveDeviceState;
     extern M2C_UNK gSocketManager;
-    void func_02000b9c(s32);
+    void Main_Noop(s32);
     s32 OS_DisableInterrupts(void);
     void OS_RestoreInterrupts(s32);
     void OS_SleepThread(void *);
@@ -296,7 +296,7 @@ s32 SaveDevice_Transfer(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 arg4, s32 ar
     s32 state;
     s32 a6, a7, a8, a5;
 
-    func_02000b9c(0x2000bc4);
+    Main_Noop(0x2000bc4);
     state = OS_DisableInterrupts();
     while (M2C_FIELD(p, u32 *, 0x114) & 0x4) {
         OS_SleepThread((u8 *)p + 0x10c);
@@ -342,9 +342,9 @@ s32 SaveDevice_GetTransferChunk(void) {
 #pragma opt_copy_propagation off
 s32 SaveDevice_Configure(s32 arg0) {
 extern void *gSaveDeviceState;extern M2C_UNK gSocketManager;
-void func_02000b9c(s32);s32 OS_DisableInterrupts(void);void OS_RestoreInterrupts(s32);void OS_SleepThread(void *);void OS_WakeupThread(void *);void TaskWake(void *);void func_0200fe94(s32);void func_02010d14(void *,s32,s32);M2C_UNK SystemHalt();
+void Main_Noop(s32);s32 OS_DisableInterrupts(void);void OS_RestoreInterrupts(s32);void OS_SleepThread(void *);void OS_WakeupThread(void *);void TaskWake(void *);void func_0200fe94(s32);void func_02010d14(void *,s32,s32);M2C_UNK SystemHalt();
 void *p=&gSaveDeviceState; u32 state,state2;s32 value;void (*callback)(s32);
-func_02000b9c(0x2000bc4);
+Main_Noop(0x2000bc4);
 if(arg0==0)SystemHalt();
 SaveDevice_AssertEnabled();
 state=OS_DisableInterrupts();

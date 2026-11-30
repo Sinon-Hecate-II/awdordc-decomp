@@ -24,8 +24,9 @@ thread->priority=priority;InsertReadyThread(thread);RescheduleThreads();}
 OS_RestoreInterrupts(state);return 1;
 }
 
-s32 GetThreadPriority(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x70);
+/* Return a thread's run priority (the scheduler orders the ready list by it). */
+s32 GetThreadPriority(Thread *thread) {
+    return thread->priority;
 }
 
 /* Put the running thread to sleep for at least `milliseconds`: arm a one-shot
@@ -142,8 +143,9 @@ s32 OS_EnableScheduler(void) {
     return previous;
 }
 
-void func_02006198(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0xB4) = arg1;
+/* Set the callback the scheduler runs once with this thread's exit status. */
+void SetThreadExitCallback(void *thread, s32 callback) {
+    M2C_FIELD(thread, s32 *, THREAD_EXIT_CALLBACK) = callback;
 }
 
 #pragma optimization_level 1
@@ -178,6 +180,9 @@ M2C_FIELD(arg0,s32 *,0)=arg1;
     M2C_FIELD(arg0, s32 *, 0x3C) = 0;
 }
 #pragma optimization_level reset
+/* Build capability flag: this build reports 0, which makes
+ * Sound_IsCommandChannelReady skip the hardware probe and treat the sound
+ * command channel as ready. */
 s32 func_020062b4(void) {
     return 0;
 }

@@ -50,7 +50,7 @@ M2C_UNK SetupScene(M2C_UNK setup, M2C_UNK mode) {
     extern M2C_UNK data_0212d450;
     s32 GetPeerRatingMatchQuality(s32, void *);
     s32 WaitForBrowsedSession(M2C_UNK);
-    void func_020de610(void);
+    void MatchEventNoOpCallback(void);
 
     void *savedEngine = gCur3DSpriteEngine;
     s32 setupCode;
@@ -115,7 +115,7 @@ M2C_UNK SetupScene(M2C_UNK setup, M2C_UNK mode) {
 
     setupCode2=GetSetupCode((void*)setup);
     variant = M2C_FIELD((void *)setup, s32 *, 0x3c);
-    func_ov010_02228d48((s32)mode, setupCode2, (s32)func_020de610, (s32)setup, updateFn, (s32)setup, variant);
+    func_ov010_02228d48((s32)mode, setupCode2, (s32)MatchEventNoOpCallback, (s32)setup, updateFn, (s32)setup, variant);
 }
 
 /* Per-frame wait for a joining peer (playerId's server entry) whose GameSpy
@@ -167,7 +167,9 @@ s32 WaitForBrowsedSession(M2C_UNK playerId) {
     return MATCH_QUALITY_MAX;
 }
 
-void func_020de610(void) {
+/* Empty ov010 match-event callback: SetupScene registers it through
+ * Ov010_SetMatchEventCallback, and this matchmaking screen ignores the event. */
+void MatchEventNoOpCallback(void) {
 
 }
 
@@ -399,7 +401,7 @@ void SetupMatchingUnitSceneSide1(M2C_UNK menu) {
 }
 
 #pragma opt_strength_reduction off
-void func_020debf4(void *self){void MenuSpriteUpdate(void*);
+void LinkLobbyMenuUpdate(void *self){void MenuSpriteUpdate(void*);
  int FindTextLayer(void);
  void StartWindowClose(void);
 void *CreateTextLayer(void*);

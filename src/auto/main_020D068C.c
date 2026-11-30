@@ -262,7 +262,10 @@ void ResolveBattleTie(BattleUnit *attacker, BattleUnit *defender) {
     }
 }
 
-s32 GetDamageBonus(void) {
+/* CO damage bonus for a player as it decides the order of a battle exchange:
+ * Days of Ruin's COs grant none, so this is always 0.  `player` is unused. */
+s32 GetDamageBonus(s32 player) {
+    (void)player;
     return 0;
 }
 

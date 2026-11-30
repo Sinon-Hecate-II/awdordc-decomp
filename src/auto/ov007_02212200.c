@@ -237,7 +237,8 @@ void func_ov007_02212200(M2C_UNK arg0) {
     gCur3DSpriteEngine = savedEngine;
 }
 #pragma opt_strength_reduction on
-void func_ov007_02212cbc(void) {
+/* Class-script action thunk: delete the map editor's unit sprites. */
+void DeleteUnitSpritesEntry(void) {
     M2C_UNK DeleteUnitSprites();
     DeleteUnitSprites();
 }

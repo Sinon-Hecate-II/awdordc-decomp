@@ -203,6 +203,9 @@ s32 DeleteScopedCharArray(s32 object) {
     return object;
 }
 
+/* Empty function (a bare `bx lr`) sitting among the C++ scoped char-array helpers;
+ * nothing in the game calls or references it, so its purpose is not recoverable
+ * and it is kept as a placeholder. */
 void func_0206f958(void) {
 
 }
@@ -257,12 +260,16 @@ s32 DeleteScopedCharArrayDeleter(s32 object) {
     return object;
 }
 
+/* Empty function (a bare `bx lr`) between the scoped char-array deleter and the
+ * C++ type_info helper; nothing in the game calls or references it, so its
+ * purpose is not recoverable and it is kept as a placeholder. */
 void func_0206fa08(void) {
 
 }
 
-s32 func_0206fa0c(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 4);
+/* Mangled name of the C++ type_info object `self` (the name string at +0x04). */
+char *TypeInfoGetName(TypeInfo *self) {
+    return self->name;
 }
 
 /* Release a StringStorage's heap buffer when the string has outgrown its small

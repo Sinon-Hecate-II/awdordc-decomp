@@ -212,9 +212,10 @@ s32 GetNameFileForFace(s32 faceId) {
     return 0;
 }
 
-M2C_UNK *func_020e304c(void) {
-    extern M2C_UNK data_0212d68c;
-    return &data_0212d68c;
+/* Return the file name ("shogun_name.cl") of the CO (shogun) name graphic. */
+M2C_UNK *GetShogunNameFileName(void) {
+    extern M2C_UNK sShogunNameFile;
+    return &sShogunNameFile;
 }
 
 /* Creates one menu text sprite for `owner` at (x, y), configures its tile and

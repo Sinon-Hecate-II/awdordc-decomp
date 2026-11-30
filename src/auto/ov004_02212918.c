@@ -57,24 +57,28 @@ DrawWindowFrameBar(32,96-M2C_FIELD(state,u8 *,OV004_START_WINDOW_SLIT),0);DrawWi
 gCur3DSpriteEngine=saved;M2C_FIELD(state,u16 *,OV004_START_WINDOW_FRAME)++;
 }
 
-void func_ov004_022130f4(void) {
-    M2C_UNK func_ov004_022120c0();
-    func_ov004_022120c0();
+/* Class-script action thunk: set up the battle-start window it is handed. */
+void Ov004_InitBattleStartWindowEntry(void *state) {
+    void Ov004_InitBattleStartWindow(void *);
+    Ov004_InitBattleStartWindow(state);
 }
 
-void func_ov004_02213100(void) {
-    M2C_UNK ResetSub3DSpriteBankState();
+/* Class-script action thunk: reset the sub screen's 3D-sprite bank state. */
+void Ov004_ResetSub3DSpriteBankStateEntry(void) {
+    void ResetSub3DSpriteBankState(void);
     ResetSub3DSpriteBankState();
 }
 
-void func_ov004_0221310c(void) {
-    void Ov004_UpdateBattleStartWindow();
-    Ov004_UpdateBattleStartWindow();
+/* Class-script action thunk: step the battle-start window it is handed. */
+void Ov004_UpdateBattleStartWindowEntry(void *state) {
+    void Ov004_UpdateBattleStartWindow(void *);
+    Ov004_UpdateBattleStartWindow(state);
 }
 
-void func_ov004_02213118(void) {
-    M2C_UNK WaitForInputOrTimeout();
-    WaitForInputOrTimeout();
+/* Class-script action thunk: wait for input or the timeout on the window state. */
+void Ov004_WaitForInputOrTimeoutEntry(void *state) {
+    void WaitForInputOrTimeout(void *);
+    WaitForInputOrTimeout(state);
 }
 
 /* Spawn the battle-start window sprite that plays the ov004 opening animation. */

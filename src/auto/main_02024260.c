@@ -504,11 +504,11 @@ void TlsResetChannel(void *transport) {
  * `active` in its transport object's SOCK_TLS_ACTIVE byte; nothing happens while
  * no socket is running.  The marker call before it is a release-build no-op. */
 void SetSocketTlsActive(s8 active) {
-    M2C_UNK func_02000b9c(s32);
+    M2C_UNK Main_Noop(s32);
     extern M2C_UNK gSocketManager;
     void *transport;
 
-    func_02000b9c(0x02000C1C);
+    Main_Noop(0x02000C1C);
     transport = M2C_FIELD(M2C_FIELD(&gSocketManager, void **, SOCKMGR_RUNNING_THREAD), void **, SOCK_OBJECT_RAW);
     if (transport != NULL) {
         M2C_FIELD(transport, s8 *, SOCK_TLS_ACTIVE) = active;

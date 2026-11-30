@@ -225,7 +225,8 @@ void ReloadUiSpritePalette(void) {
     LoadUiSpritePalette(3);
 }
 
-void func_020b0ccc(void) {
+/* No-op: intentionally empty placeholder, nothing calls it. */
+void ReloadUiSpritePaletteNoOp(void) {
 
 }
 

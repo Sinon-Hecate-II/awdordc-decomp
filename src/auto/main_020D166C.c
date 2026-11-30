@@ -23,7 +23,7 @@ void func_020d1690(s32 arg0, s32 arg1, void *arg2) {
     s32 CalculateUnitDamage(void *, s32, s32, s32);
     void InitBattleUnit(void *, s16);
     s32 Divide(s32, s32);
-    s32 func_ov000_0216b154(s32);
+    s32 IsFixedOneDamageTarget(s32);
     void ApplyBattleDamage(void *, s32, s32);
 
     s32 r4 = 0, r5 = 0, r6 = 0;
@@ -79,7 +79,7 @@ void func_020d1690(s32 arg0, s32 arg1, void *arg2) {
     *(s16 *)(m + 0x6ecc) = (s16)prod;
     *(s16 *)((u8 *)*gCurrentMap + 0x6ed4) = *(s16 *)((u8 *)*gCurrentMap + 0x6ecc);
 
-    if (func_ov000_0216b154(arg1)) {
+    if (IsFixedOneDamageTarget(arg1)) {
         cc = *(s16 *)((u8 *)*gCurrentMap + 0x6ecc);
         if (cc > 0) {
             *(s16 *)((u8 *)*gCurrentMap + 0x6ecc) = 1;
@@ -347,7 +347,7 @@ void InitMapPlayers(void) {
     s32 GetPlayerArmyId(s32);
     s32 GetPlayerOwnerGroup(s32);
     s32 IsCampaignBattleRules(void);
-    void func_020d2168(void);
+    void InitPlayerStatesNoOp(void);
     void func_020d1dc8(void);
     s32 AddPlayerUnitKind(s32, s32);
 
@@ -406,7 +406,7 @@ void InitMapPlayers(void) {
         }
     }
 
-    func_020d2168();
+    InitPlayerStatesNoOp();
     func_020d1dc8();
 
     {
@@ -436,7 +436,8 @@ void InitMapPlayers(void) {
     return;
 }
 #pragma pop
-void func_020d2168(void) {
+/* No-op: intentionally empty hook called during per-player battle initialization. */
+void InitPlayerStatesNoOp(void) {
 
 }
 

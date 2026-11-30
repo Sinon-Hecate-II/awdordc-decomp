@@ -7,7 +7,7 @@ typedef struct { u32 x:9; u32 y:9; u32 layer:8; u32 rest:6; } Menu005Flags;
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-M2C_UNK func_ov005_02211200(M2C_UNK arg0) {
+M2C_UNK Ov005_SetupMapRatingScene(M2C_UNK arg0) {
     M2C_UNK savedEngine;
     u32 tile;
     s32 i;
@@ -277,23 +277,26 @@ s32 ConfirmMapRating(void *menu) {
     return SetCampaignMapRating(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID), M2C_FIELD(menu, s32 *, 0x34) + 1);
 }
 
-void func_ov005_022119b4(void) {
-    M2C_UNK func_ov005_02211200();
-    func_ov005_02211200();
+/* Class-script action thunk: build the map-rating screen for the menu object. */
+void Ov005_SetupMapRatingSceneEntry(M2C_UNK menu) {
+    M2C_UNK Ov005_SetupMapRatingScene(M2C_UNK);
+    Ov005_SetupMapRatingScene(menu);
 }
 
-void func_ov005_022119c0(void) {
-    M2C_UNK Ov005_CloseHistoryScene();
+/* Class-script action thunk: close the ov005 history map-preview scene. */
+void Ov005_CloseHistorySceneEntry(void) {
     Ov005_CloseHistoryScene();
 }
 
-void func_ov005_022119cc(void *arg0) {
-    UpdateTabMenu(arg0);
+/* Class-script action thunk: run the five-tab menu's per-frame update/input. */
+void UpdateTabMenuEntry(void *menu) {
+    UpdateTabMenu(menu);
 }
 
-void func_ov005_022119d8(void) {
-    M2C_UNK ConfirmMapRating();
-    ConfirmMapRating();
+/* Class-script action thunk: confirm the map rating chosen on the menu object. */
+void Ov005_ConfirmMapRatingEntry(M2C_UNK menu) {
+    s32 ConfirmMapRating(void *);
+    ConfirmMapRating((void *)menu);
 }
 
 /* Spawns the ov005 records/history menu page under `parent` while the battle

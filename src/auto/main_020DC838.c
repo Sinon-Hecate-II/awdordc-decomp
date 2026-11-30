@@ -334,7 +334,9 @@ M2C_FIELD(entity,s8 *,0x41)=0;
 func_ov009_02224560(0,0,0);
 }
 
-void func_020dd004(void) {
+/* Intentionally empty matching/link-menu handler: the no-action mode's entry
+ * thunks (MatchingMenuNoOpEntry/Entry2) forward here and nothing happens. */
+void MatchingMenuNoOpHandler(void) {
 
 }
 
@@ -449,44 +451,57 @@ M2C_FIELD(entity, u16 *, 0x48) &= ~0x2;
 M2C_FIELD(entity,s8 *,0x41)=0;
 }
 
-void func_020dd48c(void) {
+/* Entry thunk: build the alternate matching/link menu for the entity passed in r0. */
+void SetupMatchingMenuAltEntry(void) {
     void SetupMatchingMenuAlt();
     SetupMatchingMenuAlt();
 }
 
-void func_020dd498(void) {
+/* Entry thunk: build the matching/link menu for the entity passed in r0. */
+void SetupMatchingMenuEntry(void) {
     void SetupMatchingMenu();
     SetupMatchingMenu();
 }
 
-void func_020dd4a4(void) {
+/* Entry thunk: build the matching/link menu for the entity passed in r0. */
+void SetupMatchingMenuEntry2(void) {
     void SetupMatchingMenu();
     SetupMatchingMenu();
 }
 
-void func_020dd4b0(void) {
-    func_020dd004();
+/* Entry thunk for the matching-menu mode that has no action: forwards to the
+ * empty default handler. */
+void MatchingMenuNoOpEntry(void) {
+    MatchingMenuNoOpHandler();
 }
 
-void func_020dd4bc(void) {
-    func_020dd004();
+/* Entry thunk for a matching-menu mode with no action: the call chain ends at the
+   empty handler MatchingMenuNoOpHandler. */
+void MatchingMenuNoOpEntry2(void) {
+    MatchingMenuNoOpHandler();
 }
 
-void func_020dd4c8(void) {
+/* Entry thunk: build the alternate matching/link menu for the entity passed in r0. */
+void SetupMatchingMenuAltEntry2(void) {
     void SetupMatchingMenuAlt();
     SetupMatchingMenuAlt();
 }
 
-void func_020dd4d4(void) {
+/* Entry thunk: build the alternate matching/link menu for the entity passed in r0. */
+void SetupMatchingMenuAltEntry3(void) {
     void SetupMatchingMenuAlt();
     SetupMatchingMenuAlt();
 }
 
-void func_020dd4e0(void) {
-    func_020dd48c();
+/* Thunk forwarding to SetupMatchingMenuAltEntry: builds the alternate
+ * matching/link menu. */
+void SetupMatchingMenuAltEntryThunk(void) {
+    SetupMatchingMenuAltEntry();
 }
 
-void func_020dd4ec(void) {
-    func_020dd48c();
+/* Chain thunk: build the alternate matching/link menu for the entity passed in r0,
+   forwarded through SetupMatchingMenuAltEntry to SetupMatchingMenuAlt. */
+void SetupMatchingMenuAltEntryThunk2(void) {
+    SetupMatchingMenuAltEntry();
 }
 

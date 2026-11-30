@@ -423,7 +423,10 @@ u8 IsPropertyAllowedForKind(s32 kind, s32 x, s32 y) {
     return M2C_FIELD(data_ov000_021b5c54, s8 **, kind * UNIT_KIND_STATS_SIZE)[M2C_FIELD((u8 *)map + (x + M2C_FIELD((u8 *)map + y * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN) & MAP_TERRAIN_KIND_MASK] != 0;
 }
 
-s32 func_ov000_021a93a8(void) {
+/* Alternate "unit could capture the property at (x, y)" predicate, checked beside
+ * IsCaptureTargetAt by AI targeting.  Constant-false stub in this build (the ROM
+ * really is `mov r0, #0`). */
+s32 IsCaptureTargetAtAlt(void *unit, s32 x, s32 y) {
     return 0;
 }
 

@@ -628,19 +628,27 @@ s32 GetMapConfigValueFlag(void) {
     return (s32) ((u32) (M2C_FIELD(&gMapConfig, u16 *, MAPCONFIG_FLAGS) << 23) >> 31);
 }
 
-s32 func_ov003_022061b4(void) {
+/* Whether the battle-settings "value flag" option wraps at its limits (slot 5 of
+ * gMapValueFlagOptionVTable); the 0/1 toggle wraps. */
+s32 MapValueFlagOption_GetWrap(void) {
     return 1;
 }
 
-s32 func_ov003_022061bc(void) {
+/* Step the battle-settings "value flag" option moves by, a 0/1 toggle: slot 4 of
+ * gMapValueFlagOptionVTable. */
+s32 MapValueFlagOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_022061c4(void) {
+/* Highest value of the battle-settings "value flag" option, a 0/1 toggle:
+ * slot 3 of gMapValueFlagOptionVTable. */
+s32 MapValueFlagOption_GetMaximum(void) {
     return 1;
 }
 
-s32 func_ov003_022061cc(void) {
+/* Lowest value of the battle-settings "value flag" option, a 0/1 toggle:
+ * slot 2 of gMapValueFlagOptionVTable. */
+s32 MapValueFlagOption_GetMinimum(void) {
     return 0;
 }
 
@@ -687,19 +695,27 @@ s32 GetMapConfigFlags(void) {
     }
 }
 
-s32 func_ov003_02206270(void) {
+/* Whether the battle-settings "config flags" option wraps at its limits (slot 5
+ * of gMapConfigFlagsOptionVTable); the four-choice setting wraps. */
+s32 MapConfigFlagsOption_GetWrap(void) {
     return 1;
 }
 
-s32 func_ov003_02206278(void) {
+/* Step the battle-settings "config flags" option changes by: 1 (slot 4 of
+ * gMapConfigFlagsOptionVTable). */
+s32 MapConfigFlagsOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_02206280(void) {
+/* Highest value of the battle-settings "config flags" option (the four-choice
+ * setup setting, values 0..3): slot 3 of gMapConfigFlagsOptionVTable. */
+s32 MapConfigFlagsOption_GetMaximum(void) {
     return 3;
 }
 
-s32 func_ov003_02206288(void) {
+/* Lowest value of the battle-settings "config flags" option (the four-choice
+ * setup setting, values 0..3): slot 2 of gMapConfigFlagsOptionVTable. */
+s32 MapConfigFlagsOption_GetMinimum(void) {
     return 0;
 }
 
@@ -732,19 +748,27 @@ u16 GetMapConfigIncome(void) {
     return M2C_FIELD(&gMapConfig, u16 *, MAPCONFIG_INCOME);
 }
 
-s32 func_ov003_022062c8(void) {
+/* Whether the battle-settings "income" option wraps at its limits (slot 5 of
+ * gIncomeOptionVTable); it does not, it clamps instead. */
+s32 IncomeOption_GetWrap(void) {
     return 0;
 }
 
-s32 func_ov003_022062d0(void) {
+/* Step the battle-settings "income" option changes by: 500 funds (slot 4 of
+ * gIncomeOptionVTable). */
+s32 IncomeOption_GetStep(void) {
     return 0x1F4;
 }
 
-s32 func_ov003_022062d8(void) {
+/* Highest value of the battle-settings "income" option (the funds each
+ * income-paying property adds per turn): slot 3 of gIncomeOptionVTable. */
+s32 IncomeOption_GetMaximum(void) {
     return 0x251C;
 }
 
-s32 func_ov003_022062e4(void) {
+/* Lowest value of the battle-settings "income" option (the funds each
+ * income-paying property adds per turn): slot 2 of gIncomeOptionVTable. */
+s32 IncomeOption_GetMinimum(void) {
     return 0;
 }
 
@@ -776,23 +800,34 @@ s32 GetMapConfigFunds(void) {
     return M2C_FIELD(&gMapConfig, s32 *, 8);
 }
 
-s32 func_ov003_02206324(void) {
+/* Whether the battle-settings "funds" option wraps at its limits (slot 5 of
+ * gFundsOptionVTable); it does not, it clamps instead. */
+s32 FundsOption_GetWrap(void) {
     return 0;
 }
 
-s32 func_ov003_0220632c(void) {
+/* Step the battle-settings "funds" option changes by: 1000 funds (slot 4 of
+ * gFundsOptionVTable). */
+s32 FundsOption_GetStep(void) {
     return 0x3E8;
 }
 
-s32 func_ov003_02206334(void) {
+/* Highest value of the battle-settings "funds" option: slot 3 of
+ * gFundsOptionVTable. */
+s32 FundsOption_GetMaximum(void) {
     return 0x182B8;
 }
 
-s32 func_ov003_02206340(void) {
+/* Lowest value of the battle-settings "funds" option: slot 2 of
+ * gFundsOptionVTable. */
+s32 FundsOption_GetMinimum(void) {
     return 0;
 }
 
-void func_ov003_02206348(void) {
+/* Non-freeing destructor of the battle-settings "funds" option row (slot 0 of
+ * gFundsOptionVTable): the row owns nothing beyond its own 4-byte allocation, so
+ * this does nothing. FundsOption_Delete is its deleting twin. */
+void FundsOption_Destroy(void) {
 
 }
 
@@ -822,23 +857,35 @@ s32 Ov003_GetBattleSetting(void) {
     return setting;
 }
 
-s32 func_ov003_02206390(void) {
+/* Whether the battle-settings "additional setting" option row wraps at its value
+ * limits (slot 5 of gBattleSettingOptionVTable); it does not, it clamps instead. */
+s32 BattleSettingOption_GetWrap(void) {
     return 0;
 }
 
-s32 func_ov003_02206398(void) {
+/* Step the battle-settings "additional setting" option moves by: slot 4 of
+ * gBattleSettingOptionVTable. */
+s32 BattleSettingOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_022063a0(void) {
+/* Highest value of the battle's "additional setting" option row (99), slot 3 of
+ * gBattleSettingOptionVTable. */
+s32 BattleSettingOption_GetMaximum(void) {
     return 0x63;
 }
 
-s32 func_ov003_022063a8(void) {
+/* Lowest value of the battle's "additional setting" option row (slot 2 of
+ * gBattleSettingOptionVTable): the default setting 4. */
+s32 BattleSettingOption_GetMinimum(void) {
     return 4;
 }
 
-void func_ov003_022063b0(void) {
+/* Non-freeing destructor of the battle-settings "additional setting" option row
+ * (slot 0 of gBattleSettingOptionVTable): the row owns nothing beyond its own
+ * 4-byte allocation, so this does nothing. BattleSettingOption_Delete is its
+ * deleting twin. */
+void BattleSettingOption_Destroy(void) {
 
 }
 
@@ -897,23 +944,35 @@ s32 GetMapTilesetOption(void) {
     }
 }
 
-s32 func_ov003_02206484(void) {
+/* Whether the battle-settings tileset option wraps at its limits (it does):
+ * slot 5 (+0x14) of gMapTilesetOptionVTable. */
+s32 MapTilesetOption_GetWrap(void) {
     return 1;
 }
 
-s32 func_ov003_0220648c(void) {
+/* How many choices one step of the battle-settings tileset option moves (1):
+ * slot 4 (+0x10) of gMapTilesetOptionVTable. */
+s32 MapTilesetOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_02206494(void) {
+/* Highest value of the battle-settings tileset option (3), slot 3 (+0x0C) of
+ * gMapTilesetOptionVTable. */
+s32 MapTilesetOption_GetMaximum(void) {
     return 3;
 }
 
-s32 func_ov003_0220649c(void) {
+/* Lowest value of the battle-settings tileset option (the four-choice tileset,
+ * values 0..3): slot 2 of gMapTilesetOptionVTable. */
+s32 MapTilesetOption_GetMinimum(void) {
     return 0;
 }
 
-void func_ov003_022064a4(void) {
+/* Non-freeing destructor of the battle-settings tileset option row (slot 0 of
+ * gMapTilesetOptionVTable): the row owns nothing beyond its own 4-byte
+ * allocation, so this does nothing. MapTilesetOption_Delete is its deleting
+ * twin. */
+void MapTilesetOption_Destroy(void) {
 
 }
 
@@ -956,23 +1015,33 @@ u8 GetWeatherOption(void **self) {
     return M2C_FIELD(self[0], u8 (**)(void **), 0xC)(self);
 }
 
-s32 func_ov003_0220657c(void) {
+/* Highest value of the battle-settings weather option row (slot 3 of
+ * gWeatherOptionVTable): the four weather choices 0..4. */
+s32 WeatherOption_GetMaximum(void) {
     return 4;
 }
 
-s32 func_ov003_02206584(void) {
+/* Whether the battle-settings weather option wraps at its limits (it does):
+ * slot 5 (+0x14) of gWeatherOptionVTable. */
+s32 WeatherOption_GetWrap(void) {
     return 1;
 }
 
-s32 func_ov003_0220658c(void) {
+/* Step the battle-settings weather option moves by: slot 4 (+0x10) of
+ * gWeatherOptionVTable. */
+s32 WeatherOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_02206594(void) {
+/* Lowest value of the battle-settings weather option: slot 2 of
+ * gWeatherOptionVTable. */
+s32 WeatherOption_GetMinimum(void) {
     return 0;
 }
 
-void func_ov003_0220659c(void) {
+/* Non-deleting destructor of the battle-settings weather option row (slot 0 of
+ * gWeatherOptionVTable): the row owns nothing, so it is intentionally empty. */
+void WeatherOption_Destroy(void) {
 
 }
 
@@ -998,23 +1067,34 @@ u8 IsMapFogEnabled(void) {
     return M2C_FIELD(*gCurrentMap, u8 *, MAP_FOG);
 }
 
-s32 func_ov003_022065ec(void) {
+/* Whether the battle-settings fog-of-war option wraps at its limits (it does):
+ * slot 5 (+0x14) of gMapFogOptionVTable. */
+s32 MapFogOption_GetWrap(void) {
     return 1;
 }
 
-s32 func_ov003_022065f4(void) {
+/* Step the battle-settings fog-of-war option moves by, a 0/1 toggle: slot 4
+ * (+0x10) of gMapFogOptionVTable. */
+s32 MapFogOption_GetStep(void) {
     return 1;
 }
 
-s32 func_ov003_022065fc(void) {
+/* Highest value of the battle-settings fog-of-war option, a 0/1 toggle:
+ * slot 3 (+0x0C) of gMapFogOptionVTable. */
+s32 MapFogOption_GetMaximum(void) {
     return 1;
 }
 
-s32 func_ov003_02206604(void) {
+/* Lowest value of the battle-settings fog-of-war option, a 0/1 toggle:
+ * slot 2 of gMapFogOptionVTable. */
+s32 MapFogOption_GetMinimum(void) {
     return 0;
 }
 
-void func_ov003_0220660c(void) {
+/* Non-freeing destructor of the battle-settings fog option row (slot 0 of
+ * gMapFogOptionVTable): the row owns nothing beyond its own 4-byte allocation,
+ * so this does nothing. MapFogOption_Delete is its deleting twin. */
+void MapFogOption_Destroy(void) {
 
 }
 

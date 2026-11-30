@@ -588,7 +588,9 @@ s32 InstallFileRange(void *request) {
     return 0;
 }
 
-s32 func_0200abd4(void) {
+/* File command 8 (FS_COMMAND_CLOSE): closing a file needs no work on the ARM9
+ * side, so just report success.  Entry 8 of gFileCommandHandlers. */
+s32 CloseFileCommand(void) {
     return 0;
 }
 

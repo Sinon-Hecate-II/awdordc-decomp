@@ -59,7 +59,7 @@ if(M2C_FIELD(sprite,s16 *,0x34)==M2C_FIELD(sprite,s16 *,0x5e)&&M2C_FIELD(sprite,
 
 extern void func_ov003_021fca84(void *);
 #pragma opt_propagation off
-void func_ov003_021f7164(void *arg0) {
+void Ov003_MapMenu_Update(void *arg0) {
 void MenuSpriteUpdate(void *);void SpriteCellListUpdateTouch(void *);s32 Divide(s32,s32);
 void ListWidgetScrollUp(void *);void ListWidgetScrollDown(void *);void PlaySoundEffect(s32);void Ov003_RefreshMapPreview(void *,s32);
 s32 GetScrollLimit(void *);u8 Ov003_IsValueInRange2(s16,s16,s16);

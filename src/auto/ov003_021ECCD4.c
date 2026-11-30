@@ -552,8 +552,10 @@ u8 IsWaypointSlotClicked(void *waypointList) {
     return clicked;
 }
 
-s8 func_ov003_021ed8c4(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 5);
+/* The waypoint-list slot the player clicked this frame (WAYPOINT_LIST_CLICKED),
+ * or -1 when no slot was clicked. */
+s8 GetWaypointClickedSlot(void *waypointList) {
+    return M2C_FIELD(waypointList, s8 *, WAYPOINT_LIST_CLICKED);
 }
 
 /* Return 1 when a waypoint-list slot is showing its pressed frame: the list's
@@ -569,7 +571,8 @@ u8 IsWaypointSlotPressed(void *waypointList) {
     return pressed;
 }
 
-s8 func_ov003_021ed8e8(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 6);
+/* Slot index whose waypoint-list entry is showing its pressed frame, or -1. */
+s8 GetWaypointPressedSlot(void *waypointList) {
+    return M2C_FIELD(waypointList, s8 *, WAYPOINT_LIST_PRESSED);
 }
 

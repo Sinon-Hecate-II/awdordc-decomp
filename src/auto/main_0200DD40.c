@@ -244,8 +244,10 @@ void Arm7CommandWait(void) {
     } while (*busy != 0);
 }
 
-void Arm7CommandStoreResult(s32 arg0, s32 *arg1) {
-    *arg1 = arg0;
+/* ARM7 command completion callback that writes the reply value through the
+ * command's user pointer. */
+void Arm7CommandStoreResult(s32 result, s32 *dest) {
+    *dest = result;
 }
 
 /* Finish the outstanding ARM7 command: clear the busy flag, then hand the result

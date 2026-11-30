@@ -195,7 +195,7 @@ void func_ov007_02218d8c(void *arg0) {
     func_01ffaacc(0x480U, 0x58C, (u16) (0x3FF & (0x3B0 >> ((u32) (**data_027e01d8 << 0x11) >> 0x1E))), &data_02101f5c, 0xF);
 }
 
-M2C_UNK func_ov007_02218e98(void *arg0) {
+M2C_UNK MapEditor_DrawPalettePanel(void *arg0) {
     u8 *MapEditor_GetPaletteEntries(s32);
     void func_ov007_02218ad0(void *);
     void func_ov007_02218d8c(void *);
@@ -287,7 +287,7 @@ M2C_UNK func_ov007_02218e98(void *arg0) {
     gCur3DSpriteEngine = saved;
 }
 
-M2C_UNK func_ov007_02219230(void *arg) {
+M2C_UNK MapEditor_UpdatePalettePanel(void *arg) {
 void MapEditor_ConfirmPaletteEntry(void *); s32 MapEditor_NextOwnerColor(void *); s32 MapEditor_PrevOwnerColor(void *); void CreatePaletteColorDriver(void *,s32); void GotoSpriteAnimationLabel(void *,s32); s32 func_ov007_02217d30(void *); M2C_UNK PlaySoundEffect(s32); void SpriteCellListUpdateTouch(void *);
 extern u16 *gKeyState;
 u32 keys; void *p; void *q; s32 v; s32 selected;
@@ -318,34 +318,45 @@ if(v!=selected) CreatePaletteColorDriver(arg,v);
 }
 }
 
-void func_ov007_02219398(void) {
-    M2C_UNK func_ov007_02217f8c();
-    func_ov007_02217f8c();
+/* Palette-panel class-script action: initialize the panel by forwarding it to
+ * MapEditor_InitPalettePanel. */
+void MapEditor_InitPalettePanelEntry(void *panel) {
+    M2C_UNK MapEditor_InitPalettePanel(void *);
+    MapEditor_InitPalettePanel(panel);
 }
 
-void func_ov007_022193a4(void) {
-    M2C_UNK MapEditor_ApplyPaletteSelection();
-    MapEditor_ApplyPaletteSelection();
+/* Class-script action thunk: forward the map editor in r0 to applying the
+ * palette entry the cursor picked. */
+void MapEditor_ApplyPaletteSelectionEntry(void *editor) {
+    void MapEditor_ApplyPaletteSelection(void *);
+    MapEditor_ApplyPaletteSelection(editor);
 }
 
-void func_ov007_022193b0(void) {
-    M2C_UNK func_ov007_02218e98();
-    func_ov007_02218e98();
+/* Class-script action thunk: forward the palette panel in r0 to its draw step. */
+void MapEditor_DrawPalettePanelEntry(void *panel) {
+    M2C_UNK MapEditor_DrawPalettePanel(void *);
+    MapEditor_DrawPalettePanel(panel);
 }
 
-void func_ov007_022193bc(void) {
-    M2C_UNK MapEditor_RebuildPaletteLists();
-    MapEditor_RebuildPaletteLists();
+/* Palette-panel class-script action: rebuild the panel's palette page lists by
+ * forwarding the panel to MapEditor_RebuildPaletteLists. */
+void MapEditor_RebuildPaletteListsEntry(void *panel) {
+    M2C_UNK MapEditor_RebuildPaletteLists(void *);
+    MapEditor_RebuildPaletteLists(panel);
 }
 
-void func_ov007_022193c8(void) {
-    M2C_UNK MapEditor_FreePaletteLists();
-    MapEditor_FreePaletteLists();
+/* Palette-panel class-script action: free the panel's palette page lists by
+ * forwarding the panel to MapEditor_FreePaletteLists. */
+void MapEditor_FreePaletteListsEntry(void *panel) {
+    M2C_UNK MapEditor_FreePaletteLists(void *);
+    MapEditor_FreePaletteLists(panel);
 }
 
-void func_ov007_022193d4(void) {
-    M2C_UNK func_ov007_02219230();
-    func_ov007_02219230();
+/* Palette-panel class-script action: run the panel's per-frame input/update by
+ * forwarding the panel to MapEditor_UpdatePalettePanel. */
+void MapEditor_UpdatePalettePanelEntry(void *panel) {
+    M2C_UNK MapEditor_UpdatePalettePanel(void *);
+    MapEditor_UpdatePalettePanel(panel);
 }
 
 /* Palette-panel page tab: flip the panel between the unit and terrain palette

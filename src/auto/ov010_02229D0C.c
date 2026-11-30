@@ -177,12 +177,14 @@ void OnlineMatchRequest_StartQuery(void *request) {
     Ov010_RequestWfcMatch(M2C_FIELD(request, s32 *, MATCH_REQUEST_NAMES), M2C_FIELD(request, s32 *, MATCH_REQUEST_NAME_COUNT), M2C_FIELD(request, s32 *, MATCH_REQUEST_TYPE), M2C_FIELD(request, s32 *, MATCH_REQUEST_TIMEOUT), M2C_FIELD(request, s32 *, MATCH_REQUEST_FLAGS));
 }
 
-void func_ov010_02229fc0(void) {
-    M2C_UNK Ov010_IsWfcMatchRunning();
-    Ov010_IsWfcMatchRunning();
+/* Tail-call thunk: report whether the ov010 WFC match query is still running. */
+s32 Ov010_IsWfcMatchRunningEntry(void) {
+    s32 Ov010_IsWfcMatchRunning(void);
+    return Ov010_IsWfcMatchRunning();
 }
 
-void func_ov010_02229fcc(void) {
+/* Intentionally empty stub beside the WFC match-query thunks; nothing calls it. */
+void Ov010WfcMatchQueryNoOp(void) {
 
 }
 
@@ -210,6 +212,8 @@ void *CreateOnlineMatchRequest(s32 names, s32 nameCount, s32 type, s32 timeout, 
     return request;
 }
 
+/* Non-deleting destructor of the online session-state object (slot 0 of
+ * gOv010SessionStateVtbl): the object owns nothing, so this is empty. */
 void Ov010SessionState_Destructor(void) {
 
 }
@@ -268,6 +272,9 @@ s32 DestroyPacketAssembly(s32 assembly) {
     return assembly;
 }
 
+/* Non-deleting destructor of the online match-start request node (slot 0 of
+ * gOv010StartRequestVtbl): the node owns nothing to tear down, so it does
+ * nothing. */
 void Ov010StartRequest_Destroy(void) {
 
 }
@@ -281,6 +288,8 @@ s32 Ov010StartRequest_Delete(s32 request) {
     return request;
 }
 
+/* Non-deleting destructor of the online player-announce sprite (slot 0 of
+ * gOnlinePlayerAnnounceVtbl): the sprite owns nothing, so this is empty. */
 void OnlinePlayerAnnounce_Destroy(void) {
 
 }
@@ -294,6 +303,9 @@ s32 OnlinePlayerAnnounce_Delete(s32 announce) {
     return announce;
 }
 
+/* Non-deleting destructor of the online match-request node
+ * CreateOnlineMatchRequest builds (slot 0 of gOnlineMatchRequestVtbl): the node
+ * owns nothing, so this is empty. */
 void OnlineMatchRequest_Destroy(void) {
 
 }
@@ -597,7 +609,10 @@ if(!M2C_FIELD(error,volatile s32 *,0x38))return;
 CreateNetErrorSprite(M2C_FIELD(error,s8 *,0x35),M2C_FIELD(error,u16 *,0x36),M2C_FIELD(error,s32 *,0x38),M2C_FIELD(error,s32 *,0x3c),M2C_FIELD(error,u32 *,0x40),error);
 switch(M2C_FIELD(error,u32 *,0x40)){case 0:case 1:case 2:break;case 3:case 4:case 5:case 6:case 7:CreateOnlineMatchNameLabel(-1,M2C_FIELD(error,u16 *,0x36),error);break;default:break;}}
 
-void func_ov010_0222a96c(void) {
+/* Delete callback of the online announce-refresher sprite's class script
+ * (state 9 of gOnlineAnnounceRefresherClass): the sprite owns nothing extra,
+ * so it is empty. */
+void OnlineAnnounceRefresher_DeleteCallback(void) {
 
 }
 

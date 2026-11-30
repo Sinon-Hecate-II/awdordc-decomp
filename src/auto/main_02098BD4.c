@@ -189,8 +189,9 @@ bank += 1;
 gCur3DSpriteEngine=oldEngine;
 }
 
-void SetFaceSpriteExpression(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x59) = arg1;
+/* Set the expression/pose index of a CO face sprite. */
+void SetFaceSpriteExpression(void *face, u8 expression) {
+    M2C_FIELD(face, s8 *, FACE_SPRITE_EXPRESSION) = expression;
 }
 
 /* Reload the palette of the face sprite's texture on every display engine it
@@ -346,12 +347,15 @@ func_02098e2c(M2C_FIELD(arg0, void **, 0x60), arg1);
 func_02099204(arg0);
 }
 
-void SetFaceSpriteActive(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x5C) = arg1;
+/* Set whether the CO face sprite `face` is the active face (FACE_SPRITE_ACTIVE). */
+void SetFaceSpriteActive(void *face, s8 active) {
+    M2C_FIELD(face, s8 *, FACE_SPRITE_ACTIVE) = active;
 }
 
-void SetFaceSpritePalette(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x5D) = arg1;
+/* Set the palette style of a CO face sprite (1 sepia, 2 grayscale,
+ * FACE_SPRITE_PALETTE). */
+void SetFaceSpritePalette(void *face, s8 paletteStyle) {
+    M2C_FIELD(face, s8 *, FACE_SPRITE_PALETTE) = paletteStyle;
 }
 
 /* Reloads a CO face sprite's palette on every engine it targets, choosing the
@@ -380,12 +384,14 @@ gCur3DSpriteEngine=old;
 if(M2C_FIELD(p,void **,FACE_SPRITE_CHILD)){SetFaceSpriteExpression(M2C_FIELD(p,void **,FACE_SPRITE_CHILD),M2C_FIELD(p,u8 *,FACE_SPRITE_ACTIVE));RefreshFaceSpritePalette(M2C_FIELD(p,void **,FACE_SPRITE_CHILD));}
 }
 
-void SetFaceSpriteLayout(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x5A) = arg1;
+/* Set the layout of a CO face sprite's linked face group (FACE_SPRITE_LAYOUT). */
+void SetFaceSpriteLayout(void *face, s8 layout) {
+    M2C_FIELD(face, s8 *, FACE_SPRITE_LAYOUT) = layout;
 }
 
-void SetFaceSpriteVariant(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x5B) = arg1;
+/* Set the variant index of a CO face sprite (FACE_SPRITE_VARIANT). */
+void SetFaceSpriteVariant(void *face, s8 variant) {
+    M2C_FIELD(face, s8 *, FACE_SPRITE_VARIANT) = variant;
 }
 
 /* Whether the CO face sprite has a face loaded (FACE_SPRITE_FACE is nonzero);
@@ -463,7 +469,10 @@ void DeleteAllFaceSprites(void) {
     DeleteSpriteObjectsOfClass(&gFaceSpriteClass);
 }
 
-void func_02099420(void) {
+/* Non-deleting destructor of the linked face-child sprite (gFaceChildSpriteVtbl
+ * slot 0): the sprite owns nothing, so it does nothing.  Slot 1 holds the
+ * deleting twin, FaceChildSprite_Delete. */
+void FaceChildSprite_Destroy(void) {
 
 }
 
@@ -476,8 +485,10 @@ s32 FaceChildSprite_Delete(s32 child) {
     return child;
 }
 
-void func_02099438(void) {
-
+/* Non-deleting destructor of the CO face sprite (gFaceSpriteVtbl slot 0): it
+ * owns nothing to release, so it does nothing. Its deleting twin is
+ * FaceSprite_Delete (slot 1). */
+void FaceSprite_Destroy(void) {
 }
 
 /* Deleting destructor of the CO face sprite (gFaceSpriteVtbl slot 1): free the

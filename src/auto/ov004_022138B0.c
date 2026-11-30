@@ -483,7 +483,9 @@ s32 IsPlayerTwoDefeated(void) {
     return 1;
 }
 
-s32 func_ov004_02214454(void) {
+/* Battle-script condition that is always satisfied: the branch it guards runs on
+ * every turn. */
+s32 Ov004_AlwaysTrueCondition(void) {
     return 1;
 }
 

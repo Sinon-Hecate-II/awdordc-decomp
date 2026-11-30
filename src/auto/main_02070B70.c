@@ -5,7 +5,9 @@ double RuntimeDoubleSubtract(double arg0, double arg1) { return 0.0; }
 
 float _fadd(float a, float b) { return a + b; }
 
-s32 func_02071140(void) {
+/* Soft-float runtime helper: returns the largest signed 32-bit integer, the
+ * sentinel the float comparison helpers use for an unordered (NaN) result. */
+s32 SoftFloat_MaxInt(void) {
     return 0x7FFFFFFF;
 }
 

@@ -304,7 +304,8 @@ void func_ov002_021ea4bc(void *arg0, s32 arg1, s32 arg2) {
     InitEffectDisc(M2C_FIELD(arg0, void **, 0x64), x, y, z, a, b, c, d, e, 0x1f, idx, idx2);
 }
 
-void func_ov002_021ea5b8(void) {
+// Tail-call thunk: release a model node and its child tree.
+void FreeModelNodeEntry(void) {
     M2C_UNK FreeModelNode();
     FreeModelNode();
 }

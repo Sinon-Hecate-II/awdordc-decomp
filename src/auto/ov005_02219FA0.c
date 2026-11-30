@@ -164,7 +164,7 @@ Sprite_ResumeAnimation(award);
  * the left (+0x4C); on the first frame it reveals the second medal, and on the
  * last frame it deletes the panel's two 3D sprites (main and sub screen) and
  * finishes the effect. */
-void func_ov005_0221a598(void *award) {
+void RevealAwardMedals(void *award) {
     M2C_UNK EaseInterpolate(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
     void PositionAwardPanelSprites(void **);
     M2C_UNK DeleteSpriteObject(M2C_UNK);
@@ -196,7 +196,7 @@ void func_ov005_0221a598(void *award) {
 }
 
 /* Create two sprite objects for a hit effect and play the appropriate sound. */
-void func_ov005_0221a688(void *arg) {
+void SpawnAwardEffect(void *arg) {
     M2C_UNK PlaySoundEffect(s32);
     void *CreateSpriteObject(void *, void *);
     void MI_CpuCopy32(void *, void *, s32);
@@ -242,7 +242,7 @@ void func_ov005_0221a688(void *arg) {
 }
 
 #pragma opt_propagation off
-void func_ov005_0221a7f4(M2C_UNK self) {
+void AnimateAwardPanelOutro(M2C_UNK self) {
     s32 EaseInterpolate(s32, s32, s32, s32, s32);
     M2C_UNK DeleteSpriteObject(M2C_UNK);
     extern s32 g3DSpriteEngineSub, gCur3DSpriteEngine;
@@ -322,44 +322,58 @@ void func_ov005_0221a7f4(M2C_UNK self) {
     }
 }
 #pragma opt_propagation reset
-void func_ov005_0221ab38(void) {
-    void DrawAwardedMedals();
-    DrawAwardedMedals();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * per-frame medallion draw. */
+void DrawAwardedMedalsEntry(void *award) {
+    void DrawAwardedMedals(void *);
+    DrawAwardedMedals(award);
 }
 
-void func_ov005_0221ab44(void) {
-    void AnimateAwardMedal3();
-    AnimateAwardMedal3();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * per-frame animation of the third awarded medal. */
+void AnimateAwardMedal3Entry(void *award) {
+    void AnimateAwardMedal3(void *);
+    AnimateAwardMedal3(award);
 }
 
-void func_ov005_0221ab50(void) {
-    void AnimateAwardMedal4();
-    AnimateAwardMedal4();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * fourth medallion's twinkle animation. */
+void AnimateAwardMedal4Entry(void *award) {
+    void AnimateAwardMedal4(void *);
+    AnimateAwardMedal4(award);
 }
 
-void func_ov005_0221ab5c(void) {
-    void AnimateAwardPanelSlide();
-    AnimateAwardPanelSlide();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * awards panel's slide-in animation. */
+void AnimateAwardPanelSlideEntry(void *award) {
+    void AnimateAwardPanelSlide(void *);
+    AnimateAwardPanelSlide(award);
 }
 
-void func_ov005_0221ab68(void) {
-    void func_ov005_0221a598();
-    func_ov005_0221a598();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * medal reveal step. */
+void RevealAwardMedalsEntry(void *award) {
+    void RevealAwardMedals(void *);
+    RevealAwardMedals(award);
 }
 
-void func_ov005_0221ab74(void) {
-    void func_ov005_0221a688();
-    func_ov005_0221a688();
+/* Class-script action thunk: forward the results award object in r0 to the
+ * award panel's effect spawner. */
+void SpawnAwardEffectEntry(void *award) {
+    void SpawnAwardEffect(void *);
+    SpawnAwardEffect(award);
 }
 
-void func_ov005_0221ab80(void) {
-    M2C_UNK DetachSpriteFromParent();
-    DetachSpriteFromParent();
+/* Class-script action thunk: forward the award object in r0 to DetachSpriteFromParent. */
+void DetachSpriteFromParentEntry2(void *sprite) {
+    void DetachSpriteFromParent(void *);
+    DetachSpriteFromParent(sprite);
 }
 
-void func_ov005_0221ab8c(void) {
-    void func_ov005_0221a7f4();
-    func_ov005_0221a7f4();
+/* Class-script action thunk: forward the award object in r0 to the award panel's final fade-out. */
+void AnimateAwardPanelOutroEntry(M2C_UNK award) {
+    void AnimateAwardPanelOutro(M2C_UNK);
+    AnimateAwardPanelOutro(award);
 }
 
 /* Slides a results-screen score row in from the left over

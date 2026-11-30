@@ -39,8 +39,9 @@ s32 CompareUnitViewGauges(void *entry, s32 flag) {
     return 0;
 }
 
-void func_ov002_021e42a8(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 2) = arg1;
+/* Set the vertical offset (UNIT_VIEW_Y) of a versus-screen battle unit view. */
+void Ov002_SetUnitViewY(void *view, s8 y) {
+    M2C_FIELD(view, s8 *, UNIT_VIEW_Y) = y;
 }
 
 /* Start the view's HP-gauge fill animation, keeping its player index. */

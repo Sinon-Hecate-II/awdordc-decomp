@@ -226,7 +226,10 @@ void *UnitSprite_Destroy(void *sprite) {
     return sprite;
 }
 
-void func_020abe24(void) {
+/* Non-deleting destructor of the unit sprite's button task
+ * (gUnitSpriteButtonTaskVtbl slot 0): it owns nothing, so it does nothing.
+ * UnitSpriteButtonTask_Delete is the deleting twin in slot 1. */
+void UnitSpriteButtonTask_Destroy(void) {
 
 }
 

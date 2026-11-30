@@ -264,6 +264,8 @@ s32 IsCodeGroupComplete(s32 minimum) {
     return ParseInt(digits) >= minimum;
 }
 
+/* Empty per-key key-repeat pass of the friend-code entry step; intentionally
+ * empty in this build. */
 void CodeEntryKeyRepeat(void) {
 
 }

@@ -101,8 +101,8 @@ void InitBattleScene(void *state) {
     void func_020af7ac(void);
     void LoadEffectSoundGroups(void);
     void func_ov002_021e8738(void *);
-    void func_ov002_021e42a8(void *, s32);
-    void func_ov002_021e8d04(void *, s32);
+    void Ov002_SetUnitViewY(void *, s32);
+    void SetUnitViewScale(void *, s32);
     void Init3DRendering(void);
     extern M2C_UNK gPlayerSettings;
     extern u8 gEffectVariants[];
@@ -139,12 +139,12 @@ void InitBattleScene(void *state) {
 
         do {
             func_ov002_021e8738(unitView);
-            func_ov002_021e42a8(unitView, -0x50);
+            Ov002_SetUnitViewY(unitView, -0x50);
             {
                 void *player = M2C_FIELD(settings, void **, 4);
                 if (M2C_FIELD(player, u8 *, 0x3D) == 2) {
                     if (M2C_FIELD(unitView, u8 *, 0x2A) != 0) {
-                        func_ov002_021e8d04(unitView, 0x200);
+                        SetUnitViewScale(unitView, 0x200);
                     }
                 }
             }
@@ -186,7 +186,7 @@ void InitBattleScene(void *state) {
 }
 #pragma opt_common_subs reset
 void EndBattleScene(void *);
-void func_ov002_021e7120(void *);
+void StepBattleSceneSetup(void *);
 void StepBattleSceneHoldPhase(void *);
 /* Per-frame update of the battle scene: steps the scene animation once (twice
    while R is held, every other frame while L is held) and, once the scene is
@@ -220,7 +220,7 @@ extern M2C_UNK gUnitViews;
 extern M2C_UNK gUnitViewsP2;
 extern u8 gDemoBattle;
 switch(M2C_FIELD(state,u8 *,BATTLE_SCENE_PHASE)) {
-case BATTLE_SCENE_PHASE_SETUP: func_ov002_021e7120(state); break;
+case BATTLE_SCENE_PHASE_SETUP: StepBattleSceneSetup(state); break;
 case BATTLE_SCENE_PHASE_SLIDE_IN: func_ov002_021e712c(state); break;
 case BATTLE_SCENE_PHASE_HOLD: StepBattleSceneHoldPhase(state); break;
 case BATTLE_SCENE_PHASE_EFFECTS: func_ov002_021e749c(state); break;
@@ -232,17 +232,18 @@ if(gDemoBattle) return;
 StepBattleSceneEndDelay(state);
 }
 
-void func_ov002_021e7120(void *arg0) {
-    M2C_FIELD(arg0, s8 *, 8) = 1;
+/* Battle-scene setup phase: leave setup and begin the panels' slide-in. */
+void StepBattleSceneSetup(void *state) {
+    M2C_FIELD(state, u8 *, BATTLE_SCENE_PHASE) = BATTLE_SCENE_PHASE_SLIDE_IN;
 }
 
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 void func_ov002_021e712c(void *arg0) {
     s32 EaseInterpolate(s32, s32, s32, s32, s32);
-    void func_ov002_021e8898(void *, s32);
-    void func_ov002_021e42a8(void *, s32);
-    void func_ov002_021e8d04(void *, s32);
+    void SetUnitViewX(void *, s32);
+    void Ov002_SetUnitViewY(void *, s32);
+    void SetUnitViewScale(void *, s32);
     extern s32 gUnitViews, gUnitViewsP2, gPlayerSettings;
     extern void *g3DSpriteBankMain, *g3DSpriteEngineMain, *g3DSpriteEngineSub;
     s32 v, i, j;
@@ -250,20 +251,20 @@ void func_ov002_021e712c(void *arg0) {
     // Advance transition timer and interpolate panel/sprite positions and alpha
     M2C_FIELD(arg0, s32 *, 0)++;
     v = EaseInterpolate(4, -256, 0, M2C_FIELD(arg0, s32 *, 0), 32);
-    func_ov002_021e8898(&gUnitViews, v);
-    func_ov002_021e8898(&gUnitViewsP2, v);
+    SetUnitViewX(&gUnitViews, v);
+    SetUnitViewX(&gUnitViewsP2, v);
     v = EaseInterpolate(0, 16, 0, M2C_FIELD(arg0, s32 *, 0), 32);
     M2C_FIELD(g3DSpriteBankMain, u8 *, 0x51) = v;
     M2C_FIELD(g3DSpriteBankMain, u8 *, 0x52) = 16 - v;
     v = EaseInterpolate(4, -80, 0, M2C_FIELD(arg0, s32 *, 0), 32);
-    func_ov002_021e42a8(&gUnitViews, v);
-    func_ov002_021e42a8(&gUnitViewsP2, v);
+    Ov002_SetUnitViewY(&gUnitViews, v);
+    Ov002_SetUnitViewY(&gUnitViewsP2, v);
     v = EaseInterpolate(0, 512, 256, M2C_FIELD(arg0, s32 *, 0), 32);
     if (M2C_FIELD(M2C_FIELD(&gPlayerSettings, void **, 4), u8 *, 0x3D) == 2 && M2C_FIELD(&gUnitViews, u8 *, 0x2A)) {
-        func_ov002_021e8d04(&gUnitViews, (u16)v);
+        SetUnitViewScale(&gUnitViews, (u16)v);
     }
     if (M2C_FIELD(M2C_FIELD(&gPlayerSettings, void **, 28), u8 *, 0x3D) == 2 && M2C_FIELD(&gUnitViews, u8 *, 0x56)) {
-        func_ov002_021e8d04(&gUnitViewsP2, (u16)v);
+        SetUnitViewScale(&gUnitViewsP2, (u16)v);
     }
     if (M2C_FIELD(arg0, s32 *, 0) != 32) {
         return;

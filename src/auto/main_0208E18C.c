@@ -174,8 +174,9 @@ void SetTimerDisplayGraphics(void *display, u32 textureOffset, s32 paletteSlot) 
     LoadTimerSpriteGraphics(textureOffset, paletteSlot);
 }
 
-void SetTimerDisplayTicks(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x58) = arg1;
+/* Set the countdown timer display `timerDisplay` to `ticks` 1/60-second units left. */
+void SetTimerDisplayTicks(void *timerDisplay, s32 ticks) {
+    M2C_FIELD(timerDisplay, s32 *, TIMER_DISPLAY_TICKS) = ticks;
 }
 
 /* Return whether the countdown timer display has reached zero. */
@@ -190,7 +191,7 @@ u8 IsTimerDisplayExpired(void *timerDisplay) {
     return isExpired;
 }
 
-void func_0208eb80(void *p) {
+void UpdateTimerDisplay(void *p) {
 extern s32 gCur3DSpriteEngine,g3DSpriteEngineSub,g3DSpriteEngineMain;
 void DrawTimerDigits(s16,s32,u16,u8,s32);
 s32 saved,bank,i,clamped;
@@ -252,7 +253,9 @@ void *InitTimerDisplay(void *display) {
     return display;
 }
 
-void func_0208ed40(void) {
+/* Non-deleting destructor of the countdown-timer display sprite
+ * (gTimerDisplayVtable slot 0): it owns nothing to release, so it is empty. */
+void TimerDisplay_Destroy(void) {
 
 }
 
@@ -264,7 +267,10 @@ s32 TimerDisplay_Delete(s32 display) {
     return display;
 }
 
-void func_0208ed58(void *p){func_0208eb80(p);}
+/* Timer display class action entry: run the display's per-frame update. */
+void TimerDisplay_UpdateEntry(void *display) {
+    UpdateTimerDisplay(display);
+}
 
 /* Create the countdown-timer display sprite owned by `owner` and initialise it;
  * nothing is created when the sprite could not be made. */

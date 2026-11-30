@@ -7,6 +7,7 @@
 #define GT2_CONNECTION_SOCKET      0x08 /* void *owning socket */
 #define GT2_CONNECTION_SIZE        0xA0 /* bytes of a connection object */
 #define GT2_SOCKET_HANDLE          0x00 /* s32 OS socket handle, -1 before it is created */
+#define GT2_SOCKET_PORT            0x08 /* u16 local port the socket is bound to (GT2SocketPort) */
 #define GT2_CONNECTION_SEND_BUFFER 0x50 /* u8 *ring buffer keeping sent command bytes until the peer acknowledges them */
 #define GT2_SEND_BUFFER_LEN        0x58 /* s32 bytes used in GT2_CONNECTION_SEND_BUFFER (its Gt2Buffer.len) */
 #define GT2_CONNECTION_PENDING_QUEUE 0x5C /* Vector *of received commands buffered until their sequence is due, sorted by sequence */
@@ -58,6 +59,7 @@ typedef struct Gt2PendingCommand {
 #define GT2_SOCKET_CONNECTION_TABLE 0x0C /* HashTable *of the connections keyed by remote address/port */
 #define GT2_SOCKET_CONNECTIONS      0x10 /* Vector *of the connections the socket owns */
 #define GT2_SOCKET_ERROR_CALLBACK  0x24 /* void (*)(socket): socket error callback the socket was created with */
+#define GT2_SOCKET_UNRECOGNIZED_CALLBACK 0x30 /* s32 (*)(socket, s32, s32, s32, s32): handles raw packets no connection claims */
 /* A connection accepted by the server may stay silent for this long while its
  * handshake is in progress before GT2 gives up on it. */
 #define GT2_CONNECT_TIMEOUT 60000

@@ -62,9 +62,10 @@ void StepCounter(OptionCounter *p, s32 delta, s32 force) {
     }
 }
 
-void func_ov003_021e87d0(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x34) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x36) = arg2;
+/* Set a sprite actor's position on its screen. */
+void SetSpriteActorPosition(void *sprite, s16 x, s16 y) {
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_X) = x;
+    M2C_FIELD(sprite, s16 *, SPRITE_ACTOR_Y) = y;
 }
 
 /* Animate the ov003 waypoint list's 26 slot sprites and latch, for this frame,
@@ -155,11 +156,11 @@ void func_ov003_021e8958(void *arg0) {
     void LoadFrameBorderSpritePattern(void *, s32, s32);
     void SetSpriteActorPositionAndSize(void *, s32, s32, s32, s32);
     void Sync3DSpriteToTarget(void *);
-    void func_ov003_021e97fc(void *, s32);
-    void func_ov003_021e9804(void *);
+    void SetFrameActorHighlight(void *, s32);
+    void ClearFrameActorPulse(void *);
     s32 Hide3DSprite(void *);
     void *CreateScrollingTextSprite(void *);
-    void func_ov003_021e9810(void *, s32);
+    void SetSpriteActorTileRow(void *, s32);
     void SetSpriteActorPaletteRow(void *, s32);
     s32 IsMapListCategory3(void);
     void *CreateTimerDisplay(void *);
@@ -174,13 +175,13 @@ void func_ov003_021e8958(void *arg0) {
     void SetWaypointPanelState(void *, s32);
     void PlaceWaypointPanelCursor(void *);
     s32 GetWaypointSlotIndex(void *);
-    s32 func_ov003_021e7450(void *);
+    s32 GetWaypointOption(void *);
     void InitWaypointOptionState(void *, s32, s32);
     void func_ov003_021e9eb4(void *);
     void DrawWaypointOption(void *);
     void SetFileDirectory(void *);
     void Clear3DSpriteLayer(s32);
-    s32 func_ov003_021e9c24(void *);
+    s32 GetWaypointSlotCount(void *);
     void Ov003_LoadPlayerSelectBg(s32, s32, s32);
     void Mark3DSpriteLayerDirty(s32);
     void LoadFaceTexture(s32, s32, s32);
@@ -218,19 +219,19 @@ void func_ov003_021e8958(void *arg0) {
     LoadFrameBorderSpritePattern(M2C_FIELD(arg0, void **, 0x58), 0xb000, 0xa);
     SetSpriteActorPositionAndSize(M2C_FIELD(arg0, void **, 0x58), 0xa, 0x10, 0x38, 0x38);
     Sync3DSpriteToTarget(M2C_FIELD(arg0, void **, 0x58));
-    func_ov003_021e97fc(M2C_FIELD(arg0, void **, 0x58), 1);
+    SetFrameActorHighlight(M2C_FIELD(arg0, void **, 0x58), 1);
     Hide3DSprite(M2C_FIELD(arg0, void **, 0x58));
     M2C_FIELD(arg0, void **, 0x5c) = CreateFrameBorderSprite(arg0);
     LoadFrameBorderSpritePattern(M2C_FIELD(arg0, void **, 0x5c), 0xb400, 0xa);
     SetSpriteActorPositionAndSize(M2C_FIELD(arg0, void **, 0x5c), 0x38, 0x10, 0x38, 0x38);
     Sync3DSpriteToTarget(M2C_FIELD(arg0, void **, 0x5c));
-    func_ov003_021e97fc(M2C_FIELD(arg0, void **, 0x5c), 1);
-    func_ov003_021e9804(M2C_FIELD(arg0, void **, 0x5c));
+    SetFrameActorHighlight(M2C_FIELD(arg0, void **, 0x5c), 1);
+    ClearFrameActorPulse(M2C_FIELD(arg0, void **, 0x5c));
     Hide3DSprite(M2C_FIELD(arg0, void **, 0x5c));
     t1 = gCur3DSpriteEngine;
     gCur3DSpriteEngine = g3DSpriteEngineSub;
     M2C_FIELD(arg0, void **, 0x54) = CreateScrollingTextSprite(arg0);
-    func_ov003_021e9810(M2C_FIELD(arg0, void **, 0x54), 0x180);
+    SetSpriteActorTileRow(M2C_FIELD(arg0, void **, 0x54), 0x180);
     SetSpriteActorPaletteRow(M2C_FIELD(arg0, void **, 0x54), 7);
     Hide3DSprite(M2C_FIELD(arg0, void **, 0x54));
     gCur3DSpriteEngine = t1;
@@ -240,7 +241,7 @@ void func_ov003_021e8958(void *arg0) {
         M2C_FIELD(arg0, void **, 0x60) = CreateTimerDisplay(arg0);
         SetTimerDisplayGraphics(M2C_FIELD(arg0, void **, 0x60), 0xd400, 0xb);
         SetTimerDisplayTicks(M2C_FIELD(arg0, void **, 0x60), 0x708);
-        func_ov003_021e87d0(M2C_FIELD(arg0, void **, 0x60), 0, 0xb6);
+        SetSpriteActorPosition(M2C_FIELD(arg0, void **, 0x60), 0, 0xb6);
         gCur3DSpriteEngine = t2;
     }
     v = GetSceneEntryOffset();
@@ -262,7 +263,7 @@ void func_ov003_021e8958(void *arg0) {
     Sync3DSpriteToTarget(M2C_FIELD(arg0, void **, 0x5c));
     {
         s32 a = GetWaypointSlotIndex(M2C_FIELD(arg0, void **, 0x6c));
-        s32 b = func_ov003_021e7450(M2C_FIELD(arg0, void **, 0x6c));
+        s32 b = GetWaypointOption(M2C_FIELD(arg0, void **, 0x6c));
         InitWaypointOptionState(M2C_FIELD(arg0, s32 *, 0x40), a, b);
     }
     func_ov003_021e9eb4(arg0);
@@ -271,7 +272,7 @@ void func_ov003_021e8958(void *arg0) {
     gCur3DSpriteEngine = g3DSpriteEngineMain;
     SetFileDirectory(data_ov003_0220fb84);
     Clear3DSpriteLayer(3);
-    Ov003_LoadPlayerSelectBg(3, 0, func_ov003_021e9c24(arg0) & 0xff);
+    Ov003_LoadPlayerSelectBg(3, 0, GetWaypointSlotCount(arg0) & 0xff);
     Mark3DSpriteLayerDirty(3);
     for (i = 0; i < 12; i++) LoadFaceTexture(i + 1, 1, M2C_FIELD(gCur3DSpriteEngine, s32 *, 0xc) + (((i << 7) + 2) << 5));
     for (i = 0; i < 13; i++) LoadFaceTextureAndPalette(i, ((i << 4) + 0x1f0) << 5, 7);

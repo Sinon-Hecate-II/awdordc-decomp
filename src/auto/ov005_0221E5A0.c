@@ -121,7 +121,7 @@ s32 GetCurrentMapPlayerCount(void);
 s32 GetCurrentMapName(void);
 s32 IsCampaignBattleRules(void);
 s32 GetLanguage(void);
-s32 func_020a7290(void);
+s32 GetUnitIconTileCount(void);
 s32 GetUnitIconTileTable(void);
 s32 Main_GetArmyPalette(s32);
 s32 MapData_GetDisplayNumber(s32);
@@ -182,7 +182,7 @@ CopyToObjPaletteShadow(GetArmyIconPalette(M2C_FIELD((u8 *)*gCurrentMap+k,u8 *,0x
 i++; j+=4; k+=0x8c;
 } while(i<GetCurrentMapPlayerCount()); }
 gCur3DSpriteEngine=*(void ***)&g3DSpriteEngineMain;
-k=func_020a7290()<<5; saved=(void **) (M2C_FIELD(gCur3DSpriteEngine,u8 *volatile *,28)+0x3580);
+k=GetUnitIconTileCount()<<5; saved=(void **) (M2C_FIELD(gCur3DSpriteEngine,u8 *volatile *,28)+0x3580);
 MI_CpuCopy32(GetUnitIconTileTable(),(u8 *)saved+0x4000,k);
 CopyToObjPaletteShadow(Main_GetArmyPalette(M2C_FIELD((u8 *)*gCurrentMap+(M2C_FIELD(p,s32 *,0x50)+1)*140,u8 *,0x67c1)),0x3c0,32);
 b=data_ov005_02220a1c; gCur3DSpriteEngine=g3DSpriteEngineSub;
@@ -244,9 +244,10 @@ void UpdateResultsScreen(void *parent) {
     }
 }
 
-void func_ov005_0221efac(void) {
-    void UpdateResultsScreen();
-    UpdateResultsScreen();
+/* Class-script action thunk: forward the results-screen object in r0 to UpdateResultsScreen. */
+void UpdateResultsScreenEntry(void *parent) {
+    void UpdateResultsScreen(void *);
+    UpdateResultsScreen(parent);
 }
 
 /* Play the current map's battle music: the standard theme, except on the special

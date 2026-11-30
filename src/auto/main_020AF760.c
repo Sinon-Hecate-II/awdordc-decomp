@@ -243,11 +243,14 @@ void Mark3DSpriteLayer0DirtyAlt(void) {
     M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) | DS3D_DIRTY_LAYER0);
 }
 
-void func_020afc3c(void) {
+/* Intentionally empty map-cell-sprite stub; nothing in this build calls it. */
+void MapCellSpriteDrawNoOp1(void) {
 
 }
 
-void func_020afc40(void) {
+/* Intentionally empty map-cell-sprite stub (the second of a pair, next to
+ * MapCellSpriteDrawNoOp1); nothing in this build calls it. */
+void MapCellSpriteDrawNoOp2(void) {
 
 }
 
@@ -344,11 +347,13 @@ void RefreshCurrentMapViewEye(void) {
     UpdateMapViewEyeVeneer(*gCurrentMap + MAP_VIEW_ZOOM);
 }
 
-void func_020b00e4(void) {
+/* Intentionally empty map-view-eye stub; nothing in this build calls it. */
+void MapViewEyeNoOp1(void) {
 
 }
 
-void func_020b00e8(void) {
+/* Intentionally empty map-view-eye stub; nothing in this build calls it. */
+void MapViewEyeNoOp2(void) {
 
 }
 

@@ -653,8 +653,10 @@ cursor[0]++;cursor[1]=0;
 return 0;
 }
 
-s32 GetPackedTableCount(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0x38);
+/* Number of entries in a packed table (a wave archive, or the sound bank /
+ * animation table): the count stored at its +0x38 header word. */
+s32 GetPackedTableCount(void *table) {
+    return M2C_FIELD(table, s32 *, PACKED_TABLE_ENTRY_COUNT);
 }
 
 /* Store `value` in entry `index` of a wave archive's packed pointer table and clean

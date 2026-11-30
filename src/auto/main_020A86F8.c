@@ -80,7 +80,9 @@ s32 GetPlayerAttackPropertyBonusAlt(s32 player) {
     return M2C_FIELD((player * MAP_PLAYER_STRIDE) + *gCurrentMap, u8 *, PLAYER_ATTACK_PROPERTIES_OFF) * 5;
 }
 
-s32 func_020a886c(void) {
+/* Per-player unit cost rate, in percent, added to the 100% base when the AI
+ * values a unit.  Stubbed to 0 in this build. */
+s32 GetPlayerCostRate(s32 player, s32 unused) {
     return 0;
 }
 

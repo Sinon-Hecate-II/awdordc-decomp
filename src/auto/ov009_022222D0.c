@@ -97,8 +97,9 @@ MI_CpuCopy8(arg0,(u8 *)&gLinkPeerSlots+offset,0xc0);
 return equal;
 }
 #pragma scheduling on
-s32 func_ov009_02222428(void *arg0) {
-    return M2C_FIELD(arg0, s32 *, 0xC4);
+/* Whether a link peer slot currently holds a peer. */
+s32 IsLinkPeerSlotInUse(void *slot) {
+    return M2C_FIELD(slot, s32 *, LINK_PEER_SLOT_IN_USE);
 }
 
 /* Seed the link overlay's pseudo-random generator with `seed`. */
@@ -603,8 +604,9 @@ void UpdateLinkPeerSlotTimer(void *slot) {
     }
 }
 
-void func_ov009_0222306c(void *arg0) {
-    M2C_FIELD(arg0, s32 *, 0xC4) = 0;
+/* Release a link peer slot by clearing its in-use flag. */
+void ClearLinkPeerSlotInUse(void *slot) {
+    M2C_FIELD(slot, s32 *, LINK_PEER_SLOT_IN_USE) = 0;
 }
 
 #pragma scheduling off

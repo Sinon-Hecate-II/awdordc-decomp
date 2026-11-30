@@ -588,12 +588,16 @@ s32 GetViewWidthForZoom(s32 zoom) {
     return EaseInterpolate(EASE_LINEAR, ((u8 *)&zoomedIn)[VIEW_PRESET_WIDTH], ((u8 *)&zoomedOut)[VIEW_PRESET_WIDTH], zoom, 0x80);
 }
 
-void SetViewZoomField(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0xE) = arg1;
+/* Store the map view's zoom fraction (0 = zoomed in, 128 = zoomed out) in the
+ * view block's zoom field. */
+void SetViewZoomField(void *view, s16 zoom) {
+    M2C_FIELD(view, s16 *, MAP_VIEW_ZOOM_VALUE) = zoom;
 }
 
-s16 GetViewZoom(void *arg0) {
-    return M2C_FIELD(arg0, s16 *, 0xE);
+/* Return the map view's zoom fraction (0 = zoomed in, 128 = zoomed out) from the
+ * view block's zoom field. */
+s16 GetViewZoom(void *view) {
+    return M2C_FIELD(view, s16 *, MAP_VIEW_ZOOM_VALUE);
 }
 
 /* Interpolate the two preset colors (indices 0 and 1) by t/128 and store the result in p. */

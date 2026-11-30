@@ -130,7 +130,9 @@ void Ov003_BattleScene_CallInit(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), 0xC)(scene);
 }
 
-void func_ov003_021efb54(void) {
+/* Class-script action of the ov003 battle scene: run its per-frame update/draw
+ * handler on the carried scene object. */
+void Ov003_BattleScene_CallUpdate(void) {
     M2C_UNK func_ov003_021ea57c();
     func_ov003_021ea57c();
 }
@@ -300,7 +302,9 @@ void func_ov003_021efb74(void *arg0) {
     SetOv003SceneState(1);
 }
 #pragma pop
-void func_ov003_021efe90(void) {
+/* Class-script action of the ov003 battle scene: run the waypoint panel's
+ * network sync and input handler on the carried scene object. */
+void Ov003_BattleScene_CallWaypointSync(void) {
     M2C_UNK func_ov003_021eaed0();
     func_ov003_021eaed0();
 }
@@ -355,17 +359,21 @@ u8 Ov003_IsBattleSceneSlideRunning(void *scene) {
     return running;
 }
 
-void func_ov003_021efff8(void) {
+/* Class-script action: sync the ov003 link player slots (tail-call thunk). */
+void Ov003_SyncLinkSlotsEntry(void) {
     M2C_UNK Ov003_SyncLinkSlots();
     Ov003_SyncLinkSlots();
 }
 
-void func_ov003_021f0004(void) {
-    M2C_UNK WaypointPanel_RefreshPlayerReady();
-    WaypointPanel_RefreshPlayerReady();
+/* Entry thunk: refresh the waypoint panel's per-player ready flags (tail-call thunk). */
+void WaypointPanel_RefreshPlayerReadyEntry(void *panel) {
+    void WaypointPanel_RefreshPlayerReady(void *);
+    WaypointPanel_RefreshPlayerReady(panel);
 }
 
-void func_ov003_021f0010(void) {
+/* Intentionally empty ov003 battle-scene action stub (a bare bx lr); no C code
+ * calls it. */
+void Ov003_BattleScene_NoOpAction1(void) {
 
 }
 
@@ -398,13 +406,15 @@ void Ov003_StartLinkMapTransfer(void *scene) {
     Link_SendPacket(packet, 0x24); Link_FlushSend();
 }
 
-void func_ov003_021f00cc(void) {
+/* Intentionally empty ov003 battle-scene action stub (a bare bx lr); no C code
+ * calls it. */
+void Ov003_BattleScene_NoOpAction2(void) {
 
 }
 
-void func_ov003_021f00d0(void) {
-    M2C_UNK func_ov003_021ee8b8();
-    func_ov003_021ee8b8();
+/* Entry thunk: run the waypoint panel's link-session update on `scene`. */
+void WaypointPanel_LinkUpdateEntry(void *scene) {
+    WaypointPanel_LinkUpdate(scene);
 }
 
 /* Refresh the CO icon of every player slot in the waypoint list from that
@@ -663,6 +673,9 @@ void InitOv003OptionValue(void *option) {
     row->unk10 = 1;
 }
 
+/* Non-freeing destructor of a bounded option-value record (Ov003OptionValue),
+ * slot 0 of gOv003OptionRowVTable: the record owns nothing, so it only returns.
+ * DestroyOv003OptionValue is its deleting twin. */
 void Ov003OptionValue_Destructor(void) {
 
 }

@@ -310,9 +310,10 @@ void Ov003_CloseMapInfoScene(Ov003Object *scene) {
     Sprite_ResumeAnimation(scene);
 }
 
-void func_ov003_021e5c8c(void) {
-    M2C_UNK Sprite_ResumeAnimation();
-    Sprite_ResumeAnimation();
+// Class-method thunk: resume the map-info scene's paused sprite animation.
+void Ov003_MapInfoScene_ResumeAnimationEntry(void *scene) {
+    M2C_UNK Sprite_ResumeAnimation(void *);
+    Sprite_ResumeAnimation(scene);
 }
 
 /* Draws the eight unit-category icons of the ov003 map-info screen in a

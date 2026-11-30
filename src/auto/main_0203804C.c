@@ -108,7 +108,7 @@ void TickNetSession(void) {
     extern M2C_UNK HandleBuddyAddRequest;
     extern M2C_UNK MatchSession_ReportBuddyStatus;
     s32 Wfc_CheckStrayLink(void);
-    void func_02039200(void);
+    void WfcStrayLinkNoOp(void);
     s32 HasNetError(void);
     s32 func_0204837c(void);
     s32 ReportNetErrorForState(s32);
@@ -123,7 +123,7 @@ void TickNetSession(void) {
     s32 gpiSetPeerCallback(void *, s32, s32, s32);
     void Qr2_DestroyConnection(void *);
 
-    if (Wfc_CheckStrayLink()) func_02039200();
+    if (Wfc_CheckStrayLink()) WfcStrayLinkNoOp();
     if (!gNetSession || M2C_FIELD(gNetSession, s32 *, 0x24) == 0) return;
     if (HasNetError() != 0) return;
     switch (M2C_FIELD(gNetSession, s32 *, 0x24)) {

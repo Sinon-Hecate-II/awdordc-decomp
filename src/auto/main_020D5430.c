@@ -26,7 +26,8 @@ void OpenMapView(void) {
     CreateMapViewSprite();
 }
 
-void func_020d54b4(void) {
+/* MAP_MODE 9 handler in UpdateMapMode: intentionally empty (the mode is unused). */
+void MapInputMode9NoOp(void) {
 
 }
 

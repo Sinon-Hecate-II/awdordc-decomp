@@ -107,16 +107,19 @@ M2C_UNK CloseOnlineMenu(void *menu) {
     return start;
 }
 
+/* Entry thunk: close the online menu (tail-call thunk; the menu pointer is already
+ * in r0). */
 void CloseOnlineMenuEntry2(void) {
     M2C_UNK CloseOnlineMenu();
     ((M2C_UNK (*)())CloseOnlineMenu)();
 }
 
+/* Entry thunk: close the link-lobby menu; the menu pointer is already in r0. */
 void CloseLinkMenuEntry(void) {
-    M2C_UNK CloseLinkMenu();
-    ((M2C_UNK (*)())CloseLinkMenu)();
+    ((void (*)())CloseLinkMenu)();
 }
 
+/* Entry thunk: close the link-lobby menu; the menu pointer is already in r0. */
 void CloseLinkMenuEntry2(void) {
     ((M2C_UNK (*)())CloseLinkMenu)();
 }
@@ -142,9 +145,10 @@ M2C_UNK SlideOutOnlineMenu(void *menu) {
     return start;
 }
 
+/* Entry thunk: hide the online menu's button and child sprites; the menu
+ * pointer is already in r0. */
 void HideOnlineMenuSpritesEntry(void) {
-    M2C_UNK HideOnlineMenuSprites();
-    HideOnlineMenuSprites();
+    ((void (*)())HideOnlineMenuSprites)();
 }
 
 /* Hide an online menu's buttons and label and start its slide-out animation;
@@ -172,15 +176,20 @@ M2C_UNK DismissOnlineMenu(void *menu) {
     return start;
 }
 
+/* Entry thunk: close the online menu (tail-call thunk; the menu pointer is
+ * already in r0). */
 void CloseOnlineMenuEntry(void) {
-    ((M2C_UNK (*)())CloseOnlineMenu)();
+    ((void (*)())CloseOnlineMenu)();
 }
 
+/* Entry thunk: hide the online menu's sprites and start its slide-out animation
+ * (the menu pointer is already in r0). */
 void DismissOnlineMenuEntry(void) {
-    M2C_UNK DismissOnlineMenu();
-    DismissOnlineMenu();
+    ((void (*)())DismissOnlineMenu)();
 }
 
+/* Entry thunk: close the online menu via CloseOnlineMenuEntry2 (the menu pointer
+ * is already in r0). */
 void CloseOnlineMenuEntry3(void) {
     CloseOnlineMenuEntry2();
 }
@@ -359,40 +368,56 @@ M2C_FIELD(entity, u16 *, VCHT_MENU_FLAGS) &= ~VCHT_FLAG_CONFIRMED;
 M2C_FIELD(entity, u16 *, VCHT_MENU_FLAGS) &= ~VCHT_FLAG_OVERLAY;
 }
 
+/* Entry thunk: build the voice-chat option menu (tail-call thunk; the menu
+ * entity is already in r0). */
 void SetupVoiceChatMenuEntry3(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
+/* Entry thunk: build the voice-chat option menu via SetupVoiceChatMenuEntry3
+ * (the menu entity is already in r0). */
 void SetupVoiceChatMenuEntry5(void) {
     SetupVoiceChatMenuEntry3();
 }
 
+/* Entry thunk: build the voice-chat option menu (tail-call thunk; the menu
+ * entity is already in r0). */
 void SetupVoiceChatMenuEntry(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
+/* Entry thunk: build the voice-chat option menu (tail-call thunk; the menu
+ * entity is already in r0). */
 void SetupVoiceChatMenuEntry2(void) {
     ((M2C_UNK (*)())SetupVoiceChatMenu)();
 }
 
+/* Entry thunk: build the voice-chat option menu via SetupVoiceChatMenuEntry3
+ * (the menu entity is already in r0). */
 void SetupVoiceChatMenuEntryAlt(void) {
     SetupVoiceChatMenuEntry3();
 }
 
+/* Entry thunk: build the voice-chat option menu via SetupVoiceChatMenuEntry3
+ * (the menu entity is already in r0). */
 void SetupVoiceChatMenuEntry4(void) {
     SetupVoiceChatMenuEntry3();
 }
 
-void func_020e0aec(void) {
+/* Entry thunk: build the voice-chat option menu via SetupVoiceChatMenuEntry5
+ * (the menu entity is already in r0). */
+void SetupVoiceChatMenuEntry7(void) {
     SetupVoiceChatMenuEntry5();
 }
 
+/* Entry thunk: build the voice-chat option menu via SetupVoiceChatMenuEntry5
+ * (the menu entity is already in r0). */
 void SetupVoiceChatMenuEntry6(void) {
     SetupVoiceChatMenuEntry5();
 }
 
 /* Updates child objects and resumes the entity script when its primary child is ready or A is pressed. */
-void func_020e0b04(void *entity) {
+void VoiceChatMenuUpdate(void *entity) {
     s32 IsLinkSessionActive(void); s32 IsSessionResultHandled(void); s32 GetOverlayEventFlags(void);
     s32 FindTextLayer(void); M2C_UNK StartWindowClose(void); void *CreateTextLayer(void *);
     M2C_UNK RenderTextLayerMessage(void *, s32, s32, s32);
@@ -434,37 +459,55 @@ void func_020e0b04(void *entity) {
     Sprite_ResumeAnimation(entity);
 }
 
+/* Entry thunk: run the voice-chat option menu's per-frame update on the entity
+ * already in r0. */
 void VoiceChatMenuUpdateEntry(void *entity) {
-    void func_020e0b04(void *);
-    func_020e0b04(entity);
+    void VoiceChatMenuUpdate(void *);
+    VoiceChatMenuUpdate(entity);
 }
 
-void func_020e0d78(void *entity) {
+/* Entry thunk: run the voice-chat option menu's per-frame update, forwarding the
+ * menu entity already in r0 through VoiceChatMenuUpdateEntry. */
+void VoiceChatMenuUpdateEntry3(void *entity) {
     VoiceChatMenuUpdateEntry(entity);
 }
 
-void func_020e0d84(void *entity) {
-    func_020e0b04(entity);
+/* Entry thunk: run the voice-chat option menu's per-frame update on the entity
+ * already in r0. */
+void VoiceChatMenuUpdateEntry4(void *entity) {
+    void VoiceChatMenuUpdate(void *);
+    VoiceChatMenuUpdate(entity);
 }
 
-void func_020e0d90(void *entity) {
-    func_020e0b04(entity);
+/* Entry thunk: run the voice-chat option menu's per-frame update on the entity
+ * already in r0 (duplicate of VoiceChatMenuUpdateEntry). */
+void VoiceChatMenuUpdateEntry5(void *entity) {
+    void VoiceChatMenuUpdate(void *);
+    VoiceChatMenuUpdate(entity);
 }
 
-void func_020e0d9c(void *entity) {
+/* Entry thunk: run the voice-chat option menu's per-frame update, forwarding the
+ * entity already in r0 through VoiceChatMenuUpdateEntry. */
+void VoiceChatMenuUpdateEntry6(void *entity) {
     VoiceChatMenuUpdateEntry(entity);
 }
 
+/* Entry thunk: run the voice-chat option menu's per-frame update, forwarding the
+ * menu entity already in r0 through VoiceChatMenuUpdateEntry. */
 void VoiceChatMenuUpdateEntry2(void *entity) {
     VoiceChatMenuUpdateEntry(entity);
 }
 
-void func_020e0db4(void *entity) {
-    func_020e0d78(entity);
+/* Entry thunk: run the voice-chat option menu's per-frame update, forwarding the
+ * menu entity already in r0 through VoiceChatMenuUpdateEntry3. */
+void VoiceChatMenuUpdateEntry7(void *entity) {
+    VoiceChatMenuUpdateEntry3(entity);
 }
 
-void func_020e0dc0(void *entity) {
-    func_020e0d78(entity);
+/* Entry thunk: run the voice-chat option menu's per-frame update, forwarding the
+ * menu entity already in r0 through VoiceChatMenuUpdateEntry3. */
+void VoiceChatMenuUpdateEntry8(void *entity) {
+    VoiceChatMenuUpdateEntry3(entity);
 }
 
 /* Publish the local player's status, then create the match-start request tagged
@@ -527,35 +570,52 @@ M2C_UNK CloseOnlineMenuImmediate(void *menu) {
     return SetSpriteSlotScroll(0, 0);
 }
 
+/* Tail-call thunk: immediately close the online menu (no panel tween), leaving the
+ * menu object already in r0. */
 void CloseOnlineMenuImmediateThunk6(void) {
     M2C_UNK CloseOnlineMenuImmediate();
     ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
 }
 
+/* Tail-call thunk to CloseOnlineMenuImmediateThunk6: immediately close the online
+ * menu, forwarding the menu object already in r0. */
 void CloseOnlineMenuImmediateThunk9(void) {
     CloseOnlineMenuImmediateThunk6();
 }
 
+/* Tail-call thunk: immediately close the online menu (no panel tween), leaving the
+ * menu object already in r0. */
 void CloseOnlineMenuImmediateThunk(void) {
     ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
 }
 
-void CloseOnlineMenuImmediateThunk3(void) {
-    ((M2C_UNK (*)())CloseOnlineMenuImmediate)();
+/* Tail-call thunk: immediately close the online menu (no panel tween); the menu
+ * object is already in r0. */
+M2C_UNK CloseOnlineMenuImmediateThunk3(void *menu) {
+    M2C_UNK CloseOnlineMenuImmediate(void *);
+    return CloseOnlineMenuImmediate(menu);
 }
 
+/* Tail-call thunk to CloseOnlineMenuImmediateThunk6: immediately close the online
+ * menu, forwarding the menu object already in r0. */
 void CloseOnlineMenuImmediateEntryAlt(void) {
     CloseOnlineMenuImmediateThunk6();
 }
 
+/* Tail-call thunk to CloseOnlineMenuImmediateThunk6: immediately close the online
+ * menu (no panel tween), forwarding the menu object already in r0. */
 void CloseOnlineMenuImmediateThunk4(void) {
     CloseOnlineMenuImmediateThunk6();
 }
 
+/* Tail-call thunk to CloseOnlineMenuImmediateThunk9: immediately close the online
+ * menu (no panel tween), forwarding the menu object already in r0. */
 void CloseOnlineMenuImmediateThunk10(void) {
     CloseOnlineMenuImmediateThunk9();
 }
 
+/* Tail-call thunk to CloseOnlineMenuImmediateThunk9: immediately close the online
+ * menu (no panel tween), forwarding the menu object already in r0. */
 void CloseOnlineMenuImmediateEntryAlt3(void) {
     CloseOnlineMenuImmediateThunk9();
 }

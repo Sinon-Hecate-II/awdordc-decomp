@@ -609,11 +609,13 @@ s32 func_020c5aac(s32 object) {
     return object;
 }
 
-void func_020c5ac0(void) {
+/* Non-deleting destructor of an empty class: owns nothing, so it is intentionally empty. */
+void EmptyClass_Destroy(void) {
 
 }
 
-void func_020c5ac4(void) {
+/* Non-deleting destructor of an empty class: owns nothing, so it is intentionally empty. */
+void EmptyClass_Destroy5(void) {
 
 }
 
@@ -624,7 +626,8 @@ s32 func_020c5ac8(s32 object) {
     return object;
 }
 
-void func_020c5adc(void) {
+/* Non-deleting destructor of an empty class: owns nothing, so it is intentionally empty. */
+void EmptyClass_Destroy2(void) {
 
 }
 
@@ -635,7 +638,8 @@ s32 func_020c5ae0(s32 object) {
     return object;
 }
 
-void func_020c5af4(void) {
+/* Non-deleting destructor of an empty class: owns nothing, so it is intentionally empty. */
+void EmptyClass_Destroy3(void) {
 
 }
 
@@ -646,7 +650,8 @@ s32 func_020c5af8(s32 object) {
     return object;
 }
 
-void func_020c5b0c(void) {
+/* Non-deleting destructor of an empty class: owns nothing, so it is intentionally empty. */
+void EmptyClass_Destroy4(void) {
 
 }
 

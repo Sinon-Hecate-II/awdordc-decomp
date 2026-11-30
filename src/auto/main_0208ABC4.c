@@ -268,7 +268,9 @@ void RebuildTextLayerPanelThunk(void) {
     func_02089d30();
 }
 
-void func_0208b514(M2C_UNK window) {
+/* Text-layer update thunk: forward `window` to UpdateTextLayerPanel, which
+ * advances the panel's open/close and scrolling animations. */
+void UpdateTextLayerPanelThunk(M2C_UNK window) {
     UpdateTextLayerPanel(window);
 }
 

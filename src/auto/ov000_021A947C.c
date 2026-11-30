@@ -475,6 +475,8 @@ u8 AiCoPowerUnitIsHurt(void) {
     return result;
 }
 
-s32 func_ov000_021aa3f4(void) {
+/* AI settings CO-power condition callback that always agrees: the AI uses its CO
+ * power at the first opportunity (the alternate to AiCoPowerUnitIsHurt). */
+s32 AiCoPowerAlwaysUse(void) {
     return 1;
 }

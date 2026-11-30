@@ -11,7 +11,7 @@ void InitNasLoginKey(void *record) {
     void GetConsoleEntropy(u32 *);
     void GetWfcProfileIds(void *);
     void SetNasPlayerCode(void *, u32, u32);
-    void func_02031dfc(void *, u32);
+    void SetNasRecordCheckWord(void *, u32);
     void SetPlayerRecordKind(void *, s32);
     u32 profile[5];
     u32 entropy[8];
@@ -24,7 +24,7 @@ void InitNasLoginKey(void *record) {
     GetWfcProfileIds(profile);
     if (profile[4]) SetNasPlayerCode(record, profile[0], profile[1]);
     else SetNasPlayerCode(record, profile[2], profile[3]);
-    func_02031dfc(record, (u32)((seed * NAS_KEY_SEED_MULT + NAS_KEY_SEED_ADD) >> 32));
+    SetNasRecordCheckWord(record, (u32)((seed * NAS_KEY_SEED_MULT + NAS_KEY_SEED_ADD) >> 32));
     SetPlayerRecordKind(record, 1);
 }
 

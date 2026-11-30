@@ -263,23 +263,32 @@ void UpdateUnitListAnimationThunk(void *menu) {
     UpdateUnitListAnimation(menu);
 }
 
-void func_020db164(void *arg0) {
-    UpdateUnitListAnimation(arg0);
+/* Thunk: advance the unit-list menu sprite's animation for `menu`, forwarded to
+ * UpdateUnitListAnimation. */
+void UpdateUnitListAnimationEntry(void *menu) {
+    UpdateUnitListAnimation(menu);
 }
 
-void DrawUnitSlotListThunk(void) {
-    ((M2C_UNK (*)())DrawUnitSlotList)();
+/* Thunk: draw the unit-slot list for `menu`, forwarded to DrawUnitSlotList. */
+void DrawUnitSlotListThunk(void *menu) {
+    DrawUnitSlotList(menu);
 }
 
+/* Veneer: draw the unit-slot list for the menu entity passed in r0, forwarded
+ * through DrawUnitSlotListVeneer to DrawUnitSlotList. */
 void DrawUnitSlotListVeneer2(void) {
     DrawUnitSlotListVeneer();
 }
 
-void func_020db188(void) {
-    ((M2C_UNK (*)())DrawUnitSlotList)();
+/* Veneer: draw the unit-slot list for the menu entity passed in r0, forwarded
+ * to DrawUnitSlotList. */
+void DrawUnitSlotListVeneer5(void) {
+    ((void (*)())DrawUnitSlotList)();
 }
 
-void func_020db194(void) {
+/* Veneer: draw the unit-slot list for the menu entity passed in r0, forwarded
+ * through DrawUnitSlotListVeneer to DrawUnitSlotList. */
+void DrawUnitSlotListVeneer6(void) {
     DrawUnitSlotListVeneer();
 }
 
@@ -450,6 +459,8 @@ M2C_UNK DrawOnlinePlayerListPanel(void *arg0) {
     }
     return;
 }
+/* Thunk: draw the online-mode player-list panel, forwarded to
+ * DrawOnlinePlayerListPanel. */
 void DrawOnlinePlayerListPanelThunkAlt(void) {
     M2C_UNK DrawOnlinePlayerListPanel();
     DrawOnlinePlayerListPanel();

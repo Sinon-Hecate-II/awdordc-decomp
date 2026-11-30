@@ -31,9 +31,11 @@ void Ov003_MapListScene_CallInit(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), OV003_SCENE_VT_BUILD)(scene);
 }
 
-void func_ov003_021fcd24(void) {
-    M2C_UNK func_ov003_021f676c();
-    func_ov003_021f676c();
+/* Class-script action thunk: run the map-list scene's per-frame update/draw
+ * handler for the scene object already in r0 (Ov003_MapList_Update). */
+void Ov003_MapList_UpdateEntry(void *scene) {
+    M2C_UNK Ov003_MapList_Update(void *);
+    Ov003_MapList_Update(scene);
 }
 
 /* Class-script action of the ov003 map-list menu scene: forward to the scene
@@ -225,9 +227,11 @@ finish:
     ApplySceneLayerVisibility();
 }
 
-void func_ov003_021fd094(void) {
-    M2C_UNK func_ov003_021f7164();
-    func_ov003_021f7164();
+/* Class-script action thunk: run the map-list menu's per-frame input/update
+ * handler for the entity already in r0 (Ov003_MapMenu_Update). */
+void Ov003_MapMenu_UpdateEntry(void *entity) {
+    M2C_UNK Ov003_MapMenu_Update(void *);
+    Ov003_MapMenu_Update(entity);
 }
 
 /* Class-script action of the ov003 map-list scene: forward to the scene object's
@@ -308,19 +312,26 @@ u8 Ov003_IsMapListMenuTweenRunning(void *entity) {
     return running;
 }
 
-void func_ov003_021fd1cc(void) {
-    M2C_UNK Ov003_AcknowledgeLinkSync();
-    Ov003_AcknowledgeLinkSync();
+/* Tail-call thunk: forwards the link scene's sprite (already in r0) to
+ * Ov003_AcknowledgeLinkSync to acknowledge a pending link sync packet. */
+void Ov003_AcknowledgeLinkSyncEntry(void *sprite) {
+    M2C_UNK Ov003_AcknowledgeLinkSync(void *);
+    Ov003_AcknowledgeLinkSync(sprite);
 }
 
-void func_ov003_021fd1d8(void) {
-    M2C_UNK Ov003_RefreshMapListDisplay();
-    Ov003_RefreshMapListDisplay();
+/* Tail-call thunk: forwards the map-list scene (already in r0) to
+ * Ov003_RefreshMapListDisplay, which hides and re-lays-out its list sprites. */
+void Ov003_RefreshMapListDisplayEntry(void *scene) {
+    M2C_UNK Ov003_RefreshMapListDisplay(void *);
+    Ov003_RefreshMapListDisplay(scene);
 }
 
-void func_ov003_021fd1e4(void) {
-    M2C_UNK func_ov003_021f8c20();
-    func_ov003_021f8c20();
+/* Class-script action thunk: apply the current map-select state (cursor row
+ * and the two selection values) to the menu already in r0
+ * (Ov003_ApplyMapSelectState). */
+void Ov003_ApplyMapSelectStateEntry(void *menu) {
+    M2C_UNK Ov003_ApplyMapSelectState(void *);
+    Ov003_ApplyMapSelectState(menu);
 }
 
 /* Starts the link map transfer from the map-list menu: once the menu entity is
@@ -458,14 +469,18 @@ void Ov003_MapMenuScene_CallInit(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), OV003_SCENE_VT_BUILD)(scene);
 }
 
-void func_ov003_021fd444(void) {
-    M2C_UNK func_ov003_021f676c();
-    func_ov003_021f676c();
+/* Class-script action thunk: run the map-list scene's per-frame update/draw
+ * handler for the scene object already in r0 (Ov003_MapList_Update). */
+void Ov003_MapList_UpdateEntry2(void *scene) {
+    M2C_UNK Ov003_MapList_Update(void *);
+    Ov003_MapList_Update(scene);
 }
 
-void func_ov003_021fd450(void) {
-    M2C_UNK func_ov003_021f7164();
-    func_ov003_021f7164();
+/* Class-script action thunk: run the map-menu scene's per-frame update/draw
+ * handler for the scene object already in r0 (Ov003_MapMenu_Update). */
+void Ov003_MapMenu_UpdateEntry2(void *scene) {
+    M2C_UNK Ov003_MapMenu_Update(void *);
+    Ov003_MapMenu_Update(scene);
 }
 
 /* Class-script action of the ov003 map-list scene: forward to the scene object's
@@ -474,14 +489,18 @@ void Ov003_MapListScene_CallInit2(void **scene) {
     M2C_FIELD(*scene, void (**)(void *), OV003_SCENE_VT_BUILD)(scene);
 }
 
-void func_ov003_021fd470(void) {
-    M2C_UNK func_ov003_021f676c();
-    func_ov003_021f676c();
+/* Class-script action thunk: run the map-list scene's per-frame update/draw
+ * handler for the scene object already in r0 (Ov003_MapList_Update). */
+void Ov003_MapList_UpdateEntry3(void *scene) {
+    M2C_UNK Ov003_MapList_Update(void *);
+    Ov003_MapList_Update(scene);
 }
 
-void func_ov003_021fd47c(void) {
-    M2C_UNK func_ov003_021f7164();
-    func_ov003_021f7164();
+/* Class-script action thunk: run the map-menu scene's per-frame update
+ * handler for the scene object already in r0 (Ov003_MapMenu_Update). */
+void Ov003_MapMenu_UpdateEntry3(void *scene) {
+    M2C_UNK Ov003_MapMenu_Update(void *);
+    Ov003_MapMenu_Update(scene);
 }
 
 /* Build the ov003 map-list menu scene in menu kind 0 (the standard map-list

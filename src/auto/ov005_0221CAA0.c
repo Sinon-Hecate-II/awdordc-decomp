@@ -110,7 +110,7 @@ void ResultsScreenAnimate(void *arg0) {
   M2C_FIELD(arg0,u8*,0x58)=0; M2C_FIELD(arg0,s32*,0x3c)=0;Sprite_ResumeAnimation(arg0);
 }
 
-void func_ov005_0221cff8(void *arg0) {
+void InitResultsMapPlayerList(void *arg0) {
 void *func_01ffa770(void*);void *func_020896f0(void*);s32 GetCurrentMapPlayerCount();s32 func_020ae22c();
 extern u8 data_ov005_02220d50[];
 s32 i,y;void *sprite,*p;u32 width,height;
@@ -155,7 +155,7 @@ void SpriteCellListClear(void *);
 void Sprite_ResumeAnimation(void *);
 #pragma push
 #pragma opt_common_subs off
-void func_ov005_0221d160(void *arg0){
+void UpdateResultsMapOverview(void *arg0){
     s32 sound = 0;
     s32 selection;
     s32 mode;

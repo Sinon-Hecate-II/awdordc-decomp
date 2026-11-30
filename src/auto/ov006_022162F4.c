@@ -138,7 +138,7 @@ block_58:
     PlaySoundEffect(0x10019);
 }
 
-void func_ov006_0221661c(void *spriteList) {
+void ShowMapCodeEntryPanel(void *spriteList) {
     extern void *gCur3DSpriteEngine, *g3DSpriteEngineMain;
     extern u8 data_ov006_02218340[], data_ov006_0221837c[], data_ov006_02218388[];
     extern u8 data_ov006_02218778[], data_ov006_022187a0[], data_ov006_022187c8[];
@@ -176,9 +176,11 @@ void HideMapCodeEntryPanel(void *panel) {
     ClearSpriteSlotFocusFlag();
 }
 
-void func_ov006_022167b8(void) {
-    M2C_UNK func_ov006_0221619c();
-    func_ov006_0221619c();
+/* Entry thunk: draw the friend-code entry panel (tail-call thunk; the panel
+ * object is already in r0). */
+void FriendCodeEntry_DrawPanelEntry(void) {
+    M2C_UNK FriendCodeEntry_DrawPanel();
+    FriendCodeEntry_DrawPanel();
 }
 
 #pragma push
@@ -227,12 +229,16 @@ w=M2C_FIELD(arg0,void**,0x4c);M2C_FIELD(w,u32*,0x40)=(M2C_FIELD(w,u32*,0x40)&~0x
 SetTextById(M2C_FIELD(arg0,void**,0x4c),0x4400000f);Show3DSpriteSlide(M2C_FIELD(arg0,void**,0x4c));gCur3DSpriteEngine=saved;HideAllSpriteSlots();
 }
 #pragma pop
-void func_ov006_02216bac(void) {
-    void func_ov006_0221661c();
-    func_ov006_0221661c();
+/* Entry thunk: build the map-code entry panel's sprites (tail-call thunk; the
+ * panel object is already in r0). */
+void ShowMapCodeEntryPanelEntry(void) {
+    void ShowMapCodeEntryPanel();
+    ShowMapCodeEntryPanel();
 }
 
-void func_ov006_02216bb8(void) {
+/* Entry thunk: hide the map-code entry panel (tail-call thunk; the panel object
+ * is already in r0). */
+void HideMapCodeEntryPanelEntry(void) {
     void HideMapCodeEntryPanel();
     HideMapCodeEntryPanel();
 }
@@ -540,7 +546,9 @@ void CompleteMapRecordExchange(void *panel) {
     CreateLinkBlockSender(M2C_FIELD(panel, s32 *, MAP_TRANSFER_PANEL_RECORDS), MAP_RECORD_LIST_SIZE, panel);
 }
 
-void func_ov006_02217160(void) {
+/* Intentionally empty ov006 map-transfer stub: no vtable in the unit points at
+ * it and nothing in this build calls it. */
+void Ov006_MapTransferNoOp(void) {
 
 }
 

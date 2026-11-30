@@ -10,7 +10,7 @@ void *DecodeExceptionSignedValue(void *, s32 *);
 s32 ExceptionTypeMatches(M2C_UNK,void *);
 void func_020746a4(void);
 void func_0207465c(void *,void *,void *);
-void func_02073c78(void);
+void BadExceptionDestructor(void);
 extern u8 data_021009a4[],data_02100998[],data_021009bc[];
 }
 #pragma cplusplus off
@@ -111,15 +111,17 @@ void *q=DecodeExceptionValue(p+1,&values[0]);
 q=DecodeExceptionValue(q,&values[1]);
 values[3]=(s32)DecodeExceptionSignedValue(q,&values[2]);
 if(ExceptionTypeMatches(M2C_FIELD(arg0,s32 *,8),values))func_020746a4();
-if(ExceptionTypeMatches((s32)data_021009a4,values)){void *exception=data_02100998;func_0207465c(data_021009bc,&exception,(void *)func_02073c78);}
+if(ExceptionTypeMatches((s32)data_021009a4,values)){void *exception=data_02100998;func_0207465c(data_021009bc,&exception,(void *)BadExceptionDestructor);}
 }
 StdTerminate();
 }
 #pragma exceptions off
 #pragma cplusplus off
 
-void func_02073c78(void) {
-
+/* Complete-object destructor for std::bad_exception (vtable slot [0] at
+ * data_02100998). Empty: neither std::bad_exception nor its std::exception
+ * base owns any resources, so the destructor chain has nothing to do. */
+void BadExceptionDestructor(void) {
 }
 
 #pragma scheduling on
@@ -360,6 +362,8 @@ extern "C" void DestroyArray(s32 first, s32 count, s32 stride, M2C_UNK (*destruc
 }
 #pragma exceptions off
 #pragma cplusplus off
+/* Destructor of a class with no user-defined destructor body: nothing to
+ * destroy, so it returns to the caller unchanged (a bare `bx lr`). */
 void DestroyEmptyBase(void) {
 
 }

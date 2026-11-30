@@ -74,8 +74,9 @@ i++;
 StopEffectSlotSound(M2C_FIELD(view,u8 *,UNIT_VIEW_SIDE),0,1);
 }
 #pragma pop
-void func_ov002_021e8d04(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x1C) = arg1;
+/* Set the 8.8 scale a battle unit view's sprite is drawn at (0x100 = 1.0). */
+void SetUnitViewScale(void *view, s16 scale) {
+    M2C_FIELD(view, s16 *, UNIT_VIEW_SCALE) = scale;
 }
 
 /* Set up a battle-scene unit model: reset its effect script and mark it and its
@@ -156,9 +157,10 @@ void SetUnitModelScale(void *model, s16 scale) {
     M2C_FIELD(model, s16 *, UNIT_MODEL_SCALE) = scale;
 }
 
-void func_ov002_021e9008(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x88) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x8A) = arg2;
+/* Set the per-frame X/Y position delta a unit model's animation advances by. */
+void SetUnitModelStep(void *model, s16 stepX, s16 stepY) {
+    M2C_FIELD(model, s16 *, UNIT_MODEL_STEP_X) = stepX;
+    M2C_FIELD(model, s16 *, UNIT_MODEL_STEP_Y) = stepY;
 }
 
 /* Draws a unit model: pushes the GX transform, applies its position (mirrored when the
@@ -196,7 +198,7 @@ node=0;while((node=Next021e8e8c(unit+0x5c,node))!=0){child=M2C_FIELD(node,void *
 /* Recursively free a unit model object's three child lists and the model node itself. */
 void DestroyUnitModel(void *model) {
 void FreeModelList1(void *,void *); void FreeModelList2(void *,void *); void FreeModelList3(void *,void *);
-void FreeModelNode(void *); void func_ov002_021e3f28(void *); void HeapFreeBlock(void *);
+void FreeModelNode(void *); void FreeModelNodeNoOp(void *); void HeapFreeBlock(void *);
 void *node,*child;
 node=M2C_FIELD(model,void **,88);if(node!=0){child=M2C_FIELD(node,void **,4);if(child!=0){if(M2C_FIELD(child,void **,4)!=0)FreeModelList1((u8*)model+84,M2C_FIELD(child,void **,4));
 if(M2C_FIELD(child,void **,0)!=0)FreeModelNode(M2C_FIELD(child,void **,0));
@@ -223,15 +225,15 @@ if(M2C_FIELD(model,void **,92)!=0)FreeModelNode(M2C_FIELD(model,void **,92));
 if(M2C_FIELD(model,void **,92)!=0){HeapFreeBlock(M2C_FIELD(model,void **,92));M2C_FIELD(model,void **,92)=0;}
 if(M2C_FIELD(model,void **,96)!=0){HeapFreeBlock(M2C_FIELD(model,void **,96));M2C_FIELD(model,void **,96)=0;}
 node=M2C_FIELD(model,void **,104);if(node!=0){child=M2C_FIELD(node,void **,4);if(child!=0){if(M2C_FIELD(child,void **,4)!=0)FreeModelList3((u8*)model+100,M2C_FIELD(child,void **,4));
-if(M2C_FIELD(child,void **,0)!=0)func_ov002_021e3f28(M2C_FIELD(child,void **,0));
+if(M2C_FIELD(child,void **,0)!=0)FreeModelNodeNoOp(M2C_FIELD(child,void **,0));
 if(M2C_FIELD(child,void **,0)!=0){HeapFreeBlock(M2C_FIELD(child,void **,0));M2C_FIELD(child,void **,0)=0;}
 if(M2C_FIELD(child,void **,4)!=0){HeapFreeBlock(M2C_FIELD(child,void **,4));M2C_FIELD(child,void **,4)=0;}
 }
-if(M2C_FIELD(node,void **,0)!=0)func_ov002_021e3f28(M2C_FIELD(node,void **,0));
+if(M2C_FIELD(node,void **,0)!=0)FreeModelNodeNoOp(M2C_FIELD(node,void **,0));
 if(M2C_FIELD(node,void **,0)!=0){HeapFreeBlock(M2C_FIELD(node,void **,0));M2C_FIELD(node,void **,0)=0;}
 if(M2C_FIELD(node,void **,4)!=0){HeapFreeBlock(M2C_FIELD(node,void **,4));M2C_FIELD(node,void **,4)=0;}
 }
-if(M2C_FIELD(model,void **,100)!=0)func_ov002_021e3f28(M2C_FIELD(model,void **,100));
+if(M2C_FIELD(model,void **,100)!=0)FreeModelNodeNoOp(M2C_FIELD(model,void **,100));
 if(M2C_FIELD(model,void **,100)!=0){HeapFreeBlock(M2C_FIELD(model,void **,100));M2C_FIELD(model,void **,100)=0;}
 if(M2C_FIELD(model,void **,104)!=0){HeapFreeBlock(M2C_FIELD(model,void **,104));M2C_FIELD(model,void **,104)=0;}
 FreeModelNode(model);
@@ -263,7 +265,7 @@ if (M2C_FIELD(node, void **, 4) != NULL) { HeapFreeBlock(M2C_FIELD(node, void **
 
 /* Recursively tear down a node's right chain, cleaning its left children via the no-op sibling handler. */
 void FreeModelList3(void *owner, void *node) {
-void func_ov002_021e3f28(void *);
+void FreeModelNodeNoOp(void *);
 void HeapFreeBlock(void *);
 void *right;
 void *rightRight;
@@ -272,15 +274,15 @@ if (right != NULL) {
 rightRight = M2C_FIELD(right, void **, 4);
 if (rightRight != NULL) {
 if (M2C_FIELD(rightRight, void **, 4) != NULL) FreeModelList3(owner, M2C_FIELD(rightRight, void **, 4));
-if (M2C_FIELD(rightRight, void **, 0) != NULL) func_ov002_021e3f28(M2C_FIELD(rightRight, void **, 0));
+if (M2C_FIELD(rightRight, void **, 0) != NULL) FreeModelNodeNoOp(M2C_FIELD(rightRight, void **, 0));
 if (M2C_FIELD(rightRight, void **, 0) != NULL) { HeapFreeBlock(M2C_FIELD(rightRight, void **, 0)); M2C_FIELD(rightRight, void **, 0) = NULL; }
 if (M2C_FIELD(rightRight, void **, 4) != NULL) { HeapFreeBlock(M2C_FIELD(rightRight, void **, 4)); M2C_FIELD(rightRight, void **, 4) = NULL; }
 }
-if (M2C_FIELD(right, void **, 0) != NULL) func_ov002_021e3f28(M2C_FIELD(right, void **, 0));
+if (M2C_FIELD(right, void **, 0) != NULL) FreeModelNodeNoOp(M2C_FIELD(right, void **, 0));
 if (M2C_FIELD(right, void **, 0) != NULL) { HeapFreeBlock(M2C_FIELD(right, void **, 0)); M2C_FIELD(right, void **, 0) = NULL; }
 if (M2C_FIELD(right, void **, 4) != NULL) { HeapFreeBlock(M2C_FIELD(right, void **, 4)); M2C_FIELD(right, void **, 4) = NULL; }
 }
-if (M2C_FIELD(node, void **, 0) != NULL) func_ov002_021e3f28(M2C_FIELD(node, void **, 0));
+if (M2C_FIELD(node, void **, 0) != NULL) FreeModelNodeNoOp(M2C_FIELD(node, void **, 0));
 if (M2C_FIELD(node, void **, 0) != NULL) { HeapFreeBlock(M2C_FIELD(node, void **, 0)); M2C_FIELD(node, void **, 0) = NULL; }
 if (M2C_FIELD(node, void **, 4) != NULL) { HeapFreeBlock(M2C_FIELD(node, void **, 4)); M2C_FIELD(node, void **, 4) = NULL; }
 }
@@ -308,9 +310,9 @@ case 2:
 if (flag == 0) { SetupUnitActionNode(unit, value); return; }
 SetEffectNodeScript(unit, M2C_FIELD(M2C_FIELD(gEffectTable, void **, M2C_FIELD(unit, u8 *, 0x8c) * 24), u8 *, 0x3b));
 if (gEffectHasVariants[M2C_FIELD(unit, u8 *, 0x8c) * 44]) SetupUnitActionNodeEx(unit); else SetupUnitActionNode(unit, -1);
-if (M2C_FIELD(M2C_FIELD(gEffectTable, void **, M2C_FIELD(unit, u8 *, 0x8c) * 24), u8 *, 0x3d) == 0) func_ov002_021e9008(unit, 0x800, -0x800); else func_ov002_021ea4bc(unit, 0, 0);
+if (M2C_FIELD(M2C_FIELD(gEffectTable, void **, M2C_FIELD(unit, u8 *, 0x8c) * 24), u8 *, 0x3d) == 0) SetUnitModelStep(unit, 0x800, -0x800); else func_ov002_021ea4bc(unit, 0, 0);
 if (M2C_FIELD(M2C_FIELD(gEffectTable, void **, M2C_FIELD(unit, u8 *, 0x8c) * 24), u8 *, 0x3d) != 2) return;
-func_ov002_021e9008(unit, 0x200, 0x100); M2C_FIELD(unit, s32 *, 0x80) = -1; return;
+SetUnitModelStep(unit, 0x200, 0x100); M2C_FIELD(unit, s32 *, 0x80) = -1; return;
 }
 }
 

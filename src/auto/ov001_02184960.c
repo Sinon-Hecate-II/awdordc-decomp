@@ -210,7 +210,7 @@ s32 HexCharValue(u32 hexChar) {
  * archive and its channels, reset the sound player and start the per-frame sound
  * update task. */
 void Ov001_InitSound(void) {
-    void func_ov001_021850ac(void);
+    void Ov001_UpdateSoundTask(void);
     extern s32 gOv001SoundState;
     extern M2C_UNK sOv001SoundArchivePath;
     s32 Ov001_Alloc(s32, s32);
@@ -228,7 +228,7 @@ void Ov001_InitSound(void) {
     InitSoundArchive(gOv001SoundState, M2C_FIELD(gOv001SoundState, s32 *, OV001_SOUND_FILE));
     Sound_InitArchiveChannels(0);
     Sound_ClearPlayerVoice(gOv001SoundState + OV001_SOUND_PLAYER);
-    M2C_FIELD(gOv001SoundState, s32 *, OV001_SOUND_TASK) = Ov001_AddTask(0, func_ov001_021850ac, 0, 200);
+    M2C_FIELD(gOv001SoundState, s32 *, OV001_SOUND_TASK) = Ov001_AddTask(0, Ov001_UpdateSoundTask, 0, 200);
 }
 
 void func_ov001_02184ff8(void){extern s32 gOv001SoundState;M2C_UNK Ov001_PostTaskMessage(s32,s32);M2C_UNK Ov001_FreeAlloc(void *);Ov001_PostTaskMessage(0,M2C_FIELD(gOv001SoundState,s32 *,0x98));Ov001_FreeAlloc((void *)0x02193e08);}
@@ -264,7 +264,8 @@ void Ov001_StopSound(void) {
     Sound_FadeOutPlayerVoice(gOv001SoundState + OV001_SOUND_PLAYER, 0);
 }
 
-void func_ov001_021850ac(void) {
+/* Per-frame ov001 sound task callback: advance the sound driver. */
+void Ov001_UpdateSoundTask(void) {
     M2C_UNK Sound_UpdateDriver();
     Sound_UpdateDriver();
 }

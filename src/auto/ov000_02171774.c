@@ -64,7 +64,7 @@ void func_ov000_02171774(void *p) {
 
 #pragma opt_strength_reduction off
 void func_ov000_02171a68(void *arg0) {
-s32 IsPlayerPresent(s32); s32 IsPlayerCpu(s32); s32 func_ov000_02171768(s32);
+s32 IsPlayerPresent(s32); s32 IsPlayerCpu(s32); s32 GetRuleStatusIconTile(s32);
 void SetTextSpriteFont(void *,u32); void SetTextSpriteValue(void *,s32); void DrawTextSprite(void *);
 void AddSprite(u16,u8,u16,void *,s32);
 extern void *g3DSpriteEngineMain,*gCur3DSpriteEngine; extern void **gCurrentMap;
@@ -89,11 +89,11 @@ AddSprite((u16)(idx*64),40,(u16)((0x3ff&((unit*16+0x3f0)>>((u32)(**(u16**)gCur3D
 }
 k+=0x8c;
 } while(++i<5);
-if(M2C_FIELD(*gCurrentMap,u8 *,0x5156)){tile=func_ov000_02171768(0);AddSprite(0,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else{tile=func_ov000_02171768(1);AddSprite(0,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}if(M2C_FIELD(*gCurrentMap,u8 *,0x5159)==1){tile=func_ov000_02171768(10);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else switch(M2C_FIELD(*gCurrentMap,u8 *,0x515b)){case 0: tile=func_ov000_02171768(6);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 1: tile=func_ov000_02171768(8);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2: tile=func_ov000_02171768(7);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3: tile=func_ov000_02171768(9);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}switch(M2C_FIELD(*gCurrentMap,u8 *,0x5157)){case 1: tile=func_ov000_02171768(4);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2: tile=func_ov000_02171768(5);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3: tile=func_ov000_02171768(3);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;default:tile=func_ov000_02171768(2);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}SetTextSpriteValue(sp,gMapConfig[3]);M2C_FIELD(sp,s16 *,6)=224;M2C_FIELD(sp,s16 *,8)=104;
+if(M2C_FIELD(*gCurrentMap,u8 *,0x5156)){tile=GetRuleStatusIconTile(0);AddSprite(0,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else{tile=GetRuleStatusIconTile(1);AddSprite(0,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}if(M2C_FIELD(*gCurrentMap,u8 *,0x5159)==1){tile=GetRuleStatusIconTile(10);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else switch(M2C_FIELD(*gCurrentMap,u8 *,0x515b)){case 0: tile=GetRuleStatusIconTile(6);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 1: tile=GetRuleStatusIconTile(8);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2: tile=GetRuleStatusIconTile(7);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3: tile=GetRuleStatusIconTile(9);AddSprite(64,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}switch(M2C_FIELD(*gCurrentMap,u8 *,0x5157)){case 1: tile=GetRuleStatusIconTile(4);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2: tile=GetRuleStatusIconTile(5);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3: tile=GetRuleStatusIconTile(3);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;default:tile=GetRuleStatusIconTile(2);AddSprite(128,104,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}SetTextSpriteValue(sp,gMapConfig[3]);M2C_FIELD(sp,s16 *,6)=224;M2C_FIELD(sp,s16 *,8)=104;
 if(!gMapConfig[3]){sp[32]=((u8)((sp[32]&~1)|1)&~30)|20;DrawTextSprite(sp);sp[32]&=~1;}else DrawTextSprite(sp);
 SetTextSpriteValue(sp,M2C_FIELD(gMapConfig,s32 *,8));M2C_FIELD(sp,s16 *,6)=32;M2C_FIELD(sp,s16 *,8)=144;DrawTextSprite(sp);
 SetTextSpriteValue(sp,M2C_FIELD(gMapConfig,u16 *,6));M2C_FIELD(sp,s16 *,6)=96;M2C_FIELD(sp,s16 *,8)=144;DrawTextSprite(sp);
-switch((u32)(M2C_FIELD(gMapConfig,u16 *,0)<<26)>>29){case 0:tile=func_ov000_02171768(11);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 1:tile=func_ov000_02171768(12);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2:tile=func_ov000_02171768(13);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3:tile=func_ov000_02171768(14);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}if((u32)(M2C_FIELD(gMapConfig,u16 *,0)<<23)>>31){tile=func_ov000_02171768(0);AddSprite(192,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else{tile=func_ov000_02171768(1);AddSprite(192,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}gCur3DSpriteEngine=saved;}
+switch((u32)(M2C_FIELD(gMapConfig,u16 *,0)<<26)>>29){case 0:tile=GetRuleStatusIconTile(11);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 1:tile=GetRuleStatusIconTile(12);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 2:tile=GetRuleStatusIconTile(13);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;case 3:tile=GetRuleStatusIconTile(14);AddSprite(128,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);break;}if((u32)(M2C_FIELD(gMapConfig,u16 *,0)<<23)>>31){tile=GetRuleStatusIconTile(0);AddSprite(192,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}else{tile=GetRuleStatusIconTile(1);AddSprite(192,144,(u16)((0x3ff&(tile>>((u32)(**(u16**)gCur3DSpriteEngine<<17)>>30)))|0xa000),gSpriteDesc64x16,11);}gCur3DSpriteEngine=saved;}
 #pragma opt_strength_reduction reset
 /* Tear down the rule_confirm window: clear its two overlay layers on the current
  * engine, mark both dirty so the engine uploads them empty, and play the close
@@ -128,17 +128,23 @@ void OpenMapInfoScreen(void) {
     CreateSpriteFromClass(&gMapInfoScreenScript, 7);
 }
 
-void func_ov000_02172444(void) {
+/* Intentionally empty; nothing references it (a stray no-op placed just after
+ * OpenMapInfoScreen). */
+void OpenMapInfoScreenNoOp(void) {
 
 }
 
-void func_ov000_02172448(void) {
+/* Intentionally empty; nothing references it (a stray map-info-screen no-op just
+ * after OpenMapInfoScreenNoOp). */
+void OpenMapInfoScreenNoOp2(void) {
 
 }
 
+/* Return the terrain info context singleton passed to the terrain-definition
+ * accessors (which currently ignore it). */
 M2C_UNK *GetTerrainInfoContext(void) {
-    extern M2C_UNK data_ov000_021df5ec;
-    return &data_ov000_021df5ec;
+    extern M2C_UNK gTerrainInfoContext;
+    return &gTerrainInfoContext;
 }
 
 /* Tile graphic id of terrain kind `terrainId`, the "graphic" field (+0x00) of its
@@ -249,7 +255,8 @@ void Ov000_InfoPanel_Refresh(void *panel) {
     gCur3DSpriteEngine = savedEngine;
 }
 
-void func_ov000_02172648(void) {
+/* Entry thunk: remove the live map-view sprites (forwards to the main module). */
+void RemoveMapViewSpritesEntry(void) {
     M2C_UNK RemoveMapViewSprites();
     RemoveMapViewSprites();
 }

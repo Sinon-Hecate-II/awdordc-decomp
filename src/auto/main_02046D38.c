@@ -175,6 +175,8 @@ u32 Base64EncodedLength(u32 byteCount) {
     return ((byteCount % BASE64_GROUP_BYTES != 0) + byteCount / BASE64_GROUP_BYTES) * BASE64_GROUP_CHARS;
 }
 
+/* ghttp progress callback registered for the WFC profile web requests: the
+ * game only needs the completion callback, so progress updates are ignored. */
 void WebRequestProgress(void) {
 
 }

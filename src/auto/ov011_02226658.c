@@ -12,7 +12,7 @@ u32 func_ov011_02226658(void *arg0) {
     M2C_UNK IntroMenu_ShowStepLabel(void *);
     M2C_UNK DrawIntroMenuLabel(void *);
     M2C_UNK func_ov011_0222588c(void *);
-    s32 func_ov011_02225a18(void *);
+    s32 IntroMenu_PeekEntryKind(void *);
     M2C_UNK IntroMenu_AccelerateTouchedEntry(void *, u16, u16);
     void UpdateOv011BackgroundPanel(void *, s32, s32, s32);
     extern u16 *gKeyState;
@@ -111,7 +111,7 @@ u32 func_ov011_02226658(void *arg0) {
         if (M2C_FIELD(arg0, u8 *, 0x37) == 0) {
             M2C_FIELD(arg0, u8 *, 0x35) = (u8) (M2C_FIELD(arg0, u8 *, 0x35) & ~0xF);
             M2C_FIELD(arg0, u8 *, 0x34) = (u8) ((u8) (M2C_FIELD(arg0, u8 *, 0x34) & ~4) & ~8);
-            temp_r0_3 = func_ov011_02225a18(arg0);
+            temp_r0_3 = IntroMenu_PeekEntryKind(arg0);
             switch (temp_r0_3) {                    /* irregular */
             case 1:
                 IntroMenu_ShowStepLabel(arg0);
@@ -122,7 +122,7 @@ u32 func_ov011_02226658(void *arg0) {
                 /* fallthrough */
             case 2:
                 func_ov011_0222588c(arg0);
-                if (func_ov011_02225a18(arg0) != 2) {
+                if (IntroMenu_PeekEntryKind(arg0) != 2) {
                     M2C_FIELD(arg0, u8 *, 0x34) = (u8) (M2C_FIELD(arg0, u8 *, 0x34) | 8);
                 }
                 break;
@@ -166,7 +166,7 @@ u32 func_ov011_02226658(void *arg0) {
             M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine, u16 **, 0), u8 *, 0x51) = temp_r0_6;
             M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine, u16 **, 0), s8 *, 0x52) = (s8) (0x10 - temp_r0_6);
         } else if ((u32) temp_r0_4 >= 0xAAU) {
-            if (func_ov011_02225a18(arg0) == 0) {
+            if (IntroMenu_PeekEntryKind(arg0) == 0) {
                 temp_r1_3 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
                 M2C_FIELD(temp_r1_3, u16 *, 6) = (u16) ((M2C_FIELD(temp_r1_3, u16 *, 6) & ~3) | 1);
                 temp_r1_4 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);

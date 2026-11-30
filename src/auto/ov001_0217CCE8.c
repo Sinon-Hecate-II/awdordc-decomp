@@ -123,10 +123,10 @@ void Ov001_WfcErrorWaitIconRow(void) {
  * confirmed. */
 void Ov001_UpdateWfcErrorScreen(void) {
     void Ov001_WfcErrorMenuConfirmInput(void);
-    void func_ov001_0217d110(void);
+    void Ov001_WfcErrorMenuNoop(void);
     void Ov001_ConfirmWfcErrorChoice(void);
     Ov001_WfcErrorMenuConfirmInput();
-    func_ov001_0217d110();
+    Ov001_WfcErrorMenuNoop();
     Ov001_ConfirmWfcErrorChoice();
 }
 
@@ -140,7 +140,9 @@ void Ov001_WfcErrorMenuConfirmInput(void) {
     Ov001_LatchIconRowSelection(0);
 }
 
-void func_ov001_0217d110(void) {
+/* Empty per-frame idle hook the Wi-Fi error screen update step runs between its
+ * input and choice handlers; intentionally empty in this build. */
+void Ov001_WfcErrorMenuNoop(void) {
 
 }
 

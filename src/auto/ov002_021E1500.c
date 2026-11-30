@@ -186,9 +186,10 @@ void ClearEffectNode(void *node) {
     M2C_FIELD(node, s32 *, FX_NODE_FRAME_DATA) = 0;
 }
 
-void SetEffectNodeXY(void *arg0, s16 arg1, s16 arg2) {
-    M2C_FIELD(arg0, s16 *, 0x3C) = arg1;
-    M2C_FIELD(arg0, s16 *, 0x3E) = arg2;
+/* Set an effect node's whole-pixel translation in x and y, leaving z unchanged. */
+void SetEffectNodeXY(void *node, s16 x, s16 y) {
+    M2C_FIELD(node, s16 *, FX_NODE_X) = x;
+    M2C_FIELD(node, s16 *, FX_NODE_Y) = y;
 }
 
 /* Set an effect node's whole-pixel translation (x, y, z). */
@@ -198,8 +199,9 @@ void SetEffectNodeTranslation(void *node, s16 x, s16 y, s16 z) {
     M2C_FIELD(node, s16 *, FX_NODE_Z) = z;
 }
 
-void SetEffectScale(void *arg0, s16 arg1) {
-    M2C_FIELD(arg0, s16 *, 0x42) = arg1;
+/* Set an effect node's script scale (8.8 fixed point, 0x100 = 1.0). */
+void SetEffectScale(void *node, s16 scale) {
+    M2C_FIELD(node, s16 *, FX_NODE_SCRIPT_SCALE) = scale;
 }
 
 /* Start an effect node's palette flash and pass it on: the node blinks for
@@ -230,7 +232,7 @@ next:
 void func_ov002_021e1844(void *arg0) {
     void ClearEffectNode(void *);
     M2C_UNK SetEffectNodePaletteFlash(void *, M2C_UNK);
-    M2C_UNK Ov002_ClearEffectNodeUnitViewShake(void *);
+    M2C_UNK Ov002_StartEffectNodeUnitViewShake(void *);
     M2C_UNK Ov002_CreateSlotEffectDisc(void *, M2C_UNK, M2C_UNK);
     M2C_UNK Ov002_EnableEffectNodes(void *);
     M2C_UNK Ov002_DisableEffectNodes(void *);
@@ -305,7 +307,7 @@ void func_ov002_021e1844(void *arg0) {
             SetEffectNodePaletteFlash(arg0, 6);
             break;
         case 18:
-            Ov002_ClearEffectNodeUnitViewShake(arg0);
+            Ov002_StartEffectNodeUnitViewShake(arg0);
             break;
         case 19:
             M2C_FIELD(arg0, u8 *, 0x4a) = 1;

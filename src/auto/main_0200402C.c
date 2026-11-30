@@ -688,6 +688,9 @@ do{OS_SleepThread((s32)&gOsIrqThreadQueue);}while(!(mask&M2C_FIELD(&gOsArea,vola
 }
 }
 #pragma scheduling reset
+/* Empty function (a bare `bx lr`) in the OS IRQ section, between OS_WaitIrq and
+ * OSi_StopIrqCallback. No caller or table references it in this build, so its
+ * purpose is not recoverable -- kept as a placeholder. */
 void func_02004ed4(void) {
 
 }

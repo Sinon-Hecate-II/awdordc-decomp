@@ -4,7 +4,7 @@
 #define RESULT_ATTR(tile, palette) ((u16)((((tile) >> ((u32)(**(u16 **)gCur3DSpriteEngine << 17) >> 30)) & 1023) | (palette)))
 
 #pragma opt_peephole off
-M2C_UNK func_ov005_0221d818(M2C_UNK arg0) {
+M2C_UNK DrawResultsMapOverview(M2C_UNK arg0) {
 extern void *gCur3DSpriteEngine,*g3DSpriteEngineMain,*g3DSpriteEngineSub;
 extern void **gCurrentMap;
 extern u8 gSpriteDesc32x16[],data_02101f4c[],gSpriteDesc16x16[],gSpriteDesc8x8[],gSpriteDesc16x32[];
@@ -111,29 +111,34 @@ AddSprite((u16)((x+42-dx)&511),(u16)((ay&0xff00)|((ay+5)&255)),(u16)(((digit&102
 }
 }
 #pragma opt_peephole reset
-void func_ov005_0221e1b8(void) {
-    M2C_UNK ResultsScreenAnimate();
-    ResultsScreenAnimate();
+/* Class-script action thunk: forward the results screen object in r0 to ResultsScreenAnimate. */
+void ResultsScreenAnimateEntry(M2C_UNK screen) {
+    void ResultsScreenAnimate(M2C_UNK);
+    ResultsScreenAnimate(screen);
 }
 
-void func_ov005_0221e1c4(void) {
-    M2C_UNK func_ov005_0221cff8();
-    func_ov005_0221cff8();
+/* Class-script action thunk: forward the results map object in r0 to InitResultsMapPlayerList. */
+void InitResultsMapPlayerListEntry(void *map) {
+    void InitResultsMapPlayerList(void *);
+    InitResultsMapPlayerList(map);
 }
 
-void func_ov005_0221e1d0(void) {
-    M2C_UNK func_ov005_0221d160();
-    func_ov005_0221d160();
+/* Class-script action thunk: forward the results map overview in r0 to its per-frame update. */
+void UpdateResultsMapOverviewEntry(void *overview) {
+    void UpdateResultsMapOverview(void *);
+    UpdateResultsMapOverview(overview);
 }
 
-void func_ov005_0221e1dc(void) {
-    M2C_UNK DetachSpriteFromParent();
-    DetachSpriteFromParent();
+/* Class-script action thunk: forward the results-map sprite in r0 to DetachSpriteFromParent. */
+void DetachSpriteFromParentEntry3(void *sprite) {
+    void DetachSpriteFromParent(void *);
+    DetachSpriteFromParent(sprite);
 }
 
-void func_ov005_0221e1e8(void) {
-    M2C_UNK func_ov005_0221d818();
-    func_ov005_0221d818();
+/* Class-script action thunk: forward the results map overview in r0 to DrawResultsMapOverview. */
+void DrawResultsMapOverviewEntry(M2C_UNK overview) {
+    M2C_UNK DrawResultsMapOverview(M2C_UNK);
+    DrawResultsMapOverview(overview);
 }
 
 /* Enter the results screen: suppress the message box, move the voice-chat widget

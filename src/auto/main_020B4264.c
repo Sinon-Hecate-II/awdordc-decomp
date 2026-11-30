@@ -385,7 +385,7 @@ void UpdateSavedBattleMessage(void *panel) {
 void CreateSaveBattlePanel(s32 saveType, M2C_UNK owner) {
     extern u8 gBattleEndState;
     extern M2C_UNK gSaveBattlePanelClass;
-    func_020b3c44();
+    BattleSnapshotNoOp();
     if (gBattleEndState) return;
     M2C_FIELD(CreateSpriteForOwner(&gSaveBattlePanelClass, owner), s32 *, 0x5c) = saveType;
 }

@@ -358,8 +358,9 @@ u8 SetupMenuHasClickedEntry(void *menu) {
     return clicked;
 }
 
-s8 GetSetupMenuClickedEntry(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 4);
+/* The setup menu entry that reported a click this frame, or -1 for none. */
+s8 GetSetupMenuClickedEntry(void *menu) {
+    return M2C_FIELD(menu, s8 *, SETUP_MENU_CLICKED);
 }
 
 /* Whether the setup menu has an entry showing its pressed frame (its
@@ -375,7 +376,9 @@ u8 SetupMenuHasPressedEntry(void *menu) {
     return hasPressed;
 }
 
-s8 GetSetupMenuPressedEntry(void *arg0) {
-    return M2C_FIELD(arg0, s8 *, 5);
+/* The setup menu entry showing its pressed frame this frame (SETUP_MENU_PRESSED),
+ * or -1 for none. */
+s8 GetSetupMenuPressedEntry(void *menu) {
+    return M2C_FIELD(menu, s8 *, SETUP_MENU_PRESSED);
 }
 

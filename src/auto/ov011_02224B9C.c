@@ -113,17 +113,22 @@ void LoadIntroStage4Assets(M2C_UNK entry) {
     G3_SubmitSpriteQuad(entry, 2, 2, 0x80, 0x20);
 }
 
-void func_ov011_02224f64(void) {
+/* Entry thunk: initialize the intro scene, forwarding to InitIntroScene. */
+void InitIntroSceneEntry(void) {
     M2C_UNK InitIntroScene();
     InitIntroScene();
 }
 
-void func_ov011_02224f70(void) {
-    M2C_UNK UpdateIntroSequence();
-    UpdateIntroSequence();
+/* Entry thunk: step the intro sequence, forwarding the intro object in r0 to
+ * UpdateIntroSequence. */
+void UpdateIntroSequenceEntry(void *scene) {
+    M2C_UNK UpdateIntroSequence(void *);
+    UpdateIntroSequence(scene);
 }
 
-void func_ov011_02224f7c(void) {
+/* Delete callback installed by the gIntroSpriteClass state script (DS3D state id
+ * 5, SetDeleteCallback): the intro sprite owns nothing to release. */
+void IntroSprite_DeleteCallbackNoOp(void) {
 
 }
 
@@ -160,24 +165,32 @@ void Ov011_StartIntroOpening(void *intro) {
     PlayMusicTrack(0x1001D);
 }
 
-void func_ov011_02225034(void) {
+/* Entry thunk: lay out the intro sequence's sprites and screen blend,
+ * forwarding the intro object in r0 to func_ov011_022224a8. */
+void IntroSpriteLayoutEntry(void *intro) {
     M2C_UNK func_ov011_022224a8();
-    func_ov011_022224a8();
+    func_ov011_022224a8(intro);
 }
 
-void func_ov011_02225040(void) {
-    M2C_UNK AdvanceIntroLogo();
-    AdvanceIntroLogo();
+/* Entry thunk: advance the intro logo's phase, forwarding the logo object in r0
+ * to AdvanceIntroLogo. */
+void AdvanceIntroLogoEntry(void *logo) {
+    M2C_UNK AdvanceIntroLogo(void *);
+    AdvanceIntroLogo(logo);
 }
 
-void func_ov011_0222504c(void) {
+/* Entry thunk: set up the intro's current stage (sprites, tiles and blend),
+ * forwarding the intro object in r0 to func_ov011_02223cb8. */
+void SetupIntroStageEntry(void *intro) {
     M2C_UNK func_ov011_02223cb8();
-    func_ov011_02223cb8();
+    func_ov011_02223cb8(intro);
 }
 
-void func_ov011_02225058(void) {
-    M2C_UNK func_ov011_022242dc();
-    func_ov011_022242dc();
+/* Entry thunk: run the intro presentation's per-frame stage update, forwarding the
+ * intro object in r0 to Ov011_UpdateIntroStage. */
+void Ov011_UpdateIntroStageEntry(void *intro) {
+    M2C_UNK Ov011_UpdateIntroStage(void *);
+    Ov011_UpdateIntroStage(intro);
 }
 
 /* Advance the intro presentation sprite to the next stage of the opening sequence. */
@@ -201,7 +214,9 @@ void Ov011_InstallIntroFadeScanlineHandler(void) {
     InstallHBlankIrqHandler(&IntroFadeScanlineHandler);
 }
 
-void func_ov011_022250a0(void) {
+/* Tail-call thunk that removes the intro's scanline fade by stopping the HBlank
+ * interrupt handler; counterpart of Ov011_InstallIntroFadeScanlineHandler. */
+void Ov011_StopIntroFadeScanlineHandler(void) {
     M2C_UNK StopHBlankIrq();
     StopHBlankIrq();
 }
@@ -355,20 +370,24 @@ void IntroMenu_SetEntrySlide(MenuEntry011 *entry, s16 fromX, s16 fromY, s16 toX,
     entry->slideToY = toY;
 }
 
-void func_ov011_02225408(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x35) = arg1;
+/* Set a menu entry's index (its texture row and palette slot). */
+void IntroMenu_SetEntryIndex(MenuEntry011 *entry, u8 index) {
+    entry->index = index;
 }
 
-void func_ov011_02225410(void *arg0, u8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x34) = arg1;
+/* Set how many entries the highlight bar of this intro-menu entry is split into. */
+void IntroMenu_SetEntryCount(MenuEntry011 *entry, u8 count) {
+    entry->count = count;
 }
 
-void func_ov011_02225418(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x50) = arg1;
+/* Set the localized text id the intro-menu entry draws as its label. */
+void IntroMenu_SetEntryLabelId(MenuEntry011 *entry, s32 labelId) {
+    entry->labelId = labelId;
 }
 
-void func_ov011_02225420(void *arg0, s32 arg1) {
-    M2C_FIELD(arg0, s32 *, 0x54) = arg1;
+/* Set the base name of the .tex/.ctx files of this intro-menu entry. */
+void IntroMenu_SetEntryName(MenuEntry011 *entry, const char *name) {
+    entry->name = name;
 }
 
 /* Renders the entry's localized label into the sprite buffer and draws the
@@ -417,7 +436,10 @@ void DrawMenuEntryHighlight(MenuEntry011 *entry) {
     gCur3DSpriteEngine = savedEngine;
 }
 
-void func_ov011_02225600(void) {
+/* The intro-menu entry's class-script callback (the data of the id-7 CallCallback
+ * entry of gIntroMenuEntryClass): the entry sprite has nothing to do when the
+ * script reaches it, so it just returns. */
+void IntroMenuEntry_CallCallbackNoOp(void) {
 
 }
 
@@ -533,26 +555,28 @@ gCur3DSpriteEngine=savedEngine;
 #pragma opt_common_subs off
 void func_ov011_0222588c(void *a) {
 extern s32 data_ov011_02228cec;
-s32 func_ov011_02225a18(void *); void *SpawnIntroMenuEntry(void *);
+s32 IntroMenu_PeekEntryKind(void *); void *SpawnIntroMenuEntry(void *);
 s32 values[3],labels[3]; s32 i,n; register u32 k; s32 *p; s32 v,l; u8 y;
 data_ov011_02228cec=0; ((MenuCount011 *)a)->count=0;
-while(func_ov011_02225a18(a)==2 && (k=((MenuCount011 *)a)->count)<3) {
+while(IntroMenu_PeekEntryKind(a)==2 && (k=((MenuCount011 *)a)->count)<3) {
 p=M2C_FIELD(a,s32 **,0x4c); v=p[2];l=p[3]; M2C_FIELD(a,s32 **,0x4c)+=4;
 values[k]=v;labels[k]=l; ((MenuCount011 *)a)->count=(u8)(((MenuCount011 *)a)->count+1);
 }
 for(i=0,n=((MenuCount011 *)a)->count;i<n;i++,n=((MenuCount011 *)a)->count) {
 ((void **)((u8 *)a+0x40))[i]=SpawnIntroMenuEntry(a);
-func_ov011_02225420(((void **)((u8 *)a+0x40))[i],labels[i]);
-func_ov011_02225408(((void **)((u8 *)a+0x40))[i],(u8)i);
+IntroMenu_SetEntryName(((void **)((u8 *)a+0x40))[i],labels[i]);
+IntroMenu_SetEntryIndex(((void **)((u8 *)a+0x40))[i],(u8)i);
 func_ov011_02225238(((void **)((u8 *)a+0x40))[i]);
 y=60+(128/n)*(i+1)-128/(n*2);
 IntroMenu_SetEntrySlide(((void **)((u8 *)a+0x40))[i],-16,y,272,y);
-func_ov011_02225418(((void **)((u8 *)a+0x40))[i],values[i]);
-func_ov011_02225410(((void **)((u8 *)a+0x40))[i],((MenuCount011 *)a)->count);
+IntroMenu_SetEntryLabelId(((void **)((u8 *)a+0x40))[i],values[i]);
+IntroMenu_SetEntryCount(((void **)((u8 *)a+0x40))[i],((MenuCount011 *)a)->count);
 }}
 #pragma opt_common_subs reset
-s32 func_ov011_02225a18(void *arg0) {
-    return *M2C_FIELD(arg0, s32 **, 0x4C);
+/* Return the kind word of the intro menu's current entry record (a MenuRecord011
+   at +0x4C), without advancing the record pointer. */
+s32 IntroMenu_PeekEntryKind(void *menu) {
+    return M2C_FIELD(menu, MenuRecord011 **, 0x4C)->a;
 }
 
 /* Double the slide speed of every intro menu entry under the touch point. */

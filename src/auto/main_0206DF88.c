@@ -106,6 +106,9 @@ loop:
     goto loop;
 }
 #pragma optimization_level reset
+/* Empty placeholder among the soft-float coordinate/decimal helpers: its shipped
+ * body is a bare `bx lr` and nothing calls or patches it, so its original purpose
+ * is not recoverable. */
 void func_0206e39c(void) {
 
 }

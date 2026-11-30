@@ -28,7 +28,8 @@ enum {
 /* Page the palette shows (MAP_EDITOR_MODE). */
 enum {
     MAP_EDITOR_PAGE_TERRAIN = 0,
-    MAP_EDITOR_PAGE_UNIT    = 1
+    MAP_EDITOR_PAGE_UNIT    = 1,
+    MAP_EDITOR_PAGE_COUNT   = 2 /* number of palette pages */
 };
 
 /* The editor scene object's one-frame input latch: set while the editor opens or

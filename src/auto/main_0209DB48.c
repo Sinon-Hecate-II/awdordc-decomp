@@ -376,8 +376,9 @@ void SetScenePanelFaceState(void *panel, s8 faceState) {
     UpdateScenePanelPalette(panel);
 }
 
-void SetScenePanelChildFlip(void *arg0, s8 arg1) {
-    M2C_FIELD(arg0, s8 *, 0x58) = arg1;
+/* Set whether scene panel `panel` swaps its two face children (SCENE_PANEL_FLIP). */
+void SetScenePanelChildFlip(void *panel, s8 flip) {
+    M2C_FIELD(panel, s8 *, SCENE_PANEL_FLIP) = flip;
 }
 
 /* Return scene-panel child sprite `slot` (0 or 1): the pointer stored at
@@ -615,7 +616,10 @@ void DeleteScenePanelSprites(void) {
     DeleteSpriteObjectsOfClass(&gScenePanelSpriteClass);
 }
 
-void func_0209ea08(void) {
+/* Non-deleting destructor of the scene-panel sprite (gScenePanelSpriteVtbl slot
+ * 0): the sprite owns nothing, so it does nothing.  Slot 1 holds the deleting
+ * twin, ScenePanelSprite_Delete. */
+void ScenePanelSprite_Destroy(void) {
 
 }
 

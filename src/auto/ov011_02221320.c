@@ -9,6 +9,8 @@ void InitIntroObject(void *sprite, s32 mode) {
     M2C_FIELD(sprite, s32 *, INTRO_MODE) = mode;
 }
 
+/* Non-deleting destructor of an ov011 intro presentation sprite (slot 0 of
+ * gIntroSpriteVTable, installed by InitIntroObject): it owns nothing to release. */
 void IntroSprite_Destroy(void) {
 
 }

@@ -17,7 +17,7 @@ void MapEditor_StartMap(void *editor) {
  s32 text;
  s32 centerX,centerY;
  void (*callback)(void);
- ResetBattleMap();func_020d8cfc();
+ ResetBattleMap();MapEditorStartNoOp();
  M2C_FIELD(*gCurrentMap,u8*,MAP_PLAYER_COUNT)=4;
  MapSettings_CopyToGameSettings(0);ResetPlayerSetupTables();MapSettings_SetDefaults(0);
  if(!GetCampaignMapPlayerCount(M2C_FIELD(*gCurrentMap,u16*,MAP_ID))){

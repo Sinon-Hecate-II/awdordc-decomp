@@ -202,16 +202,16 @@ s32 IsLinkSessionActive(void) {
  * signal sprite: the Download Play link's status value, or the online (WFC)
  * session's signal grade; 0 when no session is running. */
 s32 GetLinkStatusLevel(void) {
-    s32 func_ov009_02224158();
-    s32 func_ov010_02228cc8();
+    s32 GetLinkStatusValue();
+    s32 Ov010Online_GetLinkSignalLevel();
     s32 overlay;
 
     overlay = GetActiveOverlay();
     switch (overlay) {
     case NET_OVERLAY_LINK:
-        return func_ov009_02224158();
+        return GetLinkStatusValue();
     case NET_OVERLAY_ONLINE:
-        return func_ov010_02228cc8();
+        return Ov010Online_GetLinkSignalLevel();
     default:
         return 0;
     }

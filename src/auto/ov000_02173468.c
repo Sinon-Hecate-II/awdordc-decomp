@@ -212,7 +212,7 @@ void Ov000_InfoWindow_LoadAssets(void *infoWindow) {
     M2C_UNK LoadFaceTexture(u8, s32, s32);
     M2C_UNK LoadFacePalette(u8, M2C_UNK, M2C_UNK, u16, s32);
     s32 GetUnitIconTileTable();
-    s32 func_020a7290();
+    s32 GetUnitIconTileCount();
     M2C_UNK LoadSpriteResource(M2C_UNK, M2C_UNK, M2C_UNK, s32);
     M2C_UNK CreateScreenTransitions(M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     s32 GetUiColor(M2C_UNK);
@@ -318,7 +318,7 @@ register s32 playerRecord;
     LoadSpriteResource(1, 0, 2, tiles + 0x1180);
     LoadNarcFileDecompressed(GetLocalizedFileName(&gOv000InfoObjCg), (s32)((SpriteEngine_02173f78 *)gCur3DSpriteEngine)->tiles + 0x1400);
     LoadFileToAddress(&gOv000MiniButtonXCg, (s32)((SpriteEngine_02173f78 *)gCur3DSpriteEngine)->tiles + 0x2800);
-    copyBytes = func_020a7290() << 5;
+    copyBytes = GetUnitIconTileCount() << 5;
     copyDest = M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x1C) + 0xE0;
     tiles = GetUnitIconTileTable();
     MI_CpuCopy32(tiles, copyDest + 0x3000, copyBytes);
@@ -339,6 +339,8 @@ register s32 playerRecord;
     gCur3DSpriteEngine = savedEngine;
     CreateScreenTransitions(0, 0x10, 1, 7);
 }
-void func_ov000_021743ec(void) {
+/* Intentionally empty map-info-window teardown hook, run by
+ * Ov000_InfoWindow_Destroy before the panels are freed; does nothing here. */
+void Ov000_InfoWindow_DestroyNoOp(void *infoWindow) {
 
 }

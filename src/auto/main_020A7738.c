@@ -535,6 +535,8 @@ u8 AreUnitsEnemies(s32 unit, s32 other) {
     return result;
 }
 
+/* Unit-presence guard used by IsEnemyUnit/AreUnitsEnemies; this build stubs it
+ * to always report that the unit is not present. */
 s32 IsUnitPresent(void) {
     return 0;
 }
@@ -599,7 +601,8 @@ n--; if(step>0)*out++=MOVE_DIR_DOWN; if(step<0)*out++=MOVE_DIR_UP;
 #pragma optimize_for_size on
 void ApplyMovePath(u8 *p,s8 *dir){do{switch(*dir++){case 9:dir++;break;case -1:case 4:return;case 0:p[1]--;break;case 1:p[1]++;break;case 3:p[2]--;break;case 2:p[2]++;break;case 10:default:break;}}while(1);}
 #pragma optimize_for_size reset
-void func_020a8474(void) {
+/* Intentionally empty move-path stub; nothing in this build calls it. */
+void ApplyMovePathNoOp(void) {
 
 }
 
@@ -683,11 +686,15 @@ s32 UnitKindTakesNoTerrainDefense(s32 kind) {
     return 0;
 }
 
-s32 func_020a85b8(void) {
+/* Predicate over a unit kind used by the cursor, move-range and path-attack
+ * checks; this build stubs it to always return 0. */
+s32 func_020a85b8(s32 unitKind) {
     return 0;
 }
 
-s32 func_020a85c0(void) {
+/* Whether unit kind `unitKind` spends no fuel for its moves.  No kind is exempt
+ * in this build, so this always reports 0. */
+s32 UnitKindPaysNoFuel(s32 unitKind) {
     return 0;
 }
 
@@ -760,7 +767,9 @@ u8 GetDisplayUnitKind(u32 index) {
     return list.values[index];
 }
 
-s32 func_020a86bc(void) {
+/* Per-unit-kind term of the AI fuel/refuel estimate, called with a player index
+ * and a unit kind; this build stubs it to always return 0. */
+s32 func_020a86bc(s32 player, s32 unitKind) {
     return 0;
 }
 
@@ -776,6 +785,8 @@ s32 GetPropertyIncome(s32 owner, s32 kind) {
     return income;
 }
 
+/* Fuel cost multiplier applied to a player's units.  Days of Ruin has no fuel-rate
+ * modifiers, so it is always 1. */
 s32 GetPlayerFuelRate(void) {
     return 1;
 }

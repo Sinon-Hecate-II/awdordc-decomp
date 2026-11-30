@@ -498,23 +498,28 @@ void Ov001_ShowMapListConnectMessage(void) {
  * screen. */
 void Ov001_MapListRegionClosed(void) {
     s32 Ov001_IsRegionMenuActive(void);
-    void func_ov001_0217f8bc(void);
-    void func_ov001_0217f8c0(void);
+    void Ov001_MapListRegionClosedNoop1(void);
+    void Ov001_MapListRegionClosedNoop2(void);
     void Ov001_FadeOutMapListForAccessPoint(void);
 
-    func_ov001_0217f8bc();
-    func_ov001_0217f8c0();
+    Ov001_MapListRegionClosedNoop1();
+    Ov001_MapListRegionClosedNoop2();
     if (Ov001_IsRegionMenuActive()) {
         return;
     }
     Ov001_SetStepCallback(Ov001_FadeOutMapListForAccessPoint);
 }
 
-void func_ov001_0217f8bc(void) {
+/* First empty per-frame hook the map-list region-closed step runs before it
+ * checks whether the region-column menu has closed; intentionally empty in this
+ * build. */
+void Ov001_MapListRegionClosedNoop1(void) {
 
 }
 
-void func_ov001_0217f8c0(void) {
+/* Second empty per-frame hook the map-list region-closed step runs after its
+ * first hook; intentionally empty in this build. */
+void Ov001_MapListRegionClosedNoop2(void) {
 
 }
 
@@ -632,12 +637,12 @@ void Ov001_UpdateOptionPage1(void) {
     M2C_UNK SleepMilliseconds(s32);
     M2C_UNK Ov001_HandleOptionPage1Choice();
     void Ov001_CancelOptionSelection(void);
-    void func_ov001_0217fb18(void);
+    void Ov001_UpdateOptionPage1NoOp(void);
     void Ov001_HandleOptionPage1Back(void);
     SleepMilliseconds(10);
     Ov001_HandleOptionPage1Choice();
     Ov001_CancelOptionSelection();
-    func_ov001_0217fb18();
+    Ov001_UpdateOptionPage1NoOp();
     Ov001_HandleOptionPage1Back();
 }
 
@@ -657,7 +662,10 @@ void Ov001_CancelOptionSelection(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
-void func_ov001_0217fb18(void) {
+/* Empty per-frame hook that Ov001_UpdateOptionPage1 runs between the option
+ * page's cancel handling and its back handling; intentionally empty in this
+ * build (a same-shaped idle hook as the other ov001 menu NoOps). */
+void Ov001_UpdateOptionPage1NoOp(void) {
 
 }
 

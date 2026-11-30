@@ -296,7 +296,7 @@ void Ov001_UpdateKeyState(void) {
 
 void Ov001_UpdateTouchState(void) {
 extern M2C_UNK gOv001Input;
-s32 HardwareDivideRemainder(s32,s32); s32 TP_GetSampleIndex(void);void CalibrateTouchSample(void *);void func_ov001_0218b2bc(u16,u16,void *);
+s32 HardwareDivideRemainder(s32,s32); s32 TP_GetSampleIndex(void);void CalibrateTouchSample(void *);void SetPoint16(u16,u16,void *);
 register s32 i,active,old,delta; register s32 index; u16 xy[4]; InputState *p; InputGlobal *g; u8 *sp;
 old=((InputGlobal *)&gOv001Input)->state->flags.active?1:0;
 active=0;index=TP_GetSampleIndex();
@@ -306,7 +306,7 @@ for(i=active;i<4;) {
 sp=(u8 *)((InputGlobal *)&gOv001Input)->state->samples;
 sp+= (index << 3);
 if(M2C_FIELD(sp,u16 *,4)==1 && !M2C_FIELD(sp,u16 *,6)) {
-active=1;CalibrateTouchSample(xy);func_ov001_0218b2bc(xy[0],xy[1],(void *)&((InputGlobal *)&gOv001Input)->state->touchX);break;
+active=1;CalibrateTouchSample(xy);SetPoint16(xy[0],xy[1],(void *)&((InputGlobal *)&gOv001Input)->state->touchX);break;
 }
 i++;index=HardwareDivideRemainder(index+4,5);
 }

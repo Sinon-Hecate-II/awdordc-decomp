@@ -9,9 +9,9 @@ typedef struct UnitBac24 { u8 kind,x,y,unk3; u16 flags; u16 health:7;u16 rest:9;
    is refreshed and a unit that died is taken off the map. */
 void BattleUpdateUnitCursor(void){
 extern void **gCurrentMap;
-M2C_UNK ClearCursorUnitCapture();M2C_UNK func_020bf858();s32 IsPlayerLocallyControlled(s32);void ChargeUnitMoveFuel(void *,s32);M2C_UNK DeleteAllUnitMoveObjects();void UpdateCursorUnitAiKnown(void);M2C_UNK RevealUnitsAroundCursor(M2C_UNK,M2C_UNK,M2C_UNK);M2C_UNK MarkPathThreatRange(M2C_UNK,M2C_UNK,M2C_UNK);void MarkUnitMovePath(void *,void *,void *,void *);void RemoveUnit(s32);M2C_UNK RefreshMapView();s32 MovePathIsAttack(void *);void RunCursorUnitEventWithValue(void *,s32);void RunCursorUnitEvent(void *);void RefreshMapCursorCellCache(void);
+M2C_UNK ClearCursorUnitCapture();M2C_UNK BattleCursorNoOp();s32 IsPlayerLocallyControlled(s32);void ChargeUnitMoveFuel(void *,s32);M2C_UNK DeleteAllUnitMoveObjects();void UpdateCursorUnitAiKnown(void);M2C_UNK RevealUnitsAroundCursor(M2C_UNK,M2C_UNK,M2C_UNK);M2C_UNK MarkPathThreatRange(M2C_UNK,M2C_UNK,M2C_UNK);void MarkUnitMovePath(void *,void *,void *,void *);void RemoveUnit(s32);M2C_UNK RefreshMapView();s32 MovePathIsAttack(void *);void RunCursorUnitEventWithValue(void *,s32);void RunCursorUnitEvent(void *);void RefreshMapCursorCellCache(void);
 BattleMapUnit *unit;u8 *map;s32 carrierId;u32 tileIndex;
-ClearCursorUnitCapture();func_020bf858();
+ClearCursorUnitCapture();BattleCursorNoOp();
 /* the unit under the cursor and the units it carries stand on the cursor's tile */
 M2C_FIELD(M2C_FIELD(*gCurrentMap,u8**,MAP_CURSOR_UNIT),u8*,1)=M2C_FIELD(*gCurrentMap,s16*,MAP_CURSOR_X);
 M2C_FIELD(M2C_FIELD(*gCurrentMap,u8**,MAP_CURSOR_UNIT),u8*,2)=M2C_FIELD(*gCurrentMap,s16*,MAP_CURSOR_Y);
@@ -56,10 +56,10 @@ RefreshMapCursorCellCache();
 
 /* Drop every unit's move-range/path sprite and redraw the map view. */
 void ClearUnitMoveObjectsAndRefreshMap(void) {
-    M2C_UNK func_020bf858();
+    M2C_UNK BattleCursorNoOp();
     M2C_UNK DeleteAllUnitMoveObjects();
     M2C_UNK RefreshMapView();
-    func_020bf858();
+    BattleCursorNoOp();
     DeleteAllUnitMoveObjects();
     RefreshMapView();
 }

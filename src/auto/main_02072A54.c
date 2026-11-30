@@ -49,7 +49,10 @@ s32 __write_console(s32 handle, u8 *buffer, u32 *count) {
     return 0;
 }
 
-s32 func_02072afc(void) {
+/* Console close hook of the MSL stdio streams: the semihosting console needs no
+ * teardown, so closing always succeeds.  `handle` is not used. */
+s32 __close_console(s32 handle) {
+    (void)handle;
     return 0;
 }
 

@@ -4,7 +4,8 @@
 
 typedef struct { u8 value; } Flag;
 
-void func_ov010_0222b9dc(void) {
+/* Entry thunk: disable the map-confirm prompt, forwarding to DisableMapConfirm. */
+void Ov010_DisableMapConfirmEntry(void) {
     M2C_UNK DisableMapConfirm();
     DisableMapConfirm();
 }
@@ -142,7 +143,10 @@ s32 OnlineAnnounceRefresher_Delete(s32 refresher) {
     return refresher;
 }
 
-void func_ov010_0222bbb4(void) {
+/* Non-deleting destructor of the online player-announce refresher sprite
+ * SpawnOnlinePlayerAnnounceRefresher builds (slot 0 of
+ * gOnlineAnnounceRefresherVTable): the sprite owns nothing, so this is empty. */
+void OnlineAnnounceRefresher_Destroy(void) {
 
 }
 
@@ -155,7 +159,10 @@ s32 OnlineNameLabel_Delete(s32 label) {
     return label;
 }
 
-void func_ov010_0222bbcc(void) {
+/* Non-deleting destructor of the online name label (slot 0 of
+ * gOnlineNameLabelVTable): the label owns nothing to tear down, so it does
+ * nothing. */
+void OnlineNameLabel_Destroy(void) {
 
 }
 
@@ -167,7 +174,10 @@ s32 NetErrorReporter_Delete(s32 reporter) {
     return reporter;
 }
 
-void func_ov010_0222bbe4(void) {
+/* Non-deleting destructor of the network error reporter (slot 0 of
+ * gNetErrorReporterVTable): the reporter owns nothing to tear down, so it does
+ * nothing. */
+void NetErrorReporter_Destroy(void) {
 
 }
 

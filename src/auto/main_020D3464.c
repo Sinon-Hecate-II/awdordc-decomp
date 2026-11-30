@@ -716,7 +716,7 @@ void BeginPlayerTurnSetup(void) {
     M2C_UNK InitPlayerTurnState(void);
     M2C_UNK ResetPlayerTurnBonuses(void);
     M2C_UNK RefreshMapView(void);
-    void func_020d427c(void);
+    void TurnStartSetupNoOp(void);
     extern void **gCurrentMap;
 
     SetPlayerCoAnimationToIdle(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER));
@@ -724,11 +724,12 @@ void BeginPlayerTurnSetup(void) {
     InitPlayerTurnState();
     ResetPlayerTurnBonuses();
     RefreshMapView();
-    func_020d427c();
+    TurnStartSetupNoOp();
     M2C_FIELD(*gCurrentMap, u16 *, MAP_STATE) = MAP_STATE_TURN_START_WAIT;
 }
 
-void func_020d427c(void) {
+/* Intentionally empty hook run at the end of BeginPlayerTurnSetup, just before the turn-start wait; does nothing in this build. */
+void TurnStartSetupNoOp(void) {
 
 }
 

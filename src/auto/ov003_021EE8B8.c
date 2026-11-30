@@ -36,7 +36,7 @@ int IsCampaignMapListCategory(void);
 
 
 #pragma opt_common_subs off
-void func_ov003_021ee8b8(void *arg0) {
+void WaypointPanel_LinkUpdate(void *arg0) {
 #pragma opt_common_subs off
 
     s32 IsLinkSessionActive();

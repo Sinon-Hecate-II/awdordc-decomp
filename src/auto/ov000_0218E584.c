@@ -11,7 +11,7 @@ M2C_UNK FloodFillUnitRange(s32,s32,s32,s32,s32);
 void SetMapCursor(u32,u32,u32,u32,u32);
 u8 CanUnitAttackKind();
 s32 IsCaptureTargetAt(void*,s32,s32);
-s32 func_ov000_021a93a8(void*,s32,s32);
+s32 IsCaptureTargetAtAlt(void*,s32,s32);
 u8 func_ov000_0217a8a0(s16,s16,s32);
 void PlanMoveDestination(s32,s32);
 void ClearUnitMoveTarget(void);
@@ -47,7 +47,7 @@ SetMapCursor((s16)x,(s16)y,7,0,0);
 }else{
 if(!IsCaptureTargetAt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y)){
 
-if(!func_ov000_021a93a8(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y))goto next;
+if(!IsCaptureTargetAtAlt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y))goto next;
 }
 if(!func_ov000_0217a8a0(x,y,((u8*)gAiCommandState)[5]))goto next;
 
@@ -61,7 +61,7 @@ if(func_ov000_02178778((s16)x,(s16)y)==1)goto next;
 
 row=M2C_FIELD(((u8*)*gCurrentMap)+y*2,u16*,0x3758);
 if(M2C_FIELD(((u8*)*gCurrentMap)+x+row,u8*,0x2840)>((u8*)gAiUnitTypeTuning)[1] || M2C_FIELD(((u8*)*gCurrentMap)+x+row,u8*,0x2d48)>((u8*)gAiUnitTypeTuning)[2])goto next;
-if(func_ov000_021a93a8(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y)==1)score=0;
+if(IsCaptureTargetAtAlt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y)==1)score=0;
 }
 if(score<=best){bestX=x;bestY=y;best=score;}
 }
@@ -87,7 +87,7 @@ M2C_UNK FloodFillUnitRange(s32,s32,s32,s32,s32);
 void SetMapCursor(u32,u32,u32,u32,u32);
 u8 CanUnitAttackKind();
 s32 IsCaptureTargetAt(void*,s32,s32);
-s32 func_ov000_021a93a8(void*,s32,s32);
+s32 IsCaptureTargetAtAlt(void*,s32,s32);
 u8 func_ov000_0217a8a0(s16,s16,s32);
 void PlanMoveDestination(s32,s32);
 void ClearUnitMoveTarget(void);
@@ -138,7 +138,7 @@ SetMapCursor((s16)x,(s16)y,7,0,0);
 }else{
 if(!IsCaptureTargetAt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y)){
 
-if(!func_ov000_021a93a8(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y))goto next;
+if(!IsCaptureTargetAtAlt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,y))goto next;
 }
 if(!func_ov000_0217a8a0(x,y,((u8*)gAiCommandState)[5]))goto next;
 
@@ -147,7 +147,7 @@ if(M2C_FIELD(((u8*)*gCurrentMap)+x+row,u8*,0x2d48)>=((u8*)gAiUnitTypeTuning)[2])
 cost=M2C_FIELD(((u8*)*gCurrentMap)+y*4,s8**,0x52e8)[x];
 score=cost;
 if(gTerrainPropertyType[M2C_FIELD(((u8*)*gCurrentMap)+x+row,u8*,0x1420)&31])score=cost+((u8*)gAiCommandState)[5];
-if(func_ov000_021a93a8(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,(short)y)==1)score=0;
+if(IsCaptureTargetAtAlt(M2C_FIELD(((u8*)*gCurrentMap),u8**,0x52d0),x,(short)y)==1)score=0;
 if(score<=best){bestX=x;bestY=y;best=score;}
 }
 next:
@@ -170,7 +170,7 @@ void SelectAiActionTarget(void) {
     M2C_UNK SelectJoinTarget();
     void SelectAiActionTargetAfterMove();
     void SelectAiActionTargetInPlace();
-    s32 func_ov000_021a93a8(void *, s32, s32);
+    s32 IsCaptureTargetAtAlt(void *, s32, s32);
     s32 IsFootUnitKind(u32);
     extern void **gCurrentMap;
     extern void *gAiCommandState;
@@ -178,7 +178,7 @@ void SelectAiActionTarget(void) {
     void *acting;
 
     unit = M2C_FIELD(*gCurrentMap, void **, 0x52D0);
-    if (func_ov000_021a93a8(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2)) == 0) {
+    if (IsCaptureTargetAtAlt(unit, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2)) == 0) {
         SelectJoinTarget();
     }
     acting = M2C_FIELD(*gCurrentMap, void **, 0x52D0);
@@ -198,7 +198,7 @@ void SelectAiMoveActionTarget(void) {
     M2C_UNK func_ov000_0218dda4();
     M2C_UNK SelectJoinTarget();
     void SelectAiActionTargetAfterMove();
-    s32 func_ov000_021a93a8(void *, s32, s32);
+    s32 IsCaptureTargetAtAlt(void *, s32, s32);
     s32 IsFootUnitKind(u32);
     extern void **gCurrentMap;
     extern void *gAiCommandState;
@@ -206,7 +206,7 @@ void SelectAiMoveActionTarget(void) {
     u8 *acting;
 
     unit = M2C_FIELD(*gCurrentMap, u8 **, MAP_CURSOR_UNIT);
-    if (func_ov000_021a93a8(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 0) {
+    if (IsCaptureTargetAtAlt(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 0) {
         SelectJoinTarget();
     }
     acting = M2C_FIELD(*gCurrentMap, u8 **, MAP_CURSOR_UNIT);

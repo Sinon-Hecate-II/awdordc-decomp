@@ -182,7 +182,7 @@ void *func_ov003_021ff7d4(void *obj) {
     void RemoveMapViewSprites(void);
     void HeapFreeBlock(s32);
     void SetOv003SceneState(s32);
-    void func_ov003_021f1920(void);
+    void Ov003_DeleteWallpaperSpritesOnAllEnginesEntry(void);
     void DeleteOv003SceneSprite(void);
     extern M2C_UNK gOv003ObjectVTable, gOv003ObjectIfaceVTable;
     extern M2C_UNK gOv003MapPanelVTable, gOv003MapPanelIfaceVTable;
@@ -190,7 +190,7 @@ void *func_ov003_021ff7d4(void *obj) {
     void *child;
     M2C_FIELD(obj, void **, 0) = &gOv003MapPanelVTable;
     M2C_FIELD(obj, void **, 0x34) = &gOv003MapPanelIfaceVTable;
-    func_ov003_021f1920();
+    Ov003_DeleteWallpaperSpritesOnAllEnginesEntry();
     DeleteOv003SceneSprite();
     M2C_FIELD(obj, void **, 0) = &gOv003ObjectVTable;
     M2C_FIELD(obj, void **, 0x34) = &gOv003ObjectIfaceVTable;
@@ -247,7 +247,7 @@ void *func_ov003_021ff9dc(void *obj) {
     void RemoveMapViewSprites(void);
     void HeapFreeBlock(s32);
     void SetOv003SceneState(s32);
-    void func_ov003_021f1920(void);
+    void Ov003_DeleteWallpaperSpritesOnAllEnginesEntry(void);
     void DeleteOv003SceneSprite(void);
     extern M2C_UNK gOv003ObjectVTable, gOv003ObjectIfaceVTable;
     extern M2C_UNK gOv003MapPanelVTable, gOv003MapPanelIfaceVTable;
@@ -255,7 +255,7 @@ void *func_ov003_021ff9dc(void *obj) {
     void *child;
     M2C_FIELD(obj, void **, 0) = &gOv003MapPanelVTable;
     M2C_FIELD(obj, void **, 0x34) = &gOv003MapPanelIfaceVTable;
-    func_ov003_021f1920();
+    Ov003_DeleteWallpaperSpritesOnAllEnginesEntry();
     DeleteOv003SceneSprite();
     M2C_FIELD(obj, void **, 0) = &gOv003ObjectVTable;
     M2C_FIELD(obj, void **, 0x34) = &gOv003ObjectIfaceVTable;

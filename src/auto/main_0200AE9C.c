@@ -619,7 +619,9 @@ void CardArchiveReadDone(M2C_UNK request) {
  * read as still in progress (6) so the caller waits for its completion callback. */
 s32 ReadCardArchiveBlock(void *file,void *buffer,s32 offset,s32 length){void StartCardArchiveRead(s32,s32,s32,s32,s32,void *,s32);extern FSCardArchiveWork gCardArchiveWork;StartCardArchiveRead(gCardArchiveWork.device,offset,buffer,length,(s32)CardArchiveReadDone,file,1);return 6;}
 
-s32 func_0200bd20(void) {
+/* Card archive write procedure (the archive's writeProc): the card archive is
+ * read-only, so this stub writes nothing and reports success. */
+s32 WriteCardArchiveBlock(void) {
     return 1;
 }
 
@@ -645,11 +647,16 @@ s32 CardArchiveCommand(void *request, s32 command) {
     }
 }
 
-s32 func_0200bd94(void) {
+/* Read callback of the card archive in a Download Play (multiboot) boot, where
+ * there is no card to read: every request fails with return value 1. */
+s32 ReadCardArchiveUnavailable(void) {
     return 1;
 }
 
-s32 func_0200bd9c(void) {
+/* Command callback the card archive falls back on during a Download Play
+ * (multiboot) boot, when there is no card to talk to: every event is answered
+ * with result 4 (the same result CardArchiveCommand reports for event 1). */
+s32 MultibootArchiveCommand(void) {
     return 4;
 }
 

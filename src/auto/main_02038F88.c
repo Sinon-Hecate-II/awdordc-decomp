@@ -128,7 +128,9 @@ s32 HasPlayerConnection(s32 peerId) {
     return 0;
 }
 
-void func_02039200(void) {
+/* Empty hook run when Wfc_CheckStrayLink has found and torn down a stray WFC
+ * link; this build does nothing here. */
+void WfcStrayLinkNoOp(void) {
 
 }
 

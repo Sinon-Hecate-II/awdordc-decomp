@@ -174,7 +174,9 @@ void ApplySceneLayers(u8 *layers) {
     M2C_FIELD(&gSceneConfig, u8 **, 4) = layers;
 }
 
-void func_ov003_021f1920(void) {
+/* Entry thunk: delete the wallpaper sprites of every 3D engine (forwards to the
+ * main module), used when the scene object is torn down. */
+void Ov003_DeleteWallpaperSpritesOnAllEnginesEntry(void) {
     M2C_UNK DeleteWallpaperSpritesOnAllEngines();
     DeleteWallpaperSpritesOnAllEngines();
 }

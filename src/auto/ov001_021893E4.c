@@ -365,7 +365,7 @@ void func_ov001_02189ad0(void) {
     extern char data_ov001_021917ac[];
     s32 Ov001_UtilityArchiveCommand(s32, s32);
     s32 Ov001_UtilityArchiveRead(void *, M2C_UNK, s32,s32);
-    s32 func_ov001_02189dc0(void);
+    s32 Ov001_UtilityArchiveWrite();
 
     u8 request[0x48];
     u8 dirName[0x80];
@@ -389,7 +389,7 @@ void func_ov001_02189ad0(void) {
         SystemHalt();
     }
     SetArchiveCallback((u8 *)gOv001UtilityState + 0x88, (s32)Ov001_UtilityArchiveCommand, 0x602);
-    if (!ConfigureArchiveLayout((u8 *)gOv001UtilityState + 0x88, fileSize, lo[0], lo[1], hi[0], hi[1], (void *)Ov001_UtilityArchiveRead, (void *)func_ov001_02189dc0)) {
+    if (!ConfigureArchiveLayout((u8 *)gOv001UtilityState + 0x88, fileSize, lo[0], lo[1], hi[0], hi[1], (void *)Ov001_UtilityArchiveRead, (void *)Ov001_UtilityArchiveWrite)) {
         SystemHalt();
     }
     dataSize = LoadArchiveIndex((u8 *)gOv001UtilityState + 0x88, 0, 0);
@@ -462,7 +462,9 @@ void Ov001_UtilityArchiveReadDone(M2C_UNK file) {
     FileOperationCompleted(file, 0);
 }
 
-s32 func_ov001_02189dc0(void) {
+/* Write procedure of the read-only ov001 utility archive: it accepts no writes,
+ * so it does nothing and just reports success. */
+s32 Ov001_UtilityArchiveWrite(FSArchive *archive, void *buffer, s32 offset, s32 length) {
     return 1;
 }
 
@@ -646,12 +648,14 @@ void Ov001_DestroySprite(Ov001SpriteBlock *block) {
     Ov001_QueuePush(M2C_FIELD((pool * 0x228) + gOv001SpritePools, s32 *, 0x224), block);
 }
 
-s32 Ov001_GetSpriteObjEntry(void *arg0, s32 arg1) {
-    return M2C_FIELD(arg0, s32 *, 8) + (arg1 * 8);
+/* Return the address of entry `index` (8 bytes each) in a sprite block's run. */
+void *Ov001_GetSpriteObjEntry(Ov001SpriteBlock *block, s32 index) {
+    return (void *)(block->start + index * 8);
 }
 
-u8 Ov001_GetSpriteEntryCount(void *arg0) {
-    return M2C_FIELD(arg0, u8 *, 0xC);
+/* Number of OAM entries in an allocated sprite-object block. */
+u8 Ov001_GetSpriteEntryCount(Ov001SpriteBlock *block) {
+    return block->size;
 }
 
 /* Sets the draw-mode attribute bits of a sprite object's entries: `flags` is the pair

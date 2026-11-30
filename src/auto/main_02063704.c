@@ -409,10 +409,18 @@ void AssertFailed(M2C_UNK expression, M2C_UNK file, M2C_UNK function, s32 line) 
     ForceFlushSocketEvents();
 }
 
-void func_020640e4(M2C_UNK a, M2C_UNK *b) {
+/* Empty stream write-path hook: StreamFlush calls it on the outgoing buffer
+ * before its write callback for a buffered stream (mode bit 12 clear). The
+ * shipped body leaves the buffer and its length untouched (no transform). */
+void StreamWriteTransformNoop(M2C_UNK buffer, M2C_UNK *length) {
+
 }
 
-void func_020640e8(M2C_UNK, M2C_UNK *) {
+/* No-op read-path stream hook: runs after a stream's read callback has filled
+ * its buffer (the buffer and its byte count are handed in so a build could
+ * translate or decrypt the bytes in place).  The shipped hook leaves them
+ * untouched; StreamFlush's write path has the matching func_020640e4. */
+void StreamReadHookNoop(u8 *buffer, s32 *length) {
 
 }
 
@@ -453,18 +461,18 @@ s32 StreamFillBuffer(void *stream, M2C_UNK *filled, M2C_UNK wholeBuffer) {
     }
     M2C_FIELD(stream, s32 *, 0x18) += M2C_FIELD(stream, s32 *, 0x28);
     if (((u32) M2C_FIELD(stream, s32 *, 4) << 0x13) >> 0x1F == 0) {
-        func_020640e8(M2C_FIELD(stream, s32 *, 0x1C), &M2C_FIELD(stream, s32 *, 0x28));
+        StreamReadHookNoop(M2C_FIELD(stream, s32 *, 0x1C), &M2C_FIELD(stream, s32 *, 0x28));
     }
     return 0;
 }
 
 #pragma scheduling off
 s32 StreamFlush(void *arg0,M2C_UNK *arg1){
-void func_020640e4(M2C_UNK,M2C_UNK*);void StreamResetBuffer(void*);
+void StreamWriteTransformNoop(M2C_UNK,M2C_UNK*);void StreamResetBuffer(void*);
 s32 n=M2C_FIELD(arg0,s32*,0x24)-M2C_FIELD(arg0,s32*,0x1c);s32 result;
 if(n){
 M2C_FIELD(arg0,s32*,0x28)=n;
-if((((u32)M2C_FIELD(arg0,s32*,4)<<19)>>31)==0)func_020640e4(M2C_FIELD(arg0,M2C_UNK*,0x1c),&M2C_FIELD(arg0,s32*,0x28));
+if((((u32)M2C_FIELD(arg0,s32*,4)<<19)>>31)==0)StreamWriteTransformNoop(M2C_FIELD(arg0,M2C_UNK*,0x1c),&M2C_FIELD(arg0,s32*,0x28));
 result=M2C_FIELD(arg0,M2C_UNK (**)(M2C_UNK,M2C_UNK,M2C_UNK*,M2C_UNK),0x40)(M2C_FIELD(arg0,s32*,0),M2C_FIELD(arg0,s32*,0x1c),&M2C_FIELD(arg0,s32*,0x28),M2C_FIELD(arg0,s32*,0x48));
 if(arg1)*arg1=M2C_FIELD(arg0,s32*,0x28);
 if(result)return result;

@@ -72,6 +72,9 @@ void Ov001_HandleWfcSettingsMenuInput(void) {
     Ov001_LatchIconRowSelection(OV001_CHOICE_BACK);
 }
 
+/* Per-frame idle hook of the ov001 Wi-Fi settings screen: intentionally empty.
+ * The screen's update step calls it between reading input and acting on the
+ * latched choice (the twin of Ov001_WifiMenuNoop). */
 void Ov001_WfcSettingsMenuNoop(void) {
 
 }
@@ -271,6 +274,9 @@ void Ov001_ResetProfileMenuConfirmInput(void) {
     Ov001_LatchIconRowSelection(0);
 }
 
+/* Per-frame idle hook of the reset-profile confirmation menu: intentionally
+ * empty. Ov001_UpdateResetProfileMenu calls it between reading input and acting
+ * on the latched choice (the twin of Ov001_WfcSettingsMenuNoop). */
 void Ov001_ResetProfileMenuNoop(void) {
 
 }
@@ -417,10 +423,10 @@ void Ov001_MacAddressWaitIconRow(void) {
  * menu's (empty) idle hook, and close the menu once it is backed out of. */
 void Ov001_UpdateMacAddressMenu(void) {
     void Ov001_MacAddressMenuCancelInput(void);
-    void func_ov001_021777b4(void);
+    void Ov001_MacAddressMenuNoop(void);
     void Ov001_CancelMacAddressMenu(void);
     Ov001_MacAddressMenuCancelInput();
-    func_ov001_021777b4();
+    Ov001_MacAddressMenuNoop();
     Ov001_CancelMacAddressMenu();
 }
 
@@ -433,7 +439,9 @@ void Ov001_MacAddressMenuCancelInput(void) {
     Ov001_LatchIconRowSelection(0);
 }
 
-void func_ov001_021777b4(void) {
+/* Per-frame idle hook of the ov001 MAC-address menu: intentionally empty.  The
+ * menu's update step calls it between taking cancel input and acting on it. */
+void Ov001_MacAddressMenuNoop(void) {
 
 }
 
@@ -613,10 +621,10 @@ void Ov001_OptionMenuWaitIconRow(void) {
  * (empty) idle hook, and act on the icon row choice. */
 void Ov001_UpdateOptionMenu(void) {
     void Ov001_HandleOptionMenuInput(void);
-    void func_ov001_02177ce4(void);
+    void Ov001_OptionMenuNoop(void);
     void Ov001_OptionMenuConfirm(void);
     Ov001_HandleOptionMenuInput();
-    func_ov001_02177ce4();
+    Ov001_OptionMenuNoop();
     Ov001_OptionMenuConfirm();
 }
 
@@ -651,7 +659,9 @@ if(!KeyHeld(0x80))return;
 Ov001_MoveOptionSelection(3);
 }
 #pragma opt_strength_reduction reset
-void func_ov001_02177ce4(void) {
+/* Per-frame idle hook of the ov001 Wi-Fi option menu: intentionally empty.  The
+ * menu's update step calls it between reading input and acting on the choice. */
+void Ov001_OptionMenuNoop(void) {
 
 }
 

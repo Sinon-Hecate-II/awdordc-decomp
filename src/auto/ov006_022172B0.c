@@ -87,7 +87,10 @@ s32 MapTransferPanel_Delete(s32 panel) {
     return panel;
 }
 
-void func_ov006_02217410(void) {
+/* Non-deleting destructor of the map-transfer panel (slot 0 of
+ * gMapTransferPanelVtable): its class owns nothing, so it is intentionally
+ * empty. MapTransferPanel_Delete is the freeing twin. */
+void MapTransferPanel_Destroy(void) {
 
 }
 

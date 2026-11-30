@@ -1873,6 +1873,7 @@ typedef struct PeerAddress {
 #define PLAYER_RECORD_JOINED     0x4 /* bit 2 of a record's type word (PLAYER_RECORD_TYPE >> 11): a profile record whose player joined the match */
 #define PLAYER_RECORD_CODE       0x04 /* u64 player code of a PLAYER_RECORD_KIND_CODE record */
 #define PLAYER_RECORD_ID         0x04 /* s32 GameSpy profile id of a PLAYER_RECORD_KIND_PROFILE record */
+#define PLAYER_RECORD_CHECK_WORD 0x08 /* u32 NAS key record check word (NAS_ID_CHECK_BITS wide) */
 #define PLAYER_CODE_HIGH_MASK    0x7FF /* low bits of a record's type word (PLAYER_RECORD_TYPE) holding the high 11 bits of a 43-bit player code */
 #define PLAYER_RECORD_TYPE_SHIFT 0xB   /* bit of PLAYER_RECORD_TYPE where a record's 21-bit type word starts */
 #define PLAYER_RECORD_TYPE_MASK  0x1FFFFF /* a record's whole 21-bit type word (bits 11..31 of PLAYER_RECORD_TYPE) */
@@ -3207,6 +3208,10 @@ typedef struct Ov001SpriteLayout {
 #define SCREEN_WIDTH  256
 #define SCREEN_HEIGHT 192
 
+/* The battle and carried-unit menus are drawn at these screen coordinates: a fixed
+ * top y (GetMenuTopY) and an x centred for the menu's entry width (GetMenuCenteredX). */
+#define MENU_TOP_Y 16 /* px from the top of the menu screen (GetMenuTopY) */
+
 /* Non-printing characters the on-screen keyboard produces. */
 enum {
     KBD_KEY_NONE   = 0xFF, /* no key produced by the last press */
@@ -4270,6 +4275,7 @@ enum {
 #define TEXT_SPRITE_PALETTE 0x21 /* u8: OBJ palette row of the glyphs, low nibble */
 #define TEXT_SPRITE_COUNT   0x0A /* u8: number of digit glyphs to draw */
 #define TEXT_SPRITE_DIGITS  0x0B /* u8[6]: digit glyph indices, least significant first */
+#define TEXT_SPRITE_BASE_TILE 0x12 /* u16: tile index the glyph run starts at (added to tileStep*digit) */
 #define TEXT_SPRITE_W       0x14 /* u8: glyph cell width in pixels */
 #define TEXT_SPRITE_H       0x15 /* u8: glyph cell height in pixels */
 #define TEXT_SPRITE_TILE_STEP 0x16 /* u8: tiles one glyph advances the tile index */
@@ -5224,7 +5230,7 @@ typedef struct FaceNameFile {
  * glyphs), then the terrain, unit and weapon name tables of cg_name.narc. */
 #define NAME_GRAPHIC_FILE_COUNT 5
 
-/* The ov004 battle-start window state (the task object func_ov004_022120c0 sets
+/* The ov004 battle-start window state (the task object Ov004_InitBattleStartWindow sets
  * up and Ov004_UpdateBattleStartWindow steps every frame): the opening animation's frame
  * counters, the day number the window shows, its phase, the gap between its two
  * frame bars and the palette fades it starts. */

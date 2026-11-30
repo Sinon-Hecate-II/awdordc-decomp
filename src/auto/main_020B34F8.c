@@ -293,7 +293,8 @@ void SpawnBattleEndSequence(M2C_UNK parent) {
     CreateSpriteObject(&gBattleEndSequenceClass, parent);
 }
 
-void func_020b3c44(void) {
+/* Intentionally empty stub grouped with the battle snapshot builder; nothing in this build calls it. */
+void BattleSnapshotNoOp(void) {
 
 }
 

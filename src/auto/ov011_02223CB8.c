@@ -135,7 +135,7 @@ break;
 }
 
 /* Updates intro sequence states and effects */
-void func_ov011_022242dc(void *p) {
+void Ov011_UpdateIntroStage(void *p) {
  IntroColors_022242dc colors = data_ov011_02227f64;
  u8 mode;
  u16 time;

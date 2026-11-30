@@ -272,6 +272,9 @@ s32 AiRangeReachesEnemyHq(void) {
     return 0;
 }
 
+/* Constant priority score for the enemy-HQ production option: taking an enemy HQ
+ * is always worth the minimum score, so the reachable production tiles nearest
+ * it are preferred. */
 s32 AiEnemyHqProductionScore(void) {
     return 1;
 }
@@ -385,6 +388,9 @@ u8 AiRangeReachesPlayerHq(void) {
     return result;
 }
 
+/* Constant priority score for the reach-the-current-player's-HQ option: taking
+ * the player's HQ is always the top objective, so every reachable production
+ * tile scores the same minimum and the nearest one is preferred. */
 s32 AiReachPlayerHqScore(void) {
     return 1;
 }
@@ -436,7 +442,10 @@ u8 AiAssignedTargetInMovementRange(void) {
     return result;
 }
 #pragma opt_lifetimes reset
-s32 func_ov000_02188a30(void) {
+/* Constant priority score for the assigned-move-target option: every reachable
+ * production tile scores the same minimum, so the nearest to the assigned target
+ * is preferred. */
+s32 AiAssignedMoveTargetScore(void) {
     return 1;
 }
 
@@ -449,7 +458,7 @@ void AiPrioritiseAssignedMoveTarget(void) {
     extern s32 (*gAiPriorityPredicate)(void);
     extern s32 (*gAiPriorityScore)(void);
     gAiPriorityPredicate = (s32 (*)(void))AiAssignedTargetInMovementRange;
-    gAiPriorityScore = func_ov000_02188a30;
+    gAiPriorityScore = AiAssignedMoveTargetScore;
     AiScoreProductionTiles();
     if (M2C_FIELD(gAiCommandState, u16 *, 8) & 8) FinalizeAiProductionMove();
     AiPrioritiseAttackUnitProduction();

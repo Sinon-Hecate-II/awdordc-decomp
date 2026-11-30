@@ -439,8 +439,10 @@ void TeardownBattleSpriteScene(void) {
     DeleteFrameCallbackTask(DrawBattleSpriteGrid);
 }
 
-s32 IsBattleScreenSwapped(s32 *arg0) {
-    return *arg0 & 1;
+/* True while the battle scene is showing its swapped screen half (bit 0 of the
+ * battle sprite phase that SwapBattleScreenCapture alternates each frame). */
+s32 IsBattleScreenSwapped(s32 *phase) {
+    return *phase & 1;
 }
 
 /* Fill in one unit-model disc effect: its centre, the colour, radius and duration
@@ -489,7 +491,10 @@ void DrawModelEffectDisc(void *p) {
     SetGxPolygonAttr(0, 31);
 }
 
-void func_ov002_021e3f28(void) {
+/* No-op sibling of FreeModelNode used when tearing down a model node whose child
+ * model has no separate data to release; the node pointer is ignored and nothing
+ * is freed here (intentionally empty in this build). */
+void FreeModelNodeNoOp(void *node) {
 
 }
 

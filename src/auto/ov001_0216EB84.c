@@ -99,7 +99,12 @@ void WhBuildUserPacket(void *out) {
     WhPacket_Wrap(out, 2, gWhPacket, cursor - gWhPacketInfo + WH_PACKET_FIELDS, 0);
 }
 
-s32 func_ov001_0216ee90(void){GetMacAddress();return 1;}
+/* Read the console's six-byte MAC address into `mac`; returns 1 (success). */
+s32 WhReadMacAddress(u8 *mac) {
+    void GetMacAddress(u8 *);
+    GetMacAddress(mac);
+    return 1;
+}
 
 /* Decode `length` hex digits from `hex` into bytes in `out`, two digits per byte
  * (high nibble first).  Returns 0 on the first character that is not a hex digit. */

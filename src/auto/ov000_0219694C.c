@@ -272,12 +272,12 @@ s32 ApplyCoZoneBonus(s32 base, void *firstUnit, void *secondUnit) {
 s32 ApplyHealthBonus(s32 value, void *unit, s32 healthPercent) {
     s32 GetUnitRank(void *);
     s32 IsCaptureTargetAt(void *, u8, u8);
-    s32 func_ov000_021a93a8(void *, u8, u8);
+    s32 IsCaptureTargetAtAlt(void *, u8, u8);
     s32 result;
     s32 percent;
 
     percent = healthPercent;
-    if (func_ov000_021a93a8(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 1) {
+    if (IsCaptureTargetAtAlt(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 1) {
         percent += 0x14;
     }
     if (IsCaptureTargetAt(unit, M2C_FIELD(unit, u8 *, MAP_UNIT_X), M2C_FIELD(unit, u8 *, MAP_UNIT_Y)) == 1) {
