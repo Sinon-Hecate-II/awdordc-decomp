@@ -752,7 +752,9 @@ s32 GetSpriteScriptFrameCount(void *arg0) {
     } while (1);
 }
 #pragma pop
-void func_02091af4(void) {
+/* Intentionally empty sprite-animation-script stub (the second of a pair, next to
+ * SpriteScriptNoOp1); nothing in this build calls it. */
+void SpriteScriptNoop2(void) {
 
 }
 

@@ -2,7 +2,6 @@
 #include "common.h"
 #include "fs.h"
 #include "sound.h"
-typedef struct { u32 id:24; u32 flags:8; } Unk0202PackedId;
 
 /* Load a resource archive: read its 0x30-byte header, then allocate and read
    the object-table, data and optional extra sections from the file into the
@@ -110,7 +109,8 @@ s32 Sound_SetCurrentArchive(s32 archive) {
     return previous;
 }
 
-/* The sound archive currently in use, set by LoadResourceArchive. */
+/* The sound archive currently in use, set by InitSoundArchive (or
+ * Sound_SetCurrentArchive). */
 s32 Sound_GetCurrentArchive(void) {
     extern s32 gCurrentArchive;
     return gCurrentArchive;
@@ -400,30 +400,53 @@ void Sound_DestroyHeap(s32 *heap) {
 /* Frees every block group of the sound player `player`: calls each block's
  * release callback, unlinks the group from the player's list, resets the
  * player's heap and flushes the sound commands, then adds a fresh block. */
-s32 Sound_FreeAllBlocks(void *player){
-s32 ListPrev(void *,M2C_UNK);void ListRemove(void *,void *);void FreeToFrameHeap(s32,s32);void Sound_FlushAndWait(void);s32 Sound_CreateHeapSection(void *);
-void *group;s32 changed=0;void *block;
-group=(void *)ListPrev(player+4,0);
-while(group){
-block=(void *)ListPrev(group,0);
-while(block){
-if(M2C_FIELD(block,void (**)(void *,s32,s32,s32),12)){
-M2C_FIELD(block,void (**)(void *,s32,s32,s32),12)(block+32,M2C_FIELD(block,s32 *,8),M2C_FIELD(block,s32 *,16),M2C_FIELD(block,s32 *,20));changed=1;
-}
-block=(void *)ListPrev(group,(s32)block);
-}
-ListRemove(player+4,group);group=(void *)ListPrev(player+4,0);
-}
-FreeToFrameHeap(M2C_FIELD(player,s32 *,0),3);if(changed)Sound_FlushAndWait();return Sound_CreateHeapSection(player);
+s32 Sound_FreeAllBlocks(void *player) {
+    s32 ListPrev(void *, M2C_UNK);
+    void ListRemove(void *, void *);
+    void FreeToFrameHeap(s32, s32);
+    void Sound_FlushAndWait(void);
+    s32 Sound_CreateHeapSection(void *);
+    void *group;
+    s32 changed = 0;
+    void *block;
+
+    group = (void *)ListPrev(player + 4, 0);
+    while (group) {
+        block = (void *)ListPrev(group, 0);
+        while (block) {
+            if (M2C_FIELD(block, void (**)(void *, s32, s32, s32), 12)) {
+                M2C_FIELD(block, void (**)(void *, s32, s32, s32), 12)(block + 32, M2C_FIELD(block, s32 *, 8), M2C_FIELD(block, s32 *, 16), M2C_FIELD(block, s32 *, 20));
+                changed = 1;
+            }
+            block = (void *)ListPrev(group, (s32)block);
+        }
+        ListRemove(player + 4, group);
+        group = (void *)ListPrev(player + 4, 0);
+    }
+    FreeToFrameHeap(M2C_FIELD(player, s32 *, 0), 3);
+    if (changed) Sound_FlushAndWait();
+    return Sound_CreateHeapSection(player);
 }
 
 /* Take a `size`-byte data block from the sound heap in `pool` (32-byte aligned,
  * with the block header in front), record its free callback, argument and index,
  * and link it into the pool's block list.  Returns the payload, or NULL. */
-void *Sound_AllocDataBlock(s32 *pool,s32 size,s32 freeCallback,s32 freeArg,s32 index){
-s32 ListPrev(void *,M2C_UNK);M2C_UNK ListAppend(s32,void *);void *Sound_HeapAlloc(s32,s32,M2C_UNK);register unsigned int blockList;void *block;
-block=Sound_HeapAlloc(*pool,((size+31)&~31)+32,32);if(!block)return 0;
-blockList=ListPrev(pool+1,0);M2C_FIELD(block,s32 *,SOUND_BLOCK_SIZE)=size;M2C_FIELD(block,s32 *,SOUND_BLOCK_FREE)=freeCallback;M2C_FIELD((u32)block,s32 *,SOUND_BLOCK_FREE_ARG)=freeArg;M2C_FIELD(block,s32 *,SOUND_BLOCK_INDEX)=index;ListAppend(blockList,block);return block+SOUND_BLOCK_DATA;
+void *Sound_AllocDataBlock(s32 *pool, s32 size, s32 freeCallback, s32 freeArg, s32 index) {
+    s32 ListPrev(void *, M2C_UNK);
+    M2C_UNK ListAppend(s32, void *);
+    void *Sound_HeapAlloc(s32, s32, M2C_UNK);
+    register unsigned int blockList;
+    void *block;
+
+    block = Sound_HeapAlloc(*pool, ((size + 31) & ~31) + 32, 32);
+    if (!block) return 0;
+    blockList = ListPrev(pool + 1, 0);
+    M2C_FIELD(block, s32 *, SOUND_BLOCK_SIZE) = size;
+    M2C_FIELD(block, s32 *, SOUND_BLOCK_FREE) = freeCallback;
+    M2C_FIELD((u32)block, s32 *, SOUND_BLOCK_FREE_ARG) = freeArg;
+    M2C_FIELD(block, s32 *, SOUND_BLOCK_INDEX) = index;
+    ListAppend(blockList, block);
+    return block + SOUND_BLOCK_DATA;
 }
 
 /* Push a new, empty section onto the sound heap: record the frame-heap state
@@ -444,7 +467,7 @@ s32 Sound_PushHeapSection(void *player) {
     return -1;
 }
 
-void func_0202c6a4(void *p, s32 count) {
+void Sound_PopHeapSections(void *p, s32 count) {
     s32 ListPrev(void *, M2C_UNK);
     void ListRemove(void *, void *);
     s32 UnrecordFrameHeapState(s32, s32);
@@ -580,37 +603,63 @@ s32 Sound_TryLoadBank(M2C_UNK bankId, M2C_UNK pool) {
 /* Loads every sound resource of a sound group (the group record for id groupId)
    into memory pool `pool`: sequence, bank, wave archive and sequence archive
    items, in the group's order.  Returns 0, or the first loader's error code. */
-s32 Sound_LoadArchiveGroupItems(s32 groupId,s32 pool) {
-void *group=GetSoundGroupRecord(groupId);u32 i;SoundGroupItem *item;s32 error;
-if(!group)return 1;
-i=0;
-if(i<M2C_FIELD(group,u32 *,0)){
-item=group+4;
-do{
-switch(item->type){
-case SOUND_GROUP_SEQUENCE:error=LoadSoundSequence(item->index,item->flags,pool,1,0);if(error)return error;break;
-case SOUND_GROUP_SEQUENCE_ARCHIVE:error=LoadSoundSequenceArchive(item->index,item->flags,pool,1,0);if(error)return error;break;
-case SOUND_GROUP_BANK:error=LoadSoundBank(item->index,item->flags,pool,1,0);if(error)return error;break;
-case SOUND_GROUP_WAVE_ARCHIVE:error=LoadWaveArchive(item->index,item->flags,pool,1,0);if(error)return error;break;
-}
-i++;item++;
-}while(i<M2C_FIELD(group,u32 *,0));
-}
-return 0;
+s32 Sound_LoadArchiveGroupItems(s32 groupId, s32 pool) {
+    void *group = GetSoundGroupRecord(groupId);
+    u32 i;
+    SoundGroupItem *item;
+    s32 error;
+
+    if (!group) return 1;
+    i = 0;
+    if (i < M2C_FIELD(group, u32 *, 0)) {
+        item = group + 4;
+        do {
+            switch (item->type) {
+            case SOUND_GROUP_SEQUENCE:
+                error = LoadSoundSequence(item->index, item->flags, pool, 1, 0);
+                if (error) return error;
+                break;
+            case SOUND_GROUP_SEQUENCE_ARCHIVE:
+                error = LoadSoundSequenceArchive(item->index, item->flags, pool, 1, 0);
+                if (error) return error;
+                break;
+            case SOUND_GROUP_BANK:
+                error = LoadSoundBank(item->index, item->flags, pool, 1, 0);
+                if (error) return error;
+                break;
+            case SOUND_GROUP_WAVE_ARCHIVE:
+                error = LoadWaveArchive(item->index, item->flags, pool, 1, 0);
+                if (error) return error;
+                break;
+            }
+            i++;
+            item++;
+        } while (i < M2C_FIELD(group, u32 *, 0));
+    }
+    return 0;
 }
 
 /* Loads the sound sequence named by sequenceId along with the bank it plays on:
  * loads the sequence's bank, then either reads the sequence from its archive file
  * or reuses the already loaded one.  Stores it in *out when out is set.  Returns 0
  * on success, 2 when the sequence has no record, 6 when its file fails to load. */
-s32 LoadSoundSequence(s32 sequenceId,s32 flags,s32 pool,s32 create,s32 *out) {
-s32 LoadSoundBank(s32,s32,s32,s32,s32);
-SoundSequenceRecord *record=GetSoundSequenceRecord(sequenceId);s32 result;
-if(!record)return 2;
-result=LoadSoundBank(record->bankId,flags,pool,create,0);if(result)return result;
-sequenceId=record->fileId;
-if(flags&SOUND_LOAD_SEQUENCE){result=LoadSoundSequenceFile(sequenceId,pool,create);if(!result)return 6;}else result=GetLoadedArchiveFile(sequenceId);
-if(out)*out=result;return 0;
+s32 LoadSoundSequence(s32 sequenceId, s32 flags, s32 pool, s32 create, s32 *out) {
+    s32 LoadSoundBank(s32, s32, s32, s32, s32);
+    SoundSequenceRecord *record = GetSoundSequenceRecord(sequenceId);
+    s32 result;
+
+    if (!record) return 2;
+    result = LoadSoundBank(record->bankId, flags, pool, create, 0);
+    if (result) return result;
+    sequenceId = record->fileId;
+    if (flags & SOUND_LOAD_SEQUENCE) {
+        result = LoadSoundSequenceFile(sequenceId, pool, create);
+        if (!result) return 6;
+    } else {
+        result = GetLoadedArchiveFile(sequenceId);
+    }
+    if (out) *out = result;
+    return 0;
 }
 
 /* Loads the sequence archive named by archiveId: reads its file when the
@@ -637,36 +686,64 @@ s32 LoadSoundSequenceArchive(s32 archiveId, s32 flags, s32 pool, s32 create, s32
  * itself (or reuses the already loaded object) and then each of the up to four
  * wave archives the bank references.  Returns 0 or a nonzero error code
  * (4 = no bank record, 5 = no wave archive record, 8/9 = load failed). */
-s32 LoadSoundBank(s32 bankId,s32 flags,s32 pool,s32 create,s32 out) {
-s32 LoadSoundBankArchiveFile(s32,s32,s32);s32 LoadBankWaveArchiveEntries(s32,s32,s32,s32,s32);
-void *bankRecord;void *waveRecord;s32 bank;s32 i;s32 loadWaveArchives;s32 result;s32 waveObject;
-bankRecord=GetSoundBankRecord(bankId);if(!bankRecord)return 4;
-if(flags&2){bank=LoadSoundBankArchiveFile(M2C_FIELD(bankRecord,s32 *,0),pool,create);if(!bank)return 8;}
-else bank=GetLoadedArchiveFile(M2C_FIELD(bankRecord,u32 *,0));
-loadWaveArchives=flags&4;
-for(i=0;i<4;i++){
-if(((u16 *)bankRecord)[i+2]==SOUND_FILE_NONE)continue;
-waveRecord=GetWaveArchiveRecord(((u16 *)bankRecord)[i+2]);if(!waveRecord)return 5;
-result=LoadWaveArchive(((u16 *)bankRecord)[i+2],flags,pool,create,&waveObject);if(result)return result;
-if(((Unk0202PackedId *)waveRecord)->flags&1 && loadWaveArchives){
-if(!LoadBankWaveArchiveEntries(waveObject,bank,i,((Unk0202PackedId *)waveRecord)->id,pool))return 9;
-}
-if(bank&&waveObject)Link_SetSlotOwner(bank,i,waveObject);
-}
-if(out)*(s32 *)out=bank;
-return 0;
+s32 LoadSoundBank(s32 bankId, s32 flags, s32 pool, s32 create, s32 out) {
+    s32 LoadSoundBankArchiveFile(s32, s32, s32);
+    s32 LoadBankWaveArchiveEntries(s32, s32, s32, s32, s32);
+    void *bankRecord;
+    void *waveRecord;
+    s32 bank;
+    s32 i;
+    s32 loadWaveArchives;
+    s32 result;
+    s32 waveObject;
+
+    bankRecord = GetSoundBankRecord(bankId);
+    if (!bankRecord) return 4;
+    if (flags & SOUND_LOAD_BANK) {
+        bank = LoadSoundBankArchiveFile(M2C_FIELD(bankRecord, s32 *, 0), pool, create);
+        if (!bank) return 8;
+    } else {
+        bank = GetLoadedArchiveFile(M2C_FIELD(bankRecord, u32 *, 0));
+    }
+    loadWaveArchives = flags & SOUND_LOAD_WAVE_ARCHIVE;
+    for (i = 0; i < 4; i++) {
+        if (((u16 *)bankRecord)[i + 2] == SOUND_FILE_NONE) continue;
+        waveRecord = GetWaveArchiveRecord(((u16 *)bankRecord)[i + 2]);
+        if (!waveRecord) return 5;
+        result = LoadWaveArchive(((u16 *)bankRecord)[i + 2], flags, pool, create, &waveObject);
+        if (result) return result;
+        if (((SoundWaveArchiveRecord *)waveRecord)->flags & SOUND_RECORD_WAVE_ENTRY_TABLE && loadWaveArchives) {
+            if (!LoadBankWaveArchiveEntries(waveObject, bank, i, ((SoundWaveArchiveRecord *)waveRecord)->id, pool)) return 9;
+        }
+        if (bank && waveObject) Link_SetSlotOwner(bank, i, waveObject);
+    }
+    if (out) *(s32 *)out = bank;
+    return 0;
 }
 
 /* Loads the wave archive named by the packed record for waveArchiveId: either
  * from its file (rebuilding the entry table when the record says it has one)
  * or from the already loaded files. Stores the archive in *out when out is set.
  * Returns 0 on success, 5 for a missing record, 9 when the load fails. */
-s32 LoadWaveArchive(s32 waveArchiveId,s32 flags,s32 pool,s32 create,s32 *out) {
-s32 LoadWaveArchiveFile(u32,s32,s32);s32 LoadWaveArchiveFileWithEntryTable(u32,s32,s32);
-Unk0202PackedId *record=GetWaveArchiveRecord(waveArchiveId);s32 result;
-if(!record)return 5;
-if(flags&SOUND_LOAD_WAVE_ARCHIVE){if(record->flags&SOUND_RECORD_WAVE_ENTRY_TABLE)result=LoadWaveArchiveFileWithEntryTable(record->id,pool,create);else result=LoadWaveArchiveFile(record->id,pool,create);if(!result)return 9;}else result=GetLoadedArchiveFile(record->id);
-if(out)*out=result;return 0;
+s32 LoadWaveArchive(s32 waveArchiveId, s32 flags, s32 pool, s32 create, s32 *out) {
+    s32 LoadWaveArchiveFile(u32, s32, s32);
+    s32 LoadWaveArchiveFileWithEntryTable(u32, s32, s32);
+    SoundWaveArchiveRecord *record = GetWaveArchiveRecord(waveArchiveId);
+    s32 result;
+
+    if (!record) return 5;
+    if (flags & SOUND_LOAD_WAVE_ARCHIVE) {
+        if (record->flags & SOUND_RECORD_WAVE_ENTRY_TABLE) {
+            result = LoadWaveArchiveFileWithEntryTable(record->id, pool, create);
+        } else {
+            result = LoadWaveArchiveFile(record->id, pool, create);
+        }
+        if (!result) return 9;
+    } else {
+        result = GetLoadedArchiveFile(record->id);
+    }
+    if (out) *out = result;
+    return 0;
 }
 
 /* Loads sound-archive file `fileId` into a fresh block of `pool` (allocated with

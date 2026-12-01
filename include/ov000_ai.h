@@ -201,6 +201,7 @@ enum AiCargoDropDirection {
 #define UNIT_KIND_MECH      2
 #define UNIT_KIND_BIKE      3 /* Bike: the third infantry-class foot kind (IsFootUnitKind); it cannot capture */
 #define UNIT_KIND_TANK      7
+#define UNIT_KIND_RIG       13 /* Rig: builds a temporary airfield on plain ground or a temporary port on a shoal */
 
 /* The AI's counter-unit kind (BuildAiCounterUnit builds one when an enemy has
  * a unit of the class it answers).  An existing one is only considered usable

@@ -183,7 +183,7 @@ s32 Ov001_SendServerRequest(void) {
 }
 
 #pragma opt_strength_reduction off
-s32 func_ov001_02185dac(void) {
+s32 Ov001_CloseWfcConnection(void) {
     s32 WFC_GetConnectionData(void *);
     s32 WFC_SendCommand1(void (*)(void));
     s32 WFC_EndLink(void (*)(void));

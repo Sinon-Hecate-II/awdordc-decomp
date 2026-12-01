@@ -412,7 +412,7 @@ void MapSelectList_FadeOut(void) {
  * the match, or the cancel path. */
 void MapSelectList_Leave(void) {
 extern s32 gMapSelectState,data_ov001_02193d9c;
-extern s32 func_ov001_02181a84,Ov001_OpenFriendListScreen,InitNameEntryScreen,Ov001_PrepareSaveSlotMenu;
+extern s32 Ov001_OpenIconMenu,Ov001_OpenFriendListScreen,InitNameEntryScreen,Ov001_PrepareSaveSlotMenu;
 s32 Ov001_IsFadeActive(s32);s32 Ov001_IsIconRowIdle(void);void *GetCurrentMapRecord(void);
 s32 i; void *obj;
 if(Ov001_IsFadeActive(1))return;
@@ -430,7 +430,7 @@ Ov001_FreeFile(M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,4),void **,8));
 Ov001_DisableVisiblePlanes(1,1);Ov001_DisableVisiblePlanes(0,29);
 *(u32 *)0x04000010=0;*(u32 *)0x04000018=0;
 if(M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,4),u8 *,MAPSELECT_CHOSEN)==0){
-Ov001_FreeFriendRoster();LoadSaveSlot(M2C_FIELD(GetCurrentMapRecord(),u8 *,0xf4));Ov001_SetNextScreenMode(2,0);Ov001_SetStepCallback(&func_ov001_02181a84);
+Ov001_FreeFriendRoster();LoadSaveSlot(M2C_FIELD(GetCurrentMapRecord(),u8 *,0xf4));Ov001_SetNextScreenMode(2,0);Ov001_SetStepCallback(&Ov001_OpenIconMenu);
 }else if(M2C_FIELD(&gMapSelectState,u8 *,0)==4){
 Ov001_FreeFriendRoster();Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback(&Ov001_OpenFriendListScreen);
 }else{

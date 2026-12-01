@@ -91,7 +91,7 @@ void Ov001_LeaveFriendList(void) {
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
     extern u8 gOv001FriendListState;
     extern M2C_UNK MapSelectList_Init;
-    extern M2C_UNK func_ov001_02181a84;
+    extern M2C_UNK Ov001_OpenIconMenu;
     if (Ov001_IsFadeActive(1) != 0) {
         return;
     }
@@ -113,7 +113,7 @@ void Ov001_LeaveFriendList(void) {
         Ov001_FreeFriendRoster();
         LoadSaveSlot(M2C_FIELD(GetCurrentMapRecord(), u8 *, 0xF4));
         Ov001_SetNextScreenMode(2, 1);
-        Ov001_SetStepCallback(&func_ov001_02181a84);
+        Ov001_SetStepCallback(&Ov001_OpenIconMenu);
         return;
     }
     Ov001_SetNextScreenMode(0, 1);
@@ -423,7 +423,7 @@ void Ov001_FadeOutRegionMenu(void) {
  * callback (map list or layout screen, depending on the chosen region). */
 void Ov001_FinishRegionMenu(void){
 extern M2C_UNK data_ov001_021909f4,data_ov001_02193dd0;
-extern M2C_UNK Ov001_OpenWifiMenu,func_ov001_02181a84,InitMapListScreen,Ov001_OpenWfcConnectStep2Screen;
+extern M2C_UNK Ov001_OpenWifiMenu,Ov001_OpenIconMenu,InitMapListScreen,Ov001_OpenWfcConnectStep2Screen;
 s32 Ov001_IsFadeActive(s32);s32 Ov001_IsMenuLayoutReady(void);s32 Ov001_IsIconRowIdle(void);void *GetCurrentMapRecord(void);
 void Ov001_DestroySprite(s32);
 u32 i;s32 p;
@@ -442,7 +442,7 @@ Ov001_SetNextScreenMode(0,0);Ov001_SetStepCallback(&Ov001_OpenWifiMenu);
 }else switch(((Ov001MenuRegion*)&gOv001MenuRegion)->index){
 case 0:case 1:case 2:
 Ov001_SetNextScreenMode(2,0);
-if(M2C_FIELD(GetCurrentMapRecord(),u8 *,0xe7)==255)Ov001_SetStepCallback(&func_ov001_02181a84);
+if(M2C_FIELD(GetCurrentMapRecord(),u8 *,0xe7)==255)Ov001_SetStepCallback(&Ov001_OpenIconMenu);
 else{Ov001_SetNameEntryMode(0,0);SetMapListMode(0);Ov001_SetStepCallback(&InitMapListScreen);}break;
 case 3:Ov001_SetNextScreenMode(2,1);Ov001_SetStepCallback(&Ov001_OpenWfcConnectStep2Screen);break;
 }

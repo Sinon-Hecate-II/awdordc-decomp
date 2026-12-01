@@ -15,7 +15,7 @@ SpriteCellListSetCellRect(M2C_FIELD(p,s32*,0x64),1,x,y,(u16)w,(u16)GetUnitSprite
 }
 
 /* Refreshes 8 sprites for the current mode, then runs mode post-processing. */
-void func_ov007_02213150(void) {
+void MapEditor_SlideInButtonSprites(void) {
     M2C_UNK Start3DSpriteSlideIn(s32, M2C_UNK);
     M2C_UNK func_ov007_02212dcc();
     void MapEditor_SlideOutButtonSprites();

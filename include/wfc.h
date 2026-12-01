@@ -618,7 +618,6 @@ enum {
 #define OV001_MSG_MATCH_SETUP_ADVANCE 0x26 /* message box text of the ov001 match-setup advance screen */
 #define OV001_MSG_CONNECTION     0x25 /* message box text shown while opening the ov001 connection screen */
 #define OV001_MSG_SAVE_SCREEN    0x23 /* message box text of the ov001 save screen */
-#define OV001_MSG_SAVE_SCREEN    0x23 /* message box text of the ov001 save screen */
 
 /* Layout of the RFC-1123 Date header the server sends:
  * "Www, DD Mmm YYYY hh:mm:ss GMT" (29 characters, field boundaries below). */

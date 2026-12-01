@@ -1,10 +1,10 @@
 /* 48 functions from 0x020E0194 to 0x020E0F14 (main), found by ds-decomp. */
 #include "common.h"
+#include "ov006_menu_sprite.h"
 M2C_UNK CloseOnlineMenuImmediate();
 M2C_UNK CloseLinkMenu();
 M2C_UNK CloseOnlineMenu();
-typedef struct { unsigned char value:4; } E0194Bits;
-typedef struct { u32 low:18; u32 value:8; u32 high:6; } E0B04Bits;
+
 static inline s32 E0B04Process(void *entity) {
 s32 IsLinkSessionActive(void);s32 IsSessionResultHandled(void);s32 GetOverlayEventFlags(void);
 s32 FindTextLayer(void); M2C_UNK StartWindowClose(void);void *CreateTextLayer(void *);
@@ -33,8 +33,8 @@ gCur3DSpriteEngine=saved;return 1;
 return 0;
 
 }
-static inline u32 func_020e_low(void *p) { return M2C_FIELD(p,E0194Bits*,0x59).value; }
-static inline u16 func_020e_get_value(void *p) { return (M2C_FIELD(p,u32*,0x40)<<6)>>24; }
+static inline u32 func_020e_low(void *p) { return M2C_FIELD(p,MenuSprite_02213e98*,0).base; }
+static inline u16 func_020e_get_value(void *p) { return M2C_FIELD(p,MenuSprite_02213e98*,0).frame; }
 static inline u8 func_020e_check(void *p) { return func_020e_low(p)+2 != func_020e_get_value(p); }
 
 M2C_UNK Ov010Online_LeaveMatch();
@@ -345,16 +345,16 @@ if (selectedRow) {
 SetSpriteSlotScroll(0, 0);
 Show3DSpriteSlide(M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE0));
 sprite = M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE0);
-if (func_020e_check(sprite)) M2C_FIELD(sprite, E0B04Bits *, 0x40).value = (u16)func_020e_low(sprite);
-else M2C_FIELD(sprite, E0B04Bits *, 0x40).value = (u16)(func_020e_low(sprite) + 2);
-M2C_FIELD(sprite, u8 *, 0x5a) = 0;
-Show3DSpriteSlide(M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE1));
-sprite = M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE1);
-M2C_FIELD(sprite, E0B04Bits *, 0x40).value = (u16)(func_020e_low(sprite) + 2);
-M2C_FIELD(sprite, u8 *, 0x5a) = 0;
-sprite = M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE0);
-if (!func_020e_check(sprite)) { M2C_FIELD(sprite, E0B04Bits *, 0x40).value = (u16)func_020e_low(sprite); M2C_FIELD(sprite, u8 *, 0x5a) = 0; }
-SetTextById(M2C_FIELD(entity, void **, VCHT_MENU_LABEL), 0x44000013);
+    if (func_020e_check(sprite)) M2C_FIELD(sprite, MenuSprite_02213e98 *, 0).frame = (u16)func_020e_low(sprite);
+    else M2C_FIELD(sprite, MenuSprite_02213e98 *, 0).frame = (u16)(func_020e_low(sprite) + 2);
+    M2C_FIELD(sprite, u8 *, MENU_SPRITE_TIMER) = 0;
+    Show3DSpriteSlide(M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE1));
+    sprite = M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE1);
+    M2C_FIELD(sprite, MenuSprite_02213e98 *, 0).frame = (u16)(func_020e_low(sprite) + 2);
+    M2C_FIELD(sprite, u8 *, MENU_SPRITE_TIMER) = 0;
+    sprite = M2C_FIELD(entity, void **, VCHT_MENU_TOGGLE0);
+    if (!func_020e_check(sprite)) { M2C_FIELD(sprite, MenuSprite_02213e98 *, 0).frame = (u16)func_020e_low(sprite); M2C_FIELD(sprite, u8 *, MENU_SPRITE_TIMER) = 0; }
+    SetTextById(M2C_FIELD(entity, void **, VCHT_MENU_LABEL), 0x44000013);
 Show3DSpriteSlide(M2C_FIELD(entity, void **, VCHT_MENU_LABEL));
 if (GetSpriteAnimValue(M2C_FIELD(entity, void **, VCHT_MENU_ANIM))) {
     s16 result = GetSpriteAnimValue(M2C_FIELD(entity, void **, VCHT_MENU_ANIM));
@@ -449,9 +449,9 @@ void VoiceChatMenuUpdate(void *entity) {
     }
     if ((u8)(canAdvance & 0xff) == 0 && !(keys & 1)) return;
     if (M2C_FIELD(entity, u16 *, 0x48) & 8) return;
-    if (M2C_FIELD(primaryChild, s8 *, 0x5a) >= 0) {
-        M2C_FIELD(primaryChild, E0B04Bits *, 0x40).value = (u16)(frame + 1);
-        M2C_FIELD(primaryChild, u8 *, 0x5a) = 12;
+    if (M2C_FIELD(primaryChild, s8 *, MENU_SPRITE_TIMER) >= 0) {
+        M2C_FIELD(primaryChild, MenuSprite_02213e98 *, 0).frame = (u16)(frame + 1);
+        M2C_FIELD(primaryChild, u8 *, MENU_SPRITE_TIMER) = 12;
     }
     if (M2C_FIELD(entity, u16 *, 0x48) & 8) return;
     PlaySoundEffect(0x1000e);

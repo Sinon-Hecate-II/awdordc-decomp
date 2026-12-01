@@ -132,7 +132,7 @@ void Ov001_ProfileChoiceStep(void) {
     switch (selection) {
     case 0:
         M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION) = 0;
-        Ov001_PlaySound(7);
+        Ov001_PlaySound(OV001_SOUND_CANCEL);
         break;
     case 1:
         M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION) = 1;
@@ -175,16 +175,18 @@ void Ov001_ProfileFadeOutStep(void) {
  * second option without confirming) or start the profile exit task, and hand the
  * step to Ov001_CloseProfileScreen. */
 void Ov001_ProfileFadeDoneStep(void) {
- M2C_UNK Ov001_StartProfileExitTask();
- M2C_UNK Ov001_AdvanceProfileSetup();
- extern s8 gOv001ProfileChoice;
- extern M2C_UNK Ov001_CloseProfileScreen;
- if(Ov001_IsFadeActive(OV001_FADE_SUB)!=0)return;
- if(Ov001_IsFadeActive(OV001_FADE_MAIN)!=0)return;
- if(M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_CONFIRMED)==0 && M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_OPTION)==1) {
- Ov001_AdvanceProfileSetup();
- }else {Ov001_StartProfileExitTask();}
- Ov001_SetStepCallback(&Ov001_CloseProfileScreen);
+    M2C_UNK Ov001_StartProfileExitTask();
+    M2C_UNK Ov001_AdvanceProfileSetup();
+    extern s8 gOv001ProfileChoice;
+    extern M2C_UNK Ov001_CloseProfileScreen;
+    if (Ov001_IsFadeActive(OV001_FADE_SUB) != 0) return;
+    if (Ov001_IsFadeActive(OV001_FADE_MAIN) != 0) return;
+    if (M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_CONFIRMED) == 0 && M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION) == 1) {
+        Ov001_AdvanceProfileSetup();
+    } else {
+        Ov001_StartProfileExitTask();
+    }
+    Ov001_SetStepCallback(&Ov001_CloseProfileScreen);
 }
 
 /* Step that leaves the ov001 online profile screen.  When the player confirmed
@@ -194,25 +196,28 @@ void Ov001_ProfileFadeDoneStep(void) {
  * option was confirmed, the option menu when the first option was not picked, and
  * the alternate screen otherwise. */
 void Ov001_CloseProfileScreen(void) {
-s32 Ov001_IsProfileScreenDone(void);
-extern s8 gOv001ProfileChoice;
-extern M2C_UNK Ov001_OpenProfileReturnScreen, Ov001_InitOptionMenu, Ov001_OpenProfileSetupScreen;
-if(M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_CONFIRMED) || !M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_OPTION))
-if(!Ov001_IsProfileScreenDone())return;
-Ov001_FreePageBackground(0);
-Ov001_DisableVisiblePlanes(0,21);
-if(!M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_OPTION)) {
-Ov001_FreeMessagePanel();Ov001_DisableVisiblePlanes(1,1);
-}
-Ov001_SetNextScreenMode(0,1);
-if(M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_CONFIRMED)) {
-Ov001_SetStepCallback(&Ov001_OpenProfileReturnScreen);return;
-}
-if(!M2C_FIELD(&gOv001ProfileChoice,u8 *,OV001_CHOICE_OPTION)) {
-Ov001_DisableVisiblePlanes(1,1);
-Ov001_SetStepCallback(&Ov001_InitOptionMenu);return;
-}
-Ov001_SetStepCallback(&Ov001_OpenProfileSetupScreen);
+    s32 Ov001_IsProfileScreenDone(void);
+    extern s8 gOv001ProfileChoice;
+    extern M2C_UNK Ov001_OpenProfileReturnScreen, Ov001_InitOptionMenu, Ov001_OpenProfileSetupScreen;
+    if (M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_CONFIRMED) || !M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION))
+        if (!Ov001_IsProfileScreenDone()) return;
+    Ov001_FreePageBackground(0);
+    Ov001_DisableVisiblePlanes(0, 21);
+    if (!M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION)) {
+        Ov001_FreeMessagePanel();
+        Ov001_DisableVisiblePlanes(1, 1);
+    }
+    Ov001_SetNextScreenMode(0, 1);
+    if (M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_CONFIRMED)) {
+        Ov001_SetStepCallback(&Ov001_OpenProfileReturnScreen);
+        return;
+    }
+    if (!M2C_FIELD(&gOv001ProfileChoice, u8 *, OV001_CHOICE_OPTION)) {
+        Ov001_DisableVisiblePlanes(1, 1);
+        Ov001_SetStepCallback(&Ov001_InitOptionMenu);
+        return;
+    }
+    Ov001_SetStepCallback(&Ov001_OpenProfileSetupScreen);
 }
 
 /* Profile message callback: record that the player confirmed the choice. */
@@ -299,12 +304,12 @@ void Ov001_WaitWfcEraseResultMenu(void) {
 /* Per-frame step of the WFC-erase result menu: read the menu's input, run its
  * (empty) hook and then act on the latched choice. */
 void Ov001_UpdateWfcEraseResultMenu(void) {
- void Ov001_HandleWfcEraseResultMenuInput(void);
- void Ov001_WfcEraseResultMenuNoop(void);
- void Ov001_HandleWfcEraseResultChoice(void);
- Ov001_HandleWfcEraseResultMenuInput();
- Ov001_WfcEraseResultMenuNoop();
- Ov001_HandleWfcEraseResultChoice();
+    void Ov001_HandleWfcEraseResultMenuInput(void);
+    void Ov001_WfcEraseResultMenuNoop(void);
+    void Ov001_HandleWfcEraseResultChoice(void);
+    Ov001_HandleWfcEraseResultMenuInput();
+    Ov001_WfcEraseResultMenuNoop();
+    Ov001_HandleWfcEraseResultChoice();
 }
 
 /* Wi-Fi data-erase result popup input: B latches the popup's only choice, the
@@ -367,19 +372,21 @@ void Ov001_SlideOutProfileIconRow(void) {
     s32 Ov001_IsProfileScreenDone();
     M2C_UNK Ov001_StartIconRowSlideOut();
     extern u8 gOv001WfcEraseResult;
-    extern M2C_UNK func_ov001_021795a4;
+    extern M2C_UNK Ov001_CloseWfcEraseResultScreen;
 
     if (Ov001_IsFadeActive(1) != 0) return;
     if (gOv001WfcEraseResult == OV001_PROFILE_NO_CHANGE && Ov001_IsProfileScreenDone() == 0) return;
     Ov001_StartIconRowSlideOut();
-    if (gOv001WfcEraseResult == OV001_PROFILE_NO_CHANGE) Ov001_StartFade(3, 1, 1, 8);
-    Ov001_StartFade(3, 0, 0x15, 8);
-    Ov001_SetStepCallback(&func_ov001_021795a4);
+    if (gOv001WfcEraseResult == OV001_PROFILE_NO_CHANGE) Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_SUB, OV001_BLEND_BG0, 8);
+    Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_MAIN, OV001_BLEND_BG0 | OV001_BLEND_BG2 | OV001_BLEND_OBJ, 8);
+    Ov001_SetStepCallback(&Ov001_CloseWfcEraseResultScreen);
 }
 
-/* Starts the selected battle mode: validates state, then schedules the
- * appropriate per-mode update callback via the state dispatch. */
-void func_ov001_021795a4(void) {
+/* Final step of the Wi-Fi data-erase result screen: once both fades and the icon
+ * row are idle, free the option/page backgrounds and hide the planes, then route
+ * on by gOv001WfcEraseResult (no change -> option menu, 2 -> profile-return
+ * screen, otherwise the profile message). */
+void Ov001_CloseWfcEraseResultScreen(void) {
     s32 Ov001_IsIconRowIdle(void);
     s32 Ov001_IsProfileScreenDone(void);
     extern u8 gOv001WfcEraseResult;
@@ -458,7 +465,7 @@ void Ov001_OpenWirelessScreen(void) {
     Ov001_ShowMessageBox(0x22);
     Ov001_CreateAnimSprite(0);
     Ov001_InitWirelessSetup();
-    Ov001_PlaySound(0xB);
+    Ov001_PlaySound(OV001_SOUND_OPEN);
     Ov001_SetStepCallback((M2C_UNK *)&Ov001_FadeInWirelessScreen);
 }
 
@@ -518,7 +525,9 @@ void Ov001_StartWirelessSetupTask(void) {
     Ov001_SetStepCallback(&Ov001_PollWirelessSetup);
 }
 
-/* Poll a pending online battle connection and, on success, hand off to the appropriate follow-up handler. */
+/* Per-frame poll of the local wireless (multi-card) setup: run its input/hook/cancel
+ * trio, then act on Ov001_UpdateWirelessSetup (1 = connected, wait for the link;
+ * 2 = failed, show the error popup; 0 = keep polling). */
 void Ov001_PollWirelessSetup(void) {
     void Ov001_HandleWirelessSetupInput(void);
     void Ov001_WirelessSetupNoOp(void);
@@ -552,7 +561,7 @@ void Ov001_PollWirelessSetup(void) {
         if (!M2C_FIELD(&gOv001WirelessState, s32 *, 4)) return;
         Ov001_StopSound();
         Ov001_ShowMessage(12, 1, 1, -1, 0);
-        Ov001_PlaySound(9);
+        Ov001_PlaySound(OV001_SOUND_ERROR);
         Ov001_LockIconRow();
         Ov001_ReturnTaskNodeVeneer(1, M2C_FIELD(&gOv001WirelessState, s32 *, 4));
         M2C_FIELD(&gOv001WirelessState, s32 *, 4) = 0;
@@ -621,15 +630,15 @@ void Ov001_FadeOutWirelessScreen(void) {
     }
     Ov001_StartIconRowSlideOut();
     if (M2C_FIELD(&gOv001WirelessState, u8 *, OV001_WIRELESS_CONNECTED) == 0) {
-        Ov001_StartFade(3, 1, 1, 8);
+        Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_SUB, OV001_BLEND_BG0, 8);
     }
-    Ov001_StartFade(3, 0, 0x15, 8);
+    Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_MAIN, OV001_BLEND_BG0 | OV001_BLEND_BG2 | OV001_BLEND_OBJ, 8);
     Ov001_SetStepCallback(&Ov001_CloseWirelessScreen);
 }
 
 void Ov001_CloseWirelessScreen(void) {
     extern u8 gOv001WirelessState;
-    extern void func_ov001_02181a84(void);
+    extern void Ov001_OpenIconMenu(void);
     extern void Ov001_OpenSaveScreen(void);
 
     if (Ov001_IsFadeActive(0) != 0) {
@@ -654,7 +663,7 @@ void Ov001_CloseWirelessScreen(void) {
 
     if (gOv001WirelessState == 0) {
         Ov001_SetNextScreenMode(2, 1);
-        Ov001_SetStepCallback(func_ov001_02181a84);
+        Ov001_SetStepCallback(Ov001_OpenIconMenu);
     } else {
         Ov001_SetNextScreenMode(0, 0);
         Ov001_SetStepCallback(Ov001_OpenSaveScreen);
@@ -728,7 +737,7 @@ void Ov001_WaitForWirelessConnection(void) {
 void Ov001_BeginWirelessCancel(void) {
     extern u8 gOv001WirelessState;
     Ov001_StopSound();
-    Ov001_PlaySound(7);
+    Ov001_PlaySound(OV001_SOUND_CANCEL);
     M2C_FIELD(&gOv001WirelessState, u8 *, OV001_WIRELESS_CONNECTED) = 0;
     Ov001_SetStepCallback((M2C_UNK *)&Ov001_AbandonWirelessConnection);
 }
@@ -801,8 +810,8 @@ void Ov001_SaveScreenDelayNoop(void) {
  * step that finishes closing it once the fades have run. */
 void Ov001_FadeOutSaveScreen(void) {
     extern M2C_UNK Ov001_CloseSaveScreen;
-    Ov001_StartFade(3, 1, 1, 8);
-    Ov001_StartFade(3, 0, 0x15, 8);
+    Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_SUB, OV001_BLEND_BG0, 8);
+    Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_MAIN, OV001_BLEND_BG0 | OV001_BLEND_BG2 | OV001_BLEND_OBJ, 8);
     Ov001_SetStepCallback(&Ov001_CloseSaveScreen);
 }
 
@@ -815,7 +824,7 @@ void Ov001_CloseSaveScreen(void) {
     M2C_UNK Ov001_SetNameEntryMode(M2C_UNK, M2C_UNK);
     M2C_UNK Ov001_FreePageBackground(M2C_UNK);
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
-    extern M2C_UNK func_ov001_021828ac;
+    extern M2C_UNK Ov001_PrepareSaveSlotMenu;
     if (Ov001_IsFadeActive(1) != 0) {
         return;
     }
@@ -828,6 +837,6 @@ void Ov001_CloseSaveScreen(void) {
     Ov001_DisableVisiblePlanes(0, 0x15);
     Ov001_SetNextScreenMode(0, 0);
     Ov001_SetNameEntryMode(0, 1);
-    Ov001_SetStepCallback(&func_ov001_021828ac);
+    Ov001_SetStepCallback(&Ov001_PrepareSaveSlotMenu);
 }
 

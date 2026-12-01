@@ -38,7 +38,7 @@ void Ov001_CloseOptionScreen(void) {
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
     extern u8 gOv001OptionExitToConnection;
     extern M2C_UNK Ov001_OpenMatchSetupScreen;
-    extern M2C_UNK func_ov001_02181a84;
+    extern M2C_UNK Ov001_OpenIconMenu;
     if (Ov001_IsFadeActive(0) != 0) return;
     if ((gOv001OptionExitToConnection == 0) && (Ov001_IsFadeActive(1) != 0)) return;
     if (Ov001_IsIconRowIdle() == 0) return;
@@ -52,7 +52,7 @@ void Ov001_CloseOptionScreen(void) {
     if (gOv001OptionExitToConnection == 0) {
         Ov001_FreeOptionPage();
         Ov001_SetNextScreenMode(2, 1);
-        Ov001_SetStepCallback(&func_ov001_02181a84);
+        Ov001_SetStepCallback(&Ov001_OpenIconMenu);
         return;
     }
     Ov001_SetNextScreenMode(0, 0);
@@ -286,7 +286,7 @@ void Ov001_CloseMatchSetupScreen(void) {
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
     extern u8 gOv001MatchSetupStored;
     extern M2C_UNK Ov001_AdvanceMatchSetup;
-    extern M2C_UNK func_ov001_02181a84;
+    extern M2C_UNK Ov001_OpenIconMenu;
     if (Ov001_IsFadeActive(0) != 0) return;
     if ((gOv001MatchSetupStored == 0) && (Ov001_IsFadeActive(1) != 0)) return;
     if (Ov001_IsIconRowIdle() == 0) return;
@@ -299,7 +299,7 @@ void Ov001_CloseMatchSetupScreen(void) {
     Ov001_FreeOptionPage();
     if (gOv001MatchSetupStored == 0) {
         Ov001_SetNextScreenMode(2, 1);
-        Ov001_SetStepCallback(&func_ov001_02181a84);
+        Ov001_SetStepCallback(&Ov001_OpenIconMenu);
         return;
     }
     Ov001_SetNextScreenMode(0, 0);
@@ -645,7 +645,7 @@ void Ov001_CloseOptionScreen2(void) {
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
     extern u8 gOv001OptionPage2ExitToConnection;
     extern M2C_UNK Ov001_OpenConnectionScreen;
-    extern M2C_UNK func_ov001_02181a84;
+    extern M2C_UNK Ov001_OpenIconMenu;
     if (Ov001_IsFadeActive(0) != 0) return;
     if ((gOv001OptionPage2ExitToConnection == 0) && (Ov001_IsFadeActive(1) != 0)) return;
     if (Ov001_IsIconRowIdle() == 0) return;
@@ -659,7 +659,7 @@ void Ov001_CloseOptionScreen2(void) {
     if (gOv001OptionPage2ExitToConnection == 0) {
         Ov001_FreeOptionPage();
         Ov001_SetNextScreenMode(2, 1);
-        Ov001_SetStepCallback(&func_ov001_02181a84);
+        Ov001_SetStepCallback(&Ov001_OpenIconMenu);
         return;
     }
     Ov001_SetNextScreenMode(0, 0);

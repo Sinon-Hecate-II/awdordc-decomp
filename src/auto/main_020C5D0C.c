@@ -3,18 +3,7 @@
 #include "battle_map.h"
 #include "ov000_ai.h"
 
-typedef struct {
-    u8 unk0 : 6;
-    u8 unk0_6 : 2;
-    u8 unk1[5];
-    u16 unk6 : 7;
-    u16 unk6_7 : 4;
-    u16 unk6_11 : 5;
-    u8 unk8[3];
-    u8 unkB : 4;
-    u8 unkB_4 : 4;
-    u8 unkC[2];
-} UnkStruct_020C5D0C;
+
 
 /* Availability of a campaign-only battle command (one the other battle modes do
  * not offer): 0 while the battle is still running and the map's rules select the
@@ -167,8 +156,8 @@ s32 CurrentPlayerHasNoUnits(void) {
     u16 start = gPlayerUnitIdBase[M2C_FIELD(base, u16 *, MAP_CURRENT_PLAYER)];
 
     for (i = start + 1; i < gPlayerUnitIdBase[M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN; i++) {
-        UnkStruct_020C5D0C *entry = &((UnkStruct_020C5D0C *)((u8 *)base + MAP_UNIT_RECORDS))[i];
-        if (entry->unk0 != 0) { count += 1; }
+        BattleMapUnitHead *entry = &((BattleMapUnitHead *)((u8 *)base + MAP_UNIT_RECORDS))[i];
+        if (entry->kind != 0) { count += 1; }
     }
     if (count == 0) { return 1; }
     return 0;
@@ -204,8 +193,8 @@ s32 IsCurrentPlayerOutOfUnits(void) {
     base = *gCurrentMap;
     start = gPlayerUnitIdBase[M2C_FIELD(base, u16 *, MAP_CURRENT_PLAYER)];
     for (i = start + 1; i < gPlayerUnitIdBase[M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN; i++) {
-        UnkStruct_020C5D0C *entry = &((UnkStruct_020C5D0C *)((u8 *)base + MAP_UNIT_RECORDS))[i];
-        if (entry->unk0 != 0) { count += 1; }
+        BattleMapUnitHead *entry = &((BattleMapUnitHead *)((u8 *)base + MAP_UNIT_RECORDS))[i];
+        if (entry->kind != 0) { count += 1; }
     }
     if (count == 0) { return 1; }
     return 0;
@@ -353,13 +342,13 @@ s32 CanDropSecondCargo(void) {
 s32 CanCarrierDeployUnit(void){
 extern void **gCurrentMap;
 extern u8 gUnitKindMaxAmmo[];
-void *map; UnkStruct_020C5D0C *unit; u16 player;
-if(IsUnitKindCarrier(((UnkStruct_020C5D0C *)M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT))->unk0)==0)return 2;
+void *map; BattleMapUnitHead *unit; u16 player;
+if(IsUnitKindCarrier(((BattleMapUnitHead *)M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT))->kind)==0)return 2;
 map=*gCurrentMap;
-unit=M2C_FIELD(map,UnkStruct_020C5D0C **,MAP_CURSOR_UNIT);
-if(M2C_FIELD(unit,u8 *,13))return 2;
+unit=M2C_FIELD(map,BattleMapUnitHead **,MAP_CURSOR_UNIT);
+if(M2C_FIELD(unit,u8 *,MAP_UNIT_NEXT_CARRIED))return 2;
 if(M2C_FIELD(map,s16 *,MAP_CURSOR_X)!=M2C_FIELD(map,s16 *,MAP_CURSOR_OLD_X)||M2C_FIELD(map,s16 *,MAP_CURSOR_Y)!=M2C_FIELD(map,s16 *,MAP_CURSOR_OLD_Y))return 2;
-if(gUnitKindMaxAmmo[unit->unk0*0x70] && unit->unk6_7==0)return 2;
+if(gUnitKindMaxAmmo[unit->kind*0x70] && unit->ammo==0)return 2;
 player=M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER);
 if(GetUnitBuildCostTimes10(player,17)>M2C_FIELD(map+player*MAP_PLAYER_STRIDE,s32 *,PLAYER_FUNDS_OFF))return 2;
 if(FindFreeUnitRecord(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER))==0)return 2;
@@ -458,7 +447,7 @@ s32 CanLaunchMissileAtCursor(void) {
 }
 
 /* Returns 0 on success, 2 if the attempted move/attack is blocked. */
-s32 func_020c6214(void) {
+s32 CanAttackAtCursor(void) {
     extern void **gCurrentMap;
     extern u8 gUnitMaxAttackRange[], gUnitMinAttackRange[];
     s32 GetHeldDirection(s32);
@@ -473,23 +462,23 @@ s32 func_020c6214(void) {
         return 2;
     }
     base = *gCurrentMap;
-    y = M2C_FIELD(base, s16 *, 0x52DE);
-    x = M2C_FIELD(base, s16 *, 0x52DC);
-    if (M2C_FIELD(base, u8 *, x + M2C_FIELD((u8 *)base + y * 2, u16 *, 0x3758)) != 0) {
+    y = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
+    x = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
+    if (M2C_FIELD(base, u8 *, x + M2C_FIELD((u8 *)base + y * 2, u16 *, MAP_ROW_OFFSETS)) != 0) {
         return 2;
     }
-    if (x != M2C_FIELD(base, s16 *, 0x52D8) || y != M2C_FIELD(base, s16 *, 0x52DA)) {
-        s32 id = ((UnkStruct_020C5D0C *)M2C_FIELD(base, void **, 0x52D0))->unk0;
+    if (x != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_X) || y != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_Y)) {
+        s32 id = ((BattleMapUnitHead *)M2C_FIELD(base, void **, MAP_CURSOR_UNIT))->kind;
         if (gUnitMaxAttackRange[id * 0x70] != 1 && IsMobileIndirectUnitKind(id) == 0) {
             return 2;
         }
     }
-    if (gUnitMinAttackRange[((UnkStruct_020C5D0C *)M2C_FIELD(*gCurrentMap, void **, 0x52D0))->unk0 * 0x70] == 0) {
+    if (gUnitMinAttackRange[((BattleMapUnitHead *)M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT))->kind * 0x70] == 0) {
         return 2;
     }
     FillMapLayer(-1);
     base = *gCurrentMap;
-    MarkUnitAttackRingCells(M2C_FIELD(base, s16 *, 0x52DC), M2C_FIELD(base, s16 *, 0x52DE), M2C_FIELD(base, void **, 0x52D0));
+    MarkUnitAttackRingCells(M2C_FIELD(base, s16 *, MAP_CURSOR_X), M2C_FIELD(base, s16 *, MAP_CURSOR_Y), M2C_FIELD(base, void **, MAP_CURSOR_UNIT));
     if (func_0209f990() != 0) {
         return 0;
     }
@@ -730,7 +719,7 @@ void ConfirmCaptureCommand(void) {
 /* Map action menu, command 9: refresh the battle menu state, close the menu and
  * post battle command 9 for the unit under the cursor; the command carries no
  * extra arguments (its handler is AiMoveCursorToCommandPoint). */
-void func_020c6bb0(void) {
+void ConfirmMoveCursorCommand(void) {
     M2C_UNK SetMapCommandPending();
     M2C_UNK DeleteMapMenuSprites();
     M2C_UNK SetBattleCommand(s32, u8, s32, s32);

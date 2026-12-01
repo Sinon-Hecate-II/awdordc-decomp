@@ -85,7 +85,7 @@ void Ov001_FadeOutMapList(void) {
 #pragma opt_strength_reduction off
 void Ov001_CloseMapListScreen(void) {
 extern M2C_UNK gMapListState, data_ov001_0219085c, data_ov001_02193db4;
-extern M2C_UNK GX_LoadOBJPltt,InitNameEntryScreen,func_ov001_0217bf84,Ov001_OpenWfcConnectScreen,Ov001_ReopenMapListScreen,Ov001_OpenAccessPointMenu,func_ov001_02181a84;
+extern M2C_UNK GX_LoadOBJPltt,InitNameEntryScreen,func_ov001_0217bf84,Ov001_OpenWfcConnectScreen,Ov001_ReopenMapListScreen,Ov001_OpenAccessPointMenu,Ov001_OpenIconMenu;
 s32 Ov001_IsFadeActive(s32);
 void *GetCurrentMapRecord(void);
 s32 CountSetBits(void *);
@@ -117,7 +117,7 @@ if(p[0xf6])MI_CpuFill8(p+0xc8,0,8);
 Ov001_SetNextScreenMode(2,0);Ov001_SetNameEntryMode(0,0);Ov001_SetStepCallback(&Ov001_OpenWfcConnectScreen);break;
 case 12:Ov001_SetNextScreenMode(0,0);Ov001_SetStepCallback(&Ov001_ReopenMapListScreen);break;
 case 13:if(M2C_FIELD(&gMapListState,u8 *,1)==0){Ov001_SetNextScreenMode(2,1);Ov001_SetStepCallback(&Ov001_OpenAccessPointMenu);}
-else{p=GetCurrentMapRecord();LoadSaveSlot(p[0xf4]);Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback(&func_ov001_02181a84);}break;
+else{p=GetCurrentMapRecord();LoadSaveSlot(p[0xf4]);Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback(&Ov001_OpenIconMenu);}break;
 }
 Ov001_FreeAlloc(&data_ov001_02193db4);
 }

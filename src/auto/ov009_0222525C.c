@@ -656,7 +656,7 @@ s32 LinkPlayerAnnounce_Delete(s32 announce) {
 /* Non-deleting destructor of the link connect-request node (slot 0 of
  * gLinkConnectRequestVtbl): the node owns nothing to tear down, so it does
  * nothing. */
-void LinkConnectRequest_Destroy(void) {
+void LinkConnectRequest_Destructor(void) {
 
 }
 
@@ -706,7 +706,7 @@ void ClearLinkPeerSlot(void *slot) {
 }
 
 /* Clear the first three words of a link node (its vtable, next and state slots). */
-void func_ov009_02225ccc(void *node) {
+void ClearLinkNode(void *node) {
     M2C_FIELD(node, s32 *, 0) = 0;
     M2C_FIELD(node, s32 *, 4) = 0;
     M2C_FIELD(node, s32 *, 8) = 0;
@@ -716,7 +716,7 @@ void func_ov009_02225ccc(void *node) {
  * (a callback self pointer).  Returns nonzero while the link's current phase
  * differs from `expectedPhase`, but 0 for the terminal ERROR and ABORTED phases so
  * a failed link is never read as the phase having changed. */
-s32 func_ov009_02225ce0(s32 arg0, s32 expectedPhase) {
+s32 IsLinkWaitingForPhase2(s32 arg0, s32 expectedPhase) {
     s32 GetLinkPhase();
     switch (GetLinkPhase()) {
     case LINK_PHASE_ERROR:

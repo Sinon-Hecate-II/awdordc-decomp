@@ -22,6 +22,14 @@ typedef struct MapSprite {
     u32 flags;  /* +0x44 sprite control flags */
 } MapSprite;
 
+/* A marker sprite: a 3D sprite object the effect handlers place on a map tile,
+ * showing a label tile and carrying the range of the area it marks.  The
+ * missile, script and tile markers and the flare shot all use these fields. */
+#define EFFECT_MARKER_TILE_X   0x34 /* s32 map tile x */
+#define EFFECT_MARKER_TILE_Y   0x38 /* s32 map tile y */
+#define EFFECT_MARKER_LABEL    0x52 /* u16 image tile/label the marker shows */
+#define EFFECT_MARKER_RANGE    0x64 /* s32 range the marker carries */
+
 /* An attack-target effect: the marker sprite an attack creates (class
  * data_0212b00c, see CreateAttackTargetEffect), aiming at a target tile from
  * the tile the attack comes from.  Its animation script holds the map view on

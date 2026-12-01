@@ -1350,7 +1350,7 @@ Sound_DestroyHeap kind:function(arm,size=0x18) addr:0x0202c51c
 Sound_FreeAllBlocks kind:function(arm,size=0xbc) addr:0x0202c534
 Sound_AllocDataBlock kind:function(arm,size=0x68) addr:0x0202c5f0
 Sound_PushHeapSection kind:function(arm,size=0x4c) addr:0x0202c658
-func_0202c6a4 kind:function(arm,size=0xd4) addr:0x0202c6a4
+Sound_PopHeapSections kind:function(arm,size=0xd4) addr:0x0202c6a4
 Sound_GetHeapSectionIndex kind:function(arm,size=0xc) addr:0x0202c778
 Sound_GetPlayerFreeHeap kind:function(arm,size=0x24) addr:0x0202c784
 Sound_InitHeapSectionList kind:function(arm,size=0x10) addr:0x0202c7a8
@@ -3673,7 +3673,7 @@ Sprite_TakeCommand kind:function(arm,size=0x14) addr:0x02091a70
 GetSpriteScriptDuration kind:function(arm,size=0x38) addr:0x02091a84
 SpriteScriptNoOp1 kind:function(arm,size=0x4) addr:0x02091abc
 GetSpriteScriptFrameCount kind:function(arm,size=0x34) addr:0x02091ac0
-func_02091af4 kind:function(arm,size=0x4) addr:0x02091af4
+SpriteScriptNoop2 kind:function(arm,size=0x4) addr:0x02091af4
 GetSpriteScriptFrameData kind:function(arm,size=0xd4) addr:0x02091af8
 ClearRecordValues kind:function(arm,size=0x28) addr:0x02091bcc
 IncrementPlayTime kind:function(arm,size=0x2c) addr:0x02091bf4
@@ -3714,7 +3714,7 @@ MapScriptWaitForCallback kind:function(arm,size=0x34) addr:0x0209212c
 MapScriptSetWaitCallback kind:function(arm,size=0x20) addr:0x02092160
 MapScriptCallFunctionUnlessMessageBox kind:function(arm,size=0x34) addr:0x02092180
 MapScriptEndDialogSequence kind:function(arm,size=0x10) addr:0x020921b4
-func_020921c4 kind:function(arm,size=0x8) addr:0x020921c4
+MapScriptPlaceholderStep kind:function(arm,size=0x8) addr:0x020921c4
 MapScriptSetVariableByte kind:function(arm,size=0x24) addr:0x020921cc
 MapScriptSetVariableHalfword kind:function(arm,size=0x24) addr:0x020921f0
 MapScriptSetVariableWord kind:function(arm,size=0x24) addr:0x02092214
@@ -5361,7 +5361,7 @@ IsCursorCellEmpty kind:function(arm,size=0x40) addr:0x020c6088
 CanJoinUnitAtCursor kind:function(arm,size=0x6c) addr:0x020c60c8
 CanCapturePropertyAtCursor kind:function(arm,size=0x70) addr:0x020c6134
 CanLaunchMissileAtCursor kind:function(arm,size=0x70) addr:0x020c61a4
-func_020c6214 kind:function(arm,size=0x13c) addr:0x020c6214
+CanAttackAtCursor kind:function(arm,size=0x13c) addr:0x020c6214
 CanLoadUnitAtCursor kind:function(arm,size=0x34) addr:0x020c6350
 CanConfirmFirstCargoDrop kind:function(arm,size=0x90) addr:0x020c6384
 CanConfirmSecondCargoDrop kind:function(arm,size=0x90) addr:0x020c6414
@@ -5390,7 +5390,7 @@ ConfirmHeldDirectionCommand kind:function(arm,size=0xbc) addr:0x020c6a74
 ConfirmProduceUnitCommand kind:function(arm,size=0x38) addr:0x020c6b30
 OpenMapCursorMenuCommand kind:function(arm,size=0x10) addr:0x020c6b68
 ConfirmCaptureCommand kind:function(arm,size=0x38) addr:0x020c6b78
-func_020c6bb0 kind:function(arm,size=0x38) addr:0x020c6bb0
+ConfirmMoveCursorCommand kind:function(arm,size=0x38) addr:0x020c6bb0
 ConfirmWaitCommand kind:function(arm,size=0x38) addr:0x020c6be8
 DropFirstCargoCommand kind:function(arm,size=0x18) addr:0x020c6c20
 DropSecondCargoCommand kind:function(arm,size=0x18) addr:0x020c6c38
@@ -5652,7 +5652,7 @@ UpdateMapCursorInput kind:function(arm,size=0x1c) addr:0x020cf80c
 StepMapCursorTargetFromInput kind:function(arm,size=0x28) addr:0x020cf828
 UpdateMapCursorByDirectionAndTouch kind:function(arm,size=0x28) addr:0x020cf850
 IsOwnedProductionSite kind:function(arm,size=0x90) addr:0x020cf878
-func_020cf908 kind:function(arm,size=0xe8) addr:0x020cf908
+CanUnitKindEnterTerrain kind:function(arm,size=0xe8) addr:0x020cf908
 IsPlainOrShoalTerrain kind:function(arm,size=0x68) addr:0x020cf9f0
 LoadMapTileData kind:function(arm,size=0xfc) addr:0x020cfa58
 FreeMapTileData kind:function(arm,size=0x24) addr:0x020cfb54
@@ -5804,7 +5804,7 @@ TurnIntroWaitStep kind:function(arm,size=0x34) addr:0x020d42f8
 BeginPlayerTurn kind:function(arm,size=0xd4) addr:0x020d432c
 TurnStartWaitStep kind:function(arm,size=0x30) addr:0x020d4400
 TurnStartSetupStep kind:function(arm,size=0x4c) addr:0x020d4430
-func_020d447c kind:function(arm,size=0x100) addr:0x020d447c
+TurnStartStep kind:function(arm,size=0x100) addr:0x020d447c
 TurnBannerStep kind:function(arm,size=0x5c) addr:0x020d457c
 MapStateReturnStep kind:function(arm,size=0x3c) addr:0x020d45d8
 BattleFinishStep kind:function(arm,size=0x38) addr:0x020d4614
@@ -9632,7 +9632,7 @@ gUnitMovePath kind:data(any) addr:0x0211fb5c
 gDirectionMarkerSpriteClass kind:data(any) addr:0x0211fb60
 gPathArrowTiles kind:data(any) addr:0x0211fb88
 data_0211fbbc kind:data(any) addr:0x0211fbbc
-data_0211fbc4 kind:data(any) addr:0x0211fbc4
+gMovePathPreviewSpriteClass kind:data(any) addr:0x0211fbc4
 gCommanderBonusTable kind:data(any) addr:0x0211fbec
 gCoZoneMoveBonus kind:data(any) addr:0x0211fbee
 gCoZoneRangePct kind:data(any) addr:0x0211fbf2
@@ -10381,11 +10381,11 @@ sLinkUserDataName kind:data(any) addr:0x0212a6a4
 sLinkFriendDataName kind:data(any) addr:0x0212a6b4
 gArmyInfoOpenScript kind:data(any) addr:0x0212a6c4
 gOptionsScreenClass kind:data(any) addr:0x0212a714
-data_0212a774 kind:data(any) addr:0x0212a774
+gCarriedUnitMenuEntries kind:data(any) addr:0x0212a774
 gBattleMenuEntries kind:data(any) addr:0x0212a8b4
 gMapActionMenuEntries kind:data(any) addr:0x0212ab34
-data_0212ae54 kind:data(any) addr:0x0212ae54
-data_0212ae9c kind:data(any) addr:0x0212ae9c
+gTileMarkerClass kind:data(any) addr:0x0212ae54
+gFlareShotClass kind:data(any) addr:0x0212ae9c
 gScriptMarkerClass kind:data(any) addr:0x0212aeec
 gMapCursorMenuClass kind:data(any) addr:0x0212afac
 data_0212b00c kind:data(any) addr:0x0212b00c
@@ -10448,10 +10448,10 @@ sTilesetFlowerPnl kind:data(any) addr:0x0212bd14
 sTilesetUraPnl kind:data(any) addr:0x0212bd28
 sTilesetOwlPnl kind:data(any) addr:0x0212bd38
 sTilesetNormalPnl kind:data(any) addr:0x0212bd48
-data_0212bd5c kind:data(any) addr:0x0212bd5c
+sMapResourceDirectory kind:data(any) addr:0x0212bd5c
 gBattleMapSpriteClass kind:data(any) addr:0x0212bd84
-data_0212bd9c kind:data(any) addr:0x0212bd9c
-data_0212bdb4 kind:data(any) addr:0x0212bdb4
+gBattleMapDrawSpriteClass kind:data(any) addr:0x0212bd9c
+gBattleMapStepSpriteClass kind:data(any) addr:0x0212bdb4
 gSavedBattleViewClass kind:data(any) addr:0x0212bdcc
 gBattleEndFlowSpriteClass kind:data(any) addr:0x0212be0c
 gBattleMapSetupClass kind:data(any) addr:0x0212be74

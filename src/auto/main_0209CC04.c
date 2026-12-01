@@ -384,7 +384,7 @@ s32 SpriteState_StartWaitForTimeout(void *sprite) {
 
     delay = M2C_FIELD(M2C_FIELD(sprite, void **, DS3D_SPRITE_ANIM), s16 *, DS3D_STATE_PARAM);
     if (delay != 0) {
-        M2C_FIELD(sprite, s16 *, 0x2C) = delay;
+        M2C_FIELD(sprite, s16 *, DS3D_SPRITE_WAIT_TIMER) = delay;
         M2C_FIELD(sprite, void (**)(void *), DS3D_SPRITE_UPDATE_CB) = &SpriteState_WaitForTimeout;
     }
     M2C_FIELD(sprite, void **, DS3D_SPRITE_ANIM) = (void *) (M2C_FIELD(sprite, void **, DS3D_SPRITE_ANIM) + DS3D_STATE_SIZE);
@@ -398,8 +398,8 @@ void SpriteState_WaitForInputOrTimeout(void *sprite) {
     void Sprite_ResumeAnimation(void *);
     extern u16 *gKeyState;
     extern void *gTouchState;
-    M2C_FIELD(sprite, s16 *, 0x2C)--;
-    if (M2C_FIELD(sprite, s16 *, 0x2C) <= 0) {
+    M2C_FIELD(sprite, s16 *, DS3D_SPRITE_WAIT_TIMER)--;
+    if (M2C_FIELD(sprite, s16 *, DS3D_SPRITE_WAIT_TIMER) <= 0) {
         Sprite_ResumeAnimation(sprite);
         return;
     }

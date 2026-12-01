@@ -1,9 +1,8 @@
 /* 39 functions from 0x020CF69C to 0x020D068C (main), found by ds-decomp. */
 #include "common.h"
 #include "battle_map.h"
-extern u8 data_0212bd5c[];
+extern u8 sMapResourceDirectory[];
 extern s8 gTerrainDefenseStars[];
-extern s8 gProductionSiteTerrain[];
 extern s8 gProductionSiteTerrain[];
 extern s32 *gCurrentMap;
 extern s32 gMapData;
@@ -89,39 +88,52 @@ void UpdateMapCursorByDirectionAndTouch(s32 moveSound) {
  * carry one of the player's production terrains (base, port or airport), have no
  * unit standing on it, and the map data's rule flag 2 must be clear. */
 u8 IsOwnedProductionSite(s32 x, s32 y) {
- s32 MapData_IsProductionDisabled(u16); s32 IsProductionSiteOwnedByPlayer(u8, s32);
- extern s32 *gCurrentMap;
- u8 result; void *map; s32 index; u8 terrain;
- map=(void *)*gCurrentMap;
- index=x+M2C_FIELD(map+y*2,u16 *,MAP_ROW_OFFSETS);
- terrain=M2C_FIELD(map+index,u8 *,MAP_CELL_TERRAIN);
- if(M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER)==0) return 0;
- index=((u8 *)map)[index];
- if(index!=0) return 0;
- if(IsProductionSiteOwnedByPlayer(terrain, M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER))==0) return 0;
- if(MapData_IsProductionDisabled(M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_ID))==0) result=1; else result=0;
- return result;
+    s32 MapData_IsProductionDisabled(u16);
+    s32 IsProductionSiteOwnedByPlayer(u8, s32);
+    extern s32 *gCurrentMap;
+    u8 result;
+    void *map;
+    s32 index;
+    u8 terrain;
+
+    map = (void *)*gCurrentMap;
+    index = x + M2C_FIELD(map + y * 2, u16 *, MAP_ROW_OFFSETS);
+    terrain = M2C_FIELD(map + index, u8 *, MAP_CELL_TERRAIN);
+    if (M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER) == 0) return 0;
+    index = ((u8 *)map)[index];
+    if (index != 0) return 0;
+    if (IsProductionSiteOwnedByPlayer(terrain, M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER)) == 0) return 0;
+    if (MapData_IsProductionDisabled(M2C_FIELD((void *)*gCurrentMap, u16 *, MAP_ID)) == 0) result = 1;
+    else result = 0;
+    return result;
 }
 
 /* Check whether the terrain tile at (arg0, arg1) can be entered by unit kind arg3:
  * the tile's movement class must be arg2, and the kind must either be an air kind
  * (15) or be able to enter the tile's own terrain class (17) or, for kinds with
  * the tracked/booted flags, a road/bridge class (18, 19). */
-u8 func_020cf908(s32 arg0,s32 arg1,s32 arg2,s32 arg3) {
-void GetTerrainOwner(void);
-u8 IsTerrainKind(s32,s32);
-extern u8 gUnitKindFlags[];
-void *p=(void *)*gCurrentMap;
-s32 index=arg0+M2C_FIELD(p+arg1*2,u16*,0x3758);
-u8 value=M2C_FIELD(p+index,u8*,0x1420);
-s32 offset;
-if(arg2!=((s32 (*)(s32))GetTerrainOwner)(value))return 0;
-if(IsTerrainKind(value,15))return 1;
-offset=arg3*0x70;
-if(gUnitKindFlags[offset]&7) {if(IsTerrainKind(value,17))return 1;}
-if(gUnitKindFlags[offset]&16) {if(IsTerrainKind(value,18))return 1;}
-if(gUnitKindFlags[offset]&32) {if(IsTerrainKind(value,19))return 1;}
-return 0;
+u8 CanUnitKindEnterTerrain(s32 arg0, s32 arg1, s32 arg2, s32 arg3) {
+    void GetTerrainOwner(void);
+    u8 IsTerrainKind(s32, s32);
+    extern u8 gUnitKindFlags[];
+    void *p = (void *)*gCurrentMap;
+    s32 index = arg0 + M2C_FIELD(p + arg1 * 2, u16 *, MAP_ROW_OFFSETS);
+    u8 value = M2C_FIELD(p + index, u8 *, MAP_CELL_TERRAIN);
+    s32 offset;
+
+    if (arg2 != ((s32 (*)(s32))GetTerrainOwner)(value)) return 0;
+    if (IsTerrainKind(value, 15)) return 1;
+    offset = arg3 * 0x70;
+    if (gUnitKindFlags[offset] & 7) {
+        if (IsTerrainKind(value, 17)) return 1;
+    }
+    if (gUnitKindFlags[offset] & 16) {
+        if (IsTerrainKind(value, 18)) return 1;
+    }
+    if (gUnitKindFlags[offset] & 32) {
+        if (IsTerrainKind(value, 19)) return 1;
+    }
+    return 0;
 }
 
 /* Whether the map cell at (x, y) is plain ground or shoal. */
@@ -159,7 +171,7 @@ resource=(void *)gMapData;
 HeapFreeBlock((s32)tileSet);return;
 }
 resource=MapData_GetFilename(id);if(!resource)return;
-SetFileDirectory(data_0212bd5c);LoadDecompressedFileTo(resource,gMapData);
+SetFileDirectory(sMapResourceDirectory);LoadDecompressedFileTo(resource,gMapData);
 }
 
 /* Free the decoded tile-graphics block that LoadMapTileData allocated into gMapData

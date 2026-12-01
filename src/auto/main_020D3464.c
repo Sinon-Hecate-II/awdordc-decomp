@@ -335,7 +335,7 @@ void StepBattleMap(void) {
     void BeginPlayerTurnSetup();
     void TurnStartWaitStep();
     void TurnStartSetupStep();
-    void func_020d447c();
+    void TurnStartStep();
     M2C_UNK TurnBannerStep();
     void TurnIntro1Step();
     void TurnIntro2Step();
@@ -393,7 +393,7 @@ void StepBattleMap(void) {
             TurnStartSetupStep();
             return;
         case MAP_STATE_TURN_START:
-            func_020d447c();
+            TurnStartStep();
             return;
         case MAP_STATE_TURN_BANNER:
             TurnBannerStep();

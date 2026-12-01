@@ -241,7 +241,7 @@ void Ov001_ProfileSavedWaitIconRow(void) {
     s32 Ov001_GetIconRowSelection();
     M2C_UNK Ov001_UnlockIconRow();
     extern M2C_UNK Ov001_ProfileSavedIconRowStep;
-    if (Ov001_GetIconRowSelection() == -2) {
+    if (Ov001_GetIconRowSelection() == OV001_ICON_ROW_NOT_READY) {
         return;
     }
     Ov001_UnlockIconRow();
@@ -526,7 +526,7 @@ void Ov001_WfcEraseWaitIconRow(void) {
     s32 Ov001_GetIconRowSelection();
     M2C_UNK Ov001_UnlockIconRow();
     extern M2C_UNK Ov001_UpdateWfcEraseMenu;
-    if (Ov001_GetIconRowSelection() == -2) {
+    if (Ov001_GetIconRowSelection() == OV001_ICON_ROW_NOT_READY) {
         return;
     }
     Ov001_UnlockIconRow();

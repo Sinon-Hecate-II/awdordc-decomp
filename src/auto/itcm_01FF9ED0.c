@@ -22,11 +22,11 @@ void Update3DSpriteVram(void) {
         engine = (void *)(screenIndex == 0 ? g3DSpriteEngineMain : g3DSpriteEngineSub);
         isMainScreen = (s32)engine == g3DSpriteEngineMain;
         gCur3DSpriteEngine = (s32)engine;
-        if (isMainScreen == 1) vramBase = 0x6000000;
-        else vramBase = 0x6200000;
+        if (isMainScreen == 1) vramBase = DS3D_VRAM_MAIN;
+        else vramBase = DS3D_VRAM_SUB;
         for (layerIndex = 0; layerIndex < 4; layerIndex++) {
             engine = (void *)gCur3DSpriteEngine;
-            if ((M2C_FIELD(engine, u8 *, 0x46) & (1 << layerIndex)) && !(M2C_FIELD(engine, u8 *, 0x47) & (1 << layerIndex))) {
+            if ((M2C_FIELD(engine, u8 *, DS3D_ENGINE_DIRTY) & (1 << layerIndex)) && !(M2C_FIELD(engine, u8 *, 0x47) & (1 << layerIndex))) {
                 isMainEngine = (s32)engine == g3DSpriteEngineMain;
                 layerSize = Get3DSpriteLayerSize((u8)((u32)(*M2C_FIELD(engine, u16 **, 0) << 29) >> 29), (u8)layerIndex);
                 {
@@ -37,21 +37,21 @@ void Update3DSpriteVram(void) {
                     engine = (void *)gCur3DSpriteEngine;
                     {
                         u8 *layerControl = *(u8 **)engine;
-                        void *layerTileBuffer = ((void **)((u8 *)engine + 0x20))[layerIndex];
-                        destination += ((u32)(M2C_FIELD(layerControl + layerIndex * 2, u16 *, 6) << 19) >> 27) << 11;
+                        void *layerTileBuffer = ((void **)((u8 *)engine + DS3D_ENGINE_LAYER_TILES))[layerIndex];
+                        destination += ((u32)(M2C_FIELD(layerControl + layerIndex * 2, u16 *, DS3D_BANK_LAYER_TILE0) << 19) >> 27) << 11;
                         MI_CpuCopy32(layerTileBuffer, destination, layerSize);
                     }
                 }
             }
         }
         engine = (void *)gCur3DSpriteEngine;
-        if ((M2C_FIELD(engine, u8 *, 0x46) & 16) && !(M2C_FIELD(engine, u8 *, 0x47) & 16)) {
-            *M2C_FIELD(engine, u16 **, 0x30) = M2C_FIELD(engine, u16 *, 0x44);
-            CopyToSpritePaletteVram(M2C_FIELD((void *)gCur3DSpriteEngine, void **, 0x30), (u8)screenIndex, 0, 1024);
+        if ((M2C_FIELD(engine, u8 *, DS3D_ENGINE_DIRTY) & 16) && !(M2C_FIELD(engine, u8 *, 0x47) & 16)) {
+            *M2C_FIELD(engine, u16 **, DS3D_ENGINE_PALETTES) = M2C_FIELD(engine, u16 *, 0x44);
+            CopyToSpritePaletteVram(M2C_FIELD((void *)gCur3DSpriteEngine, void **, DS3D_ENGINE_PALETTES), (u8)screenIndex, 0, 1024);
         }
         M2C_FIELD((void *)gCur3DSpriteEngine, u8 *, 0x47) = 0;
         engine = (void *)gCur3DSpriteEngine;
-        M2C_FIELD(engine, u8 *, 0x46) = M2C_FIELD(engine, u8 *, 0x47);
+        M2C_FIELD(engine, u8 *, DS3D_ENGINE_DIRTY) = M2C_FIELD(engine, u8 *, 0x47);
         screenIndex++;
     } while (screenIndex < 2);
     gCur3DSpriteEngine = savedEngine;
@@ -214,32 +214,35 @@ void RemoveSpriteFromOwner(void *sprite) {
  * object from the pool, stores the class in its class and animation-state fields,
  * clears its callbacks and links, inserts it, runs its first state update with
  * `engine` current and clears the initialising flag.  Returns the new object. */
-s32 CreateSpriteObjectInLayer(s32 spriteClass,s32 owner,s32 engine) {
- void InsertSpriteInLayer(void *,u32);
- void InsertSpriteInParent(void *,void *);
- extern s32 gCur3DSpriteEngine;
- void *sprite=AllocSpriteObject();
- s32 savedEngine;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_ALIVE)=spriteClass;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_ANIM)=spriteClass;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_DELETE_CB)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_UPDATE_CB)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_DRAW_CB)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_PARENT)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_CHILD)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_PREV)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_NEXT)=0;
- M2C_FIELD(sprite,s32 *,DS3D_SPRITE_ENGINE)=engine;
- M2C_FIELD(sprite,u16 *,DS3D_SPRITE_LAYER)=0;
- M2C_FIELD(sprite,u16 *,DS3D_SPRITE_Z)=0xFF00;
- M2C_FIELD(sprite,u8 *,DS3D_SPRITE_CHILD_COUNT)=0;
- M2C_FIELD(sprite,u8 *,DS3D_SPRITE_FLAGS)=DS3D_SPRITE_FLAG_INIT|DS3D_SPRITE_FLAG_NEW;
- if((u32)owner<12)InsertSpriteInLayer(sprite,owner);else InsertSpriteInParent(sprite,(void *)owner);
- savedEngine=gCur3DSpriteEngine;gCur3DSpriteEngine=engine;
- Update3DSpriteState(sprite);
- gCur3DSpriteEngine=savedEngine;
- M2C_FIELD(sprite,u8 *,DS3D_SPRITE_FLAGS)&=~DS3D_SPRITE_FLAG_INIT;
- return (s32)sprite;
+s32 CreateSpriteObjectInLayer(s32 spriteClass, s32 owner, s32 engine) {
+    void InsertSpriteInLayer(void *, u32);
+    void InsertSpriteInParent(void *, void *);
+    extern s32 gCur3DSpriteEngine;
+    void *sprite = AllocSpriteObject();
+    s32 savedEngine;
+
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_ALIVE) = spriteClass;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_ANIM) = spriteClass;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_DELETE_CB) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_UPDATE_CB) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_DRAW_CB) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_PARENT) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_CHILD) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_PREV) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_NEXT) = 0;
+    M2C_FIELD(sprite, s32 *, DS3D_SPRITE_ENGINE) = engine;
+    M2C_FIELD(sprite, u16 *, DS3D_SPRITE_LAYER) = 0;
+    M2C_FIELD(sprite, u16 *, DS3D_SPRITE_Z) = DS3D_SPRITE_Z_NONE;
+    M2C_FIELD(sprite, u8 *, DS3D_SPRITE_CHILD_COUNT) = 0;
+    M2C_FIELD(sprite, u8 *, DS3D_SPRITE_FLAGS) = DS3D_SPRITE_FLAG_INIT | DS3D_SPRITE_FLAG_NEW;
+    if ((u32)owner < DS3D_LAYER_COUNT) InsertSpriteInLayer(sprite, owner);
+    else InsertSpriteInParent(sprite, (void *)owner);
+    savedEngine = gCur3DSpriteEngine;
+    gCur3DSpriteEngine = engine;
+    Update3DSpriteState(sprite);
+    gCur3DSpriteEngine = savedEngine;
+    M2C_FIELD(sprite, u8 *, DS3D_SPRITE_FLAGS) &= ~DS3D_SPRITE_FLAG_INIT;
+    return (s32)sprite;
 }
 
 /* Create a 3D sprite object of `spriteClass`, owned by `owner`, in whichever of
@@ -268,8 +271,8 @@ s32 CreateChildSpriteObject(s32 spriteClass, s32 owner, s32 engine) {
 /* Create a sprite of `spriteClass` on the current 3D-sprite engine: owned by
  * `owner`, which is a layer index below DS3D_LAYER_COUNT or a parent sprite the
  * new one becomes a child of. */
-void CreateSpriteObject(M2C_UNK spriteClass, M2C_UNK owner) {
-    M2C_UNK CreateChildSpriteObject(M2C_UNK, M2C_UNK, s32);
+void CreateSpriteObject(s32 spriteClass, s32 owner) {
+    s32 CreateChildSpriteObject(s32, s32, s32);
     extern s32 gCur3DSpriteEngine;
     CreateChildSpriteObject(spriteClass, owner, gCur3DSpriteEngine);
 }
@@ -539,7 +542,7 @@ void Set3DSpriteDrawCallback(void *sprite, void (*callback)(void *)) {
 
 /* Run `callback` on every live 3D sprite object in the pool that is of class
    `spriteClass`, whichever engine the object belongs to. */
-void ApplyToSpriteClass(M2C_UNK spriteClass, M2C_UNK *callback) {
+void ApplyToSpriteClass(s32 spriteClass, void (*callback)(void *)) {
     extern u8 g3DSpriteObjectPool[];
     u8 *object = g3DSpriteObjectPool;
     s32 i;
@@ -547,7 +550,7 @@ void ApplyToSpriteClass(M2C_UNK spriteClass, M2C_UNK *callback) {
     i = 0;
     do {
         if (M2C_FIELD(object, s32 *, DS3D_SPRITE_ALIVE) == spriteClass) {
-            ((void (*)(void *)) callback)(object);
+            callback(object);
         }
         i++;
         object += DS3D_SPRITE_SIZE;
@@ -556,7 +559,7 @@ void ApplyToSpriteClass(M2C_UNK spriteClass, M2C_UNK *callback) {
 
 /* Run `callback` on every 3D sprite object in the pool that is of class
    `spriteClass` and assigned to the current 3D sprite engine. */
-void ApplyToSpriteClassOnCurrentEngine(M2C_UNK spriteClass, M2C_UNK *callback) {
+void ApplyToSpriteClassOnCurrentEngine(s32 spriteClass, void (*callback)(void *)) {
     extern u8 g3DSpriteObjectPool[];
     extern s32 gCur3DSpriteEngine;
     u8 *object = g3DSpriteObjectPool;
@@ -565,7 +568,7 @@ void ApplyToSpriteClassOnCurrentEngine(M2C_UNK spriteClass, M2C_UNK *callback) {
     i = 0;
     do {
         if (M2C_FIELD(object, s32 *, DS3D_SPRITE_ALIVE) == spriteClass && M2C_FIELD(object, s32 *, DS3D_SPRITE_ENGINE) == gCur3DSpriteEngine) {
-            ((void (*)(void *)) callback)(object);
+            callback(object);
         }
         i++;
         object += DS3D_SPRITE_SIZE;
@@ -576,7 +579,7 @@ void ApplyToSpriteClassOnCurrentEngine(M2C_UNK spriteClass, M2C_UNK *callback) {
  * whichever engine the object belongs to. */
 void ResumeAnimationOfSpriteClass(s32 spriteClass) {
     void Sprite_ResumeAnimation(void *);
-    ApplyToSpriteClass(spriteClass, (M2C_UNK *) &Sprite_ResumeAnimation);
+    ApplyToSpriteClass(spriteClass, Sprite_ResumeAnimation);
 }
 
 /* Resume the animation of every live 3D sprite object of class `spriteClass`
@@ -584,13 +587,13 @@ void ResumeAnimationOfSpriteClass(s32 spriteClass) {
 void ResumeAnimationOfSpriteClassOnCurrentEngine(s32 spriteClass) {
     void Sprite_ResumeAnimation(void *);
 
-    ApplyToSpriteClassOnCurrentEngine(spriteClass, (M2C_UNK *)&Sprite_ResumeAnimation);
+    ApplyToSpriteClassOnCurrentEngine(spriteClass, Sprite_ResumeAnimation);
 }
 
 /* Delete every live 3D sprite object of class `spriteClass`, on either engine. */
-void DeleteSpriteObjectsOfClass(M2C_UNK spriteClass) {
+void DeleteSpriteObjectsOfClass(s32 spriteClass) {
     void DeleteSpriteObject(void *);
-    ApplyToSpriteClass(spriteClass, (M2C_UNK *) &DeleteSpriteObject);
+    ApplyToSpriteClass(spriteClass, DeleteSpriteObject);
 }
 
 /* Delete every live 3D sprite object of class `spriteClass` that is assigned
@@ -598,7 +601,7 @@ void DeleteSpriteObjectsOfClass(M2C_UNK spriteClass) {
 void DeleteSpriteObjectsOfClassOnCurrentEngine(s32 spriteClass) {
     void DeleteSpriteObject(void *);
 
-    ApplyToSpriteClassOnCurrentEngine(spriteClass, (M2C_UNK *)&DeleteSpriteObject);
+    ApplyToSpriteClassOnCurrentEngine(spriteClass, DeleteSpriteObject);
 }
 
 /* Delete every live 3D sprite object whose depth (DS3D_SPRITE_Z) is `z`;
@@ -637,7 +640,7 @@ u32 GetSpriteParent(void *sprite) {
     u32 parent;
 
     parent = M2C_FIELD(sprite, u32 *, DS3D_SPRITE_PARENT);
-    if (parent <= 0xC) {
+    if (parent <= DS3D_LAYER_COUNT) {
         parent = 0;
     }
     return parent;
@@ -671,82 +674,84 @@ void AddSprite(s32 x, s32 y, s32 tile, s32 template_, s32 priority) {
     u8 *list;
     u32 index;
 
-    if (M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x49) >= 128) return;
-    list = M2C_FIELD(gCur3DSpriteEngine, u8 *volatile *, 4);
-    index = M2C_FIELD(gCur3DSpriteEngine, volatile u8 *, 0x49);
-    sprite = list + index * 20;
+    if (M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_SPRITE_COUNT) >= 128) return;
+    list = M2C_FIELD(gCur3DSpriteEngine, u8 *volatile *, DS3D_ENGINE_SPRITE_ARRAY);
+    index = M2C_FIELD(gCur3DSpriteEngine, volatile u8 *, DS3D_ENGINE_SPRITE_COUNT);
+    sprite = list + index * DS3D_ENTRY_SIZE;
 
-    M2C_FIELD(sprite, s16 *, 8) = 0;
-    M2C_FIELD(sprite, s16 *, 10) = 0;
-    M2C_FIELD(sprite, s16 *, 12) = x;
-    M2C_FIELD(sprite, s16 *, 14) = y;
-    M2C_FIELD(sprite, s16 *, 16) = tile;
-    M2C_FIELD(sprite, s32 *, 4) = template_;
-    M2C_FIELD(sprite, s8 *, 19) = priority;
-    M2C_FIELD(sprite, u8 *, 18) &= ~15;
-    M2C_FIELD(sprite, u8 *, 18) &= ~240;
+    M2C_FIELD(sprite, s16 *, DS3D_ENTRY_X_LOW) = 0;
+    M2C_FIELD(sprite, s16 *, DS3D_ENTRY_Y_LOW) = 0;
+    M2C_FIELD(sprite, s16 *, DS3D_ENTRY_X_HIGH) = x;
+    M2C_FIELD(sprite, s16 *, DS3D_ENTRY_Y_HIGH) = y;
+    M2C_FIELD(sprite, s16 *, DS3D_ENTRY_TILE) = tile;
+    M2C_FIELD(sprite, s32 *, DS3D_ENTRY_TEMPLATE) = template_;
+    M2C_FIELD(sprite, s8 *, DS3D_ENTRY_PRIORITY) = priority;
+    M2C_FIELD(sprite, u8 *, DS3D_ENTRY_FLAGS) &= ~15;
+    M2C_FIELD(sprite, u8 *, DS3D_ENTRY_FLAGS) &= ~240;
 
-    if (M2C_FIELD(gCur3DSpriteEngine, void **, 8) == 0) {
-        M2C_FIELD(gCur3DSpriteEngine, void **, 8) = sprite;
-        M2C_FIELD(sprite, void **, 0) = 0;
+    if (M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) == 0) {
+        M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) = sprite;
+        M2C_FIELD(sprite, void **, DS3D_ENTRY_NEXT) = 0;
     } else {
-        prev = M2C_FIELD(gCur3DSpriteEngine, void *volatile *, 8);
-        if (M2C_FIELD(prev, s8 *, 19) > priority) {
-            M2C_FIELD(sprite, void **, 0) = prev;
-            M2C_FIELD(gCur3DSpriteEngine, void **, 8) = sprite;
+        prev = M2C_FIELD(gCur3DSpriteEngine, void *volatile *, DS3D_ENGINE_SPRITE_LIST);
+        if (M2C_FIELD(prev, s8 *, DS3D_ENTRY_PRIORITY) > priority) {
+            M2C_FIELD(sprite, void **, DS3D_ENTRY_NEXT) = prev;
+            M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) = sprite;
         } else {
             for (;;) {
-                next = M2C_FIELD(prev, void **, 0);
-                if (!next || M2C_FIELD(next, s8 *, 19) > priority) {
-                    M2C_FIELD(sprite, void **, 0) = next;
-                    M2C_FIELD(prev, void **, 0) = sprite;
+                next = M2C_FIELD(prev, void **, DS3D_ENTRY_NEXT);
+                if (!next || M2C_FIELD(next, s8 *, DS3D_ENTRY_PRIORITY) > priority) {
+                    M2C_FIELD(sprite, void **, DS3D_ENTRY_NEXT) = next;
+                    M2C_FIELD(prev, void **, DS3D_ENTRY_NEXT) = sprite;
                     break;
                 }
                 prev = next;
             }
         }
     }
-    M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x49)++;
+    M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_SPRITE_COUNT)++;
 }
 
-/* Allocates a paired-sprite entry in gCur3DSpriteEngine's array, fills in fields, and inserts it into the priority-ordered list. Returns silently if the 128-entry array is full. */
-void AddSpriteEntry(s32 a, s32 b, s32 c, s32 d, u16 e, s32 f, s32 priority) {
+/* Allocate a sprite slot in the current engine's array with both halves of its
+ * position filled in (DS3D_ENTRY_FLAG_LOWPOS) and link it into the engine's
+ * priority-sorted list.  Returns silently when the 128-entry array is full. */
+void AddSpriteEntry(s32 xLow, s32 yLow, s32 xHigh, s32 yHigh, u16 tile, s32 template_, s32 priority) {
     extern s32 gCur3DSpriteEngine;
     void *p, *q, *next;
     u8 *base;
     u32 index;
 
-    if (M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x49) >= 128) return;
+    if (M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_SPRITE_COUNT) >= 128) return;
 
-    base = M2C_FIELD(gCur3DSpriteEngine, u8 *volatile *, 4);
-    index = M2C_FIELD(gCur3DSpriteEngine, volatile u8 *, 0x49);
-    p = base + index * 20;
+    base = M2C_FIELD(gCur3DSpriteEngine, u8 *volatile *, DS3D_ENGINE_SPRITE_ARRAY);
+    index = M2C_FIELD(gCur3DSpriteEngine, volatile u8 *, DS3D_ENGINE_SPRITE_COUNT);
+    p = base + index * DS3D_ENTRY_SIZE;
 
-    M2C_FIELD(p, s16 *, 8) = a;
-    M2C_FIELD(p, s16 *, 10) = b;
-    M2C_FIELD(p, s16 *, 12) = c;
-    M2C_FIELD(p, s16 *, 14) = d;
-    M2C_FIELD(p, s16 *, 16) = e;
-    M2C_FIELD(p, s32 *, 4) = f;
-    M2C_FIELD(p, s8 *, 19) = priority;
+    M2C_FIELD(p, s16 *, DS3D_ENTRY_X_LOW) = xLow;
+    M2C_FIELD(p, s16 *, DS3D_ENTRY_Y_LOW) = yLow;
+    M2C_FIELD(p, s16 *, DS3D_ENTRY_X_HIGH) = xHigh;
+    M2C_FIELD(p, s16 *, DS3D_ENTRY_Y_HIGH) = yHigh;
+    M2C_FIELD(p, s16 *, DS3D_ENTRY_TILE) = tile;
+    M2C_FIELD(p, s32 *, DS3D_ENTRY_TEMPLATE) = template_;
+    M2C_FIELD(p, s8 *, DS3D_ENTRY_PRIORITY) = priority;
 
-    M2C_FIELD(p, u8 *, 18) &= ~15;
-    M2C_FIELD(p, u8 *, 18) = (M2C_FIELD(p, u8 *, 18) & ~240) | 16;
+    M2C_FIELD(p, u8 *, DS3D_ENTRY_FLAGS) &= ~15;
+    M2C_FIELD(p, u8 *, DS3D_ENTRY_FLAGS) = (M2C_FIELD(p, u8 *, DS3D_ENTRY_FLAGS) & ~240) | DS3D_ENTRY_FLAG_LOWPOS;
 
-    if (M2C_FIELD(gCur3DSpriteEngine, void **, 8) == 0) {
-        M2C_FIELD(gCur3DSpriteEngine, void **, 8) = p;
-        M2C_FIELD(p, void **, 0) = 0;
+    if (M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) == 0) {
+        M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) = p;
+        M2C_FIELD(p, void **, DS3D_ENTRY_NEXT) = 0;
     } else {
-        q = M2C_FIELD(gCur3DSpriteEngine, void *volatile *, 8);
-        if (M2C_FIELD(q, s8 *, 19) > priority) {
-            M2C_FIELD(p, void **, 0) = q;
-            M2C_FIELD(gCur3DSpriteEngine, void **, 8) = p;
+        q = M2C_FIELD(gCur3DSpriteEngine, void *volatile *, DS3D_ENGINE_SPRITE_LIST);
+        if (M2C_FIELD(q, s8 *, DS3D_ENTRY_PRIORITY) > priority) {
+            M2C_FIELD(p, void **, DS3D_ENTRY_NEXT) = q;
+            M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_SPRITE_LIST) = p;
         } else {
             for (;;) {
-                next = M2C_FIELD(q, void **, 0);
-                if (!next || M2C_FIELD(next, s8 *, 19) > priority) {
-                    M2C_FIELD(p, void **, 0) = next;
-                    M2C_FIELD(q, void **, 0) = p;
+                next = M2C_FIELD(q, void **, DS3D_ENTRY_NEXT);
+                if (!next || M2C_FIELD(next, s8 *, DS3D_ENTRY_PRIORITY) > priority) {
+                    M2C_FIELD(p, void **, DS3D_ENTRY_NEXT) = next;
+                    M2C_FIELD(q, void **, DS3D_ENTRY_NEXT) = p;
                     break;
                 }
                 q = next;
@@ -754,7 +759,7 @@ void AddSpriteEntry(s32 a, s32 b, s32 c, s32 d, u16 e, s32 f, s32 priority) {
         }
     }
 
-    M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x49)++;
+    M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_SPRITE_COUNT)++;
 }
 
 /* Add a 3D sprite to the main screen's engine: make the main engine current,
@@ -804,7 +809,7 @@ void AddSpriteEntry3D(s32 x, s32 y, s32 xHigh, s32 yHigh, u16 tile, s32 template
     void AddSpriteEntry(s32, s32, s32, s32, u16, s32, s32);
     extern s32 gCur3DSpriteEngine;
     void *engine = (void *)gCur3DSpriteEngine;
-    u8 *entry = (u8 *)M2C_FIELD(engine, volatile s32 *, 4) +
+    u8 *entry = (u8 *)M2C_FIELD(engine, volatile s32 *, DS3D_ENGINE_SPRITE_ARRAY) +
                 M2C_FIELD(engine, volatile u8 *, DS3D_ENGINE_SPRITE_COUNT) * DS3D_ENTRY_SIZE;
 
     AddSpriteEntry(x, y, xHigh, yHigh, tile, template_, priority);

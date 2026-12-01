@@ -262,7 +262,7 @@ s32 MapScriptEndDialogSequence(void) {
 }
 
 /* Map-script placeholder step: performs no action and reports 0 (still not done). */
-s32 func_020921c4(void) {
+s32 MapScriptPlaceholderStep(void) {
     return 0;
 }
 

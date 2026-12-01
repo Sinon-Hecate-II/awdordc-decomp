@@ -6,10 +6,6 @@
 typedef struct { u8 bytes[22]; } MenuBuf22;
 typedef struct { u8 bytes[23]; } MenuBuf23;
 
-/* The 20-byte profile GetWfcProfile fills in; value is nonzero when a Wi-Fi
- * connection profile has been registered. */
-typedef struct { u64 value; u32 rest[3]; } WfcProfile;
-
 /* State shared by the ov001 option-menu step functions. */
 typedef struct {
     u8 selected;       /* +0x00 selected option, 0..2 */
@@ -124,9 +120,9 @@ void Ov001_FadeOutWfcSettings(void) {
     }
     Ov001_StartIconRowSlideOut();
     if (gOv001WfcSettingsReset == 0) {
-        Ov001_StartFade(3, 1, 1, 8);
+        Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_SUB, OV001_BLEND_BG0, 8);
     }
-    Ov001_StartFade(3, 0, 0x15, 8);
+    Ov001_StartFade(OV001_FADE_TO_WHITE, OV001_FADE_MAIN, OV001_BLEND_BG0 | OV001_BLEND_BG2 | OV001_BLEND_OBJ, 8);
     Ov001_SetStepCallback(&Ov001_CloseWfcSettingsScreen);
 }
 
@@ -366,22 +362,38 @@ void Ov001_LoadMacAddressBackground(void) {
 /* Draws a two-line panel: the console's MAC address and its Wi-Fi profile code
  * (or a dashes placeholder when that code is zero), then closes the panel. */
 M2C_UNK DrawMacAddressPanel(void) {
-void *CreateTextPanel(s32,s32); void GetMacAddress(void *); s32 StringFormatWide(void *,s32,void *,...);
-void DrawPanelText(void *,s32,s32,s32,s32,s32,s32,void *); M2C_UNK GetWfcProfile(void *);void CloseTextPanel(void *);
-extern u8 sMacAddressFormat[],sGroupedCodeFormat[],sEmptyCodeText[];
-u32 profile[5]; u32 groups[4]; char text[42]; u8 macAddress[6]; void *panel; u64 code;s32 i;
-panel=CreateTextPanel(0,0);
-GetMacAddress(macAddress);
-StringFormatWide(text,20,sMacAddressFormat,macAddress[0],macAddress[1],macAddress[2],macAddress[3],macAddress[4],macAddress[5]);
-DrawPanelText(panel,8,64,240,28,2,1152,text);
-GetWfcProfile(profile);code=*(u64 *)profile;
-if(code){
-groups[3]=(code%10)*1000;code/=10;
-for(i=0;i<3;i++){groups[2-i]=code%10000;code/=10000;}
-StringFormatWide(text,20,sGroupedCodeFormat,groups[0],groups[1],groups[2],groups[3]);
-}else StringFormatWide(text,20,sEmptyCodeText);
-DrawPanelText(panel,8,120,240,28,2,1152,text);
-CloseTextPanel(panel);
+    void *CreateTextPanel(s32, s32);
+    void GetMacAddress(void *);
+    s32 StringFormatWide(void *, s32, void *, ...);
+    void DrawPanelText(void *, s32, s32, s32, s32, s32, s32, void *);
+    M2C_UNK GetWfcProfile(void *);
+    void CloseTextPanel(void *);
+    extern u8 sMacAddressFormat[], sGroupedCodeFormat[], sEmptyCodeText[];
+    WfcProfileRecord profile;
+    u32 groups[4];
+    char text[42];
+    u8 macAddress[6];
+    void *panel;
+    u64 code;
+    s32 i;
+
+    panel = CreateTextPanel(0, 0);
+    GetMacAddress(macAddress);
+    StringFormatWide(text, 20, sMacAddressFormat, macAddress[0], macAddress[1], macAddress[2], macAddress[3], macAddress[4], macAddress[5]);
+    DrawPanelText(panel, 8, 64, 240, 28, 2, 1152, text);
+    GetWfcProfile(&profile);
+    code = profile.friendCode;
+    if (code) {
+        groups[3] = (code % 10) * 1000;
+        code /= 10;
+        for (i = 0; i < 3; i++) {
+            groups[2 - i] = code % 10000;
+            code /= 10000;
+        }
+        StringFormatWide(text, 20, sGroupedCodeFormat, groups[0], groups[1], groups[2], groups[3]);
+    } else StringFormatWide(text, 20, sEmptyCodeText);
+    DrawPanelText(panel, 8, 120, 240, 28, 2, 1152, text);
+    CloseTextPanel(panel);
 }
 
 /* Fades in the ov001 MAC-address/info screen: start the sub and main fades
@@ -540,7 +552,8 @@ void Ov001_InitOptionMenu(void) {
 
 /* Loads the option screen's tiles, map and palette, copies the no-profile
  * palette over the profile colours while no Wi-Fi profile exists, uploads the
- * palette, frees the temporary files and puts BG1/BG2 on priority 3. */
+ * palette, frees the temporary files and puts the sub screen's BG0/BG1 and the
+ * main screen's BG1/BG2 on priority 3. */
 void Ov001_LoadOptionMenuBg(void) {
     s32 Ov001_GetLocalizedFileName(void *);
     M2C_UNK Ov001_LoadAsset(M2C_UNK *, M2C_UNK *);
@@ -553,7 +566,7 @@ void Ov001_LoadOptionMenuBg(void) {
     extern M2C_UNK gOv001OptionBgPalettePath, gOv001OptionBgPaletteBankPath, gOv001OptionBgTilesPath, gOv001OptionMenuMapPath, gOv001OptionMenuState, GX_LoadBG2Char, GX_LoadBG2Scr;
     MenuBuf22 palettePath = *(MenuBuf22 *)&gOv001OptionBgPalettePath;
     MenuBuf23 layoutPath = *(MenuBuf23 *)&gOv001OptionBgPaletteBankPath;
-    WfcProfile profile;
+    WfcProfileRecord profile;
     register u8 *dst, *src;
     register s32 i;
     register void *palette;
@@ -562,17 +575,17 @@ void Ov001_LoadOptionMenuBg(void) {
     M2C_FIELD(&gOv001OptionMenuState, void **, 4) = Ov001_LoadFile(Ov001_GetLocalizedFileName(&layoutPath), 0, 4);
     palette = Ov001_LoadFile(Ov001_GetLocalizedFileName(&palettePath), 0, 4);
     GetWfcProfile(&profile);
-    if (profile.value == 0) {
+    if (profile.friendCode == 0) {
         for (i = 0, dst = (u8 *)palette + OV001_PALETTE_PROFILE, src = (u8 *)palette + OV001_PALETTE_NO_PROFILE; i < 2; i++, dst += 32, src += 32)
             MI_CpuCopy8(dst, src, 32);
     }
     DC_FlushRange(palette, OV001_PALETTE_SIZE);
     GX_LoadBGPltt(palette, 0, OV001_PALETTE_SIZE);
     Ov001_FreeFile(palette);
-    M2C_FIELD((void *)0x04001008, u16 *, 0) = (M2C_FIELD((void *)0x04001008, u16 *, 0) & ~3) | 3;
-    M2C_FIELD((void *)0x04001008, u16 *, 2) = (M2C_FIELD((void *)0x04001008, u16 *, 2) & ~3) | 3;
-    M2C_FIELD((void *)0x0400000a, u16 *, 0) = (M2C_FIELD((void *)0x0400000a, u16 *, 0) & ~3) | 3;
-    M2C_FIELD((void *)0x0400000a, u16 *, 2) = (M2C_FIELD((void *)0x0400000a, u16 *, 2) & ~3) | 3;
+    REG_SUB_BG0CNT = (REG_SUB_BG0CNT & ~BG_PRIORITY_MASK) | 3;
+    REG_SUB_BG1CNT = (REG_SUB_BG1CNT & ~BG_PRIORITY_MASK) | 3;
+    REG_BG1CNT = (REG_BG1CNT & ~BG_PRIORITY_MASK) | 3;
+    REG_BG2CNT = (REG_BG2CNT & ~BG_PRIORITY_MASK) | 3;
 }
 
 /* Fade the option menu in: fade both engines in from white, make the menu's
@@ -632,31 +645,39 @@ void Ov001_UpdateOptionMenu(void) {
 /* Input for the ov001 Wi-Fi option menu: a touch on one of the three rows
  * selects it and moves the choice frame there, A confirms, B cancels, and
  * up/down move the selection. */
-void Ov001_HandleOptionMenuInput(void){
-M2C_UNK Ov001_LatchIconRowSelection(M2C_UNK);
-M2C_UNK Ov001_LayoutChoiceFrame(u16,u16,u16,u16);
-void Ov001_MoveOptionSelection(s32);
-s32 KeyPressed(s32);s32 KeyHeld(s32);s32 TouchRectPressed(void *);
-extern u8 gOv001OptionButtonRects[];
-extern M2C_UNK gOv001OptionFrameLeft,gOv001OptionFrameRight,gOv001OptionFrameTop,gOv001OptionFrameBottom,gOv001OptionMenuState;
-u32 index;u8 *rect;s32 offset;u16 left,right,top,bottom;
-rect=gOv001OptionButtonRects;
-for(index=0;index<3;index++,rect+=8){
-if(TouchRectPressed(rect)){
-Ov001_LatchIconRowSelection(1);
-offset=(u8)index*8;
-left=M2C_FIELD(&gOv001OptionFrameLeft,u16 *,offset);
-right=M2C_FIELD(&gOv001OptionFrameRight,u16 *,offset);
-top=M2C_FIELD(&gOv001OptionFrameTop,u16 *,offset);
-bottom=M2C_FIELD(&gOv001OptionFrameBottom,u16 *,offset);
-M2C_FIELD(&gOv001OptionMenuState,s8 *,0)=index;
-Ov001_LayoutChoiceFrame(left,right,top,bottom);return;
-}}
-if(KeyPressed(1)){Ov001_LatchIconRowSelection(1);return;}
-if(KeyPressed(2)){Ov001_LatchIconRowSelection(0);return;}
-if(KeyHeld(0x40)){Ov001_MoveOptionSelection(1);return;}
-if(!KeyHeld(0x80))return;
-Ov001_MoveOptionSelection(3);
+void Ov001_HandleOptionMenuInput(void) {
+    M2C_UNK Ov001_LatchIconRowSelection(M2C_UNK);
+    M2C_UNK Ov001_LayoutChoiceFrame(u16, u16, u16, u16);
+    void Ov001_MoveOptionSelection(s32);
+    s32 KeyPressed(s32);
+    s32 KeyHeld(s32);
+    s32 TouchRectPressed(void *);
+    extern u8 gOv001OptionButtonRects[];
+    extern M2C_UNK gOv001OptionFrameLeft, gOv001OptionFrameRight, gOv001OptionFrameTop, gOv001OptionFrameBottom, gOv001OptionMenuState;
+    u32 index;
+    u8 *rect;
+    s32 offset;
+    u16 left, right, top, bottom;
+
+    rect = gOv001OptionButtonRects;
+    for (index = 0; index < 3; index++, rect += 8) {
+        if (TouchRectPressed(rect)) {
+            Ov001_LatchIconRowSelection(1);
+            offset = (u8)index * 8;
+            left = M2C_FIELD(&gOv001OptionFrameLeft, u16 *, offset);
+            right = M2C_FIELD(&gOv001OptionFrameRight, u16 *, offset);
+            top = M2C_FIELD(&gOv001OptionFrameTop, u16 *, offset);
+            bottom = M2C_FIELD(&gOv001OptionFrameBottom, u16 *, offset);
+            M2C_FIELD(&gOv001OptionMenuState, s8 *, 0) = index;
+            Ov001_LayoutChoiceFrame(left, right, top, bottom);
+            return;
+        }
+    }
+    if (KeyPressed(1)) { Ov001_LatchIconRowSelection(1); return; }
+    if (KeyPressed(2)) { Ov001_LatchIconRowSelection(0); return; }
+    if (KeyHeld(0x40)) { Ov001_MoveOptionSelection(1); return; }
+    if (!KeyHeld(0x80)) return;
+    Ov001_MoveOptionSelection(3);
 }
 #pragma opt_strength_reduction reset
 /* Per-frame idle hook of the ov001 Wi-Fi option menu: intentionally empty.  The
@@ -675,7 +696,7 @@ void Ov001_OptionMenuConfirm(void) {
     M2C_UNK Ov001_LoadSelectedOptionTile();
     void Ov001_OptionMenuExit(void);
     extern M2C_UNK gOv001OptionMenuState;
-    WfcProfile profile;
+    WfcProfileRecord profile;
     switch (Ov001_GetIconRowSelection()) {
     case OV001_CHOICE_BACK:
         Ov001_PlaySound(OV001_SOUND_CANCEL);
@@ -683,7 +704,7 @@ void Ov001_OptionMenuConfirm(void) {
     case OV001_CHOICE_CONFIRM:
         GetWfcProfile(&profile);
         if (((Ov001OptionMenuState *)&gOv001OptionMenuState)->selected != 0) {
-            if (profile.value == 0) {
+            if (profile.friendCode == 0) {
                 Ov001_PlaySound(OV001_SOUND_ERROR);
                 Ov001_SetIconRowSelection(-1);
                 return;
@@ -730,22 +751,43 @@ void Ov001_FadeOutOptionMenu(void) {
  * sprites and palette, then opens the selected option screen (or returns to the
  * Wi-Fi menu when the menu was not entered from an option). */
 void Ov001_OptionMenuClose(void) {
-extern M2C_UNK gOv001OptionMenuState;
-void Ov001_OpenWifiMenu(void);void Ov001_OpenMacAddressScreen(void);void Ov001_OpenWfcSettingsScreen(void);void Ov001_OpenWfcEraseScreen(void);
-void Ov001_FreeSpriteObjects(void);M2C_UNK Ov001_FreeMessagePanel();M2C_UNK Ov001_SetNextScreenMode(M2C_UNK,M2C_UNK);
-s32 Ov001_IsFadeActive(M2C_UNK);
-if(Ov001_IsFadeActive(1))return;
-if(Ov001_IsFadeActive(0))return;
-if(!Ov001_IsIconRowIdle())return;
-Ov001_ReleaseSprite(((Ov001OptionMenuState *)&gOv001OptionMenuState)->sprite);
-Ov001_FreeSpriteObjects();Ov001_FreeMessagePanel();
-Ov001_FreeFile(((Ov001OptionMenuState *)&gOv001OptionMenuState)->palette);
-Ov001_DisableVisiblePlanes(1,1);Ov001_DisableVisiblePlanes(0,20);
-if(!((Ov001OptionMenuState *)&gOv001OptionMenuState)->paletteLoaded){Ov001_SetNextScreenMode(0,0);Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWifiMenu);return;}
-switch(((Ov001OptionMenuState *)&gOv001OptionMenuState)->selected){
-case OV001_OPTION_MAC_ADDRESS:Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenMacAddressScreen);return;
-case OV001_OPTION_WFC_SETTINGS:Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWfcSettingsScreen);return;
-case OV001_OPTION_ERASE_WFC:Ov001_SetNextScreenMode(0,1);Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWfcEraseScreen);return;
-}
+    extern M2C_UNK gOv001OptionMenuState;
+    void Ov001_OpenWifiMenu(void);
+    void Ov001_OpenMacAddressScreen(void);
+    void Ov001_OpenWfcSettingsScreen(void);
+    void Ov001_OpenWfcEraseScreen(void);
+    void Ov001_FreeSpriteObjects(void);
+    M2C_UNK Ov001_FreeMessagePanel();
+    M2C_UNK Ov001_SetNextScreenMode(M2C_UNK, M2C_UNK);
+    s32 Ov001_IsFadeActive(M2C_UNK);
+
+    if (Ov001_IsFadeActive(1)) return;
+    if (Ov001_IsFadeActive(0)) return;
+    if (!Ov001_IsIconRowIdle()) return;
+    Ov001_ReleaseSprite(((Ov001OptionMenuState *)&gOv001OptionMenuState)->sprite);
+    Ov001_FreeSpriteObjects();
+    Ov001_FreeMessagePanel();
+    Ov001_FreeFile(((Ov001OptionMenuState *)&gOv001OptionMenuState)->palette);
+    Ov001_DisableVisiblePlanes(OV001_FADE_SUB, OV001_BLEND_BG0);
+    Ov001_DisableVisiblePlanes(OV001_FADE_MAIN, OV001_BLEND_BG2 | OV001_BLEND_OBJ);
+    if (!((Ov001OptionMenuState *)&gOv001OptionMenuState)->paletteLoaded) {
+        Ov001_SetNextScreenMode(0, 0);
+        Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWifiMenu);
+        return;
+    }
+    switch (((Ov001OptionMenuState *)&gOv001OptionMenuState)->selected) {
+    case OV001_OPTION_MAC_ADDRESS:
+        Ov001_SetNextScreenMode(0, 1);
+        Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenMacAddressScreen);
+        return;
+    case OV001_OPTION_WFC_SETTINGS:
+        Ov001_SetNextScreenMode(0, 1);
+        Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWfcSettingsScreen);
+        return;
+    case OV001_OPTION_ERASE_WFC:
+        Ov001_SetNextScreenMode(0, 1);
+        Ov001_SetStepCallback((M2C_UNK *)&Ov001_OpenWfcEraseScreen);
+        return;
+    }
 }
 

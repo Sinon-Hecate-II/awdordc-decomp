@@ -195,7 +195,7 @@ finish:
    holds a spent unit or a global lock is set, reject it (consumeInvalid decides whether
    the press is swallowed); otherwise select the unit there and open its action menu. */
 s32 ConfirmCursorTile(u8 x,u8 y,s32 playMoveEffect,s32 consumeInvalid,u8 menuMode){
-extern void *gCurrentMap; extern M2C_UNK data_0211fbc4; extern u16 gMapConfig;
+extern void *gCurrentMap; extern M2C_UNK gMovePathPreviewSpriteClass; extern u16 gMapConfig;
 M2C_UNK (*cb)();
 ClearHeldDirections();
 M2C_FIELD(M2C_FIELD(gCurrentMap,void **,0),u8 *,MAP_CURSOR_UNIT_ID)=M2C_FIELD(M2C_FIELD(gCurrentMap,void **,0),u8 *,x+M2C_FIELD((u8 *)M2C_FIELD(gCurrentMap,void **,0)+y*2,u16 *,MAP_ROW_OFFSETS));
@@ -218,7 +218,7 @@ MarkTargetCellsInGrid();
 SetMapCursorVisible(0);CreateCursorCellBurst(7);
 M2C_FIELD(M2C_FIELD(gCurrentMap,void **,0),u16 *,MAP_MODE)=2;
 StartUnitMovePath(menuMode);
-CreateSpriteFromClass(&data_0211fbc4,6);
+CreateSpriteFromClass(&gMovePathPreviewSpriteClass,6);
 PlaySoundEffect(0x1001c);
 DrawUnitInfoPanel(2);
 if(IsPlayerHuman(M2C_FIELD(M2C_FIELD(gCurrentMap,void **,0),u16 *,MAP_CURRENT_PLAYER)))AddRecordValue(21,1);
@@ -230,7 +230,7 @@ return 1;
  * MAP_CURSOR_CARRIER; menuMode is passed to the map's menu handler. */
 void SelectCarriedUnit(u8 *transport, s32 cargoSlot, s32 menuMode) {
     extern void *gCurrentMap;
-    extern M2C_UNK data_0211fbc4;
+    extern M2C_UNK gMovePathPreviewSpriteClass;
     s32 carrier;
     M2C_UNK (*cb)();
     void *unit;
@@ -256,7 +256,7 @@ void SelectCarriedUnit(u8 *transport, s32 cargoSlot, s32 menuMode) {
     SetMapCursorVisible(0); CreateCursorCellBurst(7);
     M2C_FIELD(M2C_FIELD(gCurrentMap, void **, 0), u16 *, MAP_MODE) = 2;
     StartUnitMovePath(menuMode);
-    CreateSpriteFromClass(&data_0211fbc4, 6);
+    CreateSpriteFromClass(&gMovePathPreviewSpriteClass, 6);
     PlaySoundEffect(0x1001c);
 }
 
@@ -373,8 +373,8 @@ void OpenMapActionMenuAtCursor(void) {
 void func_020d61f0(void) {
     M2C_UNK DeleteSpriteObjectsOfClass(M2C_UNK *);
     M2C_UNK DeleteAllUnitMoveObjects();
-    extern M2C_UNK data_0211fbc4;
-    DeleteSpriteObjectsOfClass(&data_0211fbc4);
+    extern M2C_UNK gMovePathPreviewSpriteClass;
+    DeleteSpriteObjectsOfClass(&gMovePathPreviewSpriteClass);
     DeleteAllUnitMoveObjects();
 }
 

@@ -30,7 +30,11 @@ void Ov001_SaveSlotMenuNoOp1(void) {
 
 }
 
-void Ov001_SaveSlotMenuNoOp2(void) {}
+/* Intentionally empty per-frame hook of the ov001 save-slot menu step (the second
+ * of a pair of such hooks). */
+void Ov001_SaveSlotMenuNoOp2(void) {
+
+}
 
 /* Save-slot menu fade-out step: wait until the region menu has fully closed, then
  * fade the main screen out to white over its BG2 and OBJ planes and hand over to
@@ -260,12 +264,12 @@ void Ov001_WaitWfcConnectIconRow(void) {
 /* Per-frame step of the Wi-Fi connect screen's icon row: take the A/B input, let
  * the screen's (empty) idle hook run, then apply the row's choice. */
 void Ov001_WfcConnectIconRowStep(void) {
- void Ov001_HandleWfcConnectMenuInput(void);
- void Ov001_WfcConnectMenuNoOp(void);
- void Ov001_ApplyWfcMenuSelection(void);
- Ov001_HandleWfcConnectMenuInput();
- Ov001_WfcConnectMenuNoOp();
- Ov001_ApplyWfcMenuSelection();
+    void Ov001_HandleWfcConnectMenuInput(void);
+    void Ov001_WfcConnectMenuNoOp(void);
+    void Ov001_ApplyWfcMenuSelection(void);
+    Ov001_HandleWfcConnectMenuInput();
+    Ov001_WfcConnectMenuNoOp();
+    Ov001_ApplyWfcMenuSelection();
 }
 
 /* WFC connect menu input step: A latches the confirm choice, B the back
@@ -413,7 +417,7 @@ void Ov001_OpenUsbConnectScreen(void) {
     Ov001_ShowMessageWithName(&nameBuffer[0], 0x28);
     Ov001_CreateAnimSprite(0);
     Ov001_ConnectToWfcServer((M2C_UNK *) &Ov001_HandleConnectionStatus);
-    Ov001_PlaySound(0xB);
+    Ov001_PlaySound(OV001_SOUND_OPEN);
     Ov001_SetStepCallback(&Ov001_FadeInUsbConnectScreen);
 }
 
@@ -567,7 +571,7 @@ void Ov001_CloseConnectionScreen(void) {
     M2C_UNK Ov001_IsFadeActive(M2C_UNK);
     M2C_UNK Ov001_FreePageBackground(M2C_UNK);
     M2C_UNK Ov001_DisableVisiblePlanes(M2C_UNK, M2C_UNK);
-    void func_ov001_02185dac(void);
+    void Ov001_CloseWfcConnection(void);
     extern u8 gOv001WfcScreenState;
     extern void Ov001_OpenAccessPointMenu(void);
     extern void Ov001_OpenWfcConnectStep2Screen(void);
@@ -582,7 +586,7 @@ void Ov001_CloseConnectionScreen(void) {
     if (Ov001_IsIconRowIdle() == 0) {
         return;
     }
-    func_ov001_02185dac();
+    Ov001_CloseWfcConnection();
     Ov001_FreeOptionSprites();
     Ov001_FreePageBackground(0);
     if (gOv001WfcScreenState == 2 || gOv001WfcScreenState == 3) {
@@ -628,7 +632,7 @@ M2C_UNK Ov001_HandleConnectionStatus(M2C_UNK status) {
     case 0:
         gOv001WfcScreenState = 3;
         Ov001_StopSound();
-        Ov001_PlaySound(0x12);
+        Ov001_PlaySound(OV001_SOUND_FAILED);
         Ov001_ShowMessage(0x10, 1, 1, -1, 0);
         Ov001_LockIconRow();
         return Ov001_SetStepCallback((M2C_UNK *)&Ov001_ConfirmNoPlayersMessage);
@@ -645,7 +649,7 @@ M2C_UNK Ov001_HandleConnectionStatus(M2C_UNK status) {
     case 3:
         gOv001WfcScreenState = 2;
         Ov001_StopSound();
-        Ov001_PlaySound(9);
+        Ov001_PlaySound(OV001_SOUND_ERROR);
         return Ov001_SetStepCallback((M2C_UNK *)&Ov001_StartConnectionClose);
     }
     return status;
@@ -687,11 +691,11 @@ void Ov001_ConnectionChoiceStep(void) {
     switch (Ov001_GetRegionMenuSelection()) {
     case 1:
         gOv001WfcScreenState = OV001_WFC_SCREEN_NO_PLAYERS;
-        Ov001_PlaySound(6);
+        Ov001_PlaySound(OV001_SOUND_CONFIRM);
         break;
     case 0:
         gOv001WfcScreenState = OV001_WFC_SCREEN_CONNECTED;
-        Ov001_PlaySound(7);
+        Ov001_PlaySound(OV001_SOUND_CANCEL);
         break;
     default:
         return;
@@ -709,15 +713,15 @@ void Ov001_ResumeConnectionWait(void) {
     void Ov001_SetConnectionStatusCallback(s32);
     extern u8 gOv001WfcScreenState;
     void Ov001_UpdateConnectionWait(void);
-          M2C_UNK Ov001_HandleConnectionStatus(M2C_UNK);
-      if (Ov001_IsRegionMenuActive() != 0) {
+    M2C_UNK Ov001_HandleConnectionStatus(M2C_UNK);
+    if (Ov001_IsRegionMenuActive() != 0) {
         return;
     }
     if (gOv001WfcScreenState == OV001_WFC_SCREEN_CONNECTED) {
         Ov001_SetStepCallback((M2C_UNK *)&Ov001_StartConnectionClose);
         return;
     }
-    Ov001_PlaySound(0xB);
+    Ov001_PlaySound(OV001_SOUND_OPEN);
     Ov001_UnlockIconRow();
     gOv001WfcScreenState = OV001_WFC_SCREEN_NONE;
     Ov001_SetConnectionStatusCallback((M2C_UNK)&Ov001_HandleConnectionStatus);
@@ -794,8 +798,8 @@ void Ov001_LoadObjTile(s32 sourceAddress, s32 sourceTile, s32 destinationTile) {
     void Ov001_CopyObjTileTask(s32);
     s32 Ov001_AddTask(s32, void (*)(), s32, s32);
 
-    M2C_FIELD(&gOv001MapPreview, s32 *, 4) = sourceAddress + (sourceTile << 5);
-    M2C_FIELD(&gOv001MapPreview, s32 *, 8) = (destinationTile << 5) + 0x5000000;
+    M2C_FIELD(&gOv001MapPreview, s32 *, OV001_MAP_PREVIEW_COPY_SOURCE) = sourceAddress + (sourceTile << 5);
+    M2C_FIELD(&gOv001MapPreview, s32 *, OV001_MAP_PREVIEW_COPY_DEST) = (destinationTile << 5) + 0x5000000;
     Ov001_AddTask(1, Ov001_CopyObjTileTask, 0, 0x78);
 }
 
@@ -819,7 +823,7 @@ void Ov001_LoadMainPalette(s32 paletteSource) {
     extern void *gOv001MapPreview;
     void Ov001_LoadMainPaletteTask();
     s32 Ov001_AddTask(s32, void (*)(), s32, s32);
-    M2C_FIELD(&gOv001MapPreview, s32 *, 4) = paletteSource;
+    M2C_FIELD(&gOv001MapPreview, s32 *, OV001_MAP_PREVIEW_COPY_SOURCE) = paletteSource;
     Ov001_AddTask(1, Ov001_LoadMainPaletteTask, 0, 0x78);
 }
 
@@ -827,7 +831,7 @@ void Ov001_LoadMainPalette(s32 paletteSource) {
  * main engine's palette RAM, then posts the task's done message. */
 void Ov001_LoadMainPaletteTask(s32 task) {
     extern void *gOv001MapPreview;
-    CopyU16(M2C_FIELD(&gOv001MapPreview, s32 *, 4), GX_MAIN_PALETTE_BASE, GX_PALETTE_SIZE / 2);
+    CopyU16(M2C_FIELD(&gOv001MapPreview, s32 *, OV001_MAP_PREVIEW_COPY_SOURCE), GX_MAIN_PALETTE_BASE, GX_PALETTE_SIZE / 2);
     Ov001_PostTaskMessage(1, task);
 }
 
@@ -844,7 +848,7 @@ void Ov001_CreateScrollBar(s32 kind, s32 track, s32 x, s32 y, s32 handlePos) {
     void Ov001_MoveSpriteLayout(M2C_UNK, s32, s32, s32);
     void Ov001_SetSpritePalette(M2C_UNK, s32, s32);
     s32 Ov001_AddTask(s32, void (*)(), s32, s32);
-    void func_ov001_02183a20(void);
+    void Ov001_ScrollbarUpdateTask(void);
 
     void *p;
     M2C_UNK t;
@@ -859,7 +863,7 @@ void Ov001_CreateScrollBar(s32 kind, s32 track, s32 x, s32 y, s32 handlePos) {
     *(M2C_UNK *)gOv001Scrollbar = t;
     Ov001_MoveSpriteLayout(*(M2C_UNK *)gOv001Scrollbar, -1, x, y + handlePos);
     Ov001_SetSpritePalette(*(M2C_UNK *)gOv001Scrollbar, -1, 1);
-    *(M2C_UNK *)((char *)gOv001Scrollbar + OV001_SCROLLBAR_TASK) = Ov001_AddTask(0, func_ov001_02183a20, 0, 0x80);
+    *(M2C_UNK *)((char *)gOv001Scrollbar + OV001_SCROLLBAR_TASK) = Ov001_AddTask(0, Ov001_ScrollbarUpdateTask, 0, 0x80);
 }
 
 /* Tear down the friend-roster screen's scroll bar: give back its update task,

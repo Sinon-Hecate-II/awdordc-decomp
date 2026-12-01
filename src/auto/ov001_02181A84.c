@@ -5,7 +5,7 @@
 #include "ov001_wh.h"
 
 /* Load the background-step character data and enable display backgrounds. */
-void func_ov001_02181a84(void) {
+void Ov001_OpenIconMenu(void) {
     M2C_UNK GetCurrentMapRecord(void);
     M2C_UNK Ov001_GetLanguage(void);
     void func_ov001_02181ba8(void);

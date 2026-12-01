@@ -266,6 +266,13 @@ enum {
 /* Flags byte of a packed wave-archive table record. */
 #define SOUND_RECORD_WAVE_ENTRY_TABLE 0x01 /* the wave archive carries its own entry table */
 
+/* One record of the wave-archive table (GetWaveArchiveRecord), packed into one
+ * word: the archive file id in the low 24 bits and its flags above it. */
+typedef struct SoundWaveArchiveRecord {
+    u32 id:24;    /* +0x00 wave archive file id */
+    u32 flags:8;  /* flags byte: SOUND_RECORD_WAVE_ENTRY_TABLE */
+} SoundWaveArchiveRecord;
+
 /* A loaded wave archive file, as LoadWaveArchiveEntry and the packed-table
  * helpers read it: the entry count, then one data pointer per entry (a value
  * below 0x02000000 is an offset from the object itself), followed by one word

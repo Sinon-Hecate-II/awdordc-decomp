@@ -3,7 +3,7 @@
 #include "wfc.h"
 
 #pragma opt_common_subs off
-void func_ov001_02183a20(void) {
+void Ov001_ScrollbarUpdateTask(void) {
     s32 Ov001_HitScrollbarPart(void);
     void Ov001_PressScrollbarCap(s8);
     s32 Ov001_HitReleasedScrollbarCap(void);

@@ -2,8 +2,8 @@
 #include "common.h"
 #include "battle_map.h"
 #include "map_effect.h"
+#include "ds3dsprite.h"
 #include "ov000_ai.h"
-typedef struct { u32 value:8; u32 rest:24; } Bits020a8c10;
 
 /* Close the map action menu (dropping its sprites) and queue battle command 10
  * for the unit under the cursor; the command carries no extra arguments. */
@@ -62,31 +62,44 @@ void ReopenMapCursorOptions(void) {
  * army and commander must all allow it, and the player must be able to afford
  * it; otherwise returns 2. Human counterpart of FindBestSelectableUnit. */
 s32 CanSelectCursorUnit(void) {
-extern void **gCurrentMap; extern u16 gMapConfig;
-s32 IsUnitSelected(void *);s32 func_020cf908(s32,s32,s32,s32);
-s32 GetMapPlayerFlags(s32,s32);s32 GetPlayerSelectedUnit(s32);s32 IsPlayerSelectionEnabled(s32);
-s32 MapData_HasNoCoRule(s32);s32 GetPlayerCoZoneBonusIndex(s32);s32 GetMapUnitKind(void *);
-s32 IsCoZoneKindSelectable(s32,s32);s32 GetUnitActionCost(s32,s32);
-u8 *map; s32 value; s32 unitKind; s32 player;
-if(((u32)(gMapConfig<<18)>>31)==0)return 2;
-map=*gCurrentMap;
-if(M2C_FIELD(map,s16 *,MAP_CURSOR_X)!=M2C_FIELD(map,s16 *,MAP_CURSOR_OLD_X) || M2C_FIELD(map,s16 *,MAP_CURSOR_Y)!=M2C_FIELD(map,s16 *,MAP_CURSOR_OLD_Y))return 2;
-if(IsUnitSelected(M2C_FIELD(map,void **,MAP_CURSOR_UNIT)))return 2;
-map=*gCurrentMap;
-if(!func_020cf908(M2C_FIELD(map,s16 *,MAP_CURSOR_X),M2C_FIELD(map,s16 *,MAP_CURSOR_Y),M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER),(u32)(M2C_FIELD(M2C_FIELD(map,void **,MAP_CURSOR_UNIT),u8 *,0)<<26)>>26))return 2;
-map=*gCurrentMap;
-if(GetMapPlayerFlags(M2C_FIELD(map,u16 *,MAP_ID),M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER))&64)return 2;
-map=*gCurrentMap;player=M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER);
-if(M2C_FIELD(map+player*MAP_PLAYER_STRIDE,Bits020a8c10 *,MAP_PLAYER_STATES+PLAYER_REC_SPRITE).value==0)return 2;
-if(GetPlayerSelectedUnit(player))return 2;
-if(!IsPlayerSelectionEnabled(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER)))return 2;
-if(MapData_HasNoCoRule(M2C_FIELD(*gCurrentMap,u16 *,MAP_ID)))return 2;
-value=GetPlayerCoZoneBonusIndex(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER));
-unitKind=GetMapUnitKind(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT));
-if(!IsCoZoneKindSelectable(value,unitKind))return 2;
-map=*gCurrentMap;player=M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER);
-value=GetUnitActionCost(player,(u32)(M2C_FIELD(M2C_FIELD(map,void **,MAP_CURSOR_UNIT),u8 *,0)<<26)>>26);
-return value>M2C_FIELD(map+player*MAP_PLAYER_STRIDE,s32 *,MAP_PLAYER_STATES)?2:0;
+    extern void **gCurrentMap;
+    extern u16 gMapConfig;
+    s32 IsUnitSelected(void *);
+    s32 CanUnitKindEnterTerrain(s32, s32, s32, s32);
+    s32 GetMapPlayerFlags(s32, s32);
+    s32 GetPlayerSelectedUnit(s32);
+    s32 IsPlayerSelectionEnabled(s32);
+    s32 MapData_HasNoCoRule(s32);
+    s32 GetPlayerCoZoneBonusIndex(s32);
+    s32 GetMapUnitKind(void *);
+    s32 IsCoZoneKindSelectable(s32, s32);
+    s32 GetUnitActionCost(s32, s32);
+    u8 *map;
+    s32 value;
+    s32 unitKind;
+    s32 player;
+
+    if (((u32)(gMapConfig << 18) >> 31) == 0) return 2;
+    map = *gCurrentMap;
+    if (M2C_FIELD(map, s16 *, MAP_CURSOR_X) != M2C_FIELD(map, s16 *, MAP_CURSOR_OLD_X) || M2C_FIELD(map, s16 *, MAP_CURSOR_Y) != M2C_FIELD(map, s16 *, MAP_CURSOR_OLD_Y)) return 2;
+    if (IsUnitSelected(M2C_FIELD(map, void **, MAP_CURSOR_UNIT))) return 2;
+    map = *gCurrentMap;
+    if (!CanUnitKindEnterTerrain(M2C_FIELD(map, s16 *, MAP_CURSOR_X), M2C_FIELD(map, s16 *, MAP_CURSOR_Y), M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER), (u32)(M2C_FIELD(M2C_FIELD(map, void **, MAP_CURSOR_UNIT), u8 *, 0) << 26) >> 26)) return 2;
+    map = *gCurrentMap;
+    if (GetMapPlayerFlags(M2C_FIELD(map, u16 *, MAP_ID), M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER)) & 64) return 2;
+    map = *gCurrentMap;
+    player = M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER);
+    if (((PlayerSpriteBits *)(map + player * MAP_PLAYER_STRIDE + MAP_PLAYER_STATES + PLAYER_REC_SPRITE))->armyId == 0) return 2;
+    if (GetPlayerSelectedUnit(player)) return 2;
+    if (!IsPlayerSelectionEnabled(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER))) return 2;
+    if (MapData_HasNoCoRule(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID))) return 2;
+    value = GetPlayerCoZoneBonusIndex(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER));
+    unitKind = GetMapUnitKind(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT));
+    if (!IsCoZoneKindSelectable(value, unitKind)) return 2;
+    map = *gCurrentMap;
+    player = M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER);
+    value = GetUnitActionCost(player, (u32)(M2C_FIELD(M2C_FIELD(map, void **, MAP_CURSOR_UNIT), u8 *, 0) << 26) >> 26);
+    return value > M2C_FIELD(map + player * MAP_PLAYER_STRIDE, s32 *, MAP_PLAYER_STATES) ? 2 : 0;
 }
 
 /* Map action menu: refresh the battle state, drop the menu sprites and queue the
@@ -143,16 +156,21 @@ void func_020c70b4(void) {
  * terrain must still be saveable.  Returns 0 when the command may be issued and
  * 2 when it may not.  Its twin CanBuildTemporaryPort is the same check for a
  * shoal tile. */
-s32 CanBuildTemporaryAirfield(void){
- extern void **gCurrentMap;s32 CanJoinUnitAtCursor(void);s32 CanLoadUnitAtCursor(void);s32 CanSaveHiddenTerrainMap(void);
- u8 *map;
- if(((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT),u8 *,0)<<26)>>26)!=13)return 2;
- if(!CanJoinUnitAtCursor())return 2;
- if(!CanLoadUnitAtCursor())return 2;
- map=*gCurrentMap;
- if((M2C_FIELD(map+(M2C_FIELD(map,s16 *,MAP_CURSOR_X)+M2C_FIELD(map+M2C_FIELD(map,s16 *,MAP_CURSOR_Y)*2,u16 *,MAP_ROW_OFFSETS)),u8 *,MAP_CELL_TERRAIN)&MAP_TERRAIN_KIND_MASK)!=MAP_TERRAIN_PLAIN)return 2;
- if(((u32)(M2C_FIELD(M2C_FIELD(map,void **,MAP_CURSOR_UNIT),u16 *,MAP_UNIT_AMMO)<<21)>>28)==0)return 2;
- if(CanSaveHiddenTerrainMap())return 0;return 2;
+s32 CanBuildTemporaryAirfield(void) {
+    extern void **gCurrentMap;
+    s32 CanJoinUnitAtCursor(void);
+    s32 CanLoadUnitAtCursor(void);
+    s32 CanSaveHiddenTerrainMap(void);
+    u8 *map;
+
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, 0) << 26) >> 26) != UNIT_KIND_RIG) return 2;
+    if (!CanJoinUnitAtCursor()) return 2;
+    if (!CanLoadUnitAtCursor()) return 2;
+    map = *gCurrentMap;
+    if ((M2C_FIELD(map + (M2C_FIELD(map, s16 *, MAP_CURSOR_X) + M2C_FIELD(map + M2C_FIELD(map, s16 *, MAP_CURSOR_Y) * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN) & MAP_TERRAIN_KIND_MASK) != MAP_TERRAIN_PLAIN) return 2;
+    if (((u32)(M2C_FIELD(M2C_FIELD(map, void **, MAP_CURSOR_UNIT), u16 *, MAP_UNIT_AMMO) << 21) >> 28) == 0) return 2;
+    if (CanSaveHiddenTerrainMap()) return 0;
+    return 2;
 }
 
 /* Availability check for a cursor-unit command: the cursor unit must be kind 13,
@@ -167,13 +185,13 @@ s32 CanBuildTemporaryPort(void) {
     extern void **gCurrentMap;
     void *map;
     s32 x, y;
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, 0) << 26) >> 26) != 13) return 2;
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, 0) << 26) >> 26) != UNIT_KIND_RIG) return 2;
     if (!CanJoinUnitAtCursor()) return 2;
     if (!CanLoadUnitAtCursor()) return 2;
     map = *gCurrentMap;
     y = M2C_FIELD(map, s16 *, MAP_CURSOR_Y);
     x = M2C_FIELD(map, s16 *, MAP_CURSOR_X);
-    if ((M2C_FIELD((char *)map + (x + M2C_FIELD((char *)map + y * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN) & MAP_TERRAIN_KIND_MASK) != 9) return 2;
+    if ((M2C_FIELD((char *)map + (x + M2C_FIELD((char *)map + y * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN) & MAP_TERRAIN_KIND_MASK) != MAP_TERRAIN_SHOAL) return 2;
     if (((u32)(M2C_FIELD(M2C_FIELD(map, void **, MAP_CURSOR_UNIT), u16 *, MAP_UNIT_AMMO) << 21) >> 28) == 0) return 2;
     return CanSaveHiddenTerrainMap() != 0 ? 0 : 2;
 }
@@ -198,20 +216,29 @@ void SetAiModeCommand(void) {
  * sprite tile 0x23c and set that entry and its palette up.  Nothing to do when
  * the unit carries nothing. */
 void DrawFirstCarriedUnitIcon(void) {
- s32 GetUnitIconTiles(s32,s32); s32 GetArmyPalette(s32);
- void QueueMemoryCopy(s32,void *,s32,s32); void CopyToObjPaletteShadow(s32,s32,s32); void SetCarriedUnitIconSprite(s32,s32,s32,s32,s32);
- extern void **gCurrentMap; extern void *gCur3DSpriteEngine;
- u8 *base; u8 *player; s32 carriedId; s32 tiles; s32 armyIndex;
- base = *gCurrentMap;
- carriedId = M2C_FIELD(M2C_FIELD(base,void **,MAP_CURSOR_UNIT),u8 *,MAP_UNIT_CARRIED);
- if(carriedId == 0) return;
- player = base + MAP_PLAYER_STATES + ((carriedId >> 6)+1)*MAP_PLAYER_STRIDE;
- tiles = M2C_FIELD(base + carriedId*MAP_UNIT_STRIDE,u8 *,MAP_UNIT_RECORDS);
- armyIndex = player[PLAYER_REC_ARMY_INDEX];
- tiles = GetUnitIconTiles((u32)(tiles << 26) >> 26,player[PLAYER_REC_SPRITE_STATE]);
- QueueMemoryCopy(tiles,(u8 *)M2C_FIELD(gCur3DSpriteEngine,void **,0x1c)+0x4780,0x80,0);
- CopyToObjPaletteShadow(GetArmyPalette(armyIndex),0x340,0x20);
- SetCarriedUnitIconSprite(0,0x23c,10,2,2);
+    s32 GetUnitIconTiles(s32, s32);
+    s32 GetArmyPalette(s32);
+    void QueueMemoryCopy(s32, void *, s32, s32);
+    void CopyToObjPaletteShadow(s32, s32, s32);
+    void SetCarriedUnitIconSprite(s32, s32, s32, s32, s32);
+    extern void **gCurrentMap;
+    extern void *gCur3DSpriteEngine;
+    u8 *base;
+    u8 *player;
+    s32 carriedId;
+    s32 tiles;
+    s32 armyIndex;
+
+    base = *gCurrentMap;
+    carriedId = M2C_FIELD(M2C_FIELD(base, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_CARRIED);
+    if (carriedId == 0) return;
+    player = base + MAP_PLAYER_STATES + ((carriedId >> 6) + 1) * MAP_PLAYER_STRIDE;
+    tiles = M2C_FIELD(base + carriedId * MAP_UNIT_STRIDE, u8 *, MAP_UNIT_RECORDS);
+    armyIndex = player[PLAYER_REC_ARMY_INDEX];
+    tiles = GetUnitIconTiles((u32)(tiles << 26) >> 26, player[PLAYER_REC_SPRITE_STATE]);
+    QueueMemoryCopy(tiles, (u8 *)M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_TEXTURE) + 0x4780, 0x80, 0);
+    CopyToObjPaletteShadow(GetArmyPalette(armyIndex), 0x340, 0x20);
+    SetCarriedUnitIconSprite(0, 0x23c, 10, 2, 2);
 }
 
 /* Draw the icon of the second unit loaded in the unit under the cursor: copy the
@@ -219,20 +246,29 @@ void DrawFirstCarriedUnitIcon(void) {
  * sprite tile 0x240 and set that entry and its palette up.  Nothing to do when
  * the unit carries no second unit. */
 void DrawSecondCarriedUnitIcon(void) {
- s32 GetUnitIconTiles(s32,s32); s32 GetArmyPalette(s32);
- void QueueMemoryCopy(s32,void *,s32,s32); void CopyToObjPaletteShadow(s32,s32,s32); void SetCarriedUnitIconSprite(s32,s32,s32,s32,s32);
- extern void **gCurrentMap; extern void *gCur3DSpriteEngine;
- u8 *base; u8 *player; s32 carriedId; s32 tiles; s32 armyIndex;
- base = *gCurrentMap;
- carriedId = M2C_FIELD(M2C_FIELD(base,void **,MAP_CURSOR_UNIT),u8 *,MAP_UNIT_NEXT_CARRIED);
- if(carriedId == 0) return;
- player = base + MAP_PLAYER_STATES + ((carriedId >> 6)+1)*MAP_PLAYER_STRIDE;
- tiles = M2C_FIELD(base + carriedId*MAP_UNIT_STRIDE,u8 *,MAP_UNIT_RECORDS);
- armyIndex = player[PLAYER_REC_ARMY_INDEX];
- tiles = GetUnitIconTiles((u32)(tiles << 26) >> 26,player[PLAYER_REC_SPRITE_STATE]);
- QueueMemoryCopy(tiles,(u8 *)M2C_FIELD(gCur3DSpriteEngine,void **,0x1c)+0x4800,0x80,0);
- CopyToObjPaletteShadow(GetArmyPalette(armyIndex),0x340,0x20);
- SetCarriedUnitIconSprite(1,0x240,10,2,2);
+    s32 GetUnitIconTiles(s32, s32);
+    s32 GetArmyPalette(s32);
+    void QueueMemoryCopy(s32, void *, s32, s32);
+    void CopyToObjPaletteShadow(s32, s32, s32);
+    void SetCarriedUnitIconSprite(s32, s32, s32, s32, s32);
+    extern void **gCurrentMap;
+    extern void *gCur3DSpriteEngine;
+    u8 *base;
+    u8 *player;
+    s32 carriedId;
+    s32 tiles;
+    s32 armyIndex;
+
+    base = *gCurrentMap;
+    carriedId = M2C_FIELD(M2C_FIELD(base, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_NEXT_CARRIED);
+    if (carriedId == 0) return;
+    player = base + MAP_PLAYER_STATES + ((carriedId >> 6) + 1) * MAP_PLAYER_STRIDE;
+    tiles = M2C_FIELD(base + carriedId * MAP_UNIT_STRIDE, u8 *, MAP_UNIT_RECORDS);
+    armyIndex = player[PLAYER_REC_ARMY_INDEX];
+    tiles = GetUnitIconTiles((u32)(tiles << 26) >> 26, player[PLAYER_REC_SPRITE_STATE]);
+    QueueMemoryCopy(tiles, (u8 *)M2C_FIELD(gCur3DSpriteEngine, void **, DS3D_ENGINE_TEXTURE) + 0x4800, 0x80, 0);
+    CopyToObjPaletteShadow(GetArmyPalette(armyIndex), 0x340, 0x20);
+    SetCarriedUnitIconSprite(1, 0x240, 10, 2, 2);
 }
 
 /* Screen x in pixels that centres a menu `widthTiles` tiles wide on the
@@ -274,10 +310,22 @@ void GetMapCursorScreenPosition(s32 tileX, s32 tileY, s32 *screenPos) {
     extern u8 gBattleHelpPanel[];
     s32 cellSize;
 
-    if (GetViewZoom((u8 *)*gCurrentMap + 0x6ef8) <= 0) cellSize = 16; else cellSize = 24;
+    if (GetViewZoom((u8 *)*gCurrentMap + MAP_VIEW_ZOOM) <= 0) {
+        cellSize = 16;
+    } else {
+        cellSize = 24;
+    }
     MapTileToScreen(tileX, tileY, screenPos);
-    if (gBattleHelpPanel[MAP_HELP_SHOWN]) { screenPos[0] -= 24; screenPos[0] = ClampInt(screenPos[0], 0, 128); return; }
-    if (screenPos[0] < 160) screenPos[0] += cellSize / 2; else screenPos[0] -= cellSize / 2 + 48;
+    if (gBattleHelpPanel[MAP_HELP_SHOWN]) {
+        screenPos[0] -= 24;
+        screenPos[0] = ClampInt(screenPos[0], 0, 128);
+        return;
+    }
+    if (screenPos[0] < 160) {
+        screenPos[0] += cellSize / 2;
+    } else {
+        screenPos[0] -= cellSize / 2 + 48;
+    }
     screenPos[1] -= cellSize / 2;
 }
 
@@ -308,10 +356,16 @@ void CloseCarriedUnitMenu(void) {
  * and load the menu panel graphics, then build the menu centred horizontally near
  * the top of the screen, restoring the selection saved on the menu stack. */
 void OpenCarriedUnitMenu(void) {
- M2C_UNK func_020c0634(M2C_UNK *,s32,s32,u16,s32); s32 GetCarriedUnitMenuSelection(); extern M2C_UNK data_0212a774;
- s32 x,y;
- ResetTextTiles(0); LoadUiGraphics(); x=GetMenuCenteredX(8); y=GetMenuTopY();
- func_020c0634(&data_0212a774,x,y,(u16)GetCarriedUnitMenuSelection(),0x50);
+    M2C_UNK func_020c0634(M2C_UNK *, s32, s32, u16, s32);
+    s32 GetCarriedUnitMenuSelection();
+    extern M2C_UNK gCarriedUnitMenuEntries;
+    s32 x, y;
+
+    ResetTextTiles(0);
+    LoadUiGraphics();
+    x = GetMenuCenteredX(8);
+    y = GetMenuTopY();
+    func_020c0634(&gCarriedUnitMenuEntries, x, y, (u16)GetCarriedUnitMenuSelection(), 0x50);
 }
 
 /* Opens the map cursor's action menu: clears the text tiles, lays the menu out at
@@ -352,29 +406,42 @@ void SetCursorTargetToCursorTile(void) {
  * with no action key the cursor keeps moving and the view keeps panning.
  * Input is ignored while a dialog is up or the view is auto-scrolling. */
 void HandleMapCursorInput(void *a) {
-extern void **gCurrentMap;
-s32 IsDialogActive(void *); s32 IsMapCursorIdle(void); s32 GetMapCursorKeyAction(void); s32 GetMapCursorTouchAction(void);
-M2C_UNK SetMapCommandPending(); M2C_UNK SetBattleCommand(s32,u8,s32,s32);
-M2C_UNK StepMapViewToTile(s16,s16);
-u32 flags=0;
-if(IsDialogActive(a))return;
-DrawNextButtonSprite();
-if(IsMapCursorIdle()){
-flags|=GetMapCursorKeyAction();flags|=GetMapCursorTouchAction();
-if(flags&16){
-SetMapCommandPending();
-CreateTargetCursor(M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X),M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y));
-SetBattleCommand(19,M2C_FIELD(*gCurrentMap,u8 *,MAP_CURSOR_UNIT_ID),(u8)M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X),(u8)M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y));
-Sprite_ResumeAnimation(a);return;}
-if(flags&32){
-M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)=M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_X);
-M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)=M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_Y);
-StepMapViewToTile(M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X),M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y));
-GotoSpriteAnimationLabel(a,0);Sprite_ResumeAnimation(a);return;}
-if(flags&256){CreateMapMenu();return;}
-if(flags&64){HandleUiCancel();return;}
-}
-StepMapCursorTargetFromInput(0x1001a);func_0207a7a4(1,4);StepMapCursorAndNotify(2,10);
+    extern void **gCurrentMap;
+    s32 IsDialogActive(void *);
+    s32 IsMapCursorIdle(void);
+    s32 GetMapCursorKeyAction(void);
+    s32 GetMapCursorTouchAction(void);
+    M2C_UNK SetMapCommandPending();
+    M2C_UNK SetBattleCommand(s32, u8, s32, s32);
+    M2C_UNK StepMapViewToTile(s16, s16);
+    u32 flags = 0;
+
+    if (IsDialogActive(a)) return;
+    DrawNextButtonSprite();
+    if (IsMapCursorIdle()) {
+        flags |= GetMapCursorKeyAction();
+        flags |= GetMapCursorTouchAction();
+        if (flags & 16) {
+            SetMapCommandPending();
+            CreateTargetCursor(M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y));
+            SetBattleCommand(19, M2C_FIELD(*gCurrentMap, u8 *, MAP_CURSOR_UNIT_ID), (u8)M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), (u8)M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y));
+            Sprite_ResumeAnimation(a);
+            return;
+        }
+        if (flags & 32) {
+            M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_X);
+            M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_Y);
+            StepMapViewToTile(M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y));
+            GotoSpriteAnimationLabel(a, 0);
+            Sprite_ResumeAnimation(a);
+            return;
+        }
+        if (flags & 256) { CreateMapMenu(); return; }
+        if (flags & 64) { HandleUiCancel(); return; }
+    }
+    StepMapCursorTargetFromInput(0x1001a);
+    func_0207a7a4(1, 4);
+    StepMapCursorAndNotify(2, 10);
 }
 
 /* Attack-target marker step: move the map view onto the tile the strike is
@@ -386,10 +453,10 @@ void StepMapViewToAttackTarget(AttackTargetEffect *effect) {
 }
 
 /* Sprite state handler: pan the map view onto the tile the sprite records in
- * its own tile fields (+0x34 x, +0x38 y). */
+ * its own marker tile fields. */
 void PanMapViewToSpriteTile(void *sprite) {
     M2C_UNK PanMapViewToTile(s32, s32);
-    PanMapViewToTile(M2C_FIELD(sprite, s32 *, 0x34), M2C_FIELD(sprite, s32 *, 0x38));
+    PanMapViewToTile(M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y));
 }
 
 /* Missile-launch step of an attack-target effect: spawn the missile effect on
@@ -404,48 +471,47 @@ void LaunchMissileAtTargetTile(AttackTargetEffect *effect) {
 }
 
 /* Spawn the "missile_n" marker owned by `effect`: at the effect's tile, with a
- * range of 2 and the effect's tile index (0x52). */
+ * range of 2 and the effect's label tile. */
 void SpawnMissileNMarker(void *effect) {
     M2C_UNK CreateMissileNMarker(s32, s32, M2C_UNK, u16, void *);
-    CreateMissileNMarker(M2C_FIELD(effect, s32 *, 0x34), M2C_FIELD(effect, s32 *, 0x38), 2, M2C_FIELD(effect, u16 *, 0x52), effect);
+    CreateMissileNMarker(M2C_FIELD(effect, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(effect, s32 *, EFFECT_MARKER_TILE_Y), 2, M2C_FIELD(effect, u16 *, EFFECT_MARKER_LABEL), effect);
 }
 
-/* Marker-sprite start handler: spawn the missile_e marker at the sprite's tile
- * (+0x34/+0x38), carrying its range (+0x64) and tile index (+0x52), owned by the
- * sprite itself. */
+/* Marker-sprite start handler: spawn the missile_e marker at the sprite's tile,
+ * carrying its range and label tile, owned by the sprite itself. */
 void CreateMissileEMarkerForSprite(void *sprite) {
     M2C_UNK CreateMissileEMarker(s32, s32, s32, u16, void *);
-    CreateMissileEMarker(M2C_FIELD(sprite, s32 *, 0x34), M2C_FIELD(sprite, s32 *, 0x38), M2C_FIELD(sprite, s32 *, 0x64), M2C_FIELD(sprite, u16 *, 0x52), sprite);
+    CreateMissileEMarker(M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y), M2C_FIELD(sprite, s32 *, EFFECT_MARKER_RANGE), M2C_FIELD(sprite, u16 *, EFFECT_MARKER_LABEL), sprite);
 }
 
-/* Create a marker sprite owned by `parent` at tile (x, y): it shows image tile
- * `tileIndex` (+0x52) and stores the range value (`range` +0x64). */
+/* Create a marker sprite owned by `parent` at tile (x, y): it shows the label
+ * tile and stores the range value. */
 void CreateTileMarkerSprite(s32 x, s32 y, s32 range, s16 tileIndex, s32 parent) {
     void *CreateSpriteForOwner(M2C_UNK *, M2C_UNK);
-    extern M2C_UNK data_0212ae54;
+    extern M2C_UNK gTileMarkerClass;
     void *sprite;
 
-    sprite = CreateSpriteForOwner(&data_0212ae54, parent);
-    M2C_FIELD(sprite, s32 *, 0x34) = x;
-    M2C_FIELD(sprite, s32 *, 0x38) = y;
-    M2C_FIELD(sprite, s32 *, 0x64) = range;
-    M2C_FIELD(sprite, s16 *, 0x52) = tileIndex;
+    sprite = CreateSpriteForOwner(&gTileMarkerClass, parent);
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X) = x;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y) = y;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_RANGE) = range;
+    M2C_FIELD(sprite, s16 *, EFFECT_MARKER_LABEL) = tileIndex;
 }
 
 /* Script step of the script-marker sprite: pan the map view onto the tile the
- * sprite was created at (x at +0x34, y at +0x38). */
+ * sprite was created at. */
 void ScriptMarkerSprite_PanMapViewToTile(void *sprite) {
     s32 PanMapViewToTile(s32, s32);
 
-    PanMapViewToTile(M2C_FIELD(sprite, s32 *, 0x34), M2C_FIELD(sprite, s32 *, 0x38));
+    PanMapViewToTile(M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y));
 }
 
-/* Spawn the missile_b marker for this effect sprite: its tile (x at +0x34, y at
- * +0x38), range (+0x64) and label tile index (+0x52) come from the effect. */
+/* Spawn the missile_b marker for this effect sprite: its tile, range and label
+ * tile come from the effect. */
 void CreateMissileBMarkerFromEffect(void *effect) {
     M2C_UNK CreateMissileBMarker(s32, s32, s32, u16, void *);
 
-    CreateMissileBMarker(M2C_FIELD(effect, s32 *, 0x34), M2C_FIELD(effect, s32 *, 0x38), M2C_FIELD(effect, s32 *, 0x64), M2C_FIELD(effect, u16 *, 0x52), effect);
+    CreateMissileBMarker(M2C_FIELD(effect, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(effect, s32 *, EFFECT_MARKER_TILE_Y), M2C_FIELD(effect, s32 *, EFFECT_MARKER_RANGE), M2C_FIELD(effect, u16 *, EFFECT_MARKER_LABEL), effect);
 }
 
 /* Create the script's marker sprite owned by `owner` at tile (x, y), showing an
@@ -455,10 +521,10 @@ void CreateScriptMarkerSprite(s32 x, s32 y, s32 range, s16 power, s32 owner) {
     extern M2C_UNK gScriptMarkerClass;
     void *sprite;
     sprite = CreateSpriteForOwner(&gScriptMarkerClass, owner);
-    M2C_FIELD(sprite, s32 *, 0x34) = x;
-    M2C_FIELD(sprite, s32 *, 0x38) = y;
-    M2C_FIELD(sprite, s32 *, 0x64) = range;
-    M2C_FIELD(sprite, s16 *, 0x52) = power;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X) = x;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y) = y;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_RANGE) = range;
+    M2C_FIELD(sprite, s16 *, EFFECT_MARKER_LABEL) = power;
 }
 
 /* State step of the flare-shot sprite: when the unit under the cursor is visible
@@ -491,24 +557,24 @@ void DropFlareOnCursorUnitIfVisible(void *parent) {
     CreateUnitFlareSprite(unit, parent);
 }
 
-/* Sprite step: spawn the falling-flare strike at the sprite's own tile (+0x34 x,
- * +0x38 y), owned by the sprite. */
+/* Sprite step: spawn the falling-flare strike at the sprite's own tile, owned by
+ * the sprite. */
 void SpawnFallingFlareStrikeFromSprite(void *sprite) {
     void CreateFallingFlareStrike(s32, s32, void *);
-    CreateFallingFlareStrike(M2C_FIELD(sprite, s32 *, 0x34), M2C_FIELD(sprite, s32 *, 0x38), sprite);
+    CreateFallingFlareStrike(M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X), M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y), sprite);
 }
 
-/* Create the flare-shot sprite (class data_0212ae9c) at tile (x, y) owned by
+/* Create the flare-shot sprite (class gFlareShotClass) at tile (x, y) owned by
  * `owner`: it holds the map view, fades the music down and drops a flare on the
  * unit under the cursor. */
 void CreateFlareShotSprite(s32 x, s32 y, M2C_UNK owner) {
     void *CreateSpriteForOwner(M2C_UNK *, M2C_UNK);
-    extern M2C_UNK data_0212ae9c;
+    extern M2C_UNK gFlareShotClass;
     void *sprite;
 
-    sprite = CreateSpriteForOwner(&data_0212ae9c, owner);
-    M2C_FIELD(sprite, s32 *, 0x34) = x;
-    M2C_FIELD(sprite, s32 *, 0x38) = y;
+    sprite = CreateSpriteForOwner(&gFlareShotClass, owner);
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_X) = x;
+    M2C_FIELD(sprite, s32 *, EFFECT_MARKER_TILE_Y) = y;
 }
 
 /* The runtime map record buffer: forwards to GetSaveRecordBuffer, the shared
@@ -548,19 +614,40 @@ s32 ComputeMapRecordChecksum(s32 record) {
  * counts in range, every player id a valid slot, and the stored CRC must match
  * the record's terrain and unit data. */
 u8 IsValidMapRecord(void *p) {
-s32 StringHasTerminator(void *,s32);
-s32 ComputeMapRecordChecksum(s32);
-s32 i;u16 checksum;
-if(!StringHasTerminator(p+6,0x21))return 0;
-if(((MapRecordHeader *)p)->magic!=MAP_RECORD_MAGIC)return 0;
-if(((MapRecordHeader *)p)->width<5 || ((MapRecordHeader *)p)->height<5 || ((MapRecordHeader *)p)->width>30 || ((MapRecordHeader *)p)->height>30)return 0;
-if(((MapRecordHeader *)p)->unitCount>200)return 0;
-switch(((MapRecordHeader *)p)->playerCount){case 0:case 1:case 2:case 3:case 4:case 255:break;default:return 0;}
-for(i=0;i<5;i++){
-switch(M2C_FIELD(p+i,u8 *,0x28)){case 0:case 1:case 2:case 3:case 4:break;default:return 0;}
-}
-checksum=M2C_FIELD(p,u16 *,MAP_RECORD_CHECKSUM);
-return (u8)(checksum==ComputeMapRecordChecksum((s32)p));
+    s32 StringHasTerminator(void *, s32);
+    s32 ComputeMapRecordChecksum(s32);
+    s32 i;
+    u16 checksum;
+
+    if (!StringHasTerminator(p + 6, 0x21)) return 0;
+    if (((MapRecordHeader *)p)->magic != MAP_RECORD_MAGIC) return 0;
+    if (((MapRecordHeader *)p)->width < 5 || ((MapRecordHeader *)p)->height < 5 || ((MapRecordHeader *)p)->width > 30 || ((MapRecordHeader *)p)->height > 30) return 0;
+    if (((MapRecordHeader *)p)->unitCount > 200) return 0;
+    switch (((MapRecordHeader *)p)->playerCount) {
+    case 0:
+    case 1:
+    case 2:
+    case 3:
+    case 4:
+    case 255:
+        break;
+    default:
+        return 0;
+    }
+    for (i = 0; i < 5; i++) {
+        switch (M2C_FIELD(p + i, u8 *, 0x28)) {
+        case 0:
+        case 1:
+        case 2:
+        case 3:
+        case 4:
+            break;
+        default:
+            return 0;
+        }
+    }
+    checksum = M2C_FIELD(p, u16 *, MAP_RECORD_CHECKSUM);
+    return (u8)(checksum == ComputeMapRecordChecksum((s32)p));
 }
 
 /* Packs a runtime map record into its compact saved form: copies the shared
@@ -573,8 +660,8 @@ void PackMapRecord(void *arg0, void *arg1) {
     void MI_CpuCopy32(void *, void *, s32);
     void MI_CpuFill32(M2C_UNK, void *, M2C_UNK);
     void HeapFreeBlock(void *);
-    struct MapRecordSettings { s32 a[4]; };
-    struct MapRecordStamp { s32 a[5]; };
+    struct SettingsWords { s32 a[4]; };
+    struct StampWords { s32 a[5]; };
     struct PlayerIdPair { u8 a; u8 b; };
     u32 n;
     u8 *dp;
@@ -612,11 +699,11 @@ void PackMapRecord(void *arg0, void *arg1) {
     ((MapRecordHeader *)dst)->propertyCount = ((MapRecordHeader *)src)->propertyCount;
     ((MapRecordHeader *)dst)->unitsPerPlayer = ((MapRecordHeader *)src)->unitsPerPlayer;
     ((MapRecordHeader *)dst)->unitCount = ((MapRecordHeader *)src)->unitCount;
-    *(struct MapRecordSettings *)(dst + 0x30) = *(struct MapRecordSettings *)(src + 0x30);
+    *(struct SettingsWords *)(dst + 0x30) = *(struct SettingsWords *)(src + 0x30);
     sp = src + 0x40;
     {
-        struct MapRecordStamp *srcStamp = (struct MapRecordStamp *)sp;
-        struct MapRecordStamp *dstStamp = (struct MapRecordStamp *)(dst + 0x40);
+        struct StampWords *srcStamp = (struct StampWords *)sp;
+        struct StampWords *dstStamp = (struct StampWords *)(dst + 0x40);
         *dstStamp = *srcStamp;
     }
     i = 0;

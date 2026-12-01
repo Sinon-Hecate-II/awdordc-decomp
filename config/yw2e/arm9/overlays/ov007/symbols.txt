@@ -45,7 +45,7 @@ func_ov007_02212cc8 kind:function(arm,size=0xd8) addr:0x02212cc8
 MapEditor_SpawnButtonScreen kind:function(arm,size=0x18) addr:0x02212da0
 MapEditor_DeleteButtonScreen kind:function(arm,size=0x14) addr:0x02212db8
 func_ov007_02212dcc kind:function(arm,size=0x384) addr:0x02212dcc
-func_ov007_02213150 kind:function(arm,size=0x12c) addr:0x02213150
+MapEditor_SlideInButtonSprites kind:function(arm,size=0x12c) addr:0x02213150
 MapEditor_SlideOutButtonSprites kind:function(arm,size=0x40) addr:0x0221327c
 MapEditor_TogglePage kind:function(arm,size=0x50) addr:0x022132bc
 MapEditor_ShowPageToggleSprite kind:function(arm,size=0x18) addr:0x0221330c
@@ -260,7 +260,7 @@ gMapEditorGraphicsRefreshClass kind:data(any) addr:0x0221f5c0
 gMapEditorClass kind:data(any) addr:0x0221f5f8
 gMapNameFormat kind:data(any) addr:0x0221f678
 gUnitEraseEffect kind:data(any) addr:0x0221f680
-data_ov007_0221f690 kind:data(any) addr:0x0221f690
+gTerrainEraseEffect kind:data(any) addr:0x0221f690
 gMapEditorExplosionName kind:data(any) addr:0x0221f6a0
 gMapEditorPageToggleSpriteClass kind:data(any) addr:0x0221f6b0
 gMapEditorButtonScreenClass kind:data(any) addr:0x0221f6e8

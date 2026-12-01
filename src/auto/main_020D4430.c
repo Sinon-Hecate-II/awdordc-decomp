@@ -18,7 +18,7 @@ void TurnStartSetupStep(void) {
 
 /* Advances the battle state machine one step: bail out when locked or busy,
    handle the current entry's pending flag, otherwise run the step sequence. */
-void func_020d447c(void) {
+void TurnStartStep(void) {
 extern void **gCurrentMap;
 void RefreshMapCursorCellCache(void);
 u8 IsMapViewScrolling(void);
@@ -500,7 +500,7 @@ void CreateBattleMapViewSprites(void) {
     s32 CreateSpriteFromClass(void *, s32);
     void SetSpriteZ(s32, s32);
     void ClearBattleMapFramePending(void *);
-    extern M2C_UNK gBattleMapSpriteClass, data_0212bdb4, data_0212bd9c;
+    extern M2C_UNK gBattleMapSpriteClass, gBattleMapStepSpriteClass, gBattleMapDrawSpriteClass;
     extern M2C_UNK gBattleEndState;
     s32 map;
 
@@ -508,8 +508,8 @@ void CreateBattleMapViewSprites(void) {
     map = CreateSpriteFromClass(&gBattleMapSpriteClass, 4);
     SetSpriteZ(map, BATTLE_END_SPRITE_Z);
     ClearBattleMapFramePending((void *)map);
-    SetSpriteZ(CreateSpriteFromClass(&data_0212bdb4, 6), BATTLE_END_SPRITE_Z);
-    SetSpriteZ(CreateSpriteFromClass(&data_0212bd9c, 10), BATTLE_END_SPRITE_Z);
+    SetSpriteZ(CreateSpriteFromClass(&gBattleMapStepSpriteClass, 6), BATTLE_END_SPRITE_Z);
+    SetSpriteZ(CreateSpriteFromClass(&gBattleMapDrawSpriteClass, 10), BATTLE_END_SPRITE_Z);
     if (M2C_FIELD(&gBattleEndState, u8 *, BATTLE_END_ENDED)) CreateSubScreenLinkIndicator();
 }
 
@@ -647,7 +647,7 @@ u8 IsMobileIndirectUnitWithAmmo(void *unit) {
  * related menus. */
 void UpdateAimingCursor(void) {
  extern void **gCurrentMap;
- extern u8 data_0211fbc4[];
+ extern u8 gMovePathPreviewSpriteClass[];
  u32 GetAimCursorKeyAction(void);
  u32 GetTouchReleaseKeyAction(void);
  void *map;
@@ -686,7 +686,7 @@ void UpdateAimingCursor(void) {
  }
  RefreshMapView();DeleteMapCursorSprites();DeleteAimCursorSprites();
  M2C_FIELD(*gCurrentMap,u16*,MAP_MODE)=0;
- DeleteSpriteObjectsOfClass(data_0211fbc4);
+ DeleteSpriteObjectsOfClass(gMovePathPreviewSpriteClass);
  PlaySoundEffect(0x1000f);
  } else if(keys&0x100)CreateMapMenu(); /* R menu */
  else if(keys&0x40)HandleUiCancel(); /* X close */

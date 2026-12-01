@@ -376,7 +376,7 @@ u32 CellMoveScore(s32 x, s32 y, s32 directWeight, s32 indirectWeight) {
  * Returns 0 when there is none. */
 s32 FindBestSelectableUnit(void) {
  extern void **gCurrentMap; extern u16 gMapConfig; extern u16 gPlayerUnitIdBase[]; extern s32 (**gAiSettings)(s32,s32);
- s32 GetPlayerCoZoneBonusIndex(u16); s32 IsPlayerSelectionEnabled(u16); void *GetPlayerSelectedUnit(u16); s32 IsUnitSelected(void *); s32 func_020cf908(s32,s32,s32,s32); s32 IsCoZoneKindSelectable(s32,s32); s32 GetUnitActionCost(s32,s32); s32 GetUnitKindBuildCost(s32); s32 AiSettings_DefaultUnitFilter(s32,s32);
+ s32 GetPlayerCoZoneBonusIndex(u16); s32 IsPlayerSelectionEnabled(u16); void *GetPlayerSelectedUnit(u16); s32 IsUnitSelected(void *); s32 CanUnitKindEnterTerrain(s32,s32,s32,s32); s32 IsCoZoneKindSelectable(s32,s32); s32 GetUnitActionCost(s32,s32); s32 GetUnitKindBuildCost(s32); s32 AiSettings_DefaultUnitFilter(s32,s32);
  s32 commander; u8 *best; s32 id; u8 *unit; s32 offset;
  GetPlayerCoZoneBonusIndex(M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER));
  best=0;
@@ -394,7 +394,7 @@ s32 FindBestSelectableUnit(void) {
  if(((u32)(M2C_FIELD(unit,u16 *,6)<<25)>>25)!=100)continue;
  if(IsUnitSelected(unit))continue;
  if(((u32)(unit[11]<<28)>>28)==5 || ((u32)(unit[11]<<28)>>28)==6 || ((u32)(unit[11]<<28)>>28)==8)continue;
- if(!func_020cf908(unit[1],unit[2],M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER),(u32)(unit[0]<<26)>>26))continue;
+ if(!CanUnitKindEnterTerrain(unit[1],unit[2],M2C_FIELD(*gCurrentMap,u16 *,MAP_CURRENT_PLAYER),(u32)(unit[0]<<26)>>26))continue;
  if(!IsCoZoneKindSelectable(commander,(u32)(unit[0]<<26)>>26))continue;
  {u8 *map=*gCurrentMap; s32 player=M2C_FIELD(map,u16 *,MAP_CURRENT_PLAYER);
  if(GetUnitActionCost(player,(u32)(unit[0]<<26)>>26)>M2C_FIELD(map+player*140,s32 *,0x67a4))continue;}

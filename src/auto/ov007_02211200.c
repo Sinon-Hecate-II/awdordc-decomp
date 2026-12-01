@@ -2,50 +2,83 @@
 #include "common.h"
 #include "battle_map.h"
 #include "ov007_map_editor.h"
+#include "sound.h"
 
 /* Starts the map editor for the map gCurrentMap points at: resets the map and
  * player state, gives the map a name (its saved name, or a default "%s%02d"
  * built from the map slot), resets the editor palette and opens the editor scenes. */
 void MapEditor_StartMap(void *editor) {
- extern void **gCurrentMap;
- extern u8 gMapNameFormat[];
- void SetMapEditorMode(s32);void SetMapEditorTool(s32);
- void SetMapEditorUnitKind(s32);void SetMapEditorUnitOwner(s32);void SetMapEditorUnitFlags(s32);void SetMapEditorTerrainKind(s32);void SetMapEditorTerrainOwner(s32);
- void RefreshMapEditor(void);void MapEditor_SetMapModified(s32);void MapEditor_LoadExplosionSprite(void);
- void SetMapCursorTargetTile(s16,s16);
- void *map;
- s32 text;
- s32 centerX,centerY;
- void (*callback)(void);
- ResetBattleMap();MapEditorStartNoOp();
- M2C_FIELD(*gCurrentMap,u8*,MAP_PLAYER_COUNT)=4;
- MapSettings_CopyToGameSettings(0);ResetPlayerSetupTables();MapSettings_SetDefaults(0);
- if(!GetCampaignMapPlayerCount(M2C_FIELD(*gCurrentMap,u16*,MAP_ID))){
- map=*gCurrentMap;
- text=GetLocalizedText(0xc00002eb);
- StringFormat((u8*)map+MAP_NAME,gMapNameFormat,text,GetCampaignMapIndex(M2C_FIELD(map,u16*,MAP_ID))+1);
- }else{
- map=*gCurrentMap;
- text=GetMapName(M2C_FIELD(map,u16*,MAP_ID));
- StringCopy((u8*)map+MAP_NAME,text);
- }
- InitPlayerStates();InitMapPlayers();
- M2C_FIELD(*gCurrentMap,u16*,MAP_CURRENT_PLAYER)=0;
- M2C_FIELD(*gCurrentMap,u8*,0x5155)=0;
- M2C_FIELD(*gCurrentMap,u16*,0x52b0)=0;
- LoadMapTileset();LoadUiGraphicsBank(4);RefreshMapCursorCellCache();ResetMapUnits();ResetMapOrders();ResetPlayerTurnBonuses();BeginPlayerPhase();InitPlayerTurnState();
- MapEditor_LoadMapData(M2C_FIELD(*gCurrentMap,u16*,MAP_ID));SetDefaultMapView();
- callback=M2C_FIELD(gCurrentMap[1],void(**)(void),0x50);
- if(callback)callback();
- ResetMapViewCamera((u8*)*gCurrentMap+0x6ef8);InitBattleMapPresentation();
- map=*gCurrentMap;
- centerX=(u32)M2C_FIELD(map,u16*,MAP_WIDTH)>>1;
- centerY=(u32)M2C_FIELD(map,u16*,MAP_HEIGHT)>>1;
- SetMapCursorTargetTile((s16)centerX,(s16)centerY);SetMapViewPositionToTileCentered(centerX,centerY);
- SetMapEditorMode(0);SetMapEditorTool(0);SetMapEditorUnitKind(1);SetMapEditorUnitOwner(1);SetMapEditorUnitFlags(0);SetMapEditorTerrainKind(1);SetMapEditorTerrainOwner(0);
- RefreshMapEditor();MapEditor_SpawnButtonScreen();func_ov007_02213150();MapEditor_SpawnScene();MapEditor_SetMapModified(0);
- M2C_FIELD(editor,u8*,MAP_EDITOR_INPUT_LATCH)=1;
-MapEditor_LoadExplosionSprite();
+    extern void **gCurrentMap;
+    extern u8 gMapNameFormat[];
+    void SetMapEditorMode(s32);
+    void SetMapEditorTool(s32);
+    void SetMapEditorUnitKind(s32);
+    void SetMapEditorUnitOwner(s32);
+    void SetMapEditorUnitFlags(s32);
+    void SetMapEditorTerrainKind(s32);
+    void SetMapEditorTerrainOwner(s32);
+    void RefreshMapEditor(void);
+    void MapEditor_SetMapModified(s32);
+    void MapEditor_LoadExplosionSprite(void);
+    void SetMapCursorTargetTile(s16, s16);
+    void *map;
+    s32 text;
+    s32 centerX, centerY;
+    void (*callback)(void);
+
+    ResetBattleMap();
+    MapEditorStartNoOp();
+    M2C_FIELD(*gCurrentMap, u8 *, MAP_PLAYER_COUNT) = 4;
+    MapSettings_CopyToGameSettings(0);
+    ResetPlayerSetupTables();
+    MapSettings_SetDefaults(0);
+    if (!GetCampaignMapPlayerCount(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID))) {
+        map = *gCurrentMap;
+        text = GetLocalizedText(0xc00002eb);
+        StringFormat((u8 *)map + MAP_NAME, gMapNameFormat, text, GetCampaignMapIndex(M2C_FIELD(map, u16 *, MAP_ID)) + 1);
+    } else {
+        map = *gCurrentMap;
+        text = GetMapName(M2C_FIELD(map, u16 *, MAP_ID));
+        StringCopy((u8 *)map + MAP_NAME, text);
+    }
+    InitPlayerStates();
+    InitMapPlayers();
+    M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER) = 0;
+    M2C_FIELD(*gCurrentMap, u8 *, 0x5155) = 0;
+    M2C_FIELD(*gCurrentMap, u16 *, 0x52b0) = 0;
+    LoadMapTileset();
+    LoadUiGraphicsBank(4);
+    RefreshMapCursorCellCache();
+    ResetMapUnits();
+    ResetMapOrders();
+    ResetPlayerTurnBonuses();
+    BeginPlayerPhase();
+    InitPlayerTurnState();
+    MapEditor_LoadMapData(M2C_FIELD(*gCurrentMap, u16 *, MAP_ID));
+    SetDefaultMapView();
+    callback = M2C_FIELD(gCurrentMap[1], void (**)(void), 0x50);
+    if (callback) callback();
+    ResetMapViewCamera((u8 *)*gCurrentMap + 0x6ef8);
+    InitBattleMapPresentation();
+    map = *gCurrentMap;
+    centerX = (u32)M2C_FIELD(map, u16 *, MAP_WIDTH) >> 1;
+    centerY = (u32)M2C_FIELD(map, u16 *, MAP_HEIGHT) >> 1;
+    SetMapCursorTargetTile((s16)centerX, (s16)centerY);
+    SetMapViewPositionToTileCentered(centerX, centerY);
+    SetMapEditorMode(0);
+    SetMapEditorTool(0);
+    SetMapEditorUnitKind(1);
+    SetMapEditorUnitOwner(1);
+    SetMapEditorUnitFlags(0);
+    SetMapEditorTerrainKind(1);
+    SetMapEditorTerrainOwner(0);
+    RefreshMapEditor();
+    MapEditor_SpawnButtonScreen();
+    MapEditor_SlideInButtonSprites();
+    MapEditor_SpawnScene();
+    MapEditor_SetMapModified(0);
+    M2C_FIELD(editor, u8 *, MAP_EDITOR_INPUT_LATCH) = 1;
+    MapEditor_LoadExplosionSprite();
 }
 
 /* Map editor entry: the first time the editor opens (event flag 0x20), create a
@@ -126,7 +159,7 @@ void MapEditor_PlaceSelectedUnit(M2C_UNK editor, s32 x, s32 y, s32 playErrorSoun
         return;
     case 0:
         if (playErrorSound == 0) return;
-        PlaySoundEffect(0x1001D);
+        PlaySoundEffect(SOUND_MENU_DENIED);
         return;
     }
 }
@@ -161,7 +194,7 @@ void MapEditor_PickUnit(M2C_UNK editor, s32 x, s32 y, s32 playErrorSound) {
         return;
     }
     if (playErrorSound == 0) return;
-    PlaySoundEffect(0x1001D);
+    PlaySoundEffect(SOUND_MENU_DENIED);
 }
 
 /* Unit-page erase tool: destroys the unit on the cell under the cursor; on success
@@ -187,7 +220,7 @@ void MapEditor_EraseUnit(M2C_UNK editor, s32 x, s32 y, s32 sound) {
         return;
     }
     if (sound == 0) return;
-    PlaySoundEffect(0x1001D);
+    PlaySoundEffect(SOUND_MENU_DENIED);
 }
 
 /* Map-editor select tool (unit page): open the AI-order menu of the unit on the
@@ -202,23 +235,50 @@ void MapEditor_OpenCellMenu(M2C_UNK editor, s32 x, s32 y, s32 playErrorSound) {
     if (playErrorSound == 0) {
         return;
     }
-    PlaySoundEffect(0x1001D);
+    PlaySoundEffect(SOUND_MENU_DENIED);
 }
 
 /* Paint the cell at (x, y) with the map editor's current terrain brush: on
  * success mark the map modified, refresh the editor and spawn the tile's paint
  * sound effect (a different one for water and road terrain), otherwise play the
  * error sound when `sound` is set. */
-void PaintMapTerrain(M2C_UNK a,s32 x,s32 y,s32 sound){
-u8 GetMapEditorTerrainKind();u8 GetMapEditorTerrainOwner();s32 Map_PaintTile(s32,s32,s32,s32,s32);
-M2C_UNK RefreshMapCellUnits();void RefreshMapEditor(void);void MapEditor_SetMapModified(s32);M2C_UNK SpawnSoundEffectAtTile(s32,s32,s32,s32);M2C_UNK PlaySoundEffect(s32);
-s32 kind=GetMapEditorTerrainKind();s32 owner=GetMapEditorTerrainOwner();
-switch(Map_PaintTile(x,y,kind,owner,1)){
-case 1:RefreshMapCellUnits();RefreshMapEditor();MapEditor_SetMapModified(1);MapEditor_SpawnGraphicsRefreshSprite(a);
-switch(kind){case 7:case 8:case 9:case 10:case 11:case 12:SpawnSoundEffectAtTile(0x11a,x,y,1);break;
-default:SpawnSoundEffectAtTile(0x119,x,y,1);break;}break;
-case 0:if(sound==0)return;PlaySoundEffect(0x1001d);break;
-}
+void PaintMapTerrain(M2C_UNK a, s32 x, s32 y, s32 sound) {
+    u8 GetMapEditorTerrainKind();
+    u8 GetMapEditorTerrainOwner();
+    s32 Map_PaintTile(s32, s32, s32, s32, s32);
+    M2C_UNK RefreshMapCellUnits();
+    void RefreshMapEditor(void);
+    void MapEditor_SetMapModified(s32);
+    M2C_UNK SpawnSoundEffectAtTile(s32, s32, s32, s32);
+    M2C_UNK PlaySoundEffect(s32);
+    s32 kind = GetMapEditorTerrainKind();
+    s32 owner = GetMapEditorTerrainOwner();
+
+    switch (Map_PaintTile(x, y, kind, owner, 1)) {
+    case 1:
+        RefreshMapCellUnits();
+        RefreshMapEditor();
+        MapEditor_SetMapModified(1);
+        MapEditor_SpawnGraphicsRefreshSprite(a);
+        switch (kind) {
+        case 7:
+        case 8:
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+            SpawnSoundEffectAtTile(0x11a, x, y, 1);
+            break;
+        default:
+            SpawnSoundEffectAtTile(0x119, x, y, 1);
+            break;
+        }
+        break;
+    case 0:
+        if (sound == 0) return;
+        PlaySoundEffect(SOUND_MENU_DENIED);
+        break;
+    }
 }
 
 /* Map editor terrain pick tool: copies the terrain kind and owner of cell (x, y)
@@ -257,7 +317,7 @@ void MapEditor_EraseTerrain(M2C_UNK editor, s32 x, s32 y, s32 sound) {
     M2C_UNK CreateAnimatedMapSprite(M2C_UNK *, s32, s32, s32, s32, s32, M2C_UNK);
     M2C_UNK SpawnSoundEffectAtTile(s32, s32, s32, s32);
     M2C_UNK PlaySoundEffect(s32);
-    extern M2C_UNK data_ov007_0221f690;
+    extern M2C_UNK gTerrainEraseEffect;
     s32 terrain = MAP_TERRAIN_PLAIN;
     if (Map_IsWastelandTile(x, y)) terrain = MAP_TERRAIN_WASTELAND;
     if (Map_PaintTile(x, y, terrain, 0, 1) == 1) {
@@ -265,12 +325,12 @@ void MapEditor_EraseTerrain(M2C_UNK editor, s32 x, s32 y, s32 sound) {
         RefreshMapEditor();
         MapEditor_SetMapModified(1);
         MapEditor_SpawnGraphicsRefreshSprite(editor);
-        CreateAnimatedMapSprite(&data_ov007_0221f690, x, y, 0x50, 0, 0, editor);
+        CreateAnimatedMapSprite(&gTerrainEraseEffect, x, y, 0x50, 0, 0, editor);
         SpawnSoundEffectAtTile(0x8a, x, y, 1);
         return;
     }
     if (sound == 0) return;
-    PlaySoundEffect(0x1001d);
+    PlaySoundEffect(SOUND_MENU_DENIED);
 }
 
 /* Map editor terrain brush with a region repaint: try to paint the selected
@@ -301,7 +361,7 @@ void MapEditor_TryPaintTerrain(M2C_UNK unused, s32 x, s32 y, s32 playErrorSound)
         return;
     case 0:
         if (playErrorSound == 0) return;
-        PlaySoundEffect(0x1001D);
+        PlaySoundEffect(SOUND_MENU_DENIED);
         return;
     }
 }
@@ -669,19 +729,29 @@ u8 MapEditor_GetPropertyCount(void) {
 /* Assign the map editor's players to sides: every player slot starts unassigned
  * with its own id, players that have any units (of any category) are put on team
  * 1, and the number of players on team 1 is cached in the editor state. */
-void AssignPlayerTeams(void){
-void SetPlayerTeam(s32,s32);void SetPlayerIdForSlot(s32,s32);s32 GetPlayerTeam(s32);s32 GetCachedPlayerUnitCount(s32);s32 GetEditorUnitCategoryCount(s32,s32);
-extern u8 gMapEditorState;
-s32 player;
-for(player=0;player<5;player++){SetPlayerTeam(player,0);SetPlayerIdForSlot(player,player);}
-for(player=1;player<5;player++){
-if(GetCachedPlayerUnitCount(player)>0)SetPlayerTeam(player,1);
-if(GetEditorUnitCategoryCount(2,player)>0)SetPlayerTeam(player,1);
-if(GetEditorUnitCategoryCount(3,player)>0)SetPlayerTeam(player,1);
-if(GetEditorUnitCategoryCount(4,player)>0)SetPlayerTeam(player,1);
-}
-M2C_FIELD(&gMapEditorState,u8 *,MAP_EDITOR_PLAYER_COUNT)=0;
-for(player=0;player<5;player++){if(GetPlayerTeam(player)==1)M2C_FIELD(&gMapEditorState,u8 *,MAP_EDITOR_PLAYER_COUNT)++;}
+void AssignPlayerTeams(void) {
+    void SetPlayerTeam(s32, s32);
+    void SetPlayerIdForSlot(s32, s32);
+    s32 GetPlayerTeam(s32);
+    s32 GetCachedPlayerUnitCount(s32);
+    s32 GetEditorUnitCategoryCount(s32, s32);
+    extern u8 gMapEditorState;
+    s32 player;
+
+    for (player = 0; player < MAX_PLAYERS; player++) {
+        SetPlayerTeam(player, 0);
+        SetPlayerIdForSlot(player, player);
+    }
+    for (player = 1; player < MAX_PLAYERS; player++) {
+        if (GetCachedPlayerUnitCount(player) > 0) SetPlayerTeam(player, 1);
+        if (GetEditorUnitCategoryCount(2, player) > 0) SetPlayerTeam(player, 1);
+        if (GetEditorUnitCategoryCount(3, player) > 0) SetPlayerTeam(player, 1);
+        if (GetEditorUnitCategoryCount(4, player) > 0) SetPlayerTeam(player, 1);
+    }
+    M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_PLAYER_COUNT) = 0;
+    for (player = 0; player < MAX_PLAYERS; player++) {
+        if (GetPlayerTeam(player) == 1) M2C_FIELD(&gMapEditorState, u8 *, MAP_EDITOR_PLAYER_COUNT)++;
+    }
 }
 
 /* Whether a player is on a team: for players 1..4, whether that player's team is

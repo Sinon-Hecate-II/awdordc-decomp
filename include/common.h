@@ -4734,8 +4734,6 @@ typedef struct Ov001MapPreview {
 #define OV001_MAP_LIST_SAVED_STATE 0x42 /* object: u8 list state saved while a custom row is shown */
 #define OV001_MAP_LIST_INPUT_BLOCKED 0x45 /* object: u8 nonzero while input is gated during a transition */
 #define OV001_MAP_LIST_INPUT_LATCH 0x47 /* object: u8 suppresses repeated boundary/error sounds while a key is held */
-#define OV001_MAP_LIST_BG_DIRTY   0x44 /* object: u8 set when the background scroll needs refreshing */
-#define OV001_MAP_LIST_BG_DIRTY   0x44 /* object: u8 set when the list background must be scrolled */
 #define OV001_MAP_LIST_BG_DIRTY   0x44 /* object: u8 nonzero when the list moved and the background scroll must follow */
 #define OV001_MAP_LIST_EMPTY_B    0x43 /* object: u8 cached copy of the record's SAVE_SLOT_EMPTY_B flag */
 #define OV001_MAP_LIST_SCROLL_STEP 6   /* pixels the scroll animation moves per step */

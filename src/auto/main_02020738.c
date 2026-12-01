@@ -79,45 +79,57 @@ s32 SocketQueueSend(void *connection, s32 buffer, s32 byteCount, s32 startPos, u
  * is queued or the link rejects it.  The ring's read position is then advanced to
  * where the queueing finished and producers waiting for space are woken. */
 s32 SocketSendTask(void *request) {
- void OS_WakeupThread(s32);
- M2C_UNK SetConnectionEndpoint(u16,u16,s32);
- s32 SendNetPacket(s32,s32);
- s32 WaitForTlsCloseNotify();
- s32 sent,sendBuffer,isStream,maxChunk,valid,read;void *socket; void *sendConn;u32 total;s32 headerSize;
- s8 state,state2,state3;
- socket=M2C_FIELD(request,void **,4);
- total=0;
- state=M2C_FIELD(socket,s8 *,SOCK_STATE);valid=1;
- sendConn=M2C_FIELD(socket,void **,SOCK_TX_CONN);
- if(state && state!=4)valid=0;
- if(!valid || (M2C_FIELD(socket,s16 *,SOCK_FLAGS)&4)) {
- s32 destAddr=M2C_FIELD(request,s32 *,0x28);
- if(destAddr)SetConnectionEndpoint(M2C_FIELD(request,u16 *,0x24),M2C_FIELD(request,u16 *,0x26),destAddr);
- state2=M2C_FIELD(socket,s8 *,SOCK_STATE);isStream=1;
- sendBuffer=M2C_FIELD(socket,s32 *,SOCK_TX_BUF);
- if(state2 && state2!=4)isStream=0;
- if(isStream)headerSize=SOCK_TX_HDR_STREAM;else headerSize=SOCK_TX_HDR_DGRAM;
- if(state2 && state2!=4)maxChunk=M2C_FIELD(socket,s32 *,SOCK_TX_SIZE)-headerSize;
- else maxChunk=GetMaxSendChunk(M2C_FIELD(socket,s32 *,SOCK_TX_SIZE)-headerSize);
- loop:
- read=ReadSendRequest(sendBuffer+headerSize,maxChunk,request);
- if(read>0) {
- sent=SendNetPacket(sendBuffer+headerSize,read);
- if(sent<=0) {
- state3=M2C_FIELD(socket,s8 *,SOCK_STATE);valid=1;
- if(state3 && state3!=4)valid=0;
- if(valid){
- M2C_FIELD(socket,s16 *,SOCK_FLAGS)&=~14;
- M2C_FIELD(socket,s16 *,SOCK_FLAGS)|=128;
- WaitForTlsCloseNotify();
- }
- total=-76;
- }else{total+=sent;goto loop;}
- }
- }else total=-76;
- M2C_FIELD(sendConn,u16 *,SEND_RING_READ)=M2C_FIELD(request,u16 *,0x20);
- OS_WakeupThread((s32)sendConn+SEND_RING_WAIT);
- return total;
+    void OS_WakeupThread(s32);
+    M2C_UNK SetConnectionEndpoint(u16, u16, s32);
+    s32 SendNetPacket(s32, s32);
+    s32 WaitForTlsCloseNotify();
+    s32 sent, sendBuffer, isStream, maxChunk, valid, read;
+    void *socket;
+    void *sendConn;
+    u32 total;
+    s32 headerSize;
+    s8 state, state2, state3;
+
+    socket = M2C_FIELD(request, void **, 4);
+    total = 0;
+    state = M2C_FIELD(socket, s8 *, SOCK_STATE);
+    valid = 1;
+    sendConn = M2C_FIELD(socket, void **, SOCK_TX_CONN);
+    if (state && state != 4) valid = 0;
+    if (!valid || (M2C_FIELD(socket, s16 *, SOCK_FLAGS) & 4)) {
+        s32 destAddr = M2C_FIELD(request, s32 *, 0x28);
+        if (destAddr) SetConnectionEndpoint(M2C_FIELD(request, u16 *, 0x24), M2C_FIELD(request, u16 *, 0x26), destAddr);
+        state2 = M2C_FIELD(socket, s8 *, SOCK_STATE);
+        isStream = 1;
+        sendBuffer = M2C_FIELD(socket, s32 *, SOCK_TX_BUF);
+        if (state2 && state2 != 4) isStream = 0;
+        if (isStream) headerSize = SOCK_TX_HDR_STREAM;
+        else headerSize = SOCK_TX_HDR_DGRAM;
+        if (state2 && state2 != 4) maxChunk = M2C_FIELD(socket, s32 *, SOCK_TX_SIZE) - headerSize;
+        else maxChunk = GetMaxSendChunk(M2C_FIELD(socket, s32 *, SOCK_TX_SIZE) - headerSize);
+    loop:
+        read = ReadSendRequest(sendBuffer + headerSize, maxChunk, request);
+        if (read > 0) {
+            sent = SendNetPacket(sendBuffer + headerSize, read);
+            if (sent <= 0) {
+                state3 = M2C_FIELD(socket, s8 *, SOCK_STATE);
+                valid = 1;
+                if (state3 && state3 != 4) valid = 0;
+                if (valid) {
+                    M2C_FIELD(socket, s16 *, SOCK_FLAGS) &= ~14;
+                    M2C_FIELD(socket, s16 *, SOCK_FLAGS) |= 128;
+                    WaitForTlsCloseNotify();
+                }
+                total = -76;
+            } else {
+                total += sent;
+                goto loop;
+            }
+        }
+    } else total = -76;
+    M2C_FIELD(sendConn, u16 *, SEND_RING_READ) = M2C_FIELD(request, u16 *, 0x20);
+    OS_WakeupThread((s32)sendConn + SEND_RING_WAIT);
+    return total;
 }
 
 /* Clamps a requested send size to a whole number of the connection's send units.
@@ -276,27 +288,29 @@ s32 SocketIsDestroyed(s32 socket) {
  * send connection's task queue; then queue the close task that tears both
  * connections down and moves the socket to the closed list. */
 s32 SocketClose(s32 socket) {
-M2C_UNK SocketQueueTask(s32, M2C_UNK); M2C_UNK SocketSubmitTask();
+    M2C_UNK SocketQueueTask(s32, M2C_UNK);
+    M2C_UNK SocketSubmitTask();
+    s32 SocketCloseTask(void *);
+    void *task;
+    s32 ready, duplex;
+    s8 state;
 
-s32 SocketCloseTask(void *);
-void *task;
-s32 ready,duplex; s8 state;
-if(socket<=0)return -28;
-if(SocketIsClosed(socket)!=0)return -26;
-if(SocketIsUnregistered(socket)!=0)return 0;
-ready=0;
-if(socket!=0)ready=(M2C_FIELD(socket,volatile s16*,SOCK_FLAGS)&SOCK_FLAG_READY)!=0;
-if(!ready)return -39;
-if(M2C_FIELD(socket,s16*,SOCK_FLAGS)&SOCK_FLAG_CLOSING)return -26;
-duplex=1;
-M2C_FIELD(socket,volatile s16*,SOCK_FLAGS)=M2C_FIELD(socket,volatile s16*,SOCK_FLAGS)|SOCK_FLAG_ERROR|SOCK_FLAG_CLOSING;
-state=M2C_FIELD(socket,s8*,SOCK_STATE);
-if(state!=0 && state!=4)duplex=0;
-if(duplex)SocketQueueTask(M2C_FIELD(socket,s32*,SOCK_TX_CONN),0);
-task=(void*)SocketAllocTask(&SocketCloseTask,socket,1);
-M2C_FIELD(task,s32*,TASK_NOTIFY)=0;
-SocketSubmitTask(socket,task);
-return 0;
+    if (socket <= 0) return -28;
+    if (SocketIsClosed(socket) != 0) return -26;
+    if (SocketIsUnregistered(socket) != 0) return 0;
+    ready = 0;
+    if (socket != 0) ready = (M2C_FIELD(socket, volatile s16 *, SOCK_FLAGS) & SOCK_FLAG_READY) != 0;
+    if (!ready) return -39;
+    if (M2C_FIELD(socket, s16 *, SOCK_FLAGS) & SOCK_FLAG_CLOSING) return -26;
+    duplex = 1;
+    M2C_FIELD(socket, volatile s16 *, SOCK_FLAGS) = M2C_FIELD(socket, volatile s16 *, SOCK_FLAGS) | SOCK_FLAG_ERROR | SOCK_FLAG_CLOSING;
+    state = M2C_FIELD(socket, s8 *, SOCK_STATE);
+    if (state != 0 && state != 4) duplex = 0;
+    if (duplex) SocketQueueTask(M2C_FIELD(socket, s32 *, SOCK_TX_CONN), 0);
+    task = (void *)SocketAllocTask(&SocketCloseTask, socket, 1);
+    M2C_FIELD(task, s32 *, TASK_NOTIFY) = 0;
+    SocketSubmitTask(socket, task);
+    return 0;
 }
 
 /* Close task of a socket: while the socket is still duplex, shut its send
@@ -344,32 +358,40 @@ s32 SocketCloseTask(void *request) {
 
 /* Tear down an object: free its children, detach from queues, then free the object itself. */
 M2C_UNK SocketDestroy(s32 obj) {
-extern void *gNetAllocator;
-void ConnectionAbort(s32);
-void SocketRemoveFromActiveList(M2C_UNK);
-void SocketRemoveFromClosedList(M2C_UNK);
-void OS_WakeupThread(s32);
-s32 child,next,lock,active;
-s8 state;
-if(!obj)return;
-M2C_FIELD(obj,s16*,0x70)=0;
-state=M2C_FIELD(obj,s8*,0x73);active=1;
-if(state!=0 && state!=4)active=0;
-if(active){
-ConnectionAbort(M2C_FIELD(obj,s32*,0x68));ConnectionAbort(M2C_FIELD(obj,s32*,0x64));
-}else if(state==1){
-child=M2C_FIELD(M2C_FIELD(obj,s32*,0x64),s32*,0x104);
-while(child){next=M2C_FIELD(child,s32*,0); M2C_FIELD(gNetAllocator,void (**)(s32),0x1c)(child);child=next;}
-M2C_FIELD(M2C_FIELD(obj,s32*,0x64),s16*,0x108)=0;
-M2C_FIELD(M2C_FIELD(obj,s32*,0x64),s32*,0x100)=0;
-M2C_FIELD(M2C_FIELD(obj,s32*,0x64),s32*,0x104)=0;
-OS_WakeupThread(M2C_FIELD(obj,s32*,0x64)+0x10c);
-ConnectionAbort(M2C_FIELD(obj,s32*,0x64));
-}else if(state==2)ConnectionAbort(M2C_FIELD(obj,s32*,0x68));
-lock=OS_DisableInterrupts();
-SocketRemoveFromActiveList(obj);SocketRemoveFromClosedList(obj);
-M2C_FIELD(gNetAllocator,void (**)(s32),0x1c)(obj);
-OS_RestoreInterrupts(lock);
+    extern void *gNetAllocator;
+    void ConnectionAbort(s32);
+    void SocketRemoveFromActiveList(M2C_UNK);
+    void SocketRemoveFromClosedList(M2C_UNK);
+    void OS_WakeupThread(s32);
+    s32 child, next, lock, active;
+    s8 state;
+
+    if (!obj) return;
+    M2C_FIELD(obj, s16 *, 0x70) = 0;
+    state = M2C_FIELD(obj, s8 *, 0x73);
+    active = 1;
+    if (state != 0 && state != 4) active = 0;
+    if (active) {
+        ConnectionAbort(M2C_FIELD(obj, s32 *, 0x68));
+        ConnectionAbort(M2C_FIELD(obj, s32 *, 0x64));
+    } else if (state == 1) {
+        child = M2C_FIELD(M2C_FIELD(obj, s32 *, 0x64), s32 *, 0x104);
+        while (child) {
+            next = M2C_FIELD(child, s32 *, 0);
+            M2C_FIELD(gNetAllocator, void (**)(s32), 0x1c)(child);
+            child = next;
+        }
+        M2C_FIELD(M2C_FIELD(obj, s32 *, 0x64), s16 *, 0x108) = 0;
+        M2C_FIELD(M2C_FIELD(obj, s32 *, 0x64), s32 *, 0x100) = 0;
+        M2C_FIELD(M2C_FIELD(obj, s32 *, 0x64), s32 *, 0x104) = 0;
+        OS_WakeupThread(M2C_FIELD(obj, s32 *, 0x64) + 0x10c);
+        ConnectionAbort(M2C_FIELD(obj, s32 *, 0x64));
+    } else if (state == 2) ConnectionAbort(M2C_FIELD(obj, s32 *, 0x68));
+    lock = OS_DisableInterrupts();
+    SocketRemoveFromActiveList(obj);
+    SocketRemoveFromClosedList(obj);
+    M2C_FIELD(gNetAllocator, void (**)(s32), 0x1c)(obj);
+    OS_RestoreInterrupts(lock);
 }
 
 /* Tear a raw connection's task queue down: wait for the connection's worker thread
@@ -696,7 +718,6 @@ s32 SocketUnlinkFromList(s32 *list, s32 socket) {
     if (link) M2C_FIELD(link, s32 *, 0) = M2C_FIELD(socket, s32 *, SOCK_LIST_NEXT);
 }
 
-void *SocketFindLink(void *arg0, s32 arg1);
 /* Find a socket in one of the socket layer's lists and return the address of the
  * pointer that refers to it -- the list head, or the previous socket's
  * SOCK_LIST_NEXT field -- so the caller can unlink it; NULL when the socket is
