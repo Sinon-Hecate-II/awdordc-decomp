@@ -4,7 +4,6 @@
 !/extract/README.md
 !/extract/.gitkeep
 /extract.tmp/
-/build/
 /.cache
 
 # Binary types refused by hooks/pre-commit as well.
