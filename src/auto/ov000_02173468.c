@@ -19,7 +19,7 @@ s32 IsOnlinePlayerVoiceChatEnabled(u8);
 s32 Divide(s32,s32);
 s32 MapData_HasNoCoRule(s32);
 void DrawFrameBorderPulse(s16,s16,s32,s32,u16,s32);
-void func_ov000_02174da4(s32,s32);
+void Ov000_DrawTurnTimer(s32,s32);
 extern void *gCur3DSpriteEngine,*g3DSpriteEngineSub;
 extern void **gCurrentMap;
 extern u8 gMapConfig[];
@@ -107,7 +107,7 @@ y1+=40;y2+=40;y3+=40;y4+=40;y5+=40;y6+=40;y7+=40;
 next:
 ++counter;
 }
-func_ov000_02174da4(0,182);
+Ov000_DrawTurnTimer(0,182);
 gCur3DSpriteEngine=saved;
 M2C_FIELD(arg0,s32 *,8)++;
 if(M2C_FIELD(arg0,s32 *,8)>90)M2C_FIELD(arg0,s32 *,8)=0;

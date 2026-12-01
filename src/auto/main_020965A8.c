@@ -4,7 +4,7 @@
 #include "ov000_ai.h"
 typedef struct { u16 unk0, unk2, unk4, unk6; } Unk0209Rect;
 typedef struct { u8 kind:6; u8 owner:2; u8 rest[13]; } Unit964;
-extern u8 data_02102ee4[];
+extern u8 sMapDisposDirectory[];
 extern u16 gMapConfig[];
 static inline u32 MinUnitResource(u32 a,u32 b) { if(a<=b)b=a;return b; }
 

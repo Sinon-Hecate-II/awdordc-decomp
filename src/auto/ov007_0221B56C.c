@@ -3,8 +3,6 @@
 #include "battle_map.h"
 #include "ov000_ai.h"
 
-typedef struct { u8 pad[11]; u8 low : 4; u8 high : 4; } Unk_0221BC18;
-
 s32 Map_GetCellTerrainKind();
 s32 Map_GetCellTerrainOwner(s32,s32);
 void Map_RefreshCellTile(s32,s32);
@@ -16,12 +14,12 @@ s32 Map_TryPaintTile(s32 x,s32 y,s32 newTile,s32 newDir) {
 extern s32 *gCurrentMap;
 s32 Map_CanPlaceTile(s32,s32,s32,s32);
 s32 IsPropertyTerrainKind(s32);
-s32 func_ov007_0221b2cc(s32,s32,s32,s32,s32,s32);
+s32 Map_FloodFillRegion(s32,s32,s32,s32,s32,s32);
 s32 oldTile=Map_GetCellTerrainKind(x,y),oldDir=Map_GetCellTerrainOwner(x,y);
 s32 r=Map_CanPlaceTile(x,y,newTile,newDir); s32 cellX,cellY;
 if(r!=1)return r;
 if(IsPropertyTerrainKind(newTile))return 0;
-if(func_ov007_0221b2cc(x,y,newTile,newDir,oldTile,oldDir)){
+if(Map_FloodFillRegion(x,y,newTile,newDir,oldTile,oldDir)){
 for(cellY=0;cellY<M2C_FIELD(*gCurrentMap,u16 *,MAP_HEIGHT);cellY++)
 for(cellX=0;cellX<M2C_FIELD(*gCurrentMap,u16 *,MAP_WIDTH);cellX++)Map_RefreshCellTile(cellX,cellY);
 return 1;

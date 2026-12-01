@@ -5,59 +5,59 @@
 /* Draws the entity's cursor in the style that fits the current situation, on the display banks
    the entity asks for (0 = main engine, 1 = sub engine, 3 = the engine that is active), and
    then moves the entity on to the matching next state. */
-void UpdateEntityCursor(void *arg0){
-M2C_UNK func_ov010_02228180(void *);M2C_UNK GotoSpriteAnimationLabel(void *,s32);M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);M2C_UNK SetPanelChoice(void *,s32);s32 IsProfileNasKeyResolved(s32);s32 IsProfileIdBlockLocalRecord(s32);M2C_UNK CreateNetErrorReporter(M2C_UNK *,M2C_UNK);void HandleEntityLinkResult(M2C_UNK,M2C_UNK,M2C_UNK,void *);
+void UpdateEntityCursor(void *entity){
+M2C_UNK Ov010Online_BringUpSession(void *);M2C_UNK GotoSpriteAnimationLabel(void *,s32);M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);M2C_UNK SetPanelChoice(void *,s32);s32 IsProfileNasKeyResolved(s32);s32 IsProfileIdBlockLocalRecord(s32);M2C_UNK CreateNetErrorReporter(M2C_UNK *,M2C_UNK);void HandleEntityLinkResult(M2C_UNK,M2C_UNK,M2C_UNK,void *);
 extern s32 g3DSpriteEngineSub,g3DSpriteEngineMain,gCur3DSpriteEngine;
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
-if(func_ov010_02228180(arg0)==3){if(M2C_FIELD(arg0,s8 *,0x35)>=0){
+if(Ov010Online_BringUpSession(entity)==3){if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0){
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
 savedBank=gCur3DSpriteEngine;i=0;do{
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(arg0,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
-created=CreateTextLayer(arg0);RenderTextLayerMessage(created,2,M2C_FIELD(arg0,u16 *,0x36)<<5,0x42000013);
-M2C_FIELD(created,u32 *,0x58)|=0x1000;
+created=CreateTextLayer(entity);RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000013);
+M2C_FIELD(created,u32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 
-}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(arg0,8);return;}
-CreateNetErrorReporter((M2C_UNK *)HandleEntityLinkResult,(M2C_UNK)arg0);
-if(!IsProfileNasKeyResolved(0)){if(M2C_FIELD(arg0,s8 *,0x35)>=0){
+}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(entity,8);return;}
+CreateNetErrorReporter((M2C_UNK *)HandleEntityLinkResult,(M2C_UNK)entity);
+if(!IsProfileNasKeyResolved(0)){if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0){
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
 savedBank=gCur3DSpriteEngine;i=0;do{
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(arg0,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
-created=CreateTextLayer(arg0);RenderTextLayerMessage(created,3,M2C_FIELD(arg0,u16 *,0x36)<<5,0x42000015);
-M2C_FIELD(created,u32 *,0x58)|=0x1000;
+created=CreateTextLayer(entity);RenderTextLayerMessage(created,3,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000015);
+M2C_FIELD(created,u32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 SetPanelChoice(created,1);
-}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(arg0,10);return;}
-if(!IsProfileIdBlockLocalRecord(0)){if(M2C_FIELD(arg0,s8 *,0x35)>=0){
+}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(entity,10);return;}
+if(!IsProfileIdBlockLocalRecord(0)){if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0){
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
 savedBank=gCur3DSpriteEngine;i=0;do{
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(arg0,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
-created=CreateTextLayer(arg0);RenderTextLayerMessage(created,2,M2C_FIELD(arg0,u16 *,0x36)<<5,0x42000017);
-M2C_FIELD(created,u32 *,0x58)|=0x1000;
+created=CreateTextLayer(entity);RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000017);
+M2C_FIELD(created,u32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 
-}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(arg0,12);return;}
-if(M2C_FIELD(arg0,s8 *,0x35)>=0){
+}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(entity,12);return;}
+if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0){
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
 savedBank=gCur3DSpriteEngine;i=0;do{
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(arg0,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
-created=CreateTextLayer(arg0);RenderTextLayerMessage(created,3,M2C_FIELD(arg0,u16 *,0x36)<<5,0x42000014);
-M2C_FIELD(created,u32 *,0x58)|=0x1000;
+created=CreateTextLayer(entity);RenderTextLayerMessage(created,3,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000014);
+M2C_FIELD(created,u32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 SetPanelChoice(created,0);
-}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(arg0,9);
+}while(++i<2);gCur3DSpriteEngine=savedBank;}GotoSpriteAnimationLabel(entity,9);
 }
 
 /* Settles one text layer on a display bank: creates the layer's label with the chosen
@@ -70,7 +70,7 @@ void HandleEntityLinkResult(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3
     M2C_UNK ClearNetErrorVeneer(void);
     M2C_UNK Ov010Online_ClearStepFlag(M2C_UNK);
     M2C_UNK GotoSpriteAnimationLabel(void *, M2C_UNK);
-    if (GetScreenFlag(M2C_FIELD(arg3, u8 *, 0x35)) == 1) {
+    if (GetScreenFlag(M2C_FIELD(arg3, u8 *, TEXT_LAYER_ENGINE)) == 1) {
         return;
     }
     if (IsScreenFadeActive() != 0) {
@@ -79,7 +79,7 @@ void HandleEntityLinkResult(M2C_UNK arg0, M2C_UNK arg1, M2C_UNK arg2, void *arg3
     if (arg0 == 0) {
         return;
     }
-    CreateNetErrorSprite(M2C_FIELD(arg3, s8 *, 0x35), M2C_FIELD(arg3, u16 *, 0x36), arg0, arg1, arg2, arg3);
+    CreateNetErrorSprite(M2C_FIELD(arg3, s8 *, TEXT_LAYER_ENGINE), M2C_FIELD(arg3, u16 *, TEXT_LAYER_VALUE), arg0, arg1, arg2, arg3);
     ClearNetErrorVeneer();
     switch (arg2) {
     case 0:
@@ -125,7 +125,7 @@ if(engineMode==1&&bank!=g3DSpriteEngineSub)continue;
 if(engineMode==3&&bank!=savedEngine)continue;
 label=CreateTextLayerChild(entity);
 RenderTextLayerMessage(label,0,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x4200001b);
-M2C_FIELD(label,s32 *,0x58)=((M2C_FIELD(label,s32 *,0x58)|0x1000)&~0x400)|0x800;
+M2C_FIELD(label,s32 *,TEXT_LAYER_PANEL_STATE)=((M2C_FIELD(label,s32 *,TEXT_LAYER_PANEL_STATE)|0x1000)&~0x400)|0x800;
 }while(++slot<2);
 gCur3DSpriteEngine=savedEngine;
 }
@@ -261,22 +261,22 @@ void Ov010_ShowLocalSaveSprites(M2C_UNK owner) {
 }
 
 /* Refresh the entity's sprite on the selected display banks, then queue command 19. */
-void func_ov010_0222b140(void *entity) {
+void Ov010_ShowEntityStatusLabel(void *entity) {
 M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);
 extern s32 g3DSpriteEngineSub,g3DSpriteEngineMain,gCur3DSpriteEngine;
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
-if(M2C_FIELD(entity,s8 *,0x35)>=0&&FindTextLayer())StartWindowClose();
-if(M2C_FIELD(entity,s8 *,0x35)>=0){
+if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0&&FindTextLayer())StartWindowClose();
+if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)>=0){
 savedBank=gCur3DSpriteEngine;i=0;
 do {
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
 created=CreateTextLayer(entity);
-RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,0x36)<<5,0x4200001f);
-M2C_FIELD(created,s32 *,0x58)|=0x1000;
+RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x4200001f);
+M2C_FIELD(created,s32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 }while(++i<2);
 gCur3DSpriteEngine=savedBank;
 }
@@ -299,8 +299,8 @@ if(engine==0&&bank!=g3DSpriteEngineMain)continue;
 if(engine==1&&bank!=g3DSpriteEngineSub)continue;
 if(engine==3&&bank!=savedBank)continue;
 sprite=CreateTextLayerChild(entity);
-RenderTextLayerMessage(sprite,0,M2C_FIELD(entity,u16 *,0x36)<<5,0x4200001e);
-M2C_FIELD(sprite,s32 *,0x58)=((M2C_FIELD(sprite,s32 *,0x58)|0x1000)&~0x400)|0x800;
+RenderTextLayerMessage(sprite,0,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x4200001e);
+M2C_FIELD(sprite,s32 *,TEXT_LAYER_PANEL_STATE)=((M2C_FIELD(sprite,s32 *,TEXT_LAYER_PANEL_STATE)|0x1000)&~0x400)|0x800;
 }while(++i<2);
 gCur3DSpriteEngine=savedBank;
 }
@@ -308,7 +308,7 @@ GotoSpriteAnimationLabel((s32)entity,7);
 }
 
 /* Creates a draw entry in both active banks when the entity's bank selector allows. */
-void func_ov010_0222b314(void *entity) {
+void Ov010_ShowNasErrorLabel(void *entity) {
     s32 GetLastNasError();
     M2C_UNK RenderTextLayerMessage(void *, M2C_UNK, s32, s32);
     void *CreateTextLayer(void *);
@@ -323,7 +323,7 @@ void func_ov010_0222b314(void *entity) {
     s32 savedBank;
 
     if ((GetLastNasError() == 2) || (M2C_FIELD(entity, s8 *, 0x3C) != 0)) {
-        if ((s32) M2C_FIELD(entity, s8 *, 0x35) >= 0) {
+        if ((s32) M2C_FIELD(entity, s8 *, TEXT_LAYER_ENGINE) >= 0) {
             savedBank = gCur3DSpriteEngine;
             for (i = 0; i < 2; ++i) {
                 if (i == 0) {
@@ -332,7 +332,7 @@ void func_ov010_0222b314(void *entity) {
                     bank = g3DSpriteEngineSub;
                 }
                 gCur3DSpriteEngine = bank;
-                mode = M2C_FIELD(entity, s8 *, 0x35);
+                mode = M2C_FIELD(entity, s8 *, TEXT_LAYER_ENGINE);
                 if (mode == 0 && bank != g3DSpriteEngineMain) {
                     continue;
                 }
@@ -343,8 +343,8 @@ void func_ov010_0222b314(void *entity) {
                     continue;
                 }
                 created = CreateTextLayer(entity);
-                RenderTextLayerMessage(created, 2, M2C_FIELD(entity, u16 *, 0x36) << 5, 0x4200001C);
-                M2C_FIELD(created, s32 *, 0x58) = (s32) (M2C_FIELD(created, s32 *, 0x58) | 0x1000);
+                RenderTextLayerMessage(created, 2, M2C_FIELD(entity, u16 *, TEXT_LAYER_VALUE) << 5, 0x4200001C);
+                M2C_FIELD(created, s32 *, TEXT_LAYER_PANEL_STATE) = (s32) (M2C_FIELD(created, s32 *, TEXT_LAYER_PANEL_STATE) | 0x1000);
             }
             gCur3DSpriteEngine = savedBank;
         }
@@ -364,7 +364,7 @@ void Ov010EntitySpriteNoOp(void) {
    its "go" label, refreshes that label on the display banks the layer selects (one call
    per bank: the message id starts at 0x42000017), and moves on to the animation that
    follows it. */
-void func_ov010_0222b418(void *layer) {
+void Ov010_UnlockMapStartButton(void *layer) {
     void *CreateTextLayer(void *);
     M2C_UNK RenderTextLayerMessage(void *, M2C_UNK, s32, s32);
     extern s32 g3DSpriteEngineSub, g3DSpriteEngineMain, gCur3DSpriteEngine;
@@ -394,7 +394,7 @@ void func_ov010_0222b418(void *layer) {
             if (temp_r1 == 3 && var_r2 != temp_r9) continue;
             temp_r0 = CreateTextLayer(layer);
             RenderTextLayerMessage(temp_r0, 2, (s32)M2C_FIELD(layer, u16 *, TEXT_LAYER_VALUE) << 5, 0x42000017);
-            M2C_FIELD(temp_r0, s32 *, 0x58) = (s32)(M2C_FIELD(temp_r0, s32 *, 0x58) | 0x1000);
+            M2C_FIELD(temp_r0, s32 *, TEXT_LAYER_PANEL_STATE) = (s32)(M2C_FIELD(temp_r0, s32 *, TEXT_LAYER_PANEL_STATE) | 0x1000);
         } while (++var_r8 < 2);
         gCur3DSpriteEngine = temp_r9;
     }
@@ -405,7 +405,7 @@ void func_ov010_0222b418(void *layer) {
 /* Draws the "chosen" label of the entity on the display banks the entity asks
  * for (0 = main engine, 1 = sub engine, 3 = the active engine) and moves the
  * entity to animation 14. */
-void func_ov010_0222b520(void *entity) {
+void Ov010_ShowChosenLabel(void *entity) {
 M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);M2C_UNK GotoSpriteAnimationLabel(s32,s32);M2C_UNK SetPanelChoice(void *,s32);
 extern s32 g3DSpriteEngineSub,g3DSpriteEngineMain,gCur3DSpriteEngine;
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
@@ -419,7 +419,7 @@ if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
 created=CreateTextLayer(entity);
 RenderTextLayerMessage(created,3,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x4200001a);
-M2C_FIELD(created,s32 *,0x58)|=0x1000;
+M2C_FIELD(created,s32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 SetPanelChoice(created,1);
 }while(++i<2);
 gCur3DSpriteEngine=savedBank;
@@ -430,22 +430,22 @@ GotoSpriteAnimationLabel((s32)entity,14);
 /* Show the "map confirm" prompt for the entity: with the confirm prompt enabled, draw the
    prompt label on the display bank the entity asks for (0 = main, 1 = sub, 3 = the active
    engine); otherwise play the entity's cancel animation. */
-void func_ov010_0222b604(void *entity) {
+void Ov010_ShowMapConfirmPrompt(void *entity) {
 M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);
 extern s32 g3DSpriteEngineSub,g3DSpriteEngineMain,gCur3DSpriteEngine;
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
 if(IsMapConfirmEnabled()){
-if(M2C_FIELD(entity,s8 *,0x35)<0)return;
+if(M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE)<0)return;
 savedBank=gCur3DSpriteEngine;i=0;
 do {
 if(i==0)bank=g3DSpriteEngineMain;else bank=g3DSpriteEngineSub;
-gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,0x35);
+gCur3DSpriteEngine=bank;mode=M2C_FIELD(entity,s8 *,TEXT_LAYER_ENGINE);
 if(mode==0&&bank!=g3DSpriteEngineMain)continue;
 if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
 created=CreateTextLayer(entity);
-RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,0x36)<<5,0x42000019);
-M2C_FIELD(created,s32 *,0x58)|=0x1000;
+RenderTextLayerMessage(created,2,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000019);
+M2C_FIELD(created,s32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 }while(++i<2);
 gCur3DSpriteEngine=savedBank;return;
 }
@@ -455,7 +455,7 @@ GotoSpriteAnimationLabel((s32)entity,1);
 /* Draws the entity's "decided" label on the display banks the entity asks for
  * (0 = main engine, 1 = sub engine, 3 = the active engine) and moves the entity
  * to animation 13. */
-void func_ov010_0222b6ec(void *entity) {
+void Ov010_ShowDecidedLabel(void *entity) {
 M2C_UNK RenderTextLayerMessage(void *,M2C_UNK,s32,s32);void *CreateTextLayer(void *);
 extern s32 g3DSpriteEngineSub,g3DSpriteEngineMain,gCur3DSpriteEngine;
 s32 savedBank;u32 bank;s32 i;s8 mode;void *created;
@@ -469,7 +469,7 @@ if(mode==1&&bank!=g3DSpriteEngineSub)continue;
 if(mode==3&&bank!=savedBank)continue;
 created=CreateTextLayer(entity);
 RenderTextLayerMessage(created,3,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000018);
-M2C_FIELD(created,s32 *,0x58)|=0x1000;
+M2C_FIELD(created,s32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 SetPanelChoice(created,1);
 }while(++i<2);
 gCur3DSpriteEngine=savedBank;
@@ -499,7 +499,7 @@ if(engineMode==1&&bank!=g3DSpriteEngineSub)continue;
 if(engineMode==3&&bank!=savedEngine)continue;
 label=CreateTextLayer(entity);
 RenderTextLayerMessage(label,2,M2C_FIELD(entity,u16 *,TEXT_LAYER_VALUE)<<5,0x42000016);
-M2C_FIELD(label,s32 *,0x58)|=0x1000;
+M2C_FIELD(label,s32 *,TEXT_LAYER_PANEL_STATE)|=0x1000;
 }while(++slot<2);
 gCur3DSpriteEngine=savedEngine;
 }

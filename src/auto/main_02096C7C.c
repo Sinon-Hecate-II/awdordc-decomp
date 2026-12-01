@@ -125,30 +125,32 @@ void EnableSpriteLayers(void) {
    selection: configures the background banks, then clears the five layer mode
    bits of the main and/or sub engine's sprite bank. */
 void DisableSpriteLayers(void) {
-M2C_UNK Set3DSpriteVramBanks();
-M2C_UNK Apply3DSpriteDisplayConfig();
-s32 Get3DSpriteTargetMode();
-M2C_UNK ApplyScreenMode(M2C_UNK);
-extern void *gCur3DSpriteEngine,*g3DSpriteEngineSub,*g3DSpriteEngineMain;
-u16 *volatile layer0;u16 *volatile layer1;u16 *volatile layer2;u16 *volatile layer3;u16 *volatile layer4;
-void *savedEngine; s32 engineIndex;
-Set3DSpriteVramBanks();
-savedEngine=gCur3DSpriteEngine;
-engineIndex=0;
-do {
-gCur3DSpriteEngine=engineIndex==0?g3DSpriteEngineMain:g3DSpriteEngineSub;
-if((Get3DSpriteTargetMode()!=0||gCur3DSpriteEngine==g3DSpriteEngineMain)&&(Get3DSpriteTargetMode()!=1||gCur3DSpriteEngine==g3DSpriteEngineSub)&&(Get3DSpriteTargetMode()!=3||gCur3DSpriteEngine==savedEngine)){
-Apply3DSpriteDisplayConfig();
-layer0=*(u16 **)gCur3DSpriteEngine;*layer0=*layer0&~DS3D_BANK_MODE0;
-layer1=*(u16 **)gCur3DSpriteEngine;*layer1=*layer1&~DS3D_BANK_MODE1;
-layer2=*(u16 **)gCur3DSpriteEngine;*layer2=*layer2&~DS3D_BANK_MODE2;
-layer3=*(u16 **)gCur3DSpriteEngine;*layer3=*layer3&~DS3D_BANK_MODE3;
-layer4=*(u16 **)gCur3DSpriteEngine;*layer4=*layer4&~DS3D_BANK_MODE4;
-ApplyScreenMode(3);
-}
-++engineIndex;
-}while(engineIndex<2);
-gCur3DSpriteEngine=savedEngine;
+    M2C_UNK Set3DSpriteVramBanks();
+    M2C_UNK Apply3DSpriteDisplayConfig();
+    s32 Get3DSpriteTargetMode();
+    M2C_UNK ApplyScreenMode(M2C_UNK);
+    extern void *gCur3DSpriteEngine, *g3DSpriteEngineSub, *g3DSpriteEngineMain;
+    u16 *volatile layer0; u16 *volatile layer1; u16 *volatile layer2; u16 *volatile layer3; u16 *volatile layer4;
+    void *savedEngine;
+    s32 engineIndex;
+
+    Set3DSpriteVramBanks();
+    savedEngine = gCur3DSpriteEngine;
+    engineIndex = 0;
+    do {
+        gCur3DSpriteEngine = engineIndex == 0 ? g3DSpriteEngineMain : g3DSpriteEngineSub;
+        if ((Get3DSpriteTargetMode() != 0 || gCur3DSpriteEngine == g3DSpriteEngineMain) && (Get3DSpriteTargetMode() != 1 || gCur3DSpriteEngine == g3DSpriteEngineSub) && (Get3DSpriteTargetMode() != 3 || gCur3DSpriteEngine == savedEngine)) {
+            Apply3DSpriteDisplayConfig();
+            layer0 = *(u16 **) gCur3DSpriteEngine; *layer0 = *layer0 & ~DS3D_BANK_MODE0;
+            layer1 = *(u16 **) gCur3DSpriteEngine; *layer1 = *layer1 & ~DS3D_BANK_MODE1;
+            layer2 = *(u16 **) gCur3DSpriteEngine; *layer2 = *layer2 & ~DS3D_BANK_MODE2;
+            layer3 = *(u16 **) gCur3DSpriteEngine; *layer3 = *layer3 & ~DS3D_BANK_MODE3;
+            layer4 = *(u16 **) gCur3DSpriteEngine; *layer4 = *layer4 & ~DS3D_BANK_MODE4;
+            ApplyScreenMode(3);
+        }
+        ++engineIndex;
+    } while (engineIndex < 2);
+    gCur3DSpriteEngine = savedEngine;
 }
 
 /* Marks sprite layer 1 dirty on each 3D-sprite engine the screen target selects
@@ -195,13 +197,13 @@ void SetMessagePanelLayout(s8 layout) {
  * record (ScenePanelState.tileAttr, +0x04). */
 void SetScenePanelTileAttr(s32 panelIndex, s16 tileAttr) {
     s32 *GetScenePanelState();
-    M2C_FIELD(GetScenePanelState(panelIndex), s16 *, 4) = tileAttr;
+    ((ScenePanelState *) GetScenePanelState(panelIndex))->tileAttr = tileAttr;
 }
 
 /* Draw scene panel `panelIndex` with OBJ palette slot `palette`. */
 void SetScenePanelPaletteSlot(s32 panelIndex, s8 palette) {
     s32 *GetScenePanelState();
-    M2C_FIELD(GetScenePanelState(panelIndex), s8 *, 6) = palette;
+    ((ScenePanelState *) GetScenePanelState(panelIndex))->palette = palette;
 }
 
 /* Store `mode` as scene panel `panelIndex`'s text layout mode and set the panel's
@@ -243,10 +245,20 @@ void SetPanelFaceHidden(s32 panelIndex, s32 hidden) {
 /* Give face slot 0 of scene panel panelIndex the face id and expression a
  * message-box script asks for, then refresh the panel's palette. */
 void SetScenePanelFace(s32 panelIndex, s32 faceId, s32 expression) {
-s32 GetFacePaletteStyle(void); void SetFaceSpritePalette(void *,u32);void SetFaceSpritePose(void *,s32,s32,s32);s32 panel,faceChild;void *face;
-panel=FindScenePanel((u16)panelIndex);if(!panel)return;
-face=Get3DSpriteChild(panel,0);faceChild=M2C_FIELD(face,s32 *,FACE_SPRITE_CHILD);
-SetFaceSpritePalette(face,(u8)GetFacePaletteStyle());SetFaceSpritePose(face,faceId,expression+5,1);SetFaceSpriteFace(faceChild,faceId);UpdateScenePanelPalette(panel);
+    s32 GetFacePaletteStyle(void);
+    void SetFaceSpritePalette(void *, u32);
+    void SetFaceSpritePose(void *, s32, s32, s32);
+    s32 panel, faceChild;
+    void *face;
+
+    panel = FindScenePanel((u16) panelIndex);
+    if (!panel) return;
+    face = Get3DSpriteChild(panel, 0);
+    faceChild = M2C_FIELD(face, s32 *, FACE_SPRITE_CHILD);
+    SetFaceSpritePalette(face, (u8) GetFacePaletteStyle());
+    SetFaceSpritePose(face, faceId, expression + 5, 1);
+    SetFaceSpriteFace(faceChild, faceId);
+    UpdateScenePanelPalette(panel);
 }
 
 /* ShowPanelFace: shows face slot faceIndex (0 or 1) of the scene panel — the
@@ -335,17 +347,18 @@ void ScenePanelFaceOpNoOp(s32 faceIndex, s32 value1, s32 value2, s32 value3) {
  * style, and set the slot's linked face child to the same face. */
 void SetScenePanelFaceSlot(s32 faceSlot, s32 faceId, s32 expression) {
     s32 GetFacePaletteStyle(void);
-    void SetFaceSpritePalette(void *,u32);
-    void SetFaceSpritePose(void *,s32,s32,s32);
-    s32 panel,faceChild;
+    void SetFaceSpritePalette(void *, u32);
+    void SetFaceSpritePose(void *, s32, s32, s32);
+    s32 panel, faceChild;
     void *face;
-    panel=FindScenePanel(SCENE_PANEL_BOTTOM);
-    if(!panel)return;
-    face=Get3DSpriteChild(panel,faceSlot);
-    faceChild=M2C_FIELD(face,s32 *,FACE_SPRITE_CHILD);
-    SetFaceSpritePalette(face,(u8)GetFacePaletteStyle());
-    SetFaceSpritePose(face,faceId,expression+8,1);
-    SetFaceSpriteFace(faceChild,faceId);
+
+    panel = FindScenePanel(SCENE_PANEL_BOTTOM);
+    if (!panel) return;
+    face = Get3DSpriteChild(panel, faceSlot);
+    faceChild = M2C_FIELD(face, s32 *, FACE_SPRITE_CHILD);
+    SetFaceSpritePalette(face, (u8) GetFacePaletteStyle());
+    SetFaceSpritePose(face, faceId, expression + 8, 1);
+    SetFaceSpriteFace(faceChild, faceId);
 }
 
 /* Hide the face of slot `faceSlot` (0 or 1) in the bottom scene panel when

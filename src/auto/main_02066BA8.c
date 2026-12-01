@@ -177,12 +177,12 @@ s32 WriteFormatBuffer(FormatBuffer *state, M2C_UNK data, u32 count) {
 s32 StdoutPrintf(char *format, ...) {
     extern u8 gStdoutStream[], gSocketManager[], gStreamMutexStdout[];
     extern s32 gStreamLockOwner[], gStreamLockDepth[];
-    s32 func_0206ad4c(void *, s32);
+    s32 fwide(void *, s32);
     s32 TryLockMutex(void *);
     u32 FormatString();
     s32 result;
     char *args;
-    if (func_0206ad4c(gStdoutStream, -1) >= 0) return -1;
+    if (fwide(gStdoutStream, -1) >= 0) return -1;
     if (!TryLockMutex(gStreamMutexStdout)) {
         gStreamLockOwner[STREAM_LOCK_STDOUT] = M2C_FIELD(M2C_FIELD(gSocketManager, void **, 4), s32 *, STREAM_THREAD_ID);
         gStreamLockDepth[STREAM_LOCK_STDOUT] = 1;

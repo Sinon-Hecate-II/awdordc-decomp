@@ -1,6 +1,7 @@
 /* 24 functions from 0x021743F0 to 0x02175310 (ov000), found by ds-decomp. */
 #include "common.h"
 #include "ds3dsprite.h"
+#include "battle_map.h"
 
 typedef Ov000InfoMenu Ov000MenuState;
 typedef struct { u16 pad[3]; u16 low:15, flag:1; } Ov000Flags;
@@ -9,96 +10,171 @@ typedef struct { u16 pad[3]; u16 low:15, flag:1; } Ov000Flags;
  * opens the terrain or unit-statistics panel for the cell under the cursor and
  * runs the panel's state machine. */
 void Ov000_InfoWindow_Update(Ov000MenuState *menu) {
-extern void **gCurrentMap; extern void *gCur3DSpriteEngine; extern void *g3DSpriteEngineSub; extern Ov000MenuState *gOv000InfoWindow; extern u8 gProductionMenuScreenClass[];
-int GetMapInputState(void); int FindObjectByClass(void *); s32 GetCellTerrainId(s32,s32);
-void Ov000_InfoWindow_SetUnitFlags(void *); void Ov000_InfoWindow_ClearUnitFlags(void *); void Ov000_InfoWindow_ShowTerrain(void *,s32); void Ov000_InfoWindow_OpenCell(void *,s32,s32);
-void Ov000_InfoPanel_Refresh(void *); void func_ov000_02172654(void *); void RemoveMapViewSpritesEntry(void *); void Ov000_StatsWindow_Reset(void *); void func_ov000_02175234(void *); void Ov000_StatsWindow_CloseNoOp();
-s32 x=M2C_FIELD(*gCurrentMap,s16 *,0x52c2), y=M2C_FIELD(*gCurrentMap,s16 *,0x52c4);
-void *saved=gCur3DSpriteEngine; s32 mode;
-gCur3DSpriteEngine=g3DSpriteEngineSub;
-Ov000_InfoWindow_SetUnitFlags(menu);
-mode=GetMapInputState();
-switch(mode) {
-case 2:
-if(menu->prevMode!=GetMapInputState())menu->trigger=1;
-if(menu->trigger){
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|16;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|32;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|64;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|128;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|256;}
-if(menu->pendingState!=OV000_INFO_NO_TERRAIN)menu->pendingState=OV000_INFO_NO_TERRAIN;
-Ov000_InfoWindow_ShowTerrain(gOv000InfoWindow,-1); menu->hasUnit=0;
-}
-menu->cursorX=x; menu->cursorY=y;
-menu->pressed=0; menu->trigger=0; break;
-case 0: case 1:
-if(menu->prevMode!=GetMapInputState())menu->trigger=1;
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|16;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|32;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|64;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|128;}
-{u16 * volatile p=*(u16 **)gCur3DSpriteEngine; p[0]=p[0]|256;}
-if(x!=menu->cursorX||y!=menu->cursorY){
-menu->animFrame=0; menu->cursorX=x; menu->cursorY=y;
-}
-if(menu->animFrame>=0){
-if(menu->animFrame<4)menu->animFrame++;
-else {M2C_FIELD(menu,u8 *,0x1a)=255; menu->trigger=1;}
-}
-{u8 confirm=FindObjectByClass(gProductionMenuScreenClass)!=0;
-if(menu->pressed&&!confirm)menu->trigger=1;
-menu->pressed=confirm;
-}
-if(menu->trigger){
-void *unit=0; s32 terrain;
-menu->trigger=0;
-if(menu->pressed)menu->pendingState=OV000_INFO_UNIT_STATS;
-else {
-void *map=*gCurrentMap; u32 cell=x+((u16 *)((u8 *)map+0x3758))[y];
-void *occupant=(u8 *)map+0x59a4+((u8 *)map)[cell]*14;
-if((u8)(M2C_FIELD((u8 *)map+(cell>>3),u8 *,0x5201)&(1<<(cell&7)))){
-if(occupant==0 || ((u32)(M2C_FIELD(occupant,u8 *,0)<<26)>>26)==0){
-void *selected=M2C_FIELD(map,void **,0x52d0);
-if(selected && M2C_FIELD(selected,u8 *,1)==x && M2C_FIELD(selected,u8 *,2)==y)occupant=selected;
-}
-if(occupant && ((u32)(M2C_FIELD(occupant,u8 *,0)<<26)>>26)==0)unit=0; else unit=occupant;
-}
-terrain=GetCellTerrainId(x,y);
-if(unit){menu->hasUnit=1;Ov000_InfoWindow_OpenCell(gOv000InfoWindow,(s32)unit,terrain);}
-else {menu->hasUnit=0;Ov000_InfoWindow_ShowTerrain(gOv000InfoWindow,terrain);}
-}
-}break;
-}
-Ov000_InfoWindow_ClearUnitFlags(menu); menu->prevMode=GetMapInputState();
-switch(menu->state){
-case 1:
-if(menu->pendingState!=0&&menu->pendingState!=1){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;}break;
-case 2:
-M2C_FIELD(menu->panel,u8 *,0x15)=0;
-if(menu->refresh){menu->refresh=0;Ov000_InfoPanel_Refresh(menu->panel);}
-func_ov000_02172654(menu->panel);
-if(menu->pendingState){
-if(menu->pendingState==OV000_INFO_NO_TERRAIN){menu->state=menu->pendingState;menu->pendingState=0;M2C_FIELD(menu->panel,s32 *,4)=1;}
-else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;RemoveMapViewSpritesEntry(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
-}break;
-case 3:
-M2C_FIELD(menu->panel,u8 *,0x15)=1;
-if(menu->refresh){menu->refresh=0;Ov000_InfoPanel_Refresh(menu->panel);}
-func_ov000_02172654(menu->panel);
-if(menu->pendingState){
-if(menu->pendingState==OV000_INFO_TERRAIN){menu->state=menu->pendingState;menu->pendingState=0;M2C_FIELD(menu->panel,s32 *,4)=1;}
-else if(menu->pendingState==OV000_INFO_UNIT_STATS){menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;RemoveMapViewSpritesEntry(menu->panel);M2C_FIELD(menu->statsWindow,s32 *,0)=M2C_FIELD(menu->panel,s32 *,0)&255;}
-}break;
-case 4:
-if(menu->refresh){menu->refresh=0;Ov000_StatsWindow_Reset(menu->statsWindow);}
-func_ov000_02175234(menu->statsWindow);
-if(menu->pendingState!=0&&menu->pendingState!=OV000_INFO_UNIT_STATS){
-menu->state=menu->pendingState;menu->pendingState=0;menu->refresh=1;
-Ov000_StatsWindow_CloseNoOp(menu->statsWindow);M2C_FIELD(menu->panel,s32 *,0)=M2C_FIELD(menu->statsWindow,s32 *,0)&255;
-}break;
-}
-gCur3DSpriteEngine=saved;
+    extern void **gCurrentMap;
+    extern void *gCur3DSpriteEngine;
+    extern void *g3DSpriteEngineSub;
+    extern Ov000MenuState *gOv000InfoWindow;
+    extern u8 gProductionMenuScreenClass[];
+    int GetMapInputState(void);
+    int FindObjectByClass(void *);
+    s32 GetCellTerrainId(s32, s32);
+    void Ov000_InfoWindow_SetUnitFlags(void *);
+    void Ov000_InfoWindow_ClearUnitFlags(void *);
+    void Ov000_InfoWindow_ShowTerrain(void *, s32);
+    void Ov000_InfoWindow_OpenCell(void *, s32, s32);
+    void Ov000_InfoPanel_Refresh(void *);
+    void Ov000_InfoPanel_Update(void *);
+    void RemoveMapViewSpritesEntry(void *);
+    void Ov000_StatsWindow_Reset(void *);
+    void Ov000_StatsWindow_Update(void *);
+    void Ov000_StatsWindow_CloseNoOp();
+    s32 x = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), y = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y);
+    void *saved = gCur3DSpriteEngine;
+    s32 mode;
+
+    gCur3DSpriteEngine = g3DSpriteEngineSub;
+    Ov000_InfoWindow_SetUnitFlags(menu);
+    mode = GetMapInputState();
+    switch (mode) {
+    case 2:
+        if (menu->prevMode != GetMapInputState()) menu->trigger = 1;
+        if (menu->trigger) {
+            { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 16; }
+            { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 32; }
+            { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 64; }
+            { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 128; }
+            { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 256; }
+            if (menu->pendingState != OV000_INFO_NO_TERRAIN) menu->pendingState = OV000_INFO_NO_TERRAIN;
+            Ov000_InfoWindow_ShowTerrain(gOv000InfoWindow, -1);
+            menu->hasUnit = 0;
+        }
+        menu->cursorX = x;
+        menu->cursorY = y;
+        menu->pressed = 0;
+        menu->trigger = 0;
+        break;
+    case 0:
+    case 1:
+        if (menu->prevMode != GetMapInputState()) menu->trigger = 1;
+        { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 16; }
+        { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 32; }
+        { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 64; }
+        { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 128; }
+        { u16 *volatile p = *(u16 **) gCur3DSpriteEngine; p[0] = p[0] | 256; }
+        if (x != menu->cursorX || y != menu->cursorY) {
+            menu->animFrame = 0;
+            menu->cursorX = x;
+            menu->cursorY = y;
+        }
+        if (menu->animFrame >= 0) {
+            if (menu->animFrame < 4) menu->animFrame++;
+            else {
+                M2C_FIELD(menu, u8 *, 0x1A) = 255;
+                menu->trigger = 1;
+            }
+        }
+        {
+            u8 confirm = FindObjectByClass(gProductionMenuScreenClass) != 0;
+            if (menu->pressed && !confirm) menu->trigger = 1;
+            menu->pressed = confirm;
+        }
+        if (menu->trigger) {
+            void *unit = 0;
+            s32 terrain;
+            menu->trigger = 0;
+            if (menu->pressed) menu->pendingState = OV000_INFO_UNIT_STATS;
+            else {
+                void *map = *gCurrentMap;
+                u32 cell = x + ((u16 *) ((u8 *) map + MAP_ROW_OFFSETS))[y];
+                void *occupant = (u8 *) map + MAP_UNIT_RECORDS + ((u8 *) map)[cell] * MAP_UNIT_STRIDE;
+                if ((u8) (M2C_FIELD((u8 *) map + (cell >> 3), u8 *, MAP_CELL_BITMAP) & (1 << (cell & 7)))) {
+                    if (occupant == 0 || ((u32) (M2C_FIELD(occupant, u8 *, MAP_UNIT_KIND) << 26) >> 26) == 0) {
+                        void *selected = M2C_FIELD(map, void **, MAP_CURSOR_UNIT);
+                        if (selected && M2C_FIELD(selected, u8 *, MAP_UNIT_X) == x && M2C_FIELD(selected, u8 *, MAP_UNIT_Y) == y) occupant = selected;
+                    }
+                    if (occupant && ((u32) (M2C_FIELD(occupant, u8 *, MAP_UNIT_KIND) << 26) >> 26) == 0) unit = 0;
+                    else unit = occupant;
+                }
+                terrain = GetCellTerrainId(x, y);
+                if (unit) {
+                    menu->hasUnit = 1;
+                    Ov000_InfoWindow_OpenCell(gOv000InfoWindow, (s32) unit, terrain);
+                } else {
+                    menu->hasUnit = 0;
+                    Ov000_InfoWindow_ShowTerrain(gOv000InfoWindow, terrain);
+                }
+            }
+        }
+        break;
+    }
+    Ov000_InfoWindow_ClearUnitFlags(menu);
+    menu->prevMode = GetMapInputState();
+    switch (menu->state) {
+    case 1:
+        if (menu->pendingState != 0 && menu->pendingState != 1) {
+            menu->state = menu->pendingState;
+            menu->pendingState = 0;
+            menu->refresh = 1;
+        }
+        break;
+    case 2:
+        M2C_FIELD(menu->panel, u8 *, OV000_INFO_PANEL_NO_TERRAIN) = 0;
+        if (menu->refresh) {
+            menu->refresh = 0;
+            Ov000_InfoPanel_Refresh(menu->panel);
+        }
+        Ov000_InfoPanel_Update(menu->panel);
+        if (menu->pendingState) {
+            if (menu->pendingState == OV000_INFO_NO_TERRAIN) {
+                menu->state = menu->pendingState;
+                menu->pendingState = 0;
+                M2C_FIELD(menu->panel, s32 *, OV000_INFO_PANEL_DRAW_MODE) = 1;
+            } else if (menu->pendingState == OV000_INFO_UNIT_STATS) {
+                menu->state = menu->pendingState;
+                menu->pendingState = 0;
+                menu->refresh = 1;
+                RemoveMapViewSpritesEntry(menu->panel);
+                M2C_FIELD(menu->statsWindow, s32 *, 0) = M2C_FIELD(menu->panel, s32 *, 0) & 255;
+            }
+        }
+        break;
+    case 3:
+        M2C_FIELD(menu->panel, u8 *, OV000_INFO_PANEL_NO_TERRAIN) = 1;
+        if (menu->refresh) {
+            menu->refresh = 0;
+            Ov000_InfoPanel_Refresh(menu->panel);
+        }
+        Ov000_InfoPanel_Update(menu->panel);
+        if (menu->pendingState) {
+            if (menu->pendingState == OV000_INFO_TERRAIN) {
+                menu->state = menu->pendingState;
+                menu->pendingState = 0;
+                M2C_FIELD(menu->panel, s32 *, OV000_INFO_PANEL_DRAW_MODE) = 1;
+            } else if (menu->pendingState == OV000_INFO_UNIT_STATS) {
+                menu->state = menu->pendingState;
+                menu->pendingState = 0;
+                menu->refresh = 1;
+                RemoveMapViewSpritesEntry(menu->panel);
+                M2C_FIELD(menu->statsWindow, s32 *, 0) = M2C_FIELD(menu->panel, s32 *, 0) & 255;
+            }
+        }
+        break;
+    case 4:
+        if (menu->refresh) {
+            menu->refresh = 0;
+            Ov000_StatsWindow_Reset(menu->statsWindow);
+        }
+        Ov000_StatsWindow_Update(menu->statsWindow);
+        if (menu->pendingState != 0 && menu->pendingState != OV000_INFO_UNIT_STATS) {
+            menu->state = menu->pendingState;
+            menu->pendingState = 0;
+            menu->refresh = 1;
+            Ov000_StatsWindow_CloseNoOp(menu->statsWindow);
+            M2C_FIELD(menu->panel, s32 *, 0) = M2C_FIELD(menu->statsWindow, s32 *, 0) & 255;
+        }
+        break;
+    }
+    gCur3DSpriteEngine = saved;
 }
 
 /* Flag both info panels as showing a unit when the cell under the map cursor
@@ -174,39 +250,41 @@ void Ov000_InfoWindow_ShowTerrain(void *menuPtr, s32 terrainId) {
  * between the terrain description and the statistics of the unit standing on
  * the cell (bit 0x8000 of the global flags forces the terrain panel). */
 void Ov000_InfoWindow_TogglePanel(void *menu) {
-extern void **gCurrentMap;
-extern Ov000Flags gOptionBits;
-extern Ov000MenuState *gOv000InfoWindow;
-s32 GetCellTerrainId(s32,s32);
-void *unit;
-void *map=*gCurrentMap;
-s32 cellX=M2C_FIELD(map,s16 *,0x52c2);
-s32 cellY=M2C_FIELD(map,s16 *,0x52c4);
-u32 cell=cellX+((u16 *)((u8 *)map+0x3758))[cellY];
-unit=(u8 *)map+0x59a4+((u8 *)map)[cell]*14;
-if(!(u8)(M2C_FIELD((u8 *)map+(cell>>3),u8 *,0x5201)&(1<<(cell&7)))) unit=0;
-else {
-if(unit==0 || ((u32)(M2C_FIELD(unit,u8 *,0)<<26)>>26)==0){
-void *selectedUnit=M2C_FIELD(map,void **,0x52d0);
-if(selectedUnit!=0 && M2C_FIELD(selectedUnit,u8 *,1)==cellX && M2C_FIELD(selectedUnit,u8 *,2)==cellY)unit=selectedUnit;
-}
-if(unit && ((u32)(M2C_FIELD(unit,u8 *,0)<<26)>>26)==0)unit=0;
-}
-cell=GetCellTerrainId(cellX,cellY);
-switch(M2C_FIELD(menu,s32 *,8)){
-case 2: case 3: {
-u16 flags=M2C_FIELD(&gOptionBits,u16 *,6);
-void *window=gOv000InfoWindow;
-M2C_FIELD(&gOptionBits,u16 *,6)=flags & ~0x8000;
-Ov000_InfoWindow_OpenCell(window,(s32)unit,cell);
-break; }
-case 4: {
-u16 flags=M2C_FIELD(&gOptionBits,u16 *,6);
-void *window=gOv000InfoWindow;
-M2C_FIELD(&gOptionBits,u16 *,6)=flags | 0x8000;
-Ov000_InfoWindow_ShowTerrain(window,cell);
-break; }
-}
+    extern void **gCurrentMap;
+    extern Ov000Flags gOptionBits;
+    extern Ov000MenuState *gOv000InfoWindow;
+    s32 GetCellTerrainId(s32, s32);
+    void *unit;
+    void *map = *gCurrentMap;
+    s32 cellX = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X);
+    s32 cellY = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y);
+    u32 cell = cellX + ((u16 *) ((u8 *) map + MAP_ROW_OFFSETS))[cellY];
+
+    unit = (u8 *) map + MAP_UNIT_RECORDS + ((u8 *) map)[cell] * MAP_UNIT_STRIDE;
+    if (!(u8) (M2C_FIELD((u8 *) map + (cell >> 3), u8 *, MAP_CELL_BITMAP) & (1 << (cell & 7)))) unit = 0;
+    else {
+        if (unit == 0 || ((u32) (M2C_FIELD(unit, u8 *, MAP_UNIT_KIND) << 26) >> 26) == 0) {
+            void *selectedUnit = M2C_FIELD(map, void **, MAP_CURSOR_UNIT);
+            if (selectedUnit != 0 && M2C_FIELD(selectedUnit, u8 *, MAP_UNIT_X) == cellX && M2C_FIELD(selectedUnit, u8 *, MAP_UNIT_Y) == cellY) unit = selectedUnit;
+        }
+        if (unit && ((u32) (M2C_FIELD(unit, u8 *, MAP_UNIT_KIND) << 26) >> 26) == 0) unit = 0;
+    }
+    cell = GetCellTerrainId(cellX, cellY);
+    switch (M2C_FIELD(menu, s32 *, 8)) {
+    case 2:
+    case 3: {
+        u16 flags = M2C_FIELD(&gOptionBits, u16 *, 6);
+        void *window = gOv000InfoWindow;
+        M2C_FIELD(&gOptionBits, u16 *, 6) = flags & ~0x8000;
+        Ov000_InfoWindow_OpenCell(window, (s32) unit, cell);
+        break; }
+    case 4: {
+        u16 flags = M2C_FIELD(&gOptionBits, u16 *, 6);
+        void *window = gOv000InfoWindow;
+        M2C_FIELD(&gOptionBits, u16 *, 6) = flags | 0x8000;
+        Ov000_InfoWindow_ShowTerrain(window, cell);
+        break; }
+    }
 }
 
 /* Load the graphics of the currently open ov000 map info window. */
@@ -326,7 +404,9 @@ s32 Ov000_InfoWindow_Cancel(void) {
     return 1;
 }
 
-void func_ov000_02174da4(s32 x, s32 y) {
+/* Draw the remaining turn time at (x, y) on the sub engine: a colon, a separator
+ * and the mm:ss digits, using the low-time palette and separator when time runs short. */
+void Ov000_DrawTurnTimer(s32 x, s32 y) {
     extern u16 gTurnTimeConfig[];
     extern void **gCurrentMap;
     extern void *gCur3DSpriteEngine;
@@ -345,8 +425,8 @@ void func_ov000_02174da4(s32 x, s32 y) {
 
     map = *gCurrentMap;
     {
-        void *player = (u8 *)map + M2C_FIELD(map, u16 *, 0x52a4) * 140;
-        s32 elapsed = M2C_FIELD(player, s32 *, 0x682c);
+        void *player = (u8 *) map + M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE;
+        s32 elapsed = M2C_FIELD(player, s32 *, PLAYER_TURN_TIME_OFF);
         if (!elapsed) return;
         total -= elapsed;
     }
@@ -469,7 +549,10 @@ void Ov000_StatsWindow_CloseNoOp(void *window) {
 
 }
 
-void func_ov000_02175234(void *arg0){
+/* Per-frame draw step of the unit-statistics window on the sub engine: run a
+ * requested full or themed redraw, otherwise advance the 0..79 blink counter and
+ * redraw the blinking panel, then run the panel's own tick. */
+void Ov000_StatsWindow_Update(void *arg0) {
     extern void *gCur3DSpriteEngine;
     extern void *g3DSpriteEngineSub;
     void *saved = gCur3DSpriteEngine;

@@ -2,7 +2,12 @@
 #include "common.h"
 #include "string_storage.h"
 
-typedef struct { u8 value; } Flag;
+extern M2C_UNK gOnlineLobbyNameLabelClass;
+extern M2C_UNK gOnlineMatchNameLabelClass;
+extern M2C_UNK gOnlineNameLabelVTable;
+extern M2C_UNK gOnlineAnnounceRefresherClass;
+extern M2C_UNK gOnlineAnnounceRefresherVTable;
+void *StringStorageReplace(void *, M2C_UNK, u32, void *, void *, StringStorageFlag);
 
 /* Entry thunk: disable the map-confirm prompt, forwarding to DisableMapConfirm. */
 void Ov010_DisableMapConfirmEntry(void) {
@@ -34,8 +39,6 @@ void CreateOnlineNameLabel(s8 x, s16 y, M2C_UNK owner) {
     s32 GetLocalPlayerName();
     M2C_UNK EnableMapConfirm();
     s32 IsOnlineSessionFlagSet(M2C_UNK);
-    extern M2C_UNK gOnlineLobbyNameLabelClass;
-    extern M2C_UNK gOnlineNameLabelVTable;
     void *label;
 
     if (IsOnlineSessionFlagSet(OV010_FLAG_MATCHMAKING) != 0) {
@@ -67,8 +70,6 @@ void CreateOnlineMatchNameLabel(s8 x, s16 y, M2C_UNK owner) {
     s32 GetLocalPlayerName();
     M2C_UNK EnableMapConfirm();
     s32 IsOnlineSessionFlagSet(M2C_UNK);
-    extern M2C_UNK gOnlineMatchNameLabelClass;
-    extern M2C_UNK gOnlineNameLabelVTable;
     void *label;
 
     if (IsOnlineSessionFlagSet(OV010_FLAG_STARTED) == 0) {
@@ -116,8 +117,6 @@ void RefreshOnlinePlayerAnnounce(M2C_UNK owner) {
 /* Create the online player-announce refresher owned by `owner` and install its
  * vtable at offset 0. */
 void SpawnOnlinePlayerAnnounceRefresher(M2C_UNK owner) {
-    extern M2C_UNK gOnlineAnnounceRefresherVTable;
-    extern M2C_UNK gOnlineAnnounceRefresherClass;
     M2C_UNK **refresher;
 
     refresher = CreateSpriteFromClass(&gOnlineAnnounceRefresherClass, owner);
@@ -130,7 +129,6 @@ void SpawnOnlinePlayerAnnounceRefresher(M2C_UNK owner) {
  * engine re-announcing the local player. */
 void DeleteOnlineAnnounceRefreshers(void) {
     M2C_UNK DeleteSpriteObjectsOfClass(M2C_UNK *);
-    extern M2C_UNK gOnlineAnnounceRefresherClass;
     DeleteSpriteObjectsOfClass(&gOnlineAnnounceRefresherClass);
 }
 
@@ -216,10 +214,10 @@ void StringStorageAssignText(void *storage, M2C_UNK text) {
  * contents of the stored string `src`, taking `src`'s text from wherever it is
  * held: inline in the small form, or on the heap in the large form. */
 void *StringStorageReplaceWith(void *dst, M2C_UNK pos, u32 remove, void *src) {
-    void *StringStorageReplace(void *, M2C_UNK, u32, void *, void *, Flag);
+    void *StringStorageReplace(void *, M2C_UNK, u32, void *, void *, StringStorageFlag);
     u32 length;
     u8 *text;
-    Flag unused;
+    StringStorageFlag unused;
 
     if (((StringStorage *)src)->large.flag) {
         text = ((StringStorage *)src)->large.data;
@@ -235,9 +233,9 @@ void *StringStorageReplaceWith(void *dst, M2C_UNK pos, u32 remove, void *src) {
  * NUL-terminated C string `text`, whose length StringStorageReplace derives from
  * its start and end pointers. */
 M2C_UNK StringStorageReplaceWithText(void *storage, M2C_UNK pos, u32 remove, M2C_UNK text) {
-    void *StringStorageReplace(void *, M2C_UNK, u32, void *, void *, Flag);
+    void *StringStorageReplace(void *, M2C_UNK, u32, void *, void *, StringStorageFlag);
     s32 StringLength(M2C_UNK);
-    Flag unused;
+    StringStorageFlag unused;
     return (M2C_UNK)StringStorageReplace(storage, pos, remove, (void *)text, (u8 *)text + StringLength(text), unused);
 }
 

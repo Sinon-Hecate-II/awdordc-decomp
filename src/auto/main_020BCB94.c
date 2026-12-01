@@ -51,7 +51,7 @@ s32 GetMapCursorKeyAction(void) {
     extern void *gKeyState;
     u16 pressed;
 
-    pressed = M2C_FIELD(gKeyState, u16 *, 0);
+    pressed = ((KeyState *) gKeyState)->pressed;
     if (pressed & KEY_A) {
         return MAP_ACTION_CONFIRM;
     }
@@ -100,12 +100,12 @@ void SpawnArmySpecialEffect(u8 x, u8 y, M2C_UNK arg2, M2C_UNK arg3, s32 parent) 
 /* Show the army- and variant-specific dialog for a player's unit-view object. */
 void ShowPlayerUnitDialog(void *unitView) {
     extern void **gCurrentMap;
-    extern u8 data_021261a0[];
+    extern u8 gPlayerUnitDialogScripts[];
     void ShowPlayerUnitDialogSequence(s32);
     u32 armyId;
 
     armyId = (u32)(M2C_FIELD((u8 *)*gCurrentMap + M2C_FIELD(unitView, s32 *, PLAYER_UNIT_VIEW_PLAYER) * MAP_PLAYER_STRIDE, s32 *, MAP_PLAYER_STATES + PLAYER_REC_SPRITE) << 24) >> 24;
-    ShowPlayerUnitDialogSequence(M2C_FIELD(data_021261a0 + armyId * 0x9c, s32 *, M2C_FIELD(unitView, s32 *, PLAYER_UNIT_VIEW_VARIANT) * 4));
+    ShowPlayerUnitDialogSequence(M2C_FIELD(gPlayerUnitDialogScripts + armyId * ARMY_DATA_SIZE, s32 *, M2C_FIELD(unitView, s32 *, PLAYER_UNIT_VIEW_VARIANT) * 4));
 }
 
 /* Tail-call thunk: start the break cut-in effect for the given owner by
@@ -147,13 +147,13 @@ void CreatePlayerUnitViewSprite(void *view) {
     extern void **gCurrentMap;
     extern u8 gArmyUnitViewCreate[];
     void SetPlayerSpriteSet(s32, s32);
-    s32 player = M2C_FIELD(view, s32 *, 0x5c);
-    s32 spriteSet = M2C_FIELD(view, s32 *, 0x64);
+    s32 player = M2C_FIELD(view, s32 *, PLAYER_UNIT_VIEW_PLAYER);
+    s32 spriteSet = M2C_FIELD(view, s32 *, PLAYER_UNIT_VIEW_SET);
     u32 armyId;
 
     SetPlayerSpriteSet(player, spriteSet);
-    armyId = (u32)(M2C_FIELD((u8 *)*gCurrentMap + player * 0x8c, s32 *, 0x6810) << 24) >> 24;
-    (*(void (**)(s32, void *))(gArmyUnitViewCreate + armyId * 0x9c + spriteSet * 0x28))(player, view);
+    armyId = (u32)(M2C_FIELD((u8 *)*gCurrentMap + player * MAP_PLAYER_STRIDE, s32 *, MAP_PLAYER_STATES + PLAYER_REC_SPRITE) << 24) >> 24;
+    (*(void (**)(s32, void *))(gArmyUnitViewCreate + armyId * ARMY_DATA_SIZE + spriteSet * 0x28))(player, view);
 }
 
 /* Final step of the on-map player unit view: advance the player's sprite state,
@@ -192,15 +192,25 @@ void CreatePlayerUnitView(s32 player) {
 /* Aim the map cursor at the tile under the stylus: turn the current touch point
  * into map pixel coordinates, divide by a tile's size, clamp it to the map and,
  * when the touch just began, also mark the tile the press started on. */
-void UpdateMapCursorFromTouch(void){extern void *gTouchState;extern void **gCurrentMap;s32 IsTouchInputDisabled(void);void ScreenToMapPosition(u16,u16,s32 *);s32 Divide(s32,s32);void ClampCursorToMap(void);
-s32 pos[3];u16 x=M2C_FIELD(gTouchState,u16 *,TOUCH_CUR_X),y=M2C_FIELD(gTouchState,u16 *,TOUCH_CUR_Y);
-if(IsTouchInputDisabled())return;if(!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))return;
-ScreenToMapPosition(x,y,pos);
-M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)=Divide(pos[0],MAP_TILE_SIZE);
-M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)=Divide(pos[1],MAP_TILE_SIZE);
-ClampCursorToMap();if(!M2C_FIELD(gTouchState,u8 *,TOUCH_STARTED))return;
-M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_X)=M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X);
-M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_Y)=M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y);
+void UpdateMapCursorFromTouch(void) {
+    extern void *gTouchState;
+    extern void **gCurrentMap;
+    s32 IsTouchInputDisabled(void);
+    void ScreenToMapPosition(u16, u16, s32 *);
+    s32 Divide(s32, s32);
+    void ClampCursorToMap(void);
+    s32 pos[3];
+    u16 x = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_X), y = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_Y);
+
+    if (IsTouchInputDisabled()) return;
+    if (!M2C_FIELD(gTouchState, u8 *, TOUCH_ACTIVE)) return;
+    ScreenToMapPosition(x, y, pos);
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = Divide(pos[0], MAP_TILE_SIZE);
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = Divide(pos[1], MAP_TILE_SIZE);
+    ClampCursorToMap();
+    if (!M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED)) return;
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X);
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y) = M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y);
 }
 
 /* Touch-cursor state-entry handler: clear its two held-state counters. */
@@ -232,13 +242,13 @@ void TouchCursor_Update(void *cursor) {
     M2C_UNK Sprite_ResumeAnimation();
     s16 delay;
 
-    delay = M2C_FIELD(cursor, s16 *, 0x4C);
-    if ((s32) delay >= 8) {
+    delay = M2C_FIELD(cursor, s16 *, TOUCH_CURSOR_FRAME_TIMER);
+    if ((s32) delay >= TOUCH_CURSOR_FRAME_LIMIT) {
         Sprite_ResumeAnimation();
         return;
     }
-    if ((s32) delay < 8) {
-        M2C_FIELD(cursor, s16 *, 0x4C) = (s16) (delay + 1);
+    if ((s32) delay < TOUCH_CURSOR_FRAME_LIMIT) {
+        M2C_FIELD(cursor, s16 *, TOUCH_CURSOR_FRAME_TIMER) = (s16) (delay + 1);
     }
 }
 
@@ -292,16 +302,33 @@ u8 IsTouchCursorActive(void) {
  * on-screen direction buttons (up 0x70..0x90, down 0xA0..0xC0, left 0x40..0x60
  * when enabled) give their key, or 4096 when the touch just started on them;
  * 0 when touch input is off. */
-s32 func_020bd13c(s32 enableLeftButton){extern void *gTouchState;s32 IsTouchInputDisabled(void);s32 IsTouchOnMiddleButton(s32,s32);s32 IsTouchOnMapMenuButton(s32,s32);s32 IsTouchOnLeftButton(s32,s32);
-u16 x=M2C_FIELD(gTouchState,u16 *,TOUCH_CUR_X),y=M2C_FIELD(gTouchState,u16 *,TOUCH_CUR_Y);
-if(IsTouchInputDisabled())return 0;if(!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))return 0;
-if(IsTouchOnMiddleButton(x,y)){if(M2C_FIELD(gTouchState,u8 *,TOUCH_STARTED))return 16;return 4096;}
-if(IsTouchOnMapMenuButton(x,y)){if(M2C_FIELD(gTouchState,u8 *,TOUCH_STARTED))return 256;return 4096;}
-if(enableLeftButton&&IsTouchOnLeftButton(x,y)){if(M2C_FIELD(gTouchState,u8 *,TOUCH_STARTED))return 64;return 32;}return 4096;
+s32 GetMapTouchButtonAction(s32 enableLeftButton) {
+    extern void *gTouchState;
+    s32 IsTouchInputDisabled(void);
+    s32 IsTouchOnMiddleButton(s32, s32);
+    s32 IsTouchOnMapMenuButton(s32, s32);
+    s32 IsTouchOnLeftButton(s32, s32);
+    u16 x = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_X), y = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_Y);
+
+    if (IsTouchInputDisabled()) return 0;
+    if (!M2C_FIELD(gTouchState, u8 *, TOUCH_ACTIVE)) return 0;
+    if (IsTouchOnMiddleButton(x, y)) {
+        if (M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED)) return MAP_ACTION_CONFIRM;
+        return 4096;
+    }
+    if (IsTouchOnMapMenuButton(x, y)) {
+        if (M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED)) return MAP_ACTION_MENU;
+        return 4096;
+    }
+    if (enableLeftButton && IsTouchOnLeftButton(x, y)) {
+        if (M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED)) return MAP_ACTION_CLOSE;
+        return MAP_ACTION_CANCEL;
+    }
+    return 4096;
 }
 
 /* Updates the map cursor target from the current stylus position. */
-void func_020bd220(void *arg0) {
+void UpdateMapCursorTargetFromTouchWithSound(void *sound) {
     void ScreenToMapPosition(u16, u16, s32 *);
     s32 Divide(s32, s32);
     void PlaySoundEffect(void *);
@@ -314,41 +341,42 @@ void func_020bd220(void *arg0) {
     u16 touchX, touchY;
     s16 oldX, oldY;
     void *map;
-    touchX = M2C_FIELD(gTouchState, u16 *, 0);
-    touchY = M2C_FIELD(gTouchState, u16 *, 2);
+
+    touchX = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_X);
+    touchY = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_Y);
     map = *gCurrentMap;
-    oldX = M2C_FIELD(map, s16 *, 0x52C2);
-    oldY = M2C_FIELD(map, s16 *, 0x52C4);
+    oldX = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X);
+    oldY = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y);
     if (IsTouchInputDisabled() != 0) return;
-    if (M2C_FIELD(gTouchState, u8 *, 0x12) == 0) {
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_ACTIVE) == 0) {
         DeleteTouchCursor();
         return;
     }
     ScreenToMapPosition(touchX, touchY, coords);
-    M2C_FIELD(*gCurrentMap, s16 *, 0x52C2) = Divide(coords[0], 0x300);
-    M2C_FIELD(*gCurrentMap, s16 *, 0x52C4) = Divide(coords[1], 0x300);
-    if (M2C_FIELD(gTouchState, u8 *, 0x14) != 0) {
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = Divide(coords[0], MAP_TILE_SUBPIXEL);
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = Divide(coords[1], MAP_TILE_SUBPIXEL);
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED) != 0) {
         map = *gCurrentMap;
-        M2C_FIELD(map, s16 *, 0x52CA) = M2C_FIELD(map, s16 *, 0x52C2);
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X) = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X);
         map = *gCurrentMap;
-        M2C_FIELD(map, s16 *, 0x52CC) = M2C_FIELD(map, s16 *, 0x52C4);
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y) = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y);
         map = *gCurrentMap;
-        CreateTouchCursor(M2C_FIELD(map, s16 *, 0x52CA), M2C_FIELD(map, s16 *, 0x52CC));
+        CreateTouchCursor(M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X), M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y));
     }
     map = *gCurrentMap;
-    if (M2C_FIELD(map, s16 *, 0x52CA) != M2C_FIELD(map, s16 *, 0x52C2) ||
-        M2C_FIELD(map, s16 *, 0x52CC) != M2C_FIELD(map, s16 *, 0x52C4)) {
+    if (M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X) != M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X) ||
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y) != M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y)) {
         DeleteTouchCursor();
-        M2C_FIELD(*gCurrentMap, s16 *, 0x52CA) = 0xFF;
-        M2C_FIELD(*gCurrentMap, s16 *, 0x52CC) = 0xFF;
+        M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) = MAP_TOUCH_NO_TILE;
+        M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y) = MAP_TOUCH_NO_TILE;
     }
     map = *gCurrentMap;
-    if (M2C_FIELD(map, s16 *, 0x52C2) == oldX && M2C_FIELD(map, s16 *, 0x52C4) == oldY) return;
-    PlaySoundEffect(arg0);
+    if (M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X) == oldX && M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y) == oldY) return;
+    PlaySoundEffect(sound);
 }
 
 /* Update the map camera target, optionally moving its lookAt and requesting a refresh. */
-void func_020bd3c0(void *arg0) {
+void UpdateMapCursorTargetFromTouchWithMoveSound(void *sound) {
     void ScreenToMapPosition(u16, u16, s32 *);
     s32 Divide(s32, s32);
     void PlaySoundEffect(void *);
@@ -361,46 +389,63 @@ void func_020bd3c0(void *arg0) {
     u16 touchX, touchY;
     s16 oldX, oldY;
     void *map;
-    touchX = M2C_FIELD(gTouchState, u16 *, 0);
-    touchY = M2C_FIELD(gTouchState, u16 *, 2);
+
+    touchX = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_X);
+    touchY = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_Y);
     map = *gCurrentMap;
-    oldX = M2C_FIELD(map, s16 *, 0x52C2);
-    oldY = M2C_FIELD(map, s16 *, 0x52C4);
+    oldX = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X);
+    oldY = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y);
     if (IsTouchInputDisabled() != 0) return;
-    if (M2C_FIELD(gTouchState, u8 *, 0x12) == 0) {
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_ACTIVE) == 0) {
         DeleteTouchCursor();
         return;
     }
     ScreenToMapPosition(touchX, touchY, coords);
-    M2C_FIELD(*gCurrentMap, s16 *, 0x52C2) = Divide(coords[0], 0x300);
-    M2C_FIELD(*gCurrentMap, s16 *, 0x52C4) = Divide(coords[1], 0x300);
-    if (M2C_FIELD(gTouchState, u8 *, 0x14) != 0) {
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = Divide(coords[0], MAP_TILE_SUBPIXEL);
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = Divide(coords[1], MAP_TILE_SUBPIXEL);
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_STARTED) != 0) {
         map = *gCurrentMap;
-        M2C_FIELD(map, s16 *, 0x52CA) = M2C_FIELD(map, s16 *, 0x52C2);
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X) = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X);
         map = *gCurrentMap;
-        M2C_FIELD(map, s16 *, 0x52CC) = M2C_FIELD(map, s16 *, 0x52C4);
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y) = M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y);
         map = *gCurrentMap;
-        CreateTouchCursor(M2C_FIELD(map, s16 *, 0x52CA), M2C_FIELD(map, s16 *, 0x52CC));
+        CreateTouchCursor(M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X), M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y));
     }
     map = *gCurrentMap;
-    if (M2C_FIELD(map, s16 *, 0x52CA) != M2C_FIELD(map, s16 *, 0x52C2) ||
-        M2C_FIELD(map, s16 *, 0x52CC) != M2C_FIELD(map, s16 *, 0x52C4)) {
+    if (M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X) != M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X) ||
+        M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y) != M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y)) {
         DeleteTouchCursor();
-        M2C_FIELD(*gCurrentMap, s16 *, 0x52CA) = 0xFF;
-        M2C_FIELD(*gCurrentMap, s16 *, 0x52CC) = 0xFF;
+        M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) = MAP_TOUCH_NO_TILE;
+        M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y) = MAP_TOUCH_NO_TILE;
     }
     map = *gCurrentMap;
-    if (M2C_FIELD(map, s16 *, 0x52C2) == oldX && M2C_FIELD(map, s16 *, 0x52C4) == oldY) return;
-    PlaySoundEffect(arg0);
+    if (M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_X) == oldX && M2C_FIELD(map, s16 *, MAP_CURSOR_TARGET_Y) == oldY) return;
+    PlaySoundEffect(sound);
 }
 
 /* Touch handler of the battle-map cursor mode: while the stylus stays on the
  * tile the press started on, lifting it selects that tile (after 20 frames of
  * touch) and a touch stroke confirms it. Returns 1 when the touch was used. */
-s32 HandleMapTouchRelease(void){s32 IsTouchInputDisabled(void);void SelectCursorTarget(s32,s32);void DeleteTouchCursor(void);void HideTouchCursor(void);s32 ConfirmCursorTile(s32,s32,s32,s32,s32);extern void *gTouchState;extern void **gCurrentMap;
-if(IsTouchInputDisabled())return 0;
-if(M2C_FIELD(gTouchState,u8 *,0x12)&&M2C_FIELD(gTouchState,u8 *,0x10)==20&&M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)==M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_X)&&M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)==M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_Y)){SelectCursorTarget(M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X),M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y));DeleteTouchCursor();return 1;}
-if(M2C_FIELD(gTouchState,u8 *,0x16)&&M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)==M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_X)&&M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)==M2C_FIELD(*gCurrentMap,s16 *,MAP_TOUCH_TILE_Y)){HideTouchCursor();if(ConfirmCursorTile(M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X),M2C_FIELD(*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y),1,0,0))return 1;}return 0;
+s32 HandleMapTouchRelease(void) {
+    s32 IsTouchInputDisabled(void);
+    void SelectCursorTarget(s32, s32);
+    void DeleteTouchCursor(void);
+    void HideTouchCursor(void);
+    s32 ConfirmCursorTile(s32, s32, s32, s32, s32);
+    extern void *gTouchState;
+    extern void **gCurrentMap;
+
+    if (IsTouchInputDisabled()) return 0;
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_ACTIVE) && M2C_FIELD(gTouchState, u8 *, TOUCH_HOLD_FRAMES) == TOUCH_DRAG_FRAMES && M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) && M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y)) {
+        SelectCursorTarget(M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y));
+        DeleteTouchCursor();
+        return 1;
+    }
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_RELEASED) && M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) && M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y)) {
+        HideTouchCursor();
+        if (ConfirmCursorTile(M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X), M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y), 1, 0, 0)) return 1;
+    }
+    return 0;
 }
 
 /* Selection-settle touch check: MAP_ACTION_CANCEL (nonzero) once the stylus is up
@@ -451,10 +496,10 @@ s32 GetTouchReleaseKeyAction(void) {
         }
         if (((s32 (*)(u16, u16, s32 *)) ScreenToMapPosition)(touchX, touchY, pos) != 0) {
             gTouchConfirmFlag[0] = 1;
-            return 0x10;
+            return MAP_ACTION_CONFIRM;
         }
     ret20:
-        return 0x20;
+        return MAP_ACTION_CANCEL;
     }
     return 0;
 }
@@ -509,8 +554,8 @@ void UpdateSelectionFromTouch(s32 *outIndex, s32 count) {
     map = *gCurrentMap;
     if (M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_X) == tileX && M2C_FIELD(map, s16 *, MAP_TOUCH_TILE_Y) == tileY) return;
     DeleteTouchCursor();
-    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) = 255;
-    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y) = 255;
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) = MAP_TOUCH_NO_TILE;
+    M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y) = MAP_TOUCH_NO_TILE;
 }
 
 /* Index of the target at tile (x,y) among the first `count` entries of the battle
@@ -540,27 +585,27 @@ s32 GetTouchActionFlags(s32 unitIndex) {
     u16 cursorX, cursorY;
     s32 tileX, tileY;
     s32 result;
-    cursorX = M2C_FIELD(gTouchState, u16 *, 0);
-    cursorY = M2C_FIELD(gTouchState, u16 *, 2);
+    cursorX = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_X);
+    cursorY = M2C_FIELD(gTouchState, u16 *, TOUCH_CUR_Y);
     if (IsTouchInputDisabled() != 0) {
         return 0;
     }
     ScreenToMapPosition(cursorX, cursorY, coords);
-    tileX = Divide(coords[0], 0x300);
-    tileY = Divide(coords[1], 0x300);
-    if (M2C_FIELD(gTouchState, u8 *, 0x16) == 0) {
+    tileX = Divide(coords[0], MAP_TILE_SUBPIXEL);
+    tileY = Divide(coords[1], MAP_TILE_SUBPIXEL);
+    if (M2C_FIELD(gTouchState, u8 *, TOUCH_RELEASED) == 0) {
         return 0;
     }
     if (IsTouchOnNextButton((s32) cursorX, (s32) cursorY) != 0) {
         return 0;
     }
-    if (tileX == M2C_FIELD(*gCurrentMap, s16 *, 0x52CA) &&
-        tileY == M2C_FIELD(*gCurrentMap, s16 *, 0x52CC)) {
+    if (tileX == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_X) &&
+        tileY == M2C_FIELD(*gCurrentMap, s16 *, MAP_TOUCH_TILE_Y)) {
         HideTouchCursor();
         if (FindTargetIndexAt(unitIndex, tileX, tileY) >= 0) {
-            result = 0x10;
+            result = MAP_ACTION_CONFIRM;
         } else {
-            result = 0x20;
+            result = MAP_ACTION_CANCEL;
         }
     } else {
         result = 0;

@@ -2,8 +2,6 @@
 #include "common.h"
 #include "md5.h"
 
-typedef struct { u8 bytes[8]; } UnkSocketAddress;
-
 /* Empty a vector: release and remove every item, from the last one down. */
 void Vector_Clear(s32 vector) {
     s32 Vector_GetCount(s32);
@@ -84,20 +82,20 @@ void TableNewDefault(M2C_UNK elemSize, M2C_UNK nBuckets, M2C_UNK hashFn, s32 com
    and comparison callbacks.  Table layout: +0x00 buckets, +0x04 count,
    +0x08 userData, +0x0C hashFn, +0x10 compFn. */
 M2C_UNK TableNew2(M2C_UNK elemSize, M2C_UNK nBuckets, M2C_UNK bucketSize, M2C_UNK hashFn, s32 compFn, M2C_UNK userData) {
-    extern M2C_UNK data_020fcd7c, gHashtableFileName, data_020fcd14, data_020fcd90, data_020fcd98, data_020fcda4, sAssertTable, data_020fcdb8;
+    extern M2C_UNK gAssertExprHashFn, gHashtableFileName, gAssertNameTableNew2, gAssertExprCompFn, gAssertExprElemSize, gAssertExprNBuckets, sAssertTable, gAssertExprTableBuckets;
     M2C_UNK AssertFailed(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK);
     M2C_UNK gpiMalloc(s32);
     M2C_UNK Vector_New(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK table;
     s32 i;
-    if (hashFn == 0) AssertFailed(&data_020fcd7c, &gHashtableFileName, &data_020fcd14, 0x38);
-    if (compFn == 0) AssertFailed(&data_020fcd90, &gHashtableFileName, &data_020fcd14, 0x39);
-    if (elemSize == 0) AssertFailed(&data_020fcd98, &gHashtableFileName, &data_020fcd14, 0x3a);
-    if (nBuckets == 0) AssertFailed(&data_020fcda4, &gHashtableFileName, &data_020fcd14, 0x3b);
+    if (hashFn == 0) AssertFailed(&gAssertExprHashFn, &gHashtableFileName, &gAssertNameTableNew2, 0x38);
+    if (compFn == 0) AssertFailed(&gAssertExprCompFn, &gHashtableFileName, &gAssertNameTableNew2, 0x39);
+    if (elemSize == 0) AssertFailed(&gAssertExprElemSize, &gHashtableFileName, &gAssertNameTableNew2, 0x3a);
+    if (nBuckets == 0) AssertFailed(&gAssertExprNBuckets, &gHashtableFileName, &gAssertNameTableNew2, 0x3b);
     table = gpiMalloc(0x14);
-    if (table == 0) AssertFailed(&sAssertTable, &gHashtableFileName, &data_020fcd14, 0x3e);
+    if (table == 0) AssertFailed(&sAssertTable, &gHashtableFileName, &gAssertNameTableNew2, 0x3e);
     M2C_FIELD(table, M2C_UNK **, 0) = (M2C_UNK *)gpiMalloc((s32)nBuckets * 4);
-    if (M2C_FIELD(table, M2C_UNK **, 0) == 0) AssertFailed(&data_020fcdb8, &gHashtableFileName, &data_020fcd14, 0x41);
+    if (M2C_FIELD(table, M2C_UNK **, 0) == 0) AssertFailed(&gAssertExprTableBuckets, &gHashtableFileName, &gAssertNameTableNew2, 0x41);
     i = 0;
     if ((s32)nBuckets <= 0) goto done;
     do {
@@ -158,7 +156,7 @@ s32 TableCount(HashTable *table) {
 /* GameSpy hashtable TableEnter: hashes the element with the table's hash
  * function and appends it to that bucket's vector, or replaces the equal
  * element already in the bucket. */
-void TableEnter(void *table,s32 data) {
+void TableEnter(HashTable *table,s32 data) {
 extern M2C_UNK sAssertTable,gHashtableFileName,sTableEnterName;
 s32 Vector_Search(s32,s32,s32,s32,s32);
 M2C_UNK Vector_Append(s32,s32);
@@ -166,10 +164,10 @@ M2C_UNK Vector_ReplaceItem(s32,s32,s32);
 s32 bucket,index;
 if(!table)AssertFailed(&sAssertTable,&gHashtableFileName,&sTableEnterName,0x71);
 if(!table)return;
-bucket=M2C_FIELD(table,s32 (**)(s32,s32),12)(data,M2C_FIELD(table,s32 *,4));
-index=Vector_Search(M2C_FIELD(table,s32 **,0)[bucket],data,M2C_FIELD(table,s32 *,16),0,0);
-if(index==-1)Vector_Append(M2C_FIELD(table,s32 **,0)[bucket],data);
-else Vector_ReplaceItem(M2C_FIELD(table,s32 **,0)[bucket],data,index);
+bucket=table->hash((const void *)data,table->nBuckets);
+index=Vector_Search((s32)table->buckets[bucket],data,(s32)table->compare,0,0);
+if(index==-1)Vector_Append((s32)table->buckets[bucket],data);
+else Vector_ReplaceItem((s32)table->buckets[bucket],data,index);
 }
 
 /* GameSpy hashtable TableRemove: hashes the element into its bucket and
@@ -258,10 +256,10 @@ unsigned long long GetSystemTickMilliseconds(void) {
     unsigned long long GetSystemTick(void);
     extern char sAssertTickAvailable[];
     extern char sNonportFileName[];
-    extern char data_020fcde0[];
+    extern char gAssertNameCurrentTime[];
 
     if (IsSystemTickInitialized() != 1) {
-        AssertFailed(sAssertTickAvailable, sNonportFileName, data_020fcde0, 0x109);
+        AssertFailed(sAssertTickAvailable, sNonportFileName, gAssertNameCurrentTime, 0x109);
     }
     return (GetSystemTick() << 6) / TICKS_TO_MS_DIVISOR;
 }
@@ -283,7 +281,7 @@ void GpiInitNoop(void) {
 /* Empty GameSpy teardown hook (a bare `bx lr`): called at the end of GT2 socket
  * and QR2 connection cleanup, which sometimes pass it the receive buffer. The
  * shipped body does nothing, so the argument is ignored. */
-void func_02049270(void) {
+void GpiCleanupNoop(void) {
 
 }
 
@@ -305,11 +303,5 @@ s32 gpiStringDup(char *string) {
     return (s32)copy;
 }
 
-#pragma push
-#pragma optimization_level 2
-#pragma opt_if_conversion off
 
-#pragma pop
-
-/* Polls a single fd for readability/priority/error; sets output flags accordingly. */
 

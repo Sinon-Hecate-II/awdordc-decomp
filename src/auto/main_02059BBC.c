@@ -1,7 +1,7 @@
 /* 28 functions from 0x02059BBC to 0x0205ABB4 (main), found by ds-decomp. */
 #include "common.h"
 #include "gt2.h"
-typedef struct { s32 v[4]; } Unk0205Copy;
+
 
 /* Build the 32-byte GTI2 challenge response for the challenge in `in_` (and
  * return the same buffer): a valid challenge is mixed with the response key at
@@ -107,9 +107,9 @@ buffer->data[buffer->len++]=value;
 void gti2BufferWriteUShort(Gt2Buffer *buffer, s32 value) {
 extern M2C_UNK gAssertExprBufferShortFits,gAssertFileNameBuffer,gAssertNameBufferWriteUShort;
 M2C_UNK AssertFailed(M2C_UNK *,M2C_UNK *,M2C_UNK *,M2C_UNK);
-if(M2C_FIELD(buffer,s32 *,8)+2>M2C_FIELD(buffer,s32 *,4))AssertFailed(&gAssertExprBufferShortFits,&gAssertFileNameBuffer,&gAssertNameBufferWriteUShort,46);
-M2C_FIELD(buffer,u8 **,0)[M2C_FIELD(buffer,s32 *,8)++]=value>>8;
-M2C_FIELD(buffer,u8 **,0)[M2C_FIELD(buffer,s32 *,8)++]=value;
+if(buffer->len+2>buffer->size)AssertFailed(&gAssertExprBufferShortFits,&gAssertFileNameBuffer,&gAssertNameBufferWriteUShort,46);
+buffer->data[buffer->len++]=value>>8;
+buffer->data[buffer->len++]=value;
 }
 
 /* Append `len` bytes from `data` to the GT2 buffer `buffer` (all of `data`'s
@@ -145,7 +145,7 @@ void MemMove(s32,s32,s32);s32 dst;
 if(start==-1)start=buffer->len-shortenBy;
 if(start>buffer->len)AssertFailed(&gAssertExprStartInBuffer,&gAssertFileNameBuffer,&gAssertNameBufferShorten,79);
 if(shortenBy>buffer->len-start)AssertFailed(&gAssertExprShortenFits,&gAssertFileNameBuffer,&gAssertNameBufferShorten,80);
-dst=M2C_FIELD(buffer,s32 *,0)+start;
+dst=(s32)buffer->data+start;
 MemMove(dst,dst+shortenBy,buffer->len-start-shortenBy);
 buffer->len-=shortenBy;
 }
@@ -183,16 +183,16 @@ s32 gti2SocketErrorCallback(void *socket) {
  * and connection callback counts; when the socket was asked to close and this was its
  * last callback, free it. Returns 1, or 0 once the socket has been freed. */
 s32 Gt2InvokeConnectAttempt(void *socket,void *connection,s32 ip,s32 port,s32 latency,s32 message,s32 length){
-extern int data_020ff78c,gAssertFileName,data_020ff738;
-if(!socket||!connection)AssertFailed(&data_020ff78c,&gAssertFileName,&data_020ff738,0x3d);
+extern int gAssertExprSocketAndConnection,gAssertFileName,gAssertNameConnectAttemptCallback;
+if(!socket||!connection)AssertFailed(&gAssertExprSocketAndConnection,&gAssertFileName,&gAssertNameConnectAttemptCallback,0x3d);
 if(!socket||!connection)return 1;
-if(!M2C_FIELD(socket,void **,0x20))return 1;
+if(!M2C_FIELD(socket,void **,GT2_SOCKET_CONNECT_ATTEMPT))return 1;
 if(!length||!message){message=0;length=0;}
-M2C_FIELD(socket,s32 *,0x1c)++;
-M2C_FIELD(connection,s32 *,0x24)++;
-((void (*)(void *,void *,s32,s32,s32,s32,s32))M2C_FIELD(socket,void **,0x20))(socket,connection,ip,port,latency,message,length);
-M2C_FIELD(socket,s32 *,0x1c)--;M2C_FIELD(connection,s32 *,0x24)--;
-if(M2C_FIELD(socket,s32 *,0x14)&&!M2C_FIELD(socket,s32 *,0x1c)){gti2FreeSocket(socket);return 0;}
+M2C_FIELD(socket,s32 *,GT2_SOCKET_CALLBACKS)++;
+M2C_FIELD(connection,s32 *,GT2_CONNECTION_CALLBACKS)++;
+((void (*)(void *,void *,s32,s32,s32,s32,s32))M2C_FIELD(socket,void **,GT2_SOCKET_CONNECT_ATTEMPT))(socket,connection,ip,port,latency,message,length);
+M2C_FIELD(socket,s32 *,GT2_SOCKET_CALLBACKS)--;M2C_FIELD(connection,s32 *,GT2_CONNECTION_CALLBACKS)--;
+if(M2C_FIELD(socket,s32 *,GT2_SOCKET_DIRTY)&&!M2C_FIELD(socket,s32 *,GT2_SOCKET_CALLBACKS)){gti2FreeSocket(socket);return 0;}
 return 1;
 }
 
@@ -204,10 +204,10 @@ return 1;
 s32 Gt2ConnectionCallCallback(void *connection, s32 type, s32 data, s32 length) {
 M2C_UNK gti2FreeSocket(void *);
 M2C_UNK AssertFailed(M2C_UNK*,M2C_UNK*,M2C_UNK*,M2C_UNK);
-extern M2C_UNK gAssertNameConnection,gAssertFileName,data_020ff6d4;
-if(!connection)AssertFailed(&gAssertNameConnection,&gAssertFileName,&data_020ff6d4,0x69);
+extern M2C_UNK gAssertNameConnection,gAssertFileName,gAssertNameConnectedCallback;
+if(!connection)AssertFailed(&gAssertNameConnection,&gAssertFileName,&gAssertNameConnectedCallback,0x69);
 if(!connection)return 1;
-M2C_FIELD(connection,s32*,0x18)=type;
+M2C_FIELD(connection,s32*,GT2_CONNECTION_EVENT)=type;
 if(!M2C_FIELD(connection,void**,GT2_CONNECTION_CALLBACK))return 1;
 if(!length||!data) {data=0;length=0;}
 M2C_FIELD(connection,s32*,GT2_CONNECTION_CALLBACKS)++;
@@ -228,8 +228,8 @@ return 1;
  * counters so a socket marked for destruction is freed once the outermost
  * callback returns. Returns 0 when the socket was freed, 1 otherwise. */
 s32 Gt2ConnectionCallMessageCallback(void *connection,void *messageData,s32 messageLength,s32 unk){
-extern int gAssertNameConnection,gAssertFileName,data_020ff6bc;
-if(!connection)AssertFailed(&gAssertNameConnection,&gAssertFileName,&data_020ff6bc,0x94);
+extern int gAssertNameConnection,gAssertFileName,gAssertNameReceivedCallback;
+if(!connection)AssertFailed(&gAssertNameConnection,&gAssertFileName,&gAssertNameReceivedCallback,0x94);
 if(!connection)return 1;
 if(!M2C_FIELD(connection,void **,GT2_CONNECTION_CALLBACK_MSG))return 1;
 if(!messageLength||!messageData){messageData=0;messageLength=0;}
@@ -319,75 +319,75 @@ s32 gti2PingCallback(void *connection, s32 pingTime) {
 s32 gti2SendFilterCallback(void *connection, void *callbackIndex, s32 b, s32 c, s32 d) {
     void *Vector_GetItem(int, int);
     void *callback;
-    extern int gAssertNameConnection, gAssertFileName, data_020ff6ec;
-    if (!connection) AssertFailed(&gAssertNameConnection, &gAssertFileName, &data_020ff6ec, 0x101);
+    extern int gAssertNameConnection, gAssertFileName, gAssertNameSendFilterCallback;
+    if (!connection) AssertFailed(&gAssertNameConnection, &gAssertFileName, &gAssertNameSendFilterCallback, 0x101);
     if (!connection) return 1;
-    callback = Vector_GetItem(M2C_FIELD(connection, void **, 0x98), callbackIndex);
-    if (!callback) return 1;
-    if (!c || !b) { b = 0; c = 0; }
-    M2C_FIELD(connection, int *, 0x24)++;
-    M2C_FIELD(M2C_FIELD(connection, void **, 8), int *, 0x1c)++;
-    ((void (*)(void *, void *, s32, s32, s32))M2C_FIELD(callback, void **, 0))(connection, callbackIndex, b, c, d);
-    M2C_FIELD(connection, int *, 0x24)--;
-    M2C_FIELD(M2C_FIELD(connection, void **, 8), int *, 0x1c)--;
-    if (M2C_FIELD(M2C_FIELD(connection, void **, 8), int *, 0x14) && !M2C_FIELD(M2C_FIELD(connection, void **, 8), int *, 0x1c)) {
-        gti2FreeSocket(M2C_FIELD(connection, void **, 8));
-        return 0;
-    }
+    callback = Vector_GetItem(M2C_FIELD(connection, void **, GT2_CONNECTION_SEND_FILTERS), callbackIndex);
+if (!callback) return 1;
+if (!c || !b) { b = 0; c = 0; }
+M2C_FIELD(connection, int *, GT2_CONNECTION_CALLBACKS)++;
+M2C_FIELD(M2C_FIELD(connection, void **, GT2_CONNECTION_SOCKET), int *, GT2_SOCKET_CALLBACKS)++;
+((void (*)(void *, void *, s32, s32, s32))M2C_FIELD(callback, void **, 0))(connection, callbackIndex, b, c, d);
+M2C_FIELD(connection, int *, GT2_CONNECTION_CALLBACKS)--;
+M2C_FIELD(M2C_FIELD(connection, void **, GT2_CONNECTION_SOCKET), int *, GT2_SOCKET_CALLBACKS)--;
+if (M2C_FIELD(M2C_FIELD(connection, void **, GT2_CONNECTION_SOCKET), int *, GT2_SOCKET_DIRTY) && !M2C_FIELD(M2C_FIELD(connection, void **, GT2_CONNECTION_SOCKET), int *, GT2_SOCKET_CALLBACKS)) {
+    gti2FreeSocket(M2C_FIELD(connection, void **, GT2_CONNECTION_SOCKET));
+    return 0;
+}
     return 1;
 }
 
 /* Invoke receive-filter callback entry 0 (or a), with nesting/refcount bookkeeping; release the filter table when idle. */
 s32 gti2ReceiveFilterCallback(void *p,void *a,s32 b,s32 c,s32 d){
 void *Vector_GetItem(int,int);void *entry;
-extern int gAssertNameConnection,gAssertFileName,data_020ff71c;
-if(!p)AssertFailed(&gAssertNameConnection,&gAssertFileName,&data_020ff71c,0x12d);
+extern int gAssertNameConnection,gAssertFileName,gAssertNameReceiveFilterCallback;
+if(!p)AssertFailed(&gAssertNameConnection,&gAssertFileName,&gAssertNameReceiveFilterCallback,0x12d);
 if(!p)return 1;
-entry=Vector_GetItem(M2C_FIELD(p,void **,0x9c),a);if(!entry)return 1;
+entry=Vector_GetItem(M2C_FIELD(p,void **,GT2_CONNECTION_FILTERS),a);if(!entry)return 1;
 if(!c||!b){b=0;c=0;}
-M2C_FIELD(p,int *,0x24)++;
-M2C_FIELD(M2C_FIELD(p,void **,8),int *,0x1c)++;
+M2C_FIELD(p,int *,GT2_CONNECTION_CALLBACKS)++;
+M2C_FIELD(M2C_FIELD(p,void **,GT2_CONNECTION_SOCKET),int *,GT2_SOCKET_CALLBACKS)++;
 
 ((void (*)(void *,void *,s32,s32,s32))M2C_FIELD(entry,void **,0))(p,a,b,c,d);
-M2C_FIELD(p,int *,0x24)--;
-M2C_FIELD(M2C_FIELD(p,void **,8),int *,0x1c)--;
-if(M2C_FIELD(M2C_FIELD(p,void **,8),int *,0x14)&&!M2C_FIELD(M2C_FIELD(p,void **,8),int *,0x1c)){
-gti2FreeSocket(M2C_FIELD(p,void **,8));return 0;
+M2C_FIELD(p,int *,GT2_CONNECTION_CALLBACKS)--;
+M2C_FIELD(M2C_FIELD(p,void **,GT2_CONNECTION_SOCKET),int *,GT2_SOCKET_CALLBACKS)--;
+if(M2C_FIELD(M2C_FIELD(p,void **,GT2_CONNECTION_SOCKET),int *,GT2_SOCKET_DIRTY)&&!M2C_FIELD(M2C_FIELD(p,void **,GT2_CONNECTION_SOCKET),int *,GT2_SOCKET_CALLBACKS)){
+gti2FreeSocket(M2C_FIELD(p,void **,GT2_CONNECTION_SOCKET));return 0;
 }return 1;}
 
 /* Invoke the GT2 socket's dump handler for a message being sent (send != 0) or
  * received, keep the socket's and connection's callback refcounts, and free the
  * socket when it was closed and the last callback has returned. */
 s32 gti2DumpCallback(void *socket, void *connection, s32 address, s32 port, s32 flags, s32 message, s32 length, s32 send) {
-    extern int gAssertNameSocket, gAssertFileName, data_020ff680;
+    extern int gAssertNameSocket, gAssertFileName, gAssertNameDumpCallback;
     void (*dumpHandler)(void *, void *, s32, s32, s32, s32, s32);
-    if (!socket) AssertFailed(&gAssertNameSocket, &gAssertFileName, &data_020ff680, 0x160);
+    if (!socket) AssertFailed(&gAssertNameSocket, &gAssertFileName, &gAssertNameDumpCallback, 0x160);
     if (!socket) return 1;
-    if (send) dumpHandler = M2C_FIELD(socket, void (**)(void *, void *, s32, s32, s32, s32, s32), 0x28);
-    else dumpHandler = M2C_FIELD(socket, void (**)(void *, void *, s32, s32, s32, s32, s32), 0x2c);
+    if (send) dumpHandler = M2C_FIELD(socket, void (**)(void *, void *, s32, s32, s32, s32, s32), GT2_SOCKET_DUMP_SEND);
+else dumpHandler = M2C_FIELD(socket, void (**)(void *, void *, s32, s32, s32, s32, s32), GT2_SOCKET_DUMP_RECEIVE);
     if (!dumpHandler) return 1;
     if (!length || !message) { length = 0; message = 0; }
-    M2C_FIELD(socket, s32 *, 0x1c)++;
-    if (connection) M2C_FIELD(connection, s32 *, 0x24)++;
-    dumpHandler(socket, connection, address, port, flags, message, length);
-    M2C_FIELD(socket, s32 *, 0x1c)--;
-    if (connection) M2C_FIELD(connection, s32 *, 0x24)--;
-    if (M2C_FIELD(socket, s32 *, 0x14) && !M2C_FIELD(socket, s32 *, 0x1c)) { gti2FreeSocket(socket); return 0; }
+    M2C_FIELD(socket, s32 *, GT2_SOCKET_CALLBACKS)++;
+if (connection) M2C_FIELD(connection, s32 *, GT2_CONNECTION_CALLBACKS)++;
+dumpHandler(socket, connection, address, port, flags, message, length);
+M2C_FIELD(socket, s32 *, GT2_SOCKET_CALLBACKS)--;
+if (connection) M2C_FIELD(connection, s32 *, GT2_CONNECTION_CALLBACKS)--;
+if (M2C_FIELD(socket, s32 *, GT2_SOCKET_DIRTY) && !M2C_FIELD(socket, s32 *, GT2_SOCKET_CALLBACKS)) { gti2FreeSocket(socket); return 0; }
     return 1;
 }
 
 /* Invoke the "unrecognized message" callback with refcount tracking, releasing the owning handler when idle. */
 s32 gti2UnrecognizedMessageCallback(void *p,s32 a,s32 b,s32 c,s32 d,s32 *out){
-extern int gAssertNameSocket,gAssertFileName,data_020ff754;
+extern int gAssertNameSocket,gAssertFileName,gAssertNameUnrecognizedMessageCallback;
 *out=0;
-if(!p)AssertFailed(&gAssertNameSocket,&gAssertFileName,&data_020ff754,0x197);
+if(!p)AssertFailed(&gAssertNameSocket,&gAssertFileName,&gAssertNameUnrecognizedMessageCallback,0x197);
 if(!p)return 1;
-if(!M2C_FIELD(p,void **,0x30))return 1;
+if(!M2C_FIELD(p,void **,GT2_SOCKET_UNRECOGNIZED_CALLBACK))return 1;
 if(!d||!c){c=0;d=0;}
-M2C_FIELD(p,int *,0x1c)++;
-*out=((s32 (*)(void *,s32,s32,s32,s32))M2C_FIELD(p,void **,0x30))(p,a,b,c,d);
-M2C_FIELD(p,int *,0x1c)--;
-if(M2C_FIELD(p,int *,0x14)&&!M2C_FIELD(p,int *,0x1c)){gti2FreeSocket(p);return 0;}
+M2C_FIELD(p,int *,GT2_SOCKET_CALLBACKS)++;
+*out=((s32 (*)(void *,s32,s32,s32,s32))M2C_FIELD(p,void **,GT2_SOCKET_UNRECOGNIZED_CALLBACK))(p,a,b,c,d);
+M2C_FIELD(p,int *,GT2_SOCKET_CALLBACKS)--;
+if(M2C_FIELD(p,int *,GT2_SOCKET_DIRTY)&&!M2C_FIELD(p,int *,GT2_SOCKET_CALLBACKS)){gti2FreeSocket(p);return 0;}
 return 1;
 }
 

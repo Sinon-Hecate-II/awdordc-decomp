@@ -21,6 +21,8 @@ M2C_FIELD(p,s32 *,0x40)=(M2C_FIELD(p,s32 *,0x40)&~0x03fc0000)|((u32)(frame<<24)>
 M2C_FIELD(p,s8 *,0x5a)=timer;
 }
 
+/* Toggle a menu sprite between its base frame and base+2, the two frames of the
+ * small press animation. */
 static inline void func_020dcc00(void *q) {
     s32 next;
     u32 base;
@@ -239,7 +241,7 @@ void PlaySoundEffect(s32);
 M2C_UNK SetSpriteSlotScroll(s32,s32);
 M2C_UNK Show3DSpriteSlide(void *), SetTextById(void *,s32);
 s16 GetSpriteAnimValue(void *);
-void func_ov009_02224560(s32,s32,s32);
+void PrepareLinkRequest(s32,s32,s32);
 s32 row, rowX, bar;
 void *selectedRow;
 s32 barX, barEnd, barColor, hasRows;
@@ -331,7 +333,7 @@ else SetSpriteFrame(sprite,SpriteBase(sprite)+2,0);
 }
 M2C_FIELD(entity, u16 *, 0x48) &= ~0x2;
 M2C_FIELD(entity,s8 *,0x41)=0;
-func_ov009_02224560(0,0,0);
+PrepareLinkRequest(0,0,0);
 }
 
 /* Intentionally empty matching/link-menu handler: the no-action mode's entry
@@ -357,7 +359,7 @@ void PlaySoundEffect(s32);
 M2C_UNK SetSpriteSlotScroll(s32,s32);
 M2C_UNK Show3DSpriteSlide(void *), SetTextById(void *,s32);
 s16 GetSpriteAnimValue(void *);
-void func_ov009_02224560(s32,s32,s32);
+void PrepareLinkRequest(s32,s32,s32);
 s32 row, rowX, bar;
 void *selectedRow;
 s32 barX, barEnd, barColor, hasRows;

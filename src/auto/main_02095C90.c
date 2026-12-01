@@ -3,8 +3,7 @@
 #include "battle_map.h"
 #include "ds3dsprite.h"
 #include "sound.h"
-typedef struct { u8 kind:6; u8 owner:2; u8 rest[13]; } Unit964;
-extern u8 data_02102ee4[];
+extern u8 sMapDisposDirectory[];
 extern u16 gMapConfig[];
 
 /* Set up the telop (caption) window on the sub 3D sprite engine: mount its
@@ -383,7 +382,7 @@ block_8:
  * unit, then the map view is refreshed. */
 void LoadCurrentMap(void){
 extern s32 *gCurrentMap;
-s32 GetMapRecordBuffer(void);s32 IsLinkSessionActive(void);s32 LoadMapRecord(s32,s32);void RestoreSavedMapUnits(s32);s32 func_020a8b2c(s32);M2C_UNK SetFileDirectory(M2C_UNK *);s32 LoadFileToBuffer(s32,s32);M2C_UNK PlaceMapDeployment(s32,M2C_UNK);M2C_UNK HeapFreeBlock(s32);void GetUnitOwner(void *);void *GetPlayerSelectedUnit(void);void RefreshMapView();
+s32 GetMapRecordBuffer(void);s32 IsLinkSessionActive(void);s32 LoadMapRecord(s32,s32);void RestoreSavedMapUnits(s32);s32 MapData_GetDispositionFile(s32);M2C_UNK SetFileDirectory(M2C_UNK *);s32 LoadFileToBuffer(s32,s32);M2C_UNK PlaceMapDeployment(s32,M2C_UNK);M2C_UNK HeapFreeBlock(s32);void GetUnitOwner(void *);void *GetPlayerSelectedUnit(void);void RefreshMapView();
 s32 id=M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_ID);
 s32 p,i;BattleMapUnitHead *unit; s32 off;
 if(id>=MAP_ID_CAMPAIGN_FIRST&&id<MAP_ID_CAMPAIGN_END){
@@ -393,9 +392,9 @@ if(!LoadMapRecord(id,p))return;
 }
 RestoreSavedMapUnits(p);
 }else{
-if(!func_020a8b2c(id))return;
-SetFileDirectory((M2C_UNK *)data_02102ee4);
-p=LoadFileToBuffer(func_020a8b2c(id),1);
+if(!MapData_GetDispositionFile(id))return;
+SetFileDirectory((M2C_UNK *)sMapDisposDirectory);
+p=LoadFileToBuffer(MapData_GetDispositionFile(id),1);
 PlaceMapDeployment(p,0);
 HeapFreeBlock(p);
 }

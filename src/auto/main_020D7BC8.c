@@ -9,55 +9,61 @@ static inline u16 TerrainSpriteY(s32 y) { return (u16)y; }
  * scale their tile numbers by. */
 #define DS3D_BOUNDARY_SHIFT ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)
 
+/* Tile number of one of the unit-status icons (row 0x150 of the sprite bank). */
+#define STATUS_ICON_TILE(n) ((u16)(((0x3ff & (0x150 >> DS3D_BOUNDARY_SHIFT)) | 0x9000) + (0x3ff & ((n) >> DS3D_BOUNDARY_SHIFT))))
+
 #pragma push
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 /* Draws a unit's status panel at (x,y): kind icon, health bars, ammo, attack and
  * movement icons plus the owning player's colour strip. */
-void DrawUnitStatus(s32 x,s32 y,s32 side,void *unit) {
-extern void **gCurrentMap;
-extern void *gCur3DSpriteEngine;
-extern u8 gSpriteDesc8x8[],gSpriteDesc32x16[],gSpriteDesc16x16[];
-s32 GetUnitKind(void *);
-s32 GetUnitHealthBarCount(void *);
-s32 Ov000_GetUnitFuel(void *);
-s32 GetUnitAmmo(void *);
-s32 GetUnitStatusTileBase(s32);
-s32 GetUnitIconTiles(s32,s32);
-s32 GetArmyPalette(s32);
-void QueueMemoryCopy(s32,s32,s32,s32);
-void CopyToObjPaletteShadow(s32,s32,s32);
-s32 UnitKindCanSupply(s32);
-s32 GetUnitKindMaxAmmo(s32);
-void DrawDecimalNumber(s32,s32,s32);
-void AddSprite(u16,u16,u16,void *,s32);
-s32 unitKind=GetUnitKind(unit);
-s32 colorIndex,variantIndex,screenY;
-s32 unitId;
-u8 *playerData;
-if(unit==0)unitId=0;else unitId=((s32)unit-(s32)((u8 *)*gCurrentMap+0x59a4))/14;
-playerData=(u8 *)*gCurrentMap+0x67a4+((unitId>>6)+1)*140;
-colorIndex=playerData[0x1d];variantIndex=playerData[0x29];
-screenY=(y+16)&255;
-AddSprite((u16)((x+23)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (22 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-DrawDecimalNumber((x+39)&511,screenY,GetUnitHealthBarCount(unit));
-AddSprite((u16)((x+47)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (24 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-DrawDecimalNumber((x+63)&511,screenY,Ov000_GetUnitFuel(unit));
-if(UnitKindCanSupply((u32)(M2C_FIELD(unit,u8 *,0)<<26)>>26)) {
-AddSprite((u16)((x+71)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (58 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-}else{
-AddSprite((u16)((x+71)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (26 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-}
-if(GetUnitKindMaxAmmo((u32)(M2C_FIELD(unit,u8 *,0)<<26)>>26)==0) {
-AddSprite((u16)((x+79)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30))) | 0x9000) + (0x3ff & (20 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))),gSpriteDesc8x8,8);
-}else{
-DrawDecimalNumber((x+79)&511,screenY,GetUnitAmmo(unit));
-}
-QueueMemoryCopy(GetUnitStatusTileBase(unitKind),M2C_FIELD(gCur3DSpriteEngine,s32 *,0x1c)+0x4480,256,0);
-AddSprite((u16)((x+20)&511),(u16)((y+2)&255),(u16)((0x3ff & (0x224 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))+0x9000),gSpriteDesc32x16,8);
-CopyToObjPaletteShadow(GetArmyPalette(colorIndex),0x300,32);
-QueueMemoryCopy(GetUnitIconTiles(unitKind,variantIndex),M2C_FIELD(gCur3DSpriteEngine,s32 *,0x1c)+0x4300,128,0);
-AddSprite((u16)((x+4)&511),(u16)((y+4)&255),(u16)((0x3ff & (0x218 >> ((u32)(M2C_FIELD(M2C_FIELD(gCur3DSpriteEngine,void *volatile *,0),u16 *,0)<<17)>>30)))+0x8000),gSpriteDesc16x16,9);
+void DrawUnitStatus(s32 x, s32 y, s32 side, void *unit) {
+    extern void **gCurrentMap;
+    extern void *gCur3DSpriteEngine;
+    extern u8 gSpriteDesc8x8[], gSpriteDesc32x16[], gSpriteDesc16x16[];
+    s32 GetUnitKind(void *);
+    s32 GetUnitHealthBarCount(void *);
+    s32 Ov000_GetUnitFuel(void *);
+    s32 GetUnitAmmo(void *);
+    s32 GetUnitStatusTileBase(s32);
+    s32 GetUnitIconTiles(s32, s32);
+    s32 GetArmyPalette(s32);
+    void QueueMemoryCopy(s32, s32, s32, s32);
+    void CopyToObjPaletteShadow(s32, s32, s32);
+    s32 UnitKindCanSupply(s32);
+    s32 GetUnitKindMaxAmmo(s32);
+    void DrawDecimalNumber(s32, s32, s32);
+    void AddSprite(u16, u16, u16, void *, s32);
+    s32 unitKind = GetUnitKind(unit);
+    s32 colorIndex, variantIndex, screenY;
+    s32 unitId;
+    u8 *playerData;
+
+    if (unit == 0) unitId = 0;
+    else unitId = ((s32)unit - (s32)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS)) / MAP_UNIT_STRIDE;
+    playerData = (u8 *)*gCurrentMap + MAP_PLAYER_STATES + ((unitId >> 6) + 1) * MAP_PLAYER_STRIDE;
+    colorIndex = playerData[PLAYER_REC_ARMY_INDEX];
+    variantIndex = playerData[PLAYER_REC_SPRITE_STATE];
+    screenY = (y + 16) & 255;
+    AddSprite((u16)((x + 23) & 511), (u16)screenY, STATUS_ICON_TILE(22), gSpriteDesc8x8, 8);
+    DrawDecimalNumber((x + 39) & 511, screenY, GetUnitHealthBarCount(unit));
+    AddSprite((u16)((x + 47) & 511), (u16)screenY, STATUS_ICON_TILE(24), gSpriteDesc8x8, 8);
+    DrawDecimalNumber((x + 63) & 511, screenY, Ov000_GetUnitFuel(unit));
+    if (UnitKindCanSupply((u32)(M2C_FIELD(unit, u8 *, 0) << 26) >> 26)) {
+        AddSprite((u16)((x + 71) & 511), (u16)screenY, STATUS_ICON_TILE(58), gSpriteDesc8x8, 8);
+    } else {
+        AddSprite((u16)((x + 71) & 511), (u16)screenY, STATUS_ICON_TILE(26), gSpriteDesc8x8, 8);
+    }
+    if (GetUnitKindMaxAmmo((u32)(M2C_FIELD(unit, u8 *, 0) << 26) >> 26) == 0) {
+        AddSprite((u16)((x + 79) & 511), (u16)screenY, STATUS_ICON_TILE(20), gSpriteDesc8x8, 8);
+    } else {
+        DrawDecimalNumber((x + 79) & 511, screenY, GetUnitAmmo(unit));
+    }
+    QueueMemoryCopy(GetUnitStatusTileBase(unitKind), M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_TEXTURE) + 0x4480, 256, 0);
+    AddSprite((u16)((x + 20) & 511), (u16)((y + 2) & 255), (u16)((0x3ff & (0x224 >> DS3D_BOUNDARY_SHIFT)) + 0x9000), gSpriteDesc32x16, 8);
+    CopyToObjPaletteShadow(GetArmyPalette(colorIndex), 0x300, 32);
+    QueueMemoryCopy(GetUnitIconTiles(unitKind, variantIndex), M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_TEXTURE) + 0x4300, 128, 0);
+    AddSprite((u16)((x + 4) & 511), (u16)((y + 4) & 255), (u16)((0x3ff & (0x218 >> DS3D_BOUNDARY_SHIFT)) + 0x8000), gSpriteDesc16x16, 9);
 }
 #pragma push
 #pragma opt_strength_reduction off
@@ -66,33 +72,61 @@ AddSprite((u16)((x+4)&511),(u16)((y+4)&255),(u16)((0x3ff & (0x218 >> ((u32)(M2C_
  * (tx,ty), positioned at screen (x,y): the terrain's defense stars, the
  * capture points left on a property (or the HP left of a destructible
  * terrain), and the terrain's tile graphics and owner-army palette. */
-void DrawTerrainStatus(s32 x,s32 y,s32 tx,s32 ty,s32 side,void *unit) {
-extern void **gCurrentMap;extern void *gCur3DSpriteEngine;
-extern u8 gSpriteDesc32x8[],gSpriteDesc16x16[],gSpriteDesc8x8[],gSpriteDesc64x16[],gSpriteDesc16x32[];extern s8 gTerrainPropertyFlags[];
-s32 GetCellTerrainKind(s32,s32);s32 GetCellTerrainId(s32,s32);s32 GetCellPropertyArmy(s32,s32);s32 GetCellTerrainDefense(s32,s32);
-void *FindMapFeatureAtTile(s32,s32);s32 GetTerrainTileBase(s32);s32 GetTerrainTileData(s32);s32 GetTerrainPalette(s32,s32);
-s32 value; u8 screenY; s32 terrainId,armyVariant,defense;void *feature;void *map;u32 cellIndex;s32 terrainKind;
-terrainKind=GetCellTerrainKind(tx,ty);terrainId=GetCellTerrainId(tx,ty);armyVariant=GetCellPropertyArmy(tx,ty);defense=GetCellTerrainDefense(tx,ty);screenY=y+40;
-AddSprite((u16)((x+23)&511),(u16)screenY,(u16)(((0x3ff & (0x150 >> DS3D_BOUNDARY_SHIFT)) | 0x9000) + (0x3ff & (defense*6+64 >> DS3D_BOUNDARY_SHIFT))),gSpriteDesc32x8,8);
-if(gTerrainPropertyFlags[terrainKind&31]){
-value=20;if(unit)value-=((u32)(M2C_FIELD(unit,u16*,6)<<16)>>27);
-AddSprite((u16)((x+56)&511),(u16)((y+32)&255),(u16)(((0x3ff & (0x150 >> DS3D_BOUNDARY_SHIFT)) | 0x9000) + (0x3ff & (28 >> DS3D_BOUNDARY_SHIFT))),gSpriteDesc16x16,8);
-DrawDecimalNumber((x+78)&511,screenY,value);
-}else{
-value=0;feature=FindMapFeatureAtTile(tx,ty);if(feature)value=M2C_FIELD(feature,u8*,4);
-map=*gCurrentMap;
-{s32 hp=M2C_FIELD((u8*)map+(tx+M2C_FIELD((u8*)map+ty*2,u16*,MAP_ROW_OFFSETS)),u8*,MAP_CELL_TERRAIN_HP)&127;if(hp)value=hp;}
-if(value){
-AddSprite((u16)((x+60)&511),TerrainSpriteY(screenY),(u16)(((0x3ff & (0x150 >> DS3D_BOUNDARY_SHIFT)) | 0x9000) + (0x3ff & (22 >> DS3D_BOUNDARY_SHIFT))),gSpriteDesc8x8,8);
-DrawDecimalNumber((x+78)&511,screenY,value);
-}}
-QueueMemoryCopy(GetTerrainTileBase(terrainId),M2C_FIELD(gCur3DSpriteEngine,s32*,0x1c)+0x4580,512,0);
-AddSprite((u16)((x+20)&511),(u16)((y+26)&255),(u16)((0x3ff&(0x22c>>DS3D_BOUNDARY_SHIFT))+0x9000),gSpriteDesc64x16,8);
-map=*gCurrentMap;cellIndex=tx+M2C_FIELD((u8*)map+ty*2,u16*,MAP_ROW_OFFSETS);
-if(!((u8)(M2C_FIELD((u8*)map+(cellIndex>>3),u8*,MAP_CELL_BITMAP)&(1<<(cellIndex&7)))))if(terrainKind!=MAP_TERRAIN_HQ)armyVariant=0;
-QueueMemoryCopy(GetTerrainTileData(terrainId),M2C_FIELD(gCur3DSpriteEngine,s32*,0x1c)+0x4200,256,0);
-CopyToObjPaletteShadow(GetTerrainPalette(terrainId,armyVariant),0x2e0,32);
-AddSprite((u16)((x+4)&511),(u16)((y+12)&255),(u16)((0x3ff&(0x210>>DS3D_BOUNDARY_SHIFT))+0x7000),gSpriteDesc16x32,8);
+void DrawTerrainStatus(s32 x, s32 y, s32 tx, s32 ty, s32 side, void *unit) {
+    extern void **gCurrentMap;
+    extern void *gCur3DSpriteEngine;
+    extern u8 gSpriteDesc32x8[], gSpriteDesc16x16[], gSpriteDesc8x8[], gSpriteDesc64x16[], gSpriteDesc16x32[];
+    extern s8 gTerrainPropertyFlags[];
+    s32 GetCellTerrainKind(s32, s32);
+    s32 GetCellTerrainId(s32, s32);
+    s32 GetCellPropertyArmy(s32, s32);
+    s32 GetCellTerrainDefense(s32, s32);
+    void *FindMapFeatureAtTile(s32, s32);
+    s32 GetTerrainTileBase(s32);
+    s32 GetTerrainTileData(s32);
+    s32 GetTerrainPalette(s32, s32);
+    s32 value;
+    u8 screenY;
+    s32 terrainId, armyVariant, defense;
+    void *feature;
+    void *map;
+    u32 cellIndex;
+    s32 terrainKind;
+
+    terrainKind = GetCellTerrainKind(tx, ty);
+    terrainId = GetCellTerrainId(tx, ty);
+    armyVariant = GetCellPropertyArmy(tx, ty);
+    defense = GetCellTerrainDefense(tx, ty);
+    screenY = y + 40;
+    AddSprite((u16)((x + 23) & 511), (u16)screenY, (u16)(((0x3ff & (0x150 >> DS3D_BOUNDARY_SHIFT)) | 0x9000) + (0x3ff & ((defense * 6 + 64) >> DS3D_BOUNDARY_SHIFT))), gSpriteDesc32x8, 8);
+    if (gTerrainPropertyFlags[terrainKind & 31]) {
+        value = 20;
+        if (unit) value -= ((u32)(M2C_FIELD(unit, u16 *, 6) << 16) >> 27);
+        AddSprite((u16)((x + 56) & 511), (u16)((y + 32) & 255), STATUS_ICON_TILE(28), gSpriteDesc16x16, 8);
+        DrawDecimalNumber((x + 78) & 511, screenY, value);
+    } else {
+        value = 0;
+        feature = FindMapFeatureAtTile(tx, ty);
+        if (feature) value = M2C_FIELD(feature, u8 *, 4);
+        map = *gCurrentMap;
+        {
+            s32 hp = M2C_FIELD((u8 *)map + (tx + M2C_FIELD((u8 *)map + ty * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN_HP) & 127;
+            if (hp) value = hp;
+        }
+        if (value) {
+            AddSprite((u16)((x + 60) & 511), TerrainSpriteY(screenY), STATUS_ICON_TILE(22), gSpriteDesc8x8, 8);
+            DrawDecimalNumber((x + 78) & 511, screenY, value);
+        }
+    }
+    QueueMemoryCopy(GetTerrainTileBase(terrainId), M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_TEXTURE) + 0x4580, 512, 0);
+    AddSprite((u16)((x + 20) & 511), (u16)((y + 26) & 255), (u16)((0x3ff & (0x22c >> DS3D_BOUNDARY_SHIFT)) + 0x9000), gSpriteDesc64x16, 8);
+    map = *gCurrentMap;
+    cellIndex = tx + M2C_FIELD((u8 *)map + ty * 2, u16 *, MAP_ROW_OFFSETS);
+    if (!((u8)(M2C_FIELD((u8 *)map + (cellIndex >> 3), u8 *, MAP_CELL_BITMAP) & (1 << (cellIndex & 7)))))
+        if (terrainKind != MAP_TERRAIN_HQ) armyVariant = 0;
+    QueueMemoryCopy(GetTerrainTileData(terrainId), M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_TEXTURE) + 0x4200, 256, 0);
+    CopyToObjPaletteShadow(GetTerrainPalette(terrainId, armyVariant), 0x2e0, 32);
+    AddSprite((u16)((x + 4) & 511), (u16)((y + 12) & 255), (u16)((0x3ff & (0x210 >> DS3D_BOUNDARY_SHIFT)) + 0x7000), gSpriteDesc16x32, 8);
 }
 #pragma pop
 /* Classifies the unit-info panel a map unit needs: 0 for no unit (the terrain
@@ -126,46 +160,58 @@ void RefreshMapCursorCellCacheCoords(void) {
         ((u32)(M2C_FIELD(map, u16 *, MAP_CURSOR_TARGET_Y) << 25) >> 16);
 }
 
+/* Ease the cursor cell's display mode down towards the lower screen
+ * (MAP_CURSOR_CELL_LOWER), using the hardware divider. */
 void StepCursorCellDisplayModeToLower(void) {
-    /* Ease the camera height towards its target (168), using the hardware divider. */
     extern void **gCurrentMap;
     s32 Divide(s32, s32);
     void *mapData;
+
     mapData = *gCurrentMap;
-    if (M2C_FIELD(mapData, s16 *, 0x52E4) <= 0) {
-        M2C_FIELD(mapData, u16 *, 0x52E6) = (M2C_FIELD(mapData, u16 *, 0x52E6) & ~3) | 1;
+    if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) <= 0) {
+        M2C_FIELD(mapData, u16 *, MAP_CURSOR_CELL_CACHE) = (M2C_FIELD(mapData, u16 *, MAP_CURSOR_CELL_CACHE) & ~3) | 1;
         mapData = *gCurrentMap;
-        if (M2C_FIELD(mapData, s16 *, 0x52E4) <= -99) M2C_FIELD(mapData, s16 *, 0x52E4) = 262;
-        else M2C_FIELD(mapData, s16 *, 0x52E4) -= Divide(M2C_FIELD(mapData, s16 *, 0x52E4) + 100, 2);
+        if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) <= -99)
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) = 262;
+        else
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) -= Divide(M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) + 100, 2);
     }
     mapData = *gCurrentMap;
-    if (M2C_FIELD(mapData, s16 *, 0x52E4) > 168) {
-        if (M2C_FIELD(mapData, s16 *, 0x52E4) <= 169) M2C_FIELD(mapData, s16 *, 0x52E4) = 168;
-        else M2C_FIELD(mapData, s16 *, 0x52E4) -= Divide(M2C_FIELD(mapData, s16 *, 0x52E4) - 168, 2);
+    if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) > MAP_CURSOR_CELL_LOWER) {
+        if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) <= MAP_CURSOR_CELL_LOWER + 1)
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) = MAP_CURSOR_CELL_LOWER;
+        else
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) -= Divide(M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) - MAP_CURSOR_CELL_LOWER, 2);
         RefreshMapCursorCellCacheCoords();
     }
-    if (M2C_FIELD(*gCurrentMap, s16 *, 0x52E4) == 168) RefreshMapCursorCellCacheCoords();
+    if (M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) == MAP_CURSOR_CELL_LOWER) RefreshMapCursorCellCacheCoords();
 }
 
+/* Ease the cursor cell's display mode up towards the upper screen (0), across
+ * the wrap boundary, using the hardware divider. */
 void StepCursorCellDisplayModeToUpper(void) {
-    /* Ease the camera height across the 0/268 wrap boundary, using the hardware divider. */
     extern void **gCurrentMap;
     s32 Divide(s32, s32);
     void *mapData;
+
     mapData = *gCurrentMap;
-    if (M2C_FIELD(mapData, s16 *, 0x52E4) >= 168) {
-        M2C_FIELD(mapData, u16 *, 0x52E6) = (M2C_FIELD(mapData, u16 *, 0x52E6) & ~3);
+    if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) >= MAP_CURSOR_CELL_LOWER) {
+        M2C_FIELD(mapData, u16 *, MAP_CURSOR_CELL_CACHE) = (M2C_FIELD(mapData, u16 *, MAP_CURSOR_CELL_CACHE) & ~3);
         mapData = *gCurrentMap;
-        if (M2C_FIELD(mapData, s16 *, 0x52E4) >= 267) M2C_FIELD(mapData, s16 *, 0x52E4) = -94;
-        else M2C_FIELD(mapData, s16 *, 0x52E4) -= Divide(M2C_FIELD(mapData, s16 *, 0x52E4) - 268, 2);
+        if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) >= 267)
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) = -94;
+        else
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) -= Divide(M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) - 268, 2);
     }
     mapData = *gCurrentMap;
-    if (M2C_FIELD(mapData, s16 *, 0x52E4) < 0) {
-        if (M2C_FIELD(mapData, s16 *, 0x52E4) >= -1) M2C_FIELD(mapData, s16 *, 0x52E4) = 0;
-        else M2C_FIELD(mapData, s16 *, 0x52E4) -= Divide(M2C_FIELD(mapData, s16 *, 0x52E4), 2);
+    if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) < 0) {
+        if (M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) >= -1)
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) = 0;
+        else
+            M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) -= Divide(M2C_FIELD(mapData, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE), 2);
         RefreshMapCursorCellCacheCoords();
     }
-    if (M2C_FIELD(*gCurrentMap, s16 *, 0x52E4) == 0) RefreshMapCursorCellCacheCoords();
+    if (M2C_FIELD(*gCurrentMap, s16 *, MAP_CURSOR_CELL_DISPLAY_MODE) == 0) RefreshMapCursorCellCacheCoords();
 }
 
 /* Returns the cursor-cell display mode the cursor's target tile needs: which of
@@ -222,7 +268,6 @@ void UpdateCursorCellDisplayMode(void) {
 /* Set the category of map the map-select list is browsing (read back with
  * GetMapCategory; it picks the list mode and setup callback). */
 void SetMapCategory(s32 category) {
-    extern s32 gMapCategory;
     gMapCategory = category;
 }
 
@@ -260,13 +305,13 @@ void CreateEndingScreen(void) {
 }
 
 /* Select battle mode 4 in the map configuration and open the map-list screen
- * sprite for that map category (class data_0212bfb8). */
+ * sprite for that map category (class gMode4MapListClass). */
 M2C_UNK OpenMode4MapList(void) {
     M2C_UNK CreateSpriteFromClass(M2C_UNK *, M2C_UNK);
     extern u16 gMapConfig;
-    extern M2C_UNK data_0212bfb8;
+    extern M2C_UNK gMode4MapListClass;
     gMapConfig = (gMapConfig & ~MAPCONFIG_MODE_MASK) | 4;
-    CreateSpriteFromClass(&data_0212bfb8, 7);
+    CreateSpriteFromClass(&gMode4MapListClass, 7);
 }
 
 /* Open the map-list screen in battle mode 1 (free play/versus): run the mode's
@@ -315,9 +360,9 @@ void SetBattleEndedForSession(void) {
  * to 1 and create the map sprite class of that mode. */
 M2C_UNK SetMapConfigMode1(void) {
  M2C_UNK CreateSpriteFromClass(M2C_UNK *,M2C_UNK);
- extern u16 gMapConfig; extern M2C_UNK data_0212c1a0;
+ extern u16 gMapConfig; extern M2C_UNK gMode1MapListClass;
  gMapConfig=(gMapConfig&~MAPCONFIG_MODE_MASK)|1;
- CreateSpriteFromClass(&data_0212c1a0,7);
+ CreateSpriteFromClass(&gMode1MapListClass,7);
 }
 
 /* Enter the versus battle: resume the saved versus battle when its save record
@@ -405,10 +450,10 @@ u8 IsMapConfigMode7(void) {
 M2C_UNK SetMapConfigMode6(void) {
     M2C_UNK CreateSpriteFromClass(M2C_UNK *, M2C_UNK);
     extern u16 gMapConfig;
-    extern M2C_UNK data_0212c0d8;
+    extern M2C_UNK gMode67MapListClass;
 
     gMapConfig = (gMapConfig & ~MAPCONFIG_MODE_MASK) | 6;
-    CreateSpriteFromClass(&data_0212c0d8, 7);
+    CreateSpriteFromClass(&gMode67MapListClass, 7);
 }
 
 /* Map-list dispatch thunk: switch the map config to battle mode 6 and open that
@@ -427,13 +472,13 @@ void CreateFrontEndSequenceScreen(void) {
 }
 
 /* Select battle mode 7 in the map configuration and open the map-list screen
- * sprite for that map category (class data_0212c0d8, shared with mode 6). */
+ * sprite for that map category (class gMode67MapListClass, shared with mode 6). */
 M2C_UNK OpenMode7MapList(void) {
     M2C_UNK CreateSpriteFromClass(M2C_UNK *, M2C_UNK);
     extern u16 gMapConfig;
-    extern M2C_UNK data_0212c0d8;
+    extern M2C_UNK gMode67MapListClass;
     gMapConfig = (gMapConfig & ~MAPCONFIG_MODE_MASK) | 7;
-    CreateSpriteFromClass(&data_0212c0d8, 7);
+    CreateSpriteFromClass(&gMode67MapListClass, 7);
 }
 
 /* Spawn the scripted sprite (class gMicTestScreenClass) that creates the mic test
@@ -462,7 +507,7 @@ void ApplyMapCategorySelection(void) {
 
     setupCallback = M2C_FIELD((u8 *)&gMapCategorySelectionCallbacks + GetMapCategory() * 8, void (**)(void), 0);
     mapListMode = M2C_FIELD((u8 *)&gMapCategorySelectionModes + GetMapCategory() * 8, u32 *, 0);
-    M2C_FIELD(&gOptionBits, u16 *, 6) = (M2C_FIELD(&gOptionBits, u16 *, 6) & ~15) | (mapListMode & 15);
+    M2C_FIELD(&gOptionBits, u16 *, GAME_OPTIONS_HALFWORD) = (M2C_FIELD(&gOptionBits, u16 *, GAME_OPTIONS_HALFWORD) & ~15) | (mapListMode & 15);
     setupCallback();
 }
 

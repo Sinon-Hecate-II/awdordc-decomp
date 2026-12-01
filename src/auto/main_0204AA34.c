@@ -5,29 +5,31 @@
 /* Find a free connection slot, growing the connection table by four slots when all
  * are in use; return the slot index, or -1 if growing the table fails. */
 s32 ghiFindFreeConnection(void) {
-extern M2C_UNK gGhiConnectionList,ghiAssertNumConnectionsEqLen,ghiAssertFile,ghiAssertFuncFindFreeSlot;
-s32 slot, newLength, oldLength; void *slotPtr;
-for(slot=0;slot<M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH);slot++) {
-if(M2C_FIELD(M2C_FIELD(&gGhiConnectionList,void ***,GHI_LIST_CONNECTIONS)[slot],s32 *,0)==0)return slot;
-}
-if(M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_NUM_CONNECTIONS)!=M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH))
-AssertFailed(&ghiAssertNumConnectionsEqLen,&ghiAssertFile,&ghiAssertFuncFindFreeSlot,0x33);
-oldLength=M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH);
-newLength=oldLength+GHI_CONNECTION_GROW_STEP;
-slotPtr=gpiRealloc(M2C_FIELD(&gGhiConnectionList,void **,GHI_LIST_CONNECTIONS),newLength*4);
-if(slotPtr==NULL)return -1;
-M2C_FIELD(&gGhiConnectionList,void **,GHI_LIST_CONNECTIONS)=slotPtr;
-for(slot=oldLength;slot<newLength;slot++){
-M2C_FIELD(&gGhiConnectionList,void ***,GHI_LIST_CONNECTIONS)[slot]=gpiMalloc(GHI_CONNECTION_SIZE);
-slotPtr=M2C_FIELD(&gGhiConnectionList,void ***,GHI_LIST_CONNECTIONS)[slot];
-if(slotPtr==NULL){
-for(--slot;slot>=oldLength;--slot)gpiFree(M2C_FIELD(&gGhiConnectionList,void ***,GHI_LIST_CONNECTIONS)[slot]);
-return -1;
-}
-M2C_FIELD(slotPtr,s32 *,0)=0;
-}
-M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH)=newLength;
-return oldLength;
+    extern M2C_UNK gGhiConnectionList, ghiAssertNumConnectionsEqLen, ghiAssertFile, ghiAssertFuncFindFreeSlot;
+    s32 slot, newLength, oldLength;
+    void *slotPtr;
+
+    for (slot = 0; slot < M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH); slot++) {
+        if (M2C_FIELD(M2C_FIELD(&gGhiConnectionList, void ***, GHI_LIST_CONNECTIONS)[slot], s32 *, 0) == 0) return slot;
+    }
+    if (M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_NUM_CONNECTIONS) != M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH))
+        AssertFailed(&ghiAssertNumConnectionsEqLen, &ghiAssertFile, &ghiAssertFuncFindFreeSlot, 0x33);
+    oldLength = M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH);
+    newLength = oldLength + GHI_CONNECTION_GROW_STEP;
+    slotPtr = gpiRealloc(M2C_FIELD(&gGhiConnectionList, void **, GHI_LIST_CONNECTIONS), newLength * 4);
+    if (slotPtr == NULL) return -1;
+    M2C_FIELD(&gGhiConnectionList, void **, GHI_LIST_CONNECTIONS) = slotPtr;
+    for (slot = oldLength; slot < newLength; slot++) {
+        M2C_FIELD(&gGhiConnectionList, void ***, GHI_LIST_CONNECTIONS)[slot] = gpiMalloc(GHI_CONNECTION_SIZE);
+        slotPtr = M2C_FIELD(&gGhiConnectionList, void ***, GHI_LIST_CONNECTIONS)[slot];
+        if (slotPtr == NULL) {
+            for (--slot; slot >= oldLength; --slot) gpiFree(M2C_FIELD(&gGhiConnectionList, void ***, GHI_LIST_CONNECTIONS)[slot]);
+            return -1;
+        }
+        M2C_FIELD(slotPtr, s32 *, 0) = 0;
+    }
+    M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH) = newLength;
+    return oldLength;
 }
 
 #pragma push
@@ -35,80 +37,97 @@ return oldLength;
 /* Take a free connection slot (growing the table if needed), clear it, give it
    the next id and initialise its three HTTP buffers. */
 GHIConnection *ghiNewConnection(void) {
-extern M2C_UNK gGhiConnectionList;
-M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
-s32 ghiInitBuffer(void *,void *,s32,s32);
-s32 ghiFreeConnection(void *);
-s32 i, ok; GHIConnection *conn;
-ghiLockMutex(); i=ghiFindFreeConnection();
-if(i==-1){ghiUnlockMutex();return NULL;}
-conn=M2C_FIELD(&gGhiConnectionList,GHIConnection ***,4)[i];
-MemSet(conn,0,0x184);
-M2C_FIELD(conn,volatile s32 *,0)=1;
-M2C_FIELD(conn,volatile s32 *,4)=i;
-{s32 old=M2C_FIELD(&gGhiConnectionList,s32 *,8); M2C_FIELD(&gGhiConnectionList,s32 *,8)=old+1; conn->id=old;}
-M2C_FIELD(conn,s32 *,12)=0;
-conn->state=0;
-conn->url=0;
-conn->host=0;
-conn->addr=0;
-conn->port=0;
-conn->path=0;
-conn->headers=0;
-M2C_FIELD(conn,s32 *,0x2c)=0;
-M2C_FIELD(conn,s32 *,0x30)=0;
-M2C_FIELD(conn,s32 *,0x34)=0;
-conn->result=0;
-M2C_FIELD(conn,s32 *,0x3c)=0;
-M2C_FIELD(conn,s32 *,0x40)=0;
-M2C_FIELD(conn,s32 *,0x44)=0;
-conn->socket=-1;
-conn->lastSocketError=0;
-M2C_FIELD(conn,s32 *,0xe0)=0;
-M2C_FIELD(conn,s32 *,0xe4)=0;
-M2C_FIELD(conn,s32 *,0xe8)=0;
-M2C_FIELD(conn,s32 *,0xec)=0;
-M2C_FIELD(conn,s32 *,0xf0)=0;
-M2C_FIELD(conn,s32 *,0xf4)=0;
-M2C_FIELD(conn,s32 *,0xf8)=0;
-conn->completed=0;
-conn->bytesReceived=0;
-conn->contentLength=-1;
-conn->redirectURL=0;
-M2C_FIELD(conn,s32 *,0x10c)=0;
-conn->chunked=0;
-M2C_FIELD(conn,s32 *,0x12c)=0;
-conn->throttle=0;
-M2C_FIELD(conn,s32 *,0x138)=0;
-conn->postData=0;
-conn->timeout=500;
-conn->portOverride=80;
-conn->serverOverride=0;
-M2C_FIELD(conn,s32 *,0x164)=0;
-ok=ghiInitBuffer(conn,(u8 *)conn+0x50,0x800,0x1000);
-if(ok)ok=ghiInitBuffer(conn,(u8 *)conn+0x74,0x800,0x800);
-if(ok)ok=ghiInitBuffer(conn,(u8 *)conn+0x98,0x800,0x400);
-if(!ok){
-((void (*)(void *))&ghiFreeConnection)(conn);ghiUnlockMutex();return NULL;
-}
-{s32 old=M2C_FIELD(&gGhiConnectionList,s32 *,0); M2C_FIELD(&gGhiConnectionList,s32 *,0)=old+1;}
-ghiUnlockMutex();return conn;
+    extern M2C_UNK gGhiConnectionList;
+    M2C_UNK ghiLockMutex();
+    M2C_UNK ghiUnlockMutex();
+    s32 ghiInitBuffer(void *, void *, s32, s32);
+    s32 ghiFreeConnection(void *);
+    s32 i, ok;
+    GHIConnection *conn;
+
+    ghiLockMutex();
+    i = ghiFindFreeConnection();
+    if (i == -1) {
+        ghiUnlockMutex();
+        return NULL;
+    }
+    conn = M2C_FIELD(&gGhiConnectionList, GHIConnection ***, 4)[i];
+    MemSet(conn, 0, 0x184);
+    M2C_FIELD(conn, volatile s32 *, 0) = 1;
+    M2C_FIELD(conn, volatile s32 *, 4) = i;
+    {
+        s32 old = M2C_FIELD(&gGhiConnectionList, s32 *, 8);
+        M2C_FIELD(&gGhiConnectionList, s32 *, 8) = old + 1;
+        conn->id = old;
+    }
+    M2C_FIELD(conn, s32 *, 12) = 0;
+    conn->state = 0;
+    conn->url = 0;
+    conn->host = 0;
+    conn->addr = 0;
+    conn->port = 0;
+    conn->path = 0;
+    conn->headers = 0;
+    M2C_FIELD(conn, s32 *, 0x2c) = 0;
+    M2C_FIELD(conn, s32 *, 0x30) = 0;
+    M2C_FIELD(conn, s32 *, 0x34) = 0;
+    conn->result = 0;
+    M2C_FIELD(conn, s32 *, 0x3c) = 0;
+    M2C_FIELD(conn, s32 *, 0x40) = 0;
+    M2C_FIELD(conn, s32 *, 0x44) = 0;
+    conn->socket = -1;
+    conn->lastSocketError = 0;
+    M2C_FIELD(conn, s32 *, 0xe0) = 0;
+    M2C_FIELD(conn, s32 *, 0xe4) = 0;
+    M2C_FIELD(conn, s32 *, 0xe8) = 0;
+    M2C_FIELD(conn, s32 *, 0xec) = 0;
+    M2C_FIELD(conn, s32 *, 0xf0) = 0;
+    M2C_FIELD(conn, s32 *, 0xf4) = 0;
+    M2C_FIELD(conn, s32 *, 0xf8) = 0;
+    conn->completed = 0;
+    conn->bytesReceived = 0;
+    conn->contentLength = -1;
+    conn->redirectURL = 0;
+    M2C_FIELD(conn, s32 *, 0x10c) = 0;
+    conn->chunked = 0;
+    M2C_FIELD(conn, s32 *, 0x12c) = 0;
+    conn->throttle = 0;
+    M2C_FIELD(conn, s32 *, 0x138) = 0;
+    conn->postData = 0;
+    conn->timeout = 500;
+    conn->portOverride = 80;
+    conn->serverOverride = 0;
+    M2C_FIELD(conn, s32 *, 0x164) = 0;
+    ok = ghiInitBuffer(conn, (u8 *) conn + 0x50, 0x800, 0x1000);
+    if (ok) ok = ghiInitBuffer(conn, (u8 *) conn + 0x74, 0x800, 0x800);
+    if (ok) ok = ghiInitBuffer(conn, (u8 *) conn + 0x98, 0x800, 0x400);
+    if (!ok) {
+        ((void (*)(void *)) &ghiFreeConnection)(conn);
+        ghiUnlockMutex();
+        return NULL;
+    }
+    {
+        s32 old = M2C_FIELD(&gGhiConnectionList, s32 *, 0);
+        M2C_FIELD(&gGhiConnectionList, s32 *, 0) = old + 1;
+    }
+    ghiUnlockMutex();
+    return conn;
 }
 #pragma pop
 /* Release a connection slot: free the strings, buffers and socket it owns,
    run the encryptor cleanup and mark the slot free again. */
 s32 ghiFreeConnection(void *connection) {
-    extern M2C_UNK data_020fd0a4, ghiAssertFile, data_020fd024, data_020fd0b0, gGhiConnectionList, data_020fd0cc, data_020fd0f4;
+    extern M2C_UNK ghiAssertConnection, ghiAssertFile, ghiAssertFuncFreeConnection, ghiAssertConnectionRequestNonNegative, gGhiConnectionList, ghiAssertConnectionRequestInLength, ghiAssertConnectionInUse;
     M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
     M2C_UNK ghiSocketShutdown(s32, M2C_UNK); M2C_UNK ghiCloseSocket(s32);
     void ghiFreeBuffer(void *); void ghiPostCleanup(void *);
           s32 ghiPostGetAutoFree(); void ghiPostFree();
     GHIConnection *conn = (GHIConnection *)connection;
 
-    if (!connection) AssertFailed(&data_020fd0a4, &ghiAssertFile, &data_020fd024, 0xb3);
-    if (conn->request < 0) AssertFailed(&data_020fd0b0, &ghiAssertFile, &data_020fd024, 0xb4);
-    if (conn->request >= ((GHIConnectionList *)&gGhiConnectionList)->length) AssertFailed(&data_020fd0cc, &ghiAssertFile, &data_020fd024, 0xb5);
-    if (!conn->inUse) AssertFailed(&data_020fd0f4, &ghiAssertFile, &data_020fd024, 0xb6);
+    if (!connection) AssertFailed(&ghiAssertConnection, &ghiAssertFile, &ghiAssertFuncFreeConnection, 0xb3);
+    if (conn->request < 0) AssertFailed(&ghiAssertConnectionRequestNonNegative, &ghiAssertFile, &ghiAssertFuncFreeConnection, 0xb4);
+    if (conn->request >= ((GHIConnectionList *)&gGhiConnectionList)->length) AssertFailed(&ghiAssertConnectionRequestInLength, &ghiAssertFile, &ghiAssertFuncFreeConnection, 0xb5);
+    if (!conn->inUse) AssertFailed(&ghiAssertConnectionInUse, &ghiAssertFile, &ghiAssertFuncFreeConnection, 0xb6);
     if (!connection) return 0;
     if (!conn->inUse) return 0;
     if (conn->request < 0) return 0;
@@ -146,31 +165,40 @@ s32 ghiFreeConnection(void *connection) {
  * request index, or NULL when the index is out of range or the slot is free.
  * Asserts the index bounds, then re-checks them under the connection-list mutex. */
 void *ghiRequestToConnection(s32 request) {
- extern M2C_UNK ghiAssertRequestNonNegative, ghiAssertFile, ghiAssertFuncRequestToConnection, ghiAssertRequestWithinLen, gGhiConnectionList;
- M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
- void *conn;
- if(request<0) AssertFailed(&ghiAssertRequestNonNegative,&ghiAssertFile,&ghiAssertFuncRequestToConnection,0x101);
- if(request>=M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH)) AssertFailed(&ghiAssertRequestWithinLen,&ghiAssertFile,&ghiAssertFuncRequestToConnection,0x102);
- ghiLockMutex();
- if(request<0 || request>=M2C_FIELD(&gGhiConnectionList,s32 *,GHI_LIST_LENGTH)) {ghiUnlockMutex();return NULL;}
- conn=M2C_FIELD(&gGhiConnectionList,void ***,GHI_LIST_CONNECTIONS)[request];
- if(M2C_FIELD(conn,s32 *,0)==0) conn=NULL;
- ghiUnlockMutex(); return conn;
+    extern M2C_UNK ghiAssertRequestNonNegative, ghiAssertFile, ghiAssertFuncRequestToConnection, ghiAssertRequestWithinLen, gGhiConnectionList;
+    M2C_UNK ghiLockMutex();
+    M2C_UNK ghiUnlockMutex();
+    void *conn;
+
+    if (request < 0) AssertFailed(&ghiAssertRequestNonNegative, &ghiAssertFile, &ghiAssertFuncRequestToConnection, 0x101);
+    if (request >= M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH)) AssertFailed(&ghiAssertRequestWithinLen, &ghiAssertFile, &ghiAssertFuncRequestToConnection, 0x102);
+    ghiLockMutex();
+    if (request < 0 || request >= M2C_FIELD(&gGhiConnectionList, s32 *, GHI_LIST_LENGTH)) {
+        ghiUnlockMutex();
+        return NULL;
+    }
+    conn = M2C_FIELD(&gGhiConnectionList, void ***, GHI_LIST_CONNECTIONS)[request];
+    if (M2C_FIELD(conn, s32 *, 0) == 0) conn = NULL;
+    ghiUnlockMutex();
+    return conn;
 }
 
 /* Run callback(conn) for every connection slot currently in use, holding the
  * connection-list mutex; does nothing until the first connection is created. */
 void ghiForEachConnection(M2C_UNK *callback) {
- extern M2C_UNK gGhiConnectionList;
- M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
- s32 i; GHIConnection *conn;
- if(((GHIConnectionList *)&gGhiConnectionList)->numConnections<=0) return;
- ghiLockMutex();
- for(i=0;i<((GHIConnectionList *)&gGhiConnectionList)->length;i++) {
- conn=((GHIConnectionList *)&gGhiConnectionList)->connections[i];
- if(conn->inUse!=0) ((void (*)(GHIConnection *))callback)(conn);
- }
- ghiUnlockMutex();
+    extern M2C_UNK gGhiConnectionList;
+    M2C_UNK ghiLockMutex();
+    M2C_UNK ghiUnlockMutex();
+    s32 i;
+    GHIConnection *conn;
+
+    if (((GHIConnectionList *) &gGhiConnectionList)->numConnections <= 0) return;
+    ghiLockMutex();
+    for (i = 0; i < ((GHIConnectionList *) &gGhiConnectionList)->length; i++) {
+        conn = ((GHIConnectionList *) &gGhiConnectionList)->connections[i];
+        if (conn->inUse != 0) ((void (*)(GHIConnection *))callback)(conn);
+    }
+    ghiUnlockMutex();
 }
 
 /* Reset and release an object's resources and counters, logging if null/empty. */
@@ -178,15 +206,15 @@ void func_0204afd8(void *obj) {
     M2C_UNK ghiCloseSocket(s32);
     M2C_UNK ghiSocketShutdown(s32, M2C_UNK);
     M2C_UNK ghiResetBuffer(void *);
-    extern M2C_UNK data_020fd038;
+    extern M2C_UNK ghiAssertFuncRedirectConnection;
     extern M2C_UNK ghiAssertFile;
-    extern M2C_UNK data_020fd0a4;
-    extern M2C_UNK data_020fd134;
+    extern M2C_UNK ghiAssertConnection;
+    extern M2C_UNK ghiAssertConnectionRedirectURL;
     if (obj == NULL) {
-        AssertFailed(&data_020fd0a4, &ghiAssertFile, &data_020fd038, 0x132);
+        AssertFailed(&ghiAssertConnection, &ghiAssertFile, &ghiAssertFuncRedirectConnection, 0x132);
     }
     if (M2C_FIELD(obj, s32 *, 0x108) == 0) {
-        AssertFailed(&data_020fd134, &ghiAssertFile, &data_020fd038, 0x133);
+        AssertFailed(&ghiAssertConnectionRedirectURL, &ghiAssertFile, &ghiAssertFuncRedirectConnection, 0x133);
     }
     M2C_FIELD(obj, s32 *, 0x10) = 0;
     gpiFree(M2C_FIELD(obj, s32 *, 0x14));
@@ -263,14 +291,14 @@ void func_0204d5c0(void *);
 void ghiReceiveFile(void *);
 /* Run one tick of an async operation/state machine: validate the handle, dispatch by its kind, then settle (signal completion and release the handle) unless it is still busy. */
 s32 ghiPumpConnection(void *operation) {
-    extern M2C_UNK data_020fd170, data_020fd17c, data_020fd158, data_020fd188;
+    extern M2C_UNK ghiAssertConnectionPump, ghiAssertFileGhttpMain, ghiAssertFuncProcessConnection, ghiAssertRequestToConnectionExpr;
     void ghiCallCompletedCallback(void *);
     s32 ghiFreeConnection(void *);
     s32 status;
 
-    if (!operation) AssertFailed(&data_020fd170, &data_020fd17c, &data_020fd158, 0x5B);
+    if (!operation) AssertFailed(&ghiAssertConnectionPump, &ghiAssertFileGhttpMain, &ghiAssertFuncProcessConnection, 0x5B);
     if (ghiRequestToConnection(M2C_FIELD(operation, s32 *, 4)) != operation)
-        AssertFailed(&data_020fd188, &data_020fd17c, &data_020fd158, 0x5C);
+        AssertFailed(&ghiAssertRequestToConnectionExpr, &ghiAssertFileGhttpMain, &ghiAssertFuncProcessConnection, 0x5C);
     if (M2C_FIELD(operation, s32 *, 0x12C)) return 0;
     M2C_FIELD(operation, s32 *, 0x12C) = 1;
     if (M2C_FIELD(operation, s32 *, 0x10) == 0) func_0204c738(operation);
@@ -298,11 +326,19 @@ s32 ghiPumpConnection(void *operation) {
  * connection mutex and, for the first, run the platform init and set the throttle
  * parameters (pause between reads and receive chunk size). */
 void ghttpInit(void) {
- M2C_UNK ghiInitialize(); M2C_UNK ghiLockMutex(); M2C_UNK ghiUnlockMutex();
- extern s32 gGhiRecvTimeoutMs, data_020fd010, gGhiInitCount;
- ghiLockMutex();
- if (++gGhiInitCount == 1) { ghiInitialize(); data_020fd010=GHI_THROTTLE_CHUNK_SIZE; gGhiRecvTimeoutMs=GHI_THROTTLE_INTERVAL_MS; return; }
- ghiUnlockMutex();
+    M2C_UNK ghiInitialize();
+    M2C_UNK ghiLockMutex();
+    M2C_UNK ghiUnlockMutex();
+    extern s32 gGhiRecvTimeoutMs, data_020fd010, gGhiInitCount;
+
+    ghiLockMutex();
+    if (++gGhiInitCount == 1) {
+        ghiInitialize();
+        data_020fd010 = GHI_THROTTLE_CHUNK_SIZE;
+        gGhiRecvTimeoutMs = GHI_THROTTLE_INTERVAL_MS;
+        return;
+    }
+    ghiUnlockMutex();
 }
 
 /* Release a ghttp library user: when the last one goes away, tear the connection
@@ -333,7 +369,7 @@ void ghttpCleanup(void) {
 }
 
 s32 ghttpGetEx(char *url, char *headers, void *buffer, s32 bufferSize, s32 post, s32 throttle, s32 blocking, s32 progressCallback, s32 completedCallback, s32 callbackParam) {
-    extern s32 data_020fd1c4, data_020fd17c, data_020fd14c, data_020fd1d4, data_020fd1e4, gGhiInitCount;
+    extern s32 ghiAssertUrl, ghiAssertFileGhttpMain, ghiAssertFuncGhttpGetEx, data_020fd1d4, data_020fd1e4, gGhiInitCount;
     void *gpiStringDup(char *);
     s32 ghiInitFixedBuffer(void *, void *, void *, s32);
     s32 ghiInitBuffer(void *, void *, s32, s32);
@@ -343,9 +379,9 @@ s32 ghttpGetEx(char *url, char *headers, void *buffer, s32 bufferSize, s32 post,
     s32 bufferInitialized;
 
     /* Start an HTTP download into a caller buffer or growable buffer, optionally blocking. */
-    if (!url || !*url) AssertFailed(&data_020fd1c4, &data_020fd17c, &data_020fd14c, 0x128);
-    if (bufferSize < 0) AssertFailed(&data_020fd1d4, &data_020fd17c, &data_020fd14c, 0x129);
-    if (buffer && bufferSize == 0) AssertFailed(&data_020fd1e4, &data_020fd17c, &data_020fd14c, 0x12a);
+    if (!url || !*url) AssertFailed(&ghiAssertUrl, &ghiAssertFileGhttpMain, &ghiAssertFuncGhttpGetEx, 0x128);
+    if (bufferSize < 0) AssertFailed(&data_020fd1d4, &ghiAssertFileGhttpMain, &ghiAssertFuncGhttpGetEx, 0x129);
+    if (buffer && bufferSize == 0) AssertFailed(&data_020fd1e4, &ghiAssertFileGhttpMain, &ghiAssertFuncGhttpGetEx, 0x12a);
     if (!url || !*url) return -1;
     if (bufferSize < 0) return -1;
     if (buffer && bufferSize == 0) return -1;
@@ -445,17 +481,25 @@ M2C_UNK *GetContentType(void *connection) {
  * string part its name, its value, two extra bytes per character the URL encoding
  * expands, and the '=', plus one '&' between consecutive parts. */
 s32 ghiPostGetNoFilesContentLength(void *connection) {
- s32 Vector_GetCount(s32); void *Vector_GetItem(s32,s32); s32 StringLength(s32);
- extern M2C_UNK data_020fd3f8,sGhttpPostFile,data_020fd2d0;
- GHIPost *post=(GHIPost *)M2C_FIELD(connection,void **,GHI_POST_DATA); GHIPostData *part; s32 i,count,total=0;
- count=Vector_GetCount(post->items);
- if(count==0)return total;
- for(i=0;i<count;i++) {
- part=(GHIPostData *)Vector_GetItem(post->items,i);
- if(part->type!=GHIString)AssertFailed(&data_020fd3f8,&sGhttpPostFile,&data_020fd2d0,0x1b0);
- total += StringLength((s32)part->name); total += part->u.string.length; total += part->u.string.escapedChars*2; total++;
- }
- return total+(count-1);
+    s32 Vector_GetCount(s32);
+    void *Vector_GetItem(s32, s32);
+    s32 StringLength(s32);
+    extern M2C_UNK ghiAssertDataTypeIsString, sGhttpPostFile, ghiAssertFuncPostGetNoFilesContentLength;
+    GHIPost *post = (GHIPost *) M2C_FIELD(connection, void **, GHI_POST_DATA);
+    GHIPostData *part;
+    s32 i, count, total = 0;
+
+    count = Vector_GetCount(post->items);
+    if (count == 0) return total;
+    for (i = 0; i < count; i++) {
+        part = (GHIPostData *) Vector_GetItem(post->items, i);
+        if (part->type != GHIString) AssertFailed(&ghiAssertDataTypeIsString, &sGhttpPostFile, &ghiAssertFuncPostGetNoFilesContentLength, 0x1b0);
+        total += StringLength((s32) part->name);
+        total += part->u.string.length;
+        total += part->u.string.escapedChars * 2;
+        total++;
+    }
+    return total + (count - 1);
 }
 
 /* Byte length of the multipart/form-data body of a POST that contains files:
@@ -513,12 +557,14 @@ s32 ghiPostGetHasFilesContentLength(void *obj) {
  * form-data length when the post has file parts, otherwise the urlencoded length
  * of its query string. */
 s32 ghiPostGetContentLength(void *connection) {
- s32 ghiPostGetHasFilesContentLength(void *); s32 ghiPostGetNoFilesContentLength(void *);
- extern M2C_UNK gGhttpAssertPost,sGhttpPostFile,sGhiPostGetContentLength;
- GHIPost *post=M2C_FIELD(connection,GHIPost **,GHI_POST_DATA);
- if(post==NULL)AssertFailed(&gGhttpAssertPost,&sGhttpPostFile,&sGhiPostGetContentLength,0x20c);
- if(post==NULL)return 0;
- if(post->hasFiles!=0)return ghiPostGetHasFilesContentLength(connection);
- return ghiPostGetNoFilesContentLength(connection);
+    s32 ghiPostGetHasFilesContentLength(void *);
+    s32 ghiPostGetNoFilesContentLength(void *);
+    extern M2C_UNK gGhttpAssertPost, sGhttpPostFile, sGhiPostGetContentLength;
+    GHIPost *post = M2C_FIELD(connection, GHIPost **, GHI_POST_DATA);
+
+    if (post == NULL) AssertFailed(&gGhttpAssertPost, &sGhttpPostFile, &sGhiPostGetContentLength, 0x20c);
+    if (post == NULL) return 0;
+    if (post->hasFiles != 0) return ghiPostGetHasFilesContentLength(connection);
+    return ghiPostGetNoFilesContentLength(connection);
 }
 

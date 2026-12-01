@@ -150,9 +150,9 @@ M2C_FIELD(p,u16 *,8)=((pkt.c>>8)&0xff)|((pkt.c<<8)&0xff00);
  * outermost callback frees it), otherwise close its OS handle and free its
  * connection table, its connection vector and the socket itself. */
 void gti2FreeSocket(void *socket) {
-M2C_UNK gpiFree(void *);M2C_UNK TableFree(s32);M2C_UNK func_02049270();M2C_UNK ghiCloseSocket(s32);
+M2C_UNK gpiFree(void *);M2C_UNK TableFree(s32);M2C_UNK GpiCleanupNoop();M2C_UNK ghiCloseSocket(s32);
 if(M2C_FIELD(socket,s32 *,GT2_SOCKET_CALLBACKS)!=0){M2C_FIELD(socket,s32 *,GT2_SOCKET_DIRTY)=1;return;}
-ghiCloseSocket(M2C_FIELD(socket,s32 *,GT2_SOCKET_HANDLE));TableFree(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTION_TABLE));Vector_Free(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTIONS));gpiFree(socket);func_02049270();
+ghiCloseSocket(M2C_FIELD(socket,s32 *,GT2_SOCKET_HANDLE));TableFree(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTION_TABLE));Vector_Free(M2C_FIELD(socket,s32 *,GT2_SOCKET_CONNECTIONS));gpiFree(socket);GpiCleanupNoop();
 }
 
 /* Set the callback an incoming connection attempt on `socket` is reported to. */

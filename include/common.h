@@ -528,6 +528,8 @@ enum {
 #define MENU_ENTITY_CURSOR    0x4c /* list cursor object, +0x14 selected row */
 #define MENU_ENTITY_PAGER     0x5c /* paging object, +4 page index */
 #define MENU_ENTITY_TWEEN_TOP 0x58 /* SpriteTween *: first row's slide tween */
+#define MENU_ENTITY_TWEEN_BOTTOM 0x64 /* SpriteTween *: second row's slide tween */
+#define MENU_ENTITY_FLAGS     0x3e /* u8 MenuEntityFlags3E bits of the map-list menu entity */
 #define MENU_MAP_PAGE_SIZE    0x200 /* bytes per map-list page */
 #define MENU_MAP_ENTRY_OFFSET 0x2e /* u16 map id per row within a page */
 #define MENU_MAP_LIST_DRAWN   0x186C /* u8[13]: one bit per row, set while the row is drawn */
@@ -2552,7 +2554,7 @@ typedef struct Ov001MenuSprites {
 #define OV001_MENU_MODE_CANCEL 2 /* the choice was cancelled, so close the menu */
 
 /* The ov001 menu screen's selection state (gOv001MenuRegion): the selected
- * region (0..6, the touch rectangles are at data_ov001_0218fa02) and its
+ * region (0..6, the touch rectangles are at sOv001RegionTouchRects) and its
  * sprite state. */
 typedef struct Ov001MenuRegion {
     u8 index;             /* +0x00 selected region */
@@ -4847,6 +4849,7 @@ typedef struct MultibyteFunctions {
 #define STREAM_PENDING      0x28 /* s32 bytes in the buffer not consumed yet */
 #define STREAM_BUFFER_MASK  0x2C /* s32 keeps the buffer start on its block boundary */
 #define STREAM_BUFFER_POS   0x34 /* s32 file offset the buffer starts at */
+#define STREAM_ERROR        0x0D /* u8 nonzero once a stream error was set */
 
 /* Stream locking shared by the stdio file helpers and the stdout printf.
  * gStreamMutexes holds one GsiMutex per stream class (its symbol

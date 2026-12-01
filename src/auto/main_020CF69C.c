@@ -63,12 +63,12 @@ void UpdateMapCursorInput(void) {
  * the target moves.  Does nothing while the cursor is not idle. */
 void StepMapCursorTargetFromInput(s32 sound) {
     M2C_UNK func_020bc610(M2C_UNK);
-    M2C_UNK func_020bd220(M2C_UNK);
+    M2C_UNK UpdateMapCursorTargetFromTouchWithSound(M2C_UNK);
     if (IsMapCursorIdle() == 0) {
         return;
     }
     func_020bc610(sound);
-    func_020bd220(sound);
+    UpdateMapCursorTargetFromTouchWithSound(sound);
 }
 
 /* Per-frame map cursor movement for the map modes that drive it by hand: step the
@@ -76,12 +76,12 @@ void StepMapCursorTargetFromInput(s32 sound) {
    stylus, playing moveSound for each move. */
 void UpdateMapCursorByDirectionAndTouch(s32 moveSound) {
     M2C_UNK MoveMapCursorByDirection(M2C_UNK);
-    M2C_UNK func_020bd3c0(M2C_UNK);
+    M2C_UNK UpdateMapCursorTargetFromTouchWithMoveSound(M2C_UNK);
     if (IsMapCursorIdle() == 0) {
         return;
     }
     MoveMapCursorByDirection(moveSound);
-    func_020bd3c0(moveSound);
+    UpdateMapCursorTargetFromTouchWithMoveSound(moveSound);
 }
 
 /* Whether (x, y) is a production property the current player owns: the cell must
@@ -154,24 +154,38 @@ u8 IsPlainOrShoalTerrain(s32 x, s32 y) {
    byte 5 = height, then the per-tile ids at +0x54 mapped through TerrainByteToTileId);
    any other id is expanded from a resource by the generic loader. */
 void LoadMapTileData(u32 id) {
-s32 HeapAllocBlock(s32); void *HeapAllocBlockTail(s32); s32 LoadMapRecord(u32,void *); s32 TerrainByteToTileId(s32); M2C_UNK HeapFreeBlock(s32); void *MapData_GetFilename(u32); void SetFileDirectory(void *); void LoadDecompressedFileTo(void *,s32);
-s32 i; u8 *tileSet; u8 *tileIds; void *resource;
-gMapData=HeapAllocBlock(0xA12);
-if(id>=0xE1 && id<0x1A9){
-tileSet=HeapAllocBlockTail(0x6F8);
-if(LoadMapRecord(id,tileSet)){
-M2C_FIELD(gMapData,u8 *,0)=tileSet[4];
-M2C_FIELD(gMapData,u8 *,1)=tileSet[5];
-tileIds=tileSet+0x54;
-for(i=0;i<(s16)tileSet[4]*(s16)tileSet[5];i++){
-resource=(void *)gMapData;
-((u16 *)resource)[i+1]=TerrainByteToTileId(tileIds[i]);
-}
-}
-HeapFreeBlock((s32)tileSet);return;
-}
-resource=MapData_GetFilename(id);if(!resource)return;
-SetFileDirectory(sMapResourceDirectory);LoadDecompressedFileTo(resource,gMapData);
+    s32 HeapAllocBlock(s32);
+    void *HeapAllocBlockTail(s32);
+    s32 LoadMapRecord(u32, void *);
+    s32 TerrainByteToTileId(s32);
+    M2C_UNK HeapFreeBlock(s32);
+    void *MapData_GetFilename(u32);
+    void SetFileDirectory(void *);
+    void LoadDecompressedFileTo(void *, s32);
+    s32 i;
+    u8 *tileSet;
+    u8 *tileIds;
+    void *resource;
+
+    gMapData = HeapAllocBlock(0xA12);
+    if (id >= 0xE1 && id < 0x1A9) {
+        tileSet = HeapAllocBlockTail(0x6F8);
+        if (LoadMapRecord(id, tileSet)) {
+            M2C_FIELD(gMapData, u8 *, 0) = tileSet[4];
+            M2C_FIELD(gMapData, u8 *, 1) = tileSet[5];
+            tileIds = tileSet + 0x54;
+            for (i = 0; i < (s16)tileSet[4] * (s16)tileSet[5]; i++) {
+                resource = (void *)gMapData;
+                ((u16 *)resource)[i + 1] = TerrainByteToTileId(tileIds[i]);
+            }
+        }
+        HeapFreeBlock((s32)tileSet);
+        return;
+    }
+    resource = MapData_GetFilename(id);
+    if (!resource) return;
+    SetFileDirectory(sMapResourceDirectory);
+    LoadDecompressedFileTo(resource, gMapData);
 }
 
 /* Free the decoded tile-graphics block that LoadMapTileData allocated into gMapData
@@ -239,15 +253,16 @@ u8 Map_GetPropertyOwnerArmy(s32 terrain) {
 /* Keep the map cursor's target tile inside the map: clamp x to 0..width-1 and y
  * to 0..height-1. */
 void ClampCursorToMap(void) {
- extern s32 *gCurrentMap;
- if(M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)<0)
- M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)=0;
- if(M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)>=M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_WIDTH))
- M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_X)=M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_WIDTH)-1;
- if(M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)<0)
- M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)=0;
- if(M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)>=M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_HEIGHT))
- M2C_FIELD((void *)*gCurrentMap,s16 *,MAP_CURSOR_TARGET_Y)=M2C_FIELD((void *)*gCurrentMap,u16 *,MAP_HEIGHT)-1;
+    extern s32 *gCurrentMap;
+
+    if (M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) < 0)
+        M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = 0;
+    if (M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) >= M2C_FIELD((void *)*gCurrentMap, u16 *, MAP_WIDTH))
+        M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_X) = M2C_FIELD((void *)*gCurrentMap, u16 *, MAP_WIDTH) - 1;
+    if (M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) < 0)
+        M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = 0;
+    if (M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) >= M2C_FIELD((void *)*gCurrentMap, u16 *, MAP_HEIGHT))
+        M2C_FIELD((void *)*gCurrentMap, s16 *, MAP_CURSOR_TARGET_Y) = M2C_FIELD((void *)*gCurrentMap, u16 *, MAP_HEIGHT) - 1;
 }
 
 /* Rebuild the map's property statistics after ownership or terrain changes: the
@@ -388,19 +403,36 @@ void FillCellLayerBytes(void *layer, M2C_UNK value) {
 
 /* For each active player, flood-fill and mark the tiles reachable by its current unit's movement range. */
 M2C_UNK RefreshMovementRanges(void) {
-void InitAreaScan(void *,s32,s32,s32,s32,s32); void SetPlayerMoveRangeCell(s32,s32,s32,s32); s32 GetPlayerMoveRangeGrid(s32);
-s32 IsPlayerActive(s32); void *GetPlayerSelectedUnit(s32); s32 IsUnitCarried(void); s32 GetPlayerCoZoneMoveRange(s32); s32 GetPlayerArmyVariantIfSet(s32); s32 NextAreaTile(void *); void BuildMoveRangeFlags(void);
-s32 player; s32 pathState[8]; void *unit; s32 moveRange;
-for(player=1;player<5;player++){
-if(!IsPlayerActive(player))continue;
-FillCellLayerBytes(GetPlayerMoveRangeGrid(player),0);
-unit=GetPlayerSelectedUnit(player); if(!unit)continue;
-if(IsUnitCarried() && !(M2C_FIELD(unit,u16 *,4)&4))continue;
-moveRange=GetPlayerCoZoneMoveRange(player); if(GetPlayerArmyVariantIfSet(player))moveRange=6;
-InitAreaScan(pathState,moveRange,M2C_FIELD(unit,u8 *,1),M2C_FIELD(unit,u8 *,2),M2C_FIELD((void *)*gCurrentMap,u16 *,0x5144),M2C_FIELD((void *)*gCurrentMap,u16 *,0x5146));
-for(;;){if(!NextAreaTile(pathState))break;SetPlayerMoveRangeCell(player,pathState[4],pathState[5],1);}
-}
-BuildMoveRangeFlags();
+    void InitAreaScan(void *, s32, s32, s32, s32, s32);
+    void SetPlayerMoveRangeCell(s32, s32, s32, s32);
+    s32 GetPlayerMoveRangeGrid(s32);
+    s32 IsPlayerActive(s32);
+    void *GetPlayerSelectedUnit(s32);
+    s32 IsUnitCarried(void);
+    s32 GetPlayerCoZoneMoveRange(s32);
+    s32 GetPlayerArmyVariantIfSet(s32);
+    s32 NextAreaTile(void *);
+    void BuildMoveRangeFlags(void);
+    s32 player;
+    s32 pathState[8];
+    void *unit;
+    s32 moveRange;
+
+    for (player = 1; player < MAX_PLAYERS; player++) {
+        if (!IsPlayerActive(player)) continue;
+        FillCellLayerBytes(GetPlayerMoveRangeGrid(player), 0);
+        unit = GetPlayerSelectedUnit(player);
+        if (!unit) continue;
+        if (IsUnitCarried() && !(M2C_FIELD(unit, u16 *, 4) & 4)) continue;
+        moveRange = GetPlayerCoZoneMoveRange(player);
+        if (GetPlayerArmyVariantIfSet(player)) moveRange = 6;
+        InitAreaScan(pathState, moveRange, M2C_FIELD(unit, u8 *, 1), M2C_FIELD(unit, u8 *, 2), M2C_FIELD((void *)*gCurrentMap, u16 *, 0x5144), M2C_FIELD((void *)*gCurrentMap, u16 *, 0x5146));
+        for (;;) {
+            if (!NextAreaTile(pathState)) break;
+            SetPlayerMoveRangeCell(player, pathState[4], pathState[5], 1);
+        }
+    }
+    BuildMoveRangeFlags();
 }
 
 /* Rebuild the battle map's unit display after the units or their owners changed:

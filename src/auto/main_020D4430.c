@@ -588,11 +588,11 @@ int GetMapInputState(void) {
  * handler consume the key, draws the unit-info panel and, on a cancel action,
  * clears the unit selection. */
 void UpdateMapCursor(void) {
-s32 IsUiCancelAvailable(void); s32 func_020bd13c(void); s32 RunCursorIdleEvent(s32); s32 func_020bc910(void); s32 HandleMapTouchRelease(void);
+s32 IsUiCancelAvailable(void); s32 GetMapTouchButtonAction(void); s32 RunCursorIdleEvent(s32); s32 func_020bc910(void); s32 HandleMapTouchRelease(void);
 s32 hadSelection, cancelled, playSound, key;
 hadSelection=IsUiCancelAvailable();
 cancelled=0; playSound=0;
-key=func_020bd13c();
+key=GetMapTouchButtonAction();
 switch(key) { case 0x1000: playSound=1; break; case 0: cancelled=1; playSound=1; break; }
 if(playSound) { StepMapCursorTargetFromInput(0x1001a); func_0207a7a4(1,4); }
 MapCursor_StepTowardTarget(0);

@@ -146,22 +146,68 @@ void MapSelectList_ApplyRowLayout(void) {
  * pages the list on (scheduling the scroll animation at MAPSELECT_SCROLL_ANIM),
  * plays the cursor-move sound, or the no-move sound once per held key
  * (MAPSELECT_BUMP_LATCH). */
-void MapSelectList_MoveCursor(s32 dir){
-void MapSelectList_PageDown(void);
-extern M2C_UNK gMapSelectState;
-s32 Ov001_AddTask(s32,void (*)(s32),s32,s32);
-s32 moved=1;s32 row=M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR);
-switch(row) {
-case 0: if(dir==1) {if(!M2C_FIELD(&gMapSelectState,u16 *,MAPSELECT_STATE_SCROLL)) M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=4;else {
-Ov001_PlaySound(19);
-M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,MAPSELECT_STATE_OBJ),s32 *,MAPSELECT_SCROLL_ANIM)=Ov001_AddTask(0,MapSelectList_ScrollUp,0,120);return;
-}} else {if(M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,MAPSELECT_STATE_OBJ),u8 *,MAPSELECT_COUNT)>1)M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=row+1;else moved=0;}break;
-case 1:case 2: if(dir==1)M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=row-1;else {if(M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,MAPSELECT_STATE_OBJ),u8 *,MAPSELECT_COUNT)>(row+1))M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=row+1;else moved=0;}break;
-case 3:if(dir==1)M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=row-1;else {MapSelectList_PageDown();return;}break;
-case 4:if(dir==1)moved=0;else {M2C_FIELD(&gMapSelectState,u16 *,MAPSELECT_STATE_SCROLL)=0;M2C_FIELD(&gMapSelectState,u8 *,MAPSELECT_STATE_CURSOR)=0;MapSelectList_Redraw();Ov001_UpdateScrollbarHandle(0);}break;
-}
-if(!moved){if(M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,MAPSELECT_STATE_OBJ),u8 *,MAPSELECT_BUMP_LATCH))return;Ov001_PlaySound(9);M2C_FIELD(M2C_FIELD(&gMapSelectState,void **,MAPSELECT_STATE_OBJ),u8 *,MAPSELECT_BUMP_LATCH)=1;return;}
-Ov001_PlaySound(8);MapSelectList_ApplyRowLayout();
+void MapSelectList_MoveCursor(s32 dir) {
+    void MapSelectList_PageDown(void);
+    extern M2C_UNK gMapSelectState;
+    s32 Ov001_AddTask(s32, void (*)(s32), s32, s32);
+    s32 moved = 1;
+    s32 row = M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR);
+
+    switch (row) {
+    case 0:
+        if (dir == 1) {
+            if (!M2C_FIELD(&gMapSelectState, u16 *, MAPSELECT_STATE_SCROLL)) {
+                M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = 4;
+            } else {
+                Ov001_PlaySound(19);
+                M2C_FIELD(M2C_FIELD(&gMapSelectState, void **, MAPSELECT_STATE_OBJ), s32 *, MAPSELECT_SCROLL_ANIM) = Ov001_AddTask(0, MapSelectList_ScrollUp, 0, 120);
+                return;
+            }
+        } else {
+            if (M2C_FIELD(M2C_FIELD(&gMapSelectState, void **, MAPSELECT_STATE_OBJ), u8 *, MAPSELECT_COUNT) > 1)
+                M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = row + 1;
+            else
+                moved = 0;
+        }
+        break;
+    case 1:
+    case 2:
+        if (dir == 1) {
+            M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = row - 1;
+        } else {
+            if (M2C_FIELD(M2C_FIELD(&gMapSelectState, void **, MAPSELECT_STATE_OBJ), u8 *, MAPSELECT_COUNT) > (row + 1))
+                M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = row + 1;
+            else
+                moved = 0;
+        }
+        break;
+    case 3:
+        if (dir == 1) {
+            M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = row - 1;
+        } else {
+            MapSelectList_PageDown();
+            return;
+        }
+        break;
+    case 4:
+        if (dir == 1) {
+            moved = 0;
+        } else {
+            M2C_FIELD(&gMapSelectState, u16 *, MAPSELECT_STATE_SCROLL) = 0;
+            M2C_FIELD(&gMapSelectState, u8 *, MAPSELECT_STATE_CURSOR) = 0;
+            MapSelectList_Redraw();
+            Ov001_UpdateScrollbarHandle(0);
+        }
+        break;
+    }
+    if (!moved) {
+        if (M2C_FIELD(M2C_FIELD(&gMapSelectState, void **, MAPSELECT_STATE_OBJ), u8 *, MAPSELECT_BUMP_LATCH)) return;
+        Ov001_PlaySound(9);
+        M2C_FIELD(M2C_FIELD(&gMapSelectState, void **, MAPSELECT_STATE_OBJ), u8 *, MAPSELECT_BUMP_LATCH) = 1;
+        return;
+    }
+    Ov001_PlaySound(8);
+    MapSelectList_ApplyRowLayout();
 }
 
 /* Page the map-select list up from its first row: when the list is already at
@@ -247,21 +293,36 @@ void MapSelectList_ResumeInput(void) {
  * for the mode, creates the text panel and cursor sprite and installs the first
  * step callback. */
 void InitNameEntryScreen(void) {
-extern void *gOv001NameEntryConfig; extern void *gNameEntryState;
-void *Ov001_Alloc(s32,s32);void Ov001_GetNameEntryMode(s32 *,s32);
-s32 StringLengthUpTo(void *,s32);void *CreateTextPanel(s32,s32);void *Ov001_CreateSpriteFromLayout(s32,s32);
-void Ov001_FadeInNameEntryScreen(void);
-u8 modeMessages[2]={M2C_FIELD(&gOv001NameEntryConfig,u8 *,0),M2C_FIELD(&gOv001NameEntryConfig,u8 *,1)};s32 mode,variant;
-gNameEntryState=Ov001_Alloc(44,4);
-Ov001_GetNameEntryMode(&mode,(s32)&variant);
-if(mode==0) {Ov001_LoadSavedMapName((u8 *)gNameEntryState+NAME_ENTRY_TEXT); M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)=StringLengthUpTo((u8 *)gNameEntryState+NAME_ENTRY_TEXT,NAME_ENTRY_MAX_LENGTH);}
-Ov001_LoadNameEntryGraphics();Ov001_LoadObjLayoutBlock(mode+9);
-if(variant==1)Ov001_ShowMessagePanel(53,-1,0);else Ov001_ShowMessagePanel(modeMessages[mode],-1,0);
-Ov001_OpenMenuForMode(2);
-M2C_FIELD(gNameEntryState,void **,NAME_ENTRY_PANEL)=CreateTextPanel(0,0);
-M2C_FIELD(gNameEntryState,void **,NAME_ENTRY_CURSOR)=Ov001_CreateSpriteFromLayout(0,62);
-M2C_FIELD(M2C_FIELD(gNameEntryState,void **,NAME_ENTRY_CURSOR),u16 *,4)=(M2C_FIELD(M2C_FIELD(gNameEntryState,void **,NAME_ENTRY_CURSOR),u16 *,4)&~0xc00)|0xc00;
-UpdateNameEntryCursor();RedrawNameEntryText();Ov001_SetStepCallback((s32 *)Ov001_FadeInNameEntryScreen);
+    extern void *gOv001NameEntryConfig;
+    extern void *gNameEntryState;
+    void *Ov001_Alloc(s32, s32);
+    void Ov001_GetNameEntryMode(s32 *, s32);
+    s32 StringLengthUpTo(void *, s32);
+    void *CreateTextPanel(s32, s32);
+    void *Ov001_CreateSpriteFromLayout(s32, s32);
+    void Ov001_FadeInNameEntryScreen(void);
+    u8 modeMessages[2] = { M2C_FIELD(&gOv001NameEntryConfig, u8 *, 0), M2C_FIELD(&gOv001NameEntryConfig, u8 *, 1) };
+    s32 mode, variant;
+
+    gNameEntryState = Ov001_Alloc(44, 4);
+    Ov001_GetNameEntryMode(&mode, (s32) &variant);
+    if (mode == 0) {
+        Ov001_LoadSavedMapName((u8 *) gNameEntryState + NAME_ENTRY_TEXT);
+        M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH) = StringLengthUpTo((u8 *) gNameEntryState + NAME_ENTRY_TEXT, NAME_ENTRY_MAX_LENGTH);
+    }
+    Ov001_LoadNameEntryGraphics();
+    Ov001_LoadObjLayoutBlock(mode + 9);
+    if (variant == 1)
+        Ov001_ShowMessagePanel(53, -1, 0);
+    else
+        Ov001_ShowMessagePanel(modeMessages[mode], -1, 0);
+    Ov001_OpenMenuForMode(2);
+    M2C_FIELD(gNameEntryState, void **, NAME_ENTRY_PANEL) = CreateTextPanel(0, 0);
+    M2C_FIELD(gNameEntryState, void **, NAME_ENTRY_CURSOR) = Ov001_CreateSpriteFromLayout(0, 62);
+    M2C_FIELD(M2C_FIELD(gNameEntryState, void **, NAME_ENTRY_CURSOR), u16 *, 4) = (M2C_FIELD(M2C_FIELD(gNameEntryState, void **, NAME_ENTRY_CURSOR), u16 *, 4) & ~0xc00) | 0xc00;
+    UpdateNameEntryCursor();
+    RedrawNameEntryText();
+    Ov001_SetStepCallback((s32 *) Ov001_FadeInNameEntryScreen);
 }
 
 /* Load the name-entry screen's graphics: keyboard OBJ palette, BG2 tiles,
@@ -351,40 +412,53 @@ void Ov001_KeyboardInputStep(void) {
  * delete removes the last character, cancel ends the entry, OK ends it only when
  * the text is valid, and a character key appends it while the buffer has room. */
 void HandleNameEntryInput(void) {
-extern void *gNameEntryState;
-void Ov001_PrepareFinishNameEntryKeyboard(void);
-s32 key=Ov001_GetKeyboardKey(); s32 *obj;
-switch(key){
-case KBD_KEY_DELETE:
-if(M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)){
-Ov001_PlaySound(3);
-M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)--;
-M2C_FIELD((u8 *)gNameEntryState+M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH),u8 *,NAME_ENTRY_TEXT)=0;
-if(!M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH))Ov001_SetKeyboardCanDelete(0);
-Ov001_SetKeyboardCanAdd(1);
-}
-break;
-case 0:break;
-case KBD_KEY_CANCEL:
-Ov001_PlaySound(7);M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_RESULT)=0;Ov001_SetStepCallback(Ov001_PrepareFinishNameEntryKeyboard);return;
-case KBD_KEY_OK:
-if(IsNameEntryValid()){
-Ov001_PlaySound(6);M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_RESULT)=1;
-}else{M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_RESULT)=2;Ov001_PlaySound(9);}
-obj=M2C_FIELD(gNameEntryState,s32 **,NAME_ENTRY_CURSOR);*obj=(*obj&0xc1fffcff)|0x200;
-Ov001_SetStepCallback(Ov001_PrepareFinishNameEntryKeyboard);return;
-case KBD_KEY_SPACE:
-default:
-if(M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)!=32){
-Ov001_PlaySound(1);
-M2C_FIELD((u8 *)gNameEntryState+M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH),u8 *,NAME_ENTRY_TEXT)=key;
-M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)++;
-Ov001_SetKeyboardCanDelete(1);
-if(M2C_FIELD(gNameEntryState,u8 *,NAME_ENTRY_LENGTH)==32)Ov001_SetKeyboardCanAdd(0);
-}
-break;
-}
-RedrawNameEntryText();UpdateNameEntryCursor();
+    extern void *gNameEntryState;
+    void Ov001_PrepareFinishNameEntryKeyboard(void);
+    s32 key = Ov001_GetKeyboardKey();
+    s32 *obj;
+
+    switch (key) {
+    case KBD_KEY_DELETE:
+        if (M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH)) {
+            Ov001_PlaySound(3);
+            M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH)--;
+            M2C_FIELD((u8 *) gNameEntryState + M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH), u8 *, NAME_ENTRY_TEXT) = 0;
+            if (!M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH)) Ov001_SetKeyboardCanDelete(0);
+            Ov001_SetKeyboardCanAdd(1);
+        }
+        break;
+    case 0:
+        break;
+    case KBD_KEY_CANCEL:
+        Ov001_PlaySound(7);
+        M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_RESULT) = 0;
+        Ov001_SetStepCallback(Ov001_PrepareFinishNameEntryKeyboard);
+        return;
+    case KBD_KEY_OK:
+        if (IsNameEntryValid()) {
+            Ov001_PlaySound(6);
+            M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_RESULT) = 1;
+        } else {
+            M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_RESULT) = 2;
+            Ov001_PlaySound(9);
+        }
+        obj = M2C_FIELD(gNameEntryState, s32 **, NAME_ENTRY_CURSOR);
+        *obj = (*obj & NAME_ENTRY_CURSOR_MASK) | 0x200;
+        Ov001_SetStepCallback(Ov001_PrepareFinishNameEntryKeyboard);
+        return;
+    case KBD_KEY_SPACE:
+    default:
+        if (M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH) != NAME_ENTRY_MAX_LENGTH) {
+            Ov001_PlaySound(1);
+            M2C_FIELD((u8 *) gNameEntryState + M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH), u8 *, NAME_ENTRY_TEXT) = key;
+            M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH)++;
+            Ov001_SetKeyboardCanDelete(1);
+            if (M2C_FIELD(gNameEntryState, u8 *, NAME_ENTRY_LENGTH) == NAME_ENTRY_MAX_LENGTH) Ov001_SetKeyboardCanAdd(0);
+        }
+        break;
+    }
+    RedrawNameEntryText();
+    UpdateNameEntryCursor();
 }
 
 /* Empty per-frame hook the name-entry keyboard step runs after handling a key;
@@ -508,22 +582,42 @@ void Ov001_CloseNameEntryScreen(void) {
 /* Draws the entered name on the name-entry panel: one glyph per character in
  * two rows of 16, substituting a dash for spaces, then closes the panel. */
 void RedrawNameEntryText(void) {
-extern void *gNameEntryState; extern u8 gNameEntryColumnX[];
-void TextPanel_ClearText(s32,s32);void DrawPanelText(s32,s32,s32,s32,s32,s32,s32,void *);void CloseTextPanel(s32);
-u16 glyphs[6]; u16 *rect; s32 column,i; u8 c;
-rect=&glyphs[2];rect[1]=0;rect[2]=0;rect[3]=0;rect[0]=0;
-glyphs[3]=32;glyphs[4]=14;glyphs[5]=16;
-TextPanel_ClearText(M2C_FIELD(gNameEntryState,s32 *,NAME_ENTRY_PANEL),0);
-i=0;column=i;glyphs[1]=i;
-do {
-if(i==16){column=0;glyphs[3]=49;}
-c=M2C_FIELD((u8 *)gNameEntryState+i,u8 *,NAME_ENTRY_TEXT);
-if(c==32)glyphs[0]=0xe01d;else glyphs[0]=c;
-glyphs[2]=gNameEntryColumnX[column];
-DrawPanelText(M2C_FIELD(gNameEntryState,s32 *,NAME_ENTRY_PANEL),glyphs[2],glyphs[3],glyphs[4],glyphs[5],2,0x480,glyphs);
-i++;column++;
-}while(i<32);
-CloseTextPanel(M2C_FIELD(gNameEntryState,s32 *,NAME_ENTRY_PANEL));
+    extern void *gNameEntryState;
+    extern u8 gNameEntryColumnX[];
+    void TextPanel_ClearText(s32, s32);
+    void DrawPanelText(s32, s32, s32, s32, s32, s32, s32, void *);
+    void CloseTextPanel(s32);
+    u16 glyphs[6];
+    u16 *rect;
+    s32 column, i;
+    u8 c;
+
+    rect = &glyphs[2];
+    rect[1] = 0;
+    rect[2] = 0;
+    rect[3] = 0;
+    rect[0] = 0;
+    glyphs[3] = 32;
+    glyphs[4] = 14;
+    glyphs[5] = 16;
+    TextPanel_ClearText(M2C_FIELD(gNameEntryState, s32 *, NAME_ENTRY_PANEL), 0);
+    i = 0;
+    column = i;
+    glyphs[1] = i;
+    do {
+        if (i == 16) {
+            column = 0;
+            glyphs[3] = 49;
+        }
+        c = M2C_FIELD((u8 *) gNameEntryState + i, u8 *, NAME_ENTRY_TEXT);
+        if (c == 32) glyphs[0] = 0xe01d;
+        else glyphs[0] = c;
+        glyphs[2] = gNameEntryColumnX[column];
+        DrawPanelText(M2C_FIELD(gNameEntryState, s32 *, NAME_ENTRY_PANEL), glyphs[2], glyphs[3], glyphs[4], glyphs[5], 2, 0x480, glyphs);
+        i++;
+        column++;
+    } while (i < NAME_ENTRY_MAX_LENGTH);
+    CloseTextPanel(M2C_FIELD(gNameEntryState, s32 *, NAME_ENTRY_PANEL));
 }
 
 /* Places the name-entry cursor under the next free character: the text column is

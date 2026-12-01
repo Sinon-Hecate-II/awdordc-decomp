@@ -4,12 +4,10 @@
  * bits 2..4, access in bits 7..9, nonzero while the stream is open) and the
  * state word at +8 (low 3 bits: 0 closed, 1 open, 2 flushing). */
 typedef struct { u32 unused0; u32 flagsLow:2, mode:3, flagsMid:2, access:3, flagsHigh:22; u32 state:3, stateRest:29; } StreamFlags649;
-/* Other fields of a stream object, used to locate its current position. */
-#define STREAM_ERROR      0x0D /* u8 nonzero once a stream error was set */
+/* The standard streams, their per-class mutexes and the reentrant lock state. */
 extern u8 gStdinStream[], gStdoutStream[], gStderrStream[], gStreamMutexes[];
 extern s32 gStreamLockOwner[], gStreamLockDepth[];
 extern M2C_UNK gSocketManager;
-typedef struct ThreadGlobal { s32 unused; void *current; } ThreadGlobal;
 
 #pragma push
 #pragma opt_common_subs off
@@ -21,7 +19,7 @@ s32 StreamWrite(s32 buffer, s32 elemSize, s32 count, void *stream) {
     s32 StreamFlush(void *, s32);
     s8 *MemCopy(s8 *, s8 *, s32);
     u8 *FindLastByte(u8 *, s32, u32);
-    s32 func_0206ad4c(void *, M2C_UNK);
+    s32 fwide(void *, M2C_UNK);
     s32 U32DivideRem(s32, s32);
     u32 chunk;
     s32 size;
@@ -35,18 +33,15 @@ s32 StreamWrite(s32 buffer, s32 elemSize, s32 count, void *stream) {
     s32 written;
     s32 eol;
     s32 chunked;
-    s32 unusedZ;
-    u32 unusedTemp0;
-    u32 unusedTemp1;
     u32 avail;
     u32 savedSize;
     src = buffer;
     size = elemSize;
-    if (func_0206ad4c(stream, 0) == 0) {
-        func_0206ad4c(stream, -1);
+    if (fwide(stream, 0) == 0) {
+        fwide(stream, -1);
     }
     remaining = size * count;
-    if ((remaining == 0) || (M2C_FIELD(stream, u8 *, 0xD) != 0) || (flags = M2C_FIELD(stream, s32 *, 4), (((u32) (flags << 0x16) >> 0x1D) == 0))) {
+    if ((remaining == 0) || (M2C_FIELD(stream, u8 *, STREAM_ERROR) != 0) || (flags = M2C_FIELD(stream, s32 *, 4), (((u32) (flags << 0x16) >> 0x1D) == 0))) {
         return 0;
     }
     chunked = 1;
@@ -59,20 +54,20 @@ s32 StreamWrite(s32 buffer, s32 elemSize, s32 count, void *stream) {
         StreamResetBuffer(stream);
     }
     if (((u32) (M2C_FIELD(stream, s32 *, 8) << 0x1D) >> 0x1D) != 1) {
-        M2C_FIELD(stream, u8 *, 0xD) = 1U;
-        M2C_FIELD(stream, u32 *, 0x28) = 0U;
+        M2C_FIELD(stream, u8 *, STREAM_ERROR) = 1U;
+        M2C_FIELD(stream, u32 *, STREAM_PENDING) = 0U;
         return 0;
     }
     written = 0;
     if (remaining != 0) {
-        writeBase = M2C_FIELD(stream, s32 *, 0x1C);
-        scratch = M2C_FIELD(stream, s32 *, 0x24);
+        writeBase = M2C_FIELD(stream, s32 *, STREAM_BUFFER);
+        scratch = M2C_FIELD(stream, s32 *, STREAM_CURSOR);
         if ((scratch == writeBase) && (chunked == 0)) {
 
         } else {
-            M2C_FIELD(stream, u32 *, 0x28) = (u32) (M2C_FIELD(stream, u32 *, 0x20) - (scratch - writeBase));
+            M2C_FIELD(stream, u32 *, STREAM_PENDING) = (u32) (M2C_FIELD(stream, u32 *, STREAM_BUFFER_SIZE) - (scratch - writeBase));
 loop_21:
-            avail = M2C_FIELD(stream, u32 *, 0x28);
+            avail = M2C_FIELD(stream, u32 *, STREAM_PENDING);
             eol = 0;
             chunk = avail;
             if (avail > remaining) {
@@ -85,17 +80,17 @@ loop_21:
                 }
             }
             if (chunk != 0) {
-                MemCopy(M2C_FIELD(stream, s8 **, 0x24), (s8 *)src, chunk);
+                MemCopy(M2C_FIELD(stream, s8 **, STREAM_CURSOR), (s8 *)src, chunk);
                 scratch = chunk;
                 src += scratch;
-                M2C_FIELD(stream, s32 *, 0x24) = (s32) (M2C_FIELD(stream, s32 *, 0x24) + scratch);
+                M2C_FIELD(stream, s32 *, STREAM_CURSOR) = (s32) (M2C_FIELD(stream, s32 *, STREAM_CURSOR) + scratch);
                 remaining -= scratch;
-                M2C_FIELD(stream, u32 *, 0x28) = (u32) (M2C_FIELD(stream, u32 *, 0x28) - chunk);
+                M2C_FIELD(stream, u32 *, STREAM_PENDING) = (u32) (M2C_FIELD(stream, u32 *, STREAM_PENDING) - chunk);
             }
-            if (((M2C_FIELD(stream, u32 *, 0x28) == 0) || (eol != 0) || (((u32) (M2C_FIELD(stream, s32 *, 4) << 0x19) >> 0x1E) == 0)) && (StreamFlush(stream, NULL) != 0)) {
-                M2C_FIELD(stream, u8 *, 0xD) = 1U;
+            if (((M2C_FIELD(stream, u32 *, STREAM_PENDING) == 0) || (eol != 0) || (((u32) (M2C_FIELD(stream, s32 *, 4) << 0x19) >> 0x1E) == 0)) && (StreamFlush(stream, NULL) != 0)) {
+                M2C_FIELD(stream, u8 *, STREAM_ERROR) = 1U;
                 remaining = 0;
-                M2C_FIELD(stream, u32 *, 0x28) = 0U;
+                M2C_FIELD(stream, u32 *, STREAM_PENDING) = 0U;
             } else {
                 written += chunk;
                 if ((remaining != 0) && (chunked != 0)) {
@@ -105,24 +100,24 @@ loop_21:
         }
     }
     if ((remaining != 0) && (chunked == 0)) {
-        savedBase = M2C_FIELD(stream, s32 *, 0x1C);
-        savedSize = M2C_FIELD(stream, u32 *, 0x20);
-        M2C_FIELD(stream, s32 *, 0x1C) = src;
-        M2C_FIELD(stream, u32 *, 0x20) = remaining;
-        M2C_FIELD(stream, s32 *, 0x24) = (s32) (src + remaining);
+        savedBase = M2C_FIELD(stream, s32 *, STREAM_BUFFER);
+        savedSize = M2C_FIELD(stream, u32 *, STREAM_BUFFER_SIZE);
+        M2C_FIELD(stream, s32 *, STREAM_BUFFER) = src;
+        M2C_FIELD(stream, u32 *, STREAM_BUFFER_SIZE) = remaining;
+        M2C_FIELD(stream, s32 *, STREAM_CURSOR) = (s32) (src + remaining);
         if (StreamFlush(stream, (s32)&chunk) == 0) {
             written += chunk;
         } else {
-            M2C_FIELD(stream, u8 *, 0xD) = 1U;
-            M2C_FIELD(stream, u32 *, 0x28) = 0U;
+            M2C_FIELD(stream, u8 *, STREAM_ERROR) = 1U;
+            M2C_FIELD(stream, u32 *, STREAM_PENDING) = 0U;
         }
-        M2C_FIELD(stream, s32 *, 0x1C) = savedBase;
-        M2C_FIELD(stream, u32 *, 0x20) = savedSize;
+        M2C_FIELD(stream, s32 *, STREAM_BUFFER) = savedBase;
+        M2C_FIELD(stream, u32 *, STREAM_BUFFER_SIZE) = savedSize;
         StreamResetBuffer(stream);
-        M2C_FIELD(stream, u32 *, 0x28) = 0U;
+        M2C_FIELD(stream, u32 *, STREAM_PENDING) = 0U;
     }
     if (((u32) (M2C_FIELD(stream, s32 *, 4) << 0x19) >> 0x1E) != 2) {
-        M2C_FIELD(stream, u32 *, 0x28) = 0U;
+        M2C_FIELD(stream, u32 *, STREAM_PENDING) = 0U;
     }
     return U32DivideRem(written, size);
 }
@@ -158,7 +153,7 @@ s32 FlushFileStream(void *stream) {
     if (stream == NULL) {
         return CloseStandardStreams();
     }
-    if ((M2C_FIELD(stream, u8 *, 0xD) != 0) || (((StreamFlags649 *)stream)->access == 0)) {
+    if ((M2C_FIELD(stream, u8 *, STREAM_ERROR) != 0) || (((StreamFlags649 *)stream)->access == 0)) {
         return -1;
     }
     if (((StreamFlags649 *)stream)->mode == 1) {
@@ -169,7 +164,7 @@ s32 FlushFileStream(void *stream) {
         ((StreamFlags649 *)stream)->state=2;
     }
     if (((u32) (M2C_FIELD(stream, s32 *, 8) << 0x1D) >> 0x1D) == 2) {
-        M2C_FIELD(stream, s32 *, 0x28) = 0;
+        M2C_FIELD(stream, s32 *, STREAM_PENDING) = 0;
     }
     stateWord2 = M2C_FIELD(stream, s32 *, 8);
     if (((StreamFlags649 *)stream)->state != 1) {
@@ -177,13 +172,13 @@ s32 FlushFileStream(void *stream) {
         return 0;
     }
     if (StreamFlush(stream, 0) != 0) {
-        M2C_FIELD(stream, u8 *, 0xD) = 1U;
-        M2C_FIELD(stream, s32 *, 0x28) = 0;
+        M2C_FIELD(stream, u8 *, STREAM_ERROR) = 1U;
+        M2C_FIELD(stream, s32 *, STREAM_PENDING) = 0;
         return -1;
     }
     M2C_FIELD(stream, s32 *, 8) = (s32) (M2C_FIELD(stream, s32 *, 8) & ~7);
-    M2C_FIELD(stream, s32 *, 0x18) = 0;
-    M2C_FIELD(stream, s32 *, 0x28) = 0;
+    M2C_FIELD(stream, s32 *, STREAM_POSITION) = 0;
+    M2C_FIELD(stream, s32 *, STREAM_PENDING) = 0;
     return 0;
 }
 
@@ -277,30 +272,30 @@ return position;
 }
 
 /* Sets/updates the transfer position, adjusting buffered stream state, and reports progress through the object's callback. */
-s32 func_02064ce8(void *stream, u32 position, s32 mode, ...) {
+s32 SeekStream(void *stream, u32 position, s32 mode, ...) {
 s32 StreamFlush(void *, s32);
 s32 GetStreamPosition(void *);
 extern s32 gErrno;
-if ((u8)((M2C_FIELD(stream,u32 *,4)<<22)>>29)!=1 || M2C_FIELD(stream,u8 *,13)!=0) { gErrno=40; return -1; }
-if (((u32)(M2C_FIELD(stream,s32 *,8)<<29)>>29) ==1 && StreamFlush(stream,0)!=0) { M2C_FIELD(stream,u8 *,13)=1; M2C_FIELD(stream,u32 *,40)=0; gErrno=40; return -1; }
+if ((u8)((M2C_FIELD(stream,u32 *,FILE_STREAM_MODE)<<22)>>29)!=1 || M2C_FIELD(stream,u8 *,STREAM_ERROR)!=0) { gErrno=40; return -1; }
+if (((u32)(M2C_FIELD(stream,s32 *,FILE_STREAM_STATE)<<29)>>29) ==1 && StreamFlush(stream,0)!=0) { M2C_FIELD(stream,u8 *,STREAM_ERROR)=1; M2C_FIELD(stream,u32 *,STREAM_PENDING)=0; gErrno=40; return -1; }
 if(mode==1){mode=0;position+=GetStreamPosition(stream);}
-if(mode!=2 && (M2C_FIELD(stream,u32 *,4)<<27)>>29 !=3 && (((u32)(M2C_FIELD(stream,s32 *,8)<<29)>>29))-2<=1) {
+if(mode!=2 && (M2C_FIELD(stream,u32 *,FILE_STREAM_MODE)<<27)>>29 !=3 && (((u32)(M2C_FIELD(stream,s32 *,FILE_STREAM_STATE)<<29)>>29))-2<=1) {
 u32 current=position; u32 base;
-if(current>=M2C_FIELD(stream,u32 *,24)) goto clear;
-base=M2C_FIELD(stream,u32 *,52); if(current<base) { clear: M2C_FIELD(stream,u32 *,8)&=~7; goto done; }
+if(current>=M2C_FIELD(stream,u32 *,STREAM_POSITION)) goto clear;
+base=M2C_FIELD(stream,u32 *,STREAM_BUFFER_POS); if(current<base) { clear: M2C_FIELD(stream,u32 *,FILE_STREAM_STATE)&=~7; goto done; }
 update: {
-M2C_FIELD(stream,u32 *,36)=M2C_FIELD(stream,u32 *,28)+(current-base);
-M2C_FIELD(stream,u32 *,40)=M2C_FIELD(stream,u32 *,24)-position;
-M2C_FIELD(stream,u32 *,8)=(M2C_FIELD(stream,u32 *,8)&~7)|2;
+M2C_FIELD(stream,u32 *,STREAM_CURSOR)=M2C_FIELD(stream,u32 *,STREAM_BUFFER)+(current-base);
+M2C_FIELD(stream,u32 *,STREAM_PENDING)=M2C_FIELD(stream,u32 *,STREAM_POSITION)-position;
+M2C_FIELD(stream,u32 *,FILE_STREAM_STATE)=(M2C_FIELD(stream,u32 *,FILE_STREAM_STATE)&~7)|2;
 }
-}else M2C_FIELD(stream,u32 *,8)&=~7;
+}else M2C_FIELD(stream,u32 *,FILE_STREAM_STATE)&=~7;
 done:
-if(((u32)(M2C_FIELD(stream,s32 *,8)<<29)>>29) ==0){
+if(((u32)(M2C_FIELD(stream,s32 *,FILE_STREAM_STATE)<<29)>>29) ==0){
 s32 (*callback)(s32,u32 *,s32,s32)=M2C_FIELD(stream,s32 (**)(s32,u32 *,s32,s32),56);
 if(callback && callback(M2C_FIELD(stream,s32 *,0),&position,mode,M2C_FIELD(stream,s32 *,72))!=0){
-M2C_FIELD(stream,u8 *,13)=1; M2C_FIELD(stream,u32 *,40)=0; gErrno=40;return -1;
+M2C_FIELD(stream,u8 *,STREAM_ERROR)=1; M2C_FIELD(stream,u32 *,STREAM_PENDING)=0; gErrno=40;return -1;
 }
-M2C_FIELD(stream,u8 *,12)=0;M2C_FIELD(stream,u32 *,24)=position;M2C_FIELD(stream,u32 *,40)=0;
+M2C_FIELD(stream,u8 *,12)=0;M2C_FIELD(stream,u32 *,STREAM_POSITION)=position;M2C_FIELD(stream,u32 *,STREAM_PENDING)=0;
 }
 return 0;
 }
@@ -322,7 +317,7 @@ else{LockMutex(gStreamMutexes+lockIndex*24);
 gStreamLockOwner[lockIndex]=M2C_FIELD(M2C_FIELD(&gSocketManager,void **,4),s32 *,108);
 gStreamLockDepth[lockIndex]=1;
 }
-result=func_02064ce8(fp,pos,whence);
+result=SeekStream(fp,pos,whence);
 if(--gStreamLockDepth[lockIndex]==0)UnlockMutex(gStreamMutexes+lockIndex*24);
 return result;
 }

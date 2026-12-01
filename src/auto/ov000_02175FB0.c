@@ -88,7 +88,7 @@ AddSprite(128,184,0x6130,gSpriteDesc64x8,1);
 AddSprite(192,184,0x6138,gSpriteDesc64x8,1);
 AddSprite(114,178,0xb140,gSpriteDesc16x16,1);
 
-func_ov000_02174da4(0,182);
+Ov000_DrawTurnTimer(0,182);
 }
 gCur3DSpriteEngine=old;
 }

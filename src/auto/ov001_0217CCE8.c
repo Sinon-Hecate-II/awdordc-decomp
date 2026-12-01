@@ -6,10 +6,10 @@ extern M2C_UNK gMapListState;
 extern const u8 gMapListChoiceRow[];
 void MapList_DismissMessage(void);
 void MapList_BeginExit(void);
-void MapListSetExtraEmptyA(s32);
-void MapListSetExtraEmptyB(s32);
+void MapList_SetExtraPlayerAEmpty(s32);
+void MapList_SetExtraPlayerBEmpty(s32);
 
-void *GetCurrentMapRecord();
+void *GetCurrentMapRecord(void);
 
 /* Draws the ov001 Wi-Fi failure panel: the error code as a number above the
  * panel, then the message that explains that kind of failure, and closes the
@@ -421,7 +421,7 @@ void Ov001_HandleMapListInput(void) {
     s32 KeyPressed(s32);
     s32 KeyHeld(s32);
     s32 KeyReleased(s32);
-    M2C_UNK DispatchMapListChoice(u32);
+    M2C_UNK MapList_DispatchChoice(u32);
     M2C_UNK Ov001_PlaySound(s32);
     M2C_UNK Ov001_SetStepCallback(M2C_UNK *);
     void *Ov001_AddTask(s32, void (*)(void), s32, s32);
@@ -436,7 +436,7 @@ void Ov001_HandleMapListInput(void) {
         return;
     }
     if (KeyPressed(KEY_A) != 0) {
-        DispatchMapListChoice(M2C_FIELD(&gMapListState, u8 *, 0));
+        MapList_DispatchChoice(M2C_FIELD(&gMapListState, u8 *, 0));
         return;
     }
     if (KeyPressed(KEY_B) != 0) {
@@ -509,7 +509,7 @@ void Ov001_HandleMapListInput(void) {
  * refuse an entry the working save slot does not allow, select the row, start
  * the highlight of the custom-map row entries and carry the choice out. */
 s32 HandleMapListTouchChoice(void) {
-    M2C_UNK DispatchMapListChoice(u32);
+    M2C_UNK MapList_DispatchChoice(u32);
     s32 IsMapListChoiceAvailable();
     u32 GetMapListTouchedEntry();
     M2C_UNK SelectMapListChoice(u32);
@@ -537,35 +537,68 @@ s32 HandleMapListTouchChoice(void) {
         MapListHighlightCustomRow();
         break;
     }
-    DispatchMapListChoice(choice);
+    MapList_DispatchChoice(choice);
     return 1;
 }
 
-/* Dispatch a screen selection (0..13): set up UI state, graphics, and continue via MapList_BeginExit. */
-s32 DispatchMapListChoice(u32 a){
-if(IsMapListChoiceAvailable()==0){Ov001_PlaySound(9);return;}
-switch(a){
-case 2:case 3:Ov001_PlaySound(6);MapListSetExtraEmptyA(((a-2)^1)!=0);return;
-case 7:case 8:Ov001_PlaySound(6);MapListSetExtraEmptyB(((a-7)^1)!=0);return;
-case 0:case 1:case 4:case 5:case 6:break;
-}
-M2C_FIELD(M2C_FIELD(&gMapListState,void **,8),u8 *,64)=a;
-if(a-11<=1){
-MapList_UploadSubScreenIcon();
-if(IsCurrentSaveSlotValid()==0){
-Ov001_PlaySound(9);Ov001_ShowMessage(6,1,1,-1,0);Ov001_SetStepCallback((M2C_UNK *)MapList_DismissMessage);return;
-}
-if(a==11)Ov001_PlaySound(6);else Ov001_PlaySound(14);
-}else if(a==13){MapList_UploadSubScreenIcon();Ov001_PlaySound(7);}
-else {Ov001_PlaySound(6);func_ov001_0217e67c(0,1,GetMapListScreenRow(gMapListChoiceRow[a]));MapListUpdateRowSprites();}
-Ov001_BlockScrollBar();Ov001_SetStepCallback((M2C_UNK *)MapList_BeginExit);
+/* Apply a selected map-list entry, entering a sub-screen when appropriate. */
+s32 MapList_DispatchChoice(u32 choice) {
+    if (IsMapListChoiceAvailable() == 0) {
+        Ov001_PlaySound(9);
+        return;
+    }
+
+    switch (choice) {
+    case 2:
+    case 3:
+        Ov001_PlaySound(6);
+        MapList_SetExtraPlayerAEmpty(((choice - 2) ^ 1) != 0);
+        return;
+    case 7:
+    case 8:
+        Ov001_PlaySound(6);
+        MapList_SetExtraPlayerBEmpty(((choice - 7) ^ 1) != 0);
+        return;
+    case 0:
+    case 1:
+    case 4:
+    case 5:
+    case 6:
+        break;
+    }
+
+    M2C_FIELD(M2C_FIELD(&gMapListState, void **, 8), u8 *, 64) = choice;
+    if (choice - 11 <= 1) {
+        MapList_UploadSubScreenIcon();
+        if (IsCurrentSaveSlotValid() == 0) {
+            Ov001_PlaySound(9);
+            Ov001_ShowMessage(6, 1, 1, -1, 0);
+            Ov001_SetStepCallback((M2C_UNK *)MapList_DismissMessage);
+            return;
+        }
+        if (choice == 11) {
+            Ov001_PlaySound(6);
+        } else {
+            Ov001_PlaySound(14);
+        }
+    } else if (choice == 13) {
+        MapList_UploadSubScreenIcon();
+        Ov001_PlaySound(7);
+    } else {
+        Ov001_PlaySound(6);
+        MapList_UpdateRowIcon(0, 1, GetMapListScreenRow(gMapListChoiceRow[choice]));
+        MapListUpdateRowSprites();
+    }
+
+    Ov001_BlockScrollBar();
+    Ov001_SetStepCallback((M2C_UNK *)MapList_BeginExit);
 }
 
 /* Set whether the current map's first optional player code is absent
  * (SAVE_SLOT_EMPTY_A) in the working save slot.  When the flag is cleared, the
  * record's second flag is taken back into the screen's cached copy; the cached
  * copy is written back either way, and the info panel is redrawn. */
-void MapListSetExtraEmptyA(s32 empty) {
+void MapList_SetExtraPlayerAEmpty(s32 empty) {
     M2C_UNK MapListRedrawInfoPanel();
     M2C_UNK Ov001_SetSaveExtraEmptyA(s32);
     M2C_UNK Ov001_SetSaveExtraEmptyB(s32);
@@ -590,7 +623,7 @@ void MapListSetExtraEmptyA(s32 empty) {
  * (SAVE_SLOT_EMPTY_B) in the working save slot: nothing to do when the flag
  * already matches, otherwise cache it in the screen object, hand it to the save
  * slot and redraw the info panel. */
-void MapListSetExtraEmptyB(s32 empty) {
+void MapList_SetExtraPlayerBEmpty(s32 empty) {
     M2C_UNK MapListRedrawInfoPanel();
     M2C_UNK Ov001_SetSaveExtraEmptyB(s32);
     extern M2C_UNK gMapListState;

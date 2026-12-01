@@ -1,14 +1,13 @@
-/* UI nodes of ov000: the army info window and the small icon animations its
- * destructor frees. */
+/* UI nodes of ov000: the army info window's vtable and its selection state. */
 #ifndef OV000_UI_H
 #define OV000_UI_H
 #include "common.h"
 
 /* A UI node's vtable: +0x00 destroys the node, +0x04 destroys and frees it.  The
- * node keeps it in its first word. */
+ * node keeps a pointer to it in its first word. */
 typedef struct UiNodeVTable {
-    void *destroy;     /* +0x00 */
-    void *destroyFree; /* +0x04 */
+    void (*destroy)(void *node);     /* +0x00 */
+    void (*destroyFree)(void *node); /* +0x04 */
 } UiNodeVTable;
 
 /* The army info window built by BuildArmyInfoWindow (ov000_0216B898): the player
@@ -53,15 +52,4 @@ enum {
  * file. */
 #define ARMY_INFO_NAME_TEXTURE_OFFSET 0x2800
 #define ARMY_INFO_NAME_TEXTURE_SIZE   0x800
-
-/* One icon animation: its frame table and the two animation templates it was
- * built from. */
-typedef struct ArmyInfoIcon {
-    void *frames; /* +0x00 frame table, freed with the icon */
-    void *animA;  /* +0x04 */
-    void *animB;  /* +0x08 */
-    s16   unk0C;  /* +0x0C */
-    s8    unk0E;  /* +0x0E */
-    s8    unk0F;  /* +0x0F */
-} ArmyInfoIcon; /* 0x10 bytes */
 #endif

@@ -86,12 +86,12 @@ void SetupEntityDisplay(void *entity) {
     void *partsC;
 
     frame=GetSceneEntryOffset();
-    first = M2C_FIELD(entity, void **, 0x58);
+    first = M2C_FIELD(entity, void **, MENU_ENTITY_TWEEN_TOP);
     M2C_FIELD(first, s16 *, 0xE) = frame;
     M2C_FIELD(first, s16 *, 0x10) = 0;
     M2C_FIELD(first, s16 *, 0xC) = 0xC;
     M2C_FIELD(first, u16 *, 2) = (u16) M2C_FIELD(first, u16 *, 4);
-    second = M2C_FIELD(entity, void **, 0x64);
+    second = M2C_FIELD(entity, void **, MENU_ENTITY_TWEEN_BOTTOM);
     M2C_FIELD(second, s16 *, 0xE) = -0x20;
     M2C_FIELD(second, s16 *, 0x10) = 0;
     M2C_FIELD(second, s16 *, 0xC) = 0xC;
@@ -117,14 +117,14 @@ void SetupEntityDisplay(void *entity) {
     isState2 = 0;
     M2C_FIELD(part1C, s32 *, 0x40) = (s32) ((M2C_FIELD(part1C, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(part1C, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(part1C, s8 *, 0x5A) = 0;
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 2) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 2) {
         isState2 = 1;
     }
     if (isState2 & 0xFF) {
         Show3DSpriteSlide(M2C_FIELD(M2C_FIELD(entity, void **, 0x68), void **, 0x20));
     }
     if ((s16) M2C_FIELD(M2C_FIELD(entity, void **, 0x60), s32 *, 0x10) == 0) {
-        if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 4) {
+        if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 4) {
             isState4a = 1;
         } else {
             isState4a = 0;
@@ -135,7 +135,7 @@ void SetupEntityDisplay(void *entity) {
             Hide3DSprite(M2C_FIELD(partsB, void **, 0x14));
         }
     }
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 4) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 4) {
         isState4b = 1;
     } else {
         isState4b = 0;
@@ -164,9 +164,9 @@ void SetupEntityDisplay(void *entity) {
         M2C_FIELD(M2C_FIELD(partsC, void **, 0), s8 *, 0x59) = 0;
     }
     Show3DSprite(M2C_FIELD(partsC, void **, 4));
-    M2C_FIELD(entity, u8 *, 0x3B) = (u8) (M2C_FIELD(entity, u8 *, 0x3B) | 0x20);
+    M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) = (u8) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) | 0x20);
     SetOv003SceneState(1);
-    state = (u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C;
+    state = (u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C;
     if (state == 0) {
         isState0 = 1;
     } else {
@@ -242,7 +242,7 @@ void Ov003_MapListScene_CallHide(void **scene) {
 }
 
 /* Refreshes an entity's display data: reinitializes its two display objects and then releases the pending handles stored in its part list (plus an extra handle when the low state nibble equals 2). */
-void func_ov003_021fd0b4(void *entity) {
+void Ov003_RefreshEntityDisplay(void *entity) {
     M2C_UNK Hide3DSpriteSlide(s32);
     s16 GetSpriteAnimValue(void *);
     s32 GetSceneSlideDirection();
@@ -254,12 +254,12 @@ void func_ov003_021fd0b4(void *entity) {
     void *parts;
 
     displayValue = GetSceneSlideOffset();
-    first = M2C_FIELD(entity, void **, 0x58);
+    first = M2C_FIELD(entity, void **, MENU_ENTITY_TWEEN_TOP);
     M2C_FIELD(first, s16 *, 0xE) = GetSpriteAnimValue(first);
     M2C_FIELD(first, s16 *, 0x10) = displayValue;
     M2C_FIELD(first, s16 *, 0xC) = 12;
     M2C_FIELD(first, u16 *, 2) = M2C_FIELD(first, u16 *, 4);
-    second = M2C_FIELD(entity, void **, 0x64);
+    second = M2C_FIELD(entity, void **, MENU_ENTITY_TWEEN_BOTTOM);
     M2C_FIELD(second, s16 *, 0xE) = GetSpriteAnimValue(second);
     M2C_FIELD(second, s16 *, 0x10) = -32;
     M2C_FIELD(second, s16 *, 0xC) = 12;
@@ -274,7 +274,7 @@ void func_ov003_021fd0b4(void *entity) {
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 12));
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 16));
     Hide3DSpriteSlide(M2C_FIELD(parts, s32 *, 20));
-    if (((u32)(M2C_FIELD(entity, u8 *, 0x3b) << 28) >> 28) == 2) {
+    if (((u32)(M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 28) >> 28) == 2) {
         flag = 1;
     } else {
         flag = 0;
@@ -402,7 +402,7 @@ u8 IsMapSubmenuKind(void *entity) {
 }
 
 /* Clears the low state bits of an entity, switches it to state 4 handling, and updates its display lists/palette. */
-void func_ov003_021fd2d0(void *entity) {
+void Ov003_BeginEntityState4(void *entity) {
     M2C_UNK SetTileRectPalette(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK Hide3DSpriteSlide(s32);
     M2C_UNK SetFrameBorderSpritePattern(s32, s32, M2C_UNK, s32);
@@ -418,7 +418,7 @@ void func_ov003_021fd2d0(void *entity) {
     s32 var_r0_3;
     s32 var_r0_4;
 
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 6) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 6) {
         var_r0 = 1;
     } else {
         var_r0 = 0;
@@ -426,7 +426,7 @@ void func_ov003_021fd2d0(void *entity) {
     if (var_r0 & 0xFF) {
         CreateCampaignMapMenuUi(entity);
     }
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 8) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 8) {
         var_r0_2 = 1;
     } else {
         var_r0_2 = 0;
@@ -434,7 +434,7 @@ void func_ov003_021fd2d0(void *entity) {
     if (var_r0_2 & 0xFF) {
         ShowMapPickHint8(entity);
     }
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 7) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 7) {
         var_r0_3 = 1;
     } else {
         var_r0_3 = 0;
@@ -442,7 +442,7 @@ void func_ov003_021fd2d0(void *entity) {
     if (var_r0_3 & 0xFF) {
         ShowMapPickHint7(entity);
     }
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3B) << 0x1C) >> 0x1C) == 4) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_MODE) << 0x1C) >> 0x1C) == 4) {
         var_r0_4 = 1;
     } else {
         var_r0_4 = 0;
@@ -450,9 +450,9 @@ void func_ov003_021fd2d0(void *entity) {
     if (!(var_r0_4 & 0xFF)) {
         return;
     }
-    M2C_FIELD(entity, u8 *, 0x3E) = (u8) (M2C_FIELD(entity, u8 *, 0x3E) & ~7);
+    M2C_FIELD(entity, u8 *, MENU_ENTITY_FLAGS) = (u8) (M2C_FIELD(entity, u8 *, MENU_ENTITY_FLAGS) & ~7);
     SetTileRectPalette(M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x24), 0x20, 3, 7);
-    if (((u32) (M2C_FIELD(entity, u8 *, 0x3E) << 0x18) >> 0x1F) != 0) {
+    if (((u32) (M2C_FIELD(entity, u8 *, MENU_ENTITY_FLAGS) << 0x18) >> 0x1F) != 0) {
         SetMenuPanelState(entity, 4);
     }
     SetTileRectPalette(M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x24), 0x10, 3, 6);

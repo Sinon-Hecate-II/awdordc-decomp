@@ -9,9 +9,9 @@ void gpiFreeOperation(void **connectionRef, GPIOperation *operation) {
     M2C_UNK ghiCloseSocket(s32);
     M2C_UNK ghiSocketShutdown(s32, M2C_UNK);
     M2C_UNK AssertFailed(M2C_UNK *, M2C_UNK *, M2C_UNK *, M2C_UNK);
-    extern M2C_UNK data_020fe9b0;
+    extern M2C_UNK sGpiDestroyOperationName;
     extern M2C_UNK sGpiOperationSourceFile;
-    extern M2C_UNK data_020fea4c;
+    extern M2C_UNK sGpiAssertNumSearches;
     void *connection = *connectionRef;
     void *search;
     s32 count;
@@ -21,7 +21,7 @@ void gpiFreeOperation(void **connectionRef, GPIOperation *operation) {
         count = M2C_FIELD(connection, s32 *, GPI_CONN_SEARCH_COUNT) - 1;
         M2C_FIELD(connection, s32 *, GPI_CONN_SEARCH_COUNT) = count;
         if (count < 0) {
-            AssertFailed(&data_020fea4c, &sGpiOperationSourceFile, &data_020fe9b0, 0xB6);
+            AssertFailed(&sGpiAssertNumSearches, &sGpiOperationSourceFile, &sGpiDestroyOperationName, 0xB6);
         }
         ghiSocketShutdown(M2C_FIELD(search, s32 *, 4), 2);
         ghiCloseSocket(M2C_FIELD(search, s32 *, 4));
@@ -474,7 +474,7 @@ M2C_UNK gpiFreePeer(void **manager, void *peer) {
 }
 
 /* Unlinks an entry from a manager's 0x434 singly-linked list and releases its children. */
-void func_02055008(void **manager, void *entry) {
+void gpiRemovePeer(void **manager, void *entry) {
     s32 Vector_GetCount(s32);
     void *Vector_GetItem(s32, M2C_UNK);
     M2C_UNK Vector_RemoveItem(s32, M2C_UNK);
@@ -557,14 +557,14 @@ void gpiSetSocketBuffers(s32 socket) {
  * peer and set non-blocking), then steps every peer on the manager's peer list
  * (0x434) and drops the peers that errored out or went quiet past their
  * deadline.  Returns 0. */
-s32 func_0205519c(void **manager) {
+s32 gpiProcessPeers(void **manager) {
     M2C_UNK ghiSetNonBlocking(M2C_UNK, s32);
     s32 ghiSocketCanRecv(s32);
     s32 ghiAccept(s32, M2C_UNK, M2C_UNK);
     s32 gpiGetTime(M2C_UNK);
     M2C_UNK ghiCloseSocket(s32);
     s32 gpiProcessPeerState(M2C_UNK, void *);
-    void func_02055008(void **, void *);
+    void gpiRemovePeer(void **, void *);
     void *gpiCreatePeer(void **, s32, s32);
     void gpiSetSocketBuffers(M2C_UNK);
     s32 socket;
@@ -594,7 +594,7 @@ s32 func_0205519c(void **manager) {
             nextPeer = M2C_FIELD(peer, void **, 0x3C);
             peerResult = gpiProcessPeerState(manager, peer);
             if ((M2C_FIELD(peer, s32 *, 0) == 0x6A) || (peerResult != 0) || (gpiGetTime(0) > (s32) M2C_FIELD(peer, s32 *, 0x10))) {
-                func_02055008(manager, peer);
+                gpiRemovePeer(manager, peer);
             }
             peer = nextPeer;
         } while (nextPeer != NULL);

@@ -262,7 +262,7 @@ void RemoveMapViewSpritesEntry(void) {
 }
 
 /* Update an entry's state machine: handle pending states, refresh data, re-evaluate readiness. */
-void func_ov000_02172654(void *entry) {
+void Ov000_InfoPanel_Update(void *entry) {
     extern void *g3DSpriteEngineSub;
     switch (M2C_FIELD(entry, s32 *, 4)) {
     case 0:

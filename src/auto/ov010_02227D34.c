@@ -299,7 +299,7 @@ void Ov010Online_MatchStartNoop(void) {
  * session's 0x10e0-byte work block, invalidates it, plays the online start sound
  * (0x5b9) and clears the session's callbacks so the session starts fresh.  The
  * status is returned (3 = not available here). */
-s32 func_ov010_02228180(void) {
+s32 Ov010Online_BringUpSession(void) {
     M2C_UNK IsOnlineSessionFlagSet(M2C_UNK);
     M2C_UNK Ov010_AllocBlock(M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK Ov010_FreeBlock(M2C_UNK, s32, s32);

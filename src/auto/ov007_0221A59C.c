@@ -339,7 +339,7 @@ return (u8)(owner==Map_GetCellTerrainOwner(x,y));
 
 /* Flood-fills a connected 30x30 region of tiles currently matching oldTile/oldDir,
    converting each one to newTile/newDir (and extending to its neighbours). */
-s32 func_ov007_0221b2cc(s32 x, s32 y, M2C_UNK newTile, M2C_UNK newDir, s32 oldTile, s32 oldDir) {
+s32 Map_FloodFillRegion(s32 x, s32 y, M2C_UNK newTile, M2C_UNK newDir, s32 oldTile, s32 oldDir) {
     s32 Map_PaintTile(s32, s32, M2C_UNK, M2C_UNK, u8);
     s32 Map_IsCellTileAndOwner(s32, s32, s32, s32);
     s32 rightX;
@@ -408,15 +408,15 @@ loop_17:
     }
     if (leftX <= rightX) {
         do {
-            func_ov007_0221b2cc(leftX, y - 1, newTile, newDir, oldTile, oldDir);
-            func_ov007_0221b2cc(leftX, y + 1, newTile, newDir, oldTile, oldDir);
+            Map_FloodFillRegion(leftX, y - 1, newTile, newDir, oldTile, oldDir);
+            Map_FloodFillRegion(leftX, y + 1, newTile, newDir, oldTile, oldDir);
             leftX += 1;
         } while (leftX <= rightX);
     }
     if (topY <= bottomY) {
         do {
-            func_ov007_0221b2cc(x - 1, topY, newTile, newDir, oldTile, oldDir);
-            func_ov007_0221b2cc(x + 1, topY, newTile, newDir, oldTile, oldDir);
+            Map_FloodFillRegion(x - 1, topY, newTile, newDir, oldTile, oldDir);
+            Map_FloodFillRegion(x + 1, topY, newTile, newDir, oldTile, oldDir);
             nextY = topY + 1;
             topY = nextY;
         } while (nextY <= bottomY);

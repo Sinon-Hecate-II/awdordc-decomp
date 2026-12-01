@@ -168,7 +168,7 @@ extern "C" void func_ov010_02228f80(s32 arg0, s32 arg1, s32 arg2, s32 arg3, s32 
     M2C_UNK PublishPlayerStatusLocation(M2C_UNK *, s32);
     s8 func_0203bf80(u32, s32, s32);
     s8 func_0203be54(s8, s32, s32);
-    M2C_UNK func_020388d8(s32,s32,s32,s32,...);
+    M2C_UNK StartJoiningMatch(s32,s32,s32,s32,...);
     M2C_UNK StringFormatBuffer(M2C_UNK, s32, M2C_UNK, M2C_UNK, M2C_UNK, M2C_UNK);
     void Ov010Online_ScoreMatch(void);
     void Ov010Online_OnHostJoinEvent(void);
@@ -234,7 +234,7 @@ volatile Ov010CallbackFn d;
     func_0203be54(0, (s32)&data_ov010_0222c4cc, (s32)&data_ov010_0222ef08);
 
     arg3=arg6;
-    func_020388d8(0,60,(u8)arg1,arg2,(s32)Ov010Online_OnHostJoinEvent,arg4,(s32)Ov010Online_ScoreMatch,arg3);
+    StartJoiningMatch(0,60,(u8)arg1,arg2,(s32)Ov010Online_OnHostJoinEvent,arg4,(s32)Ov010Online_ScoreMatch,arg3);
 #pragma opt_dead_assignments reset
 }
 #pragma cplusplus on

@@ -3,7 +3,7 @@
 #include "ov001_wh.h"
 #include "gx.h"
 #include "wfc.h"
-#include "ov001_wh.h"
+/* A 22-byte copy of a resource path, localized before it is loaded. */
 typedef struct { u8 bytes[22]; } PathBuffer80;
 extern u8 gOv001Step11PalettePath[];
 extern u16 sOv001MenuSpriteX[], sOv001MenuSpriteY[];
@@ -203,7 +203,6 @@ void Ov001_InitSaveSlotSprites(void) {
     void Ov001_MoveSpriteLayout(s32, s32, u16, u16);
     void Ov001_SetSpritePalette(s32, s32, s32);
     extern u8 sOv001SaveSlotIconIds[];
-    typedef struct { u16 x, y; } SpritePos;
     s32 screen;
     s32 status;
     s32 slot;
@@ -224,16 +223,16 @@ void Ov001_InitSaveSlotSprites(void) {
             pos = slot + 3;
             ((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->middle[slot] = (void *)sprite;
             Ov001_MoveSpriteLayout((s32)((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->middle[slot],
-                                   layout, ((const SpritePos *)sOv001MenuSpriteX)[pos].x,
-                                   ((const SpritePos *)sOv001MenuSpriteX)[pos].y);
+                                   layout, ((const u16 (*)[2])sOv001MenuSpriteX)[pos][0],
+                                   ((const u16 (*)[2])sOv001MenuSpriteX)[pos][1]);
             Ov001_SetSpritePalette((s32)((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->middle[slot], layout, 3);
         }
         {
             s32 sprite = Ov001_CreateSprite(0, sOv001SaveSlotIconIds[status], 1);
             ((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->top[slot] = (void *)sprite;
             Ov001_MoveSpriteLayout((s32)((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->top[slot],
-                                   layout, ((const SpritePos *)sOv001MenuSpriteX)[slot].x,
-                                   ((const SpritePos *)sOv001MenuSpriteX)[slot].y);
+                                   layout, ((const u16 (*)[2])sOv001MenuSpriteX)[slot][0],
+                                   ((const u16 (*)[2])sOv001MenuSpriteX)[slot][1]);
             Ov001_SetSpritePalette((s32)((Ov001MenuRegion *)&gOv001MenuRegion)->sprites->top[slot], layout, 3);
         }
         slot++;
@@ -302,11 +301,11 @@ void Ov001_HandleRegionMenuInput(void) {
     void Ov001_MoveMenuRegion(s32);
     s32 KeyHeld(s32);
     s32 TouchRectPressed(void *);
-    extern u8 data_ov001_0218fa02[];
+    extern u8 sOv001RegionTouchRects[];
     extern M2C_UNK gOv001MenuRegion;
     u32 index;
     u8 *entry;
-    entry = data_ov001_0218fa02;
+    entry = sOv001RegionTouchRects;
     for (index = 0; index < 7; index++, entry += 8) {
         if (TouchRectPressed(entry) != 0) {
             Ov001_LatchIconRowSelection(1);
@@ -355,7 +354,7 @@ M2C_UNK Ov001_PlaySound(s32),Ov001_SetIconRowSelection(s32),Ov001_LockIconRow(vo
 M2C_UNK Ov001_ShowMessage(s32,s32,s32,s32,s32);
 M2C_UNK LoadSaveSlot(u8);
 void Ov001_ShowSelectedSaveSlot(void),Ov001_ShowRegionIcon(void),Ov001_EndRegionMenuChoice(void);
-extern s8 data_ov001_0218fa74[];
+extern s8 sOv001MessageFrameByLanguage[];
 extern M2C_UNK Ov001_FadeToShutdownScreen,Ov001_HandleEraseSaveSlotChoice;
 u8 region;
 s32 record, languageFrame;
@@ -372,7 +371,7 @@ if(region>=4) {
 record=region-4;
 if(Ov001_GetSaveSlotStatus(record)==255) {Ov001_PlaySound(9);Ov001_SetIconRowSelection(-1);return;}
 Ov001_PlaySound(6);
-languageFrame = data_ov001_0218fa74[Ov001_GetLanguage()];
+languageFrame = sOv001MessageFrameByLanguage[Ov001_GetLanguage()];
 Ov001_ShowMessage(70,0,1,languageFrame,record+1);
 Ov001_ShowSelectedSaveSlot();Ov001_LockIconRow();Ov001_SetStepCallback(&Ov001_HandleEraseSaveSlotChoice);return;
 }
@@ -422,7 +421,7 @@ void Ov001_FadeOutRegionMenu(void) {
  * selector, load the map-list assets, and hand over to the next screen's step
  * callback (map list or layout screen, depending on the chosen region). */
 void Ov001_FinishRegionMenu(void){
-extern M2C_UNK data_ov001_021909f4,data_ov001_02193dd0;
+extern M2C_UNK gOv001RegionMenuPalettePath,sOv001RegionMenuAlloc;
 extern M2C_UNK Ov001_OpenWifiMenu,Ov001_OpenIconMenu,InitMapListScreen,Ov001_OpenWfcConnectStep2Screen;
 s32 Ov001_IsFadeActive(s32);s32 Ov001_IsMenuLayoutReady(void);s32 Ov001_IsIconRowIdle(void);void *GetCurrentMapRecord(void);
 void Ov001_DestroySprite(s32);
@@ -435,7 +434,7 @@ for(i=0;i<3;i++){p=(s32)((Ov001MenuRegion*)&gOv001MenuRegion)->sprites->top[i];i
 for(i=0;i<3;i++){p=(s32)((Ov001MenuRegion*)&gOv001MenuRegion)->sprites->middle[i];if(p)Ov001_DestroySprite(p);}
 Ov001_FreeSpriteObjects();Ov001_FreeMessagePanel();
 Ov001_FreeFile(((Ov001MenuRegion*)&gOv001MenuRegion)->sprites->obj);
-Ov001_LoadAsset(&data_ov001_021909f4,&GX_LoadOBJPltt);
+Ov001_LoadAsset(&gOv001RegionMenuPalettePath,&GX_LoadOBJPltt);
 Ov001_DisableVisiblePlanes(1,1);Ov001_DisableVisiblePlanes(0,20);
 if(((Ov001MenuRegion*)&gOv001MenuRegion)->sprites->mode==2){
 Ov001_SetNextScreenMode(0,0);Ov001_SetStepCallback(&Ov001_OpenWifiMenu);
@@ -446,7 +445,7 @@ if(M2C_FIELD(GetCurrentMapRecord(),u8 *,0xe7)==255)Ov001_SetStepCallback(&Ov001_
 else{Ov001_SetNameEntryMode(0,0);SetMapListMode(0);Ov001_SetStepCallback(&InitMapListScreen);}break;
 case 3:Ov001_SetNextScreenMode(2,1);Ov001_SetStepCallback(&Ov001_OpenWfcConnectStep2Screen);break;
 }
-Ov001_FreeAlloc(&data_ov001_02193dd0);
+Ov001_FreeAlloc(&sOv001RegionMenuAlloc);
 }
 /* Redraw the selection frame around the ov001 menu's chosen region: regions 0..2
  * take their frame edges (left, right, top, bottom) from the menu frame tables,

@@ -46,8 +46,8 @@ gAiUnitAction = &RunAiRole3Action;
 *gAiCommandState = 2;
 }
 
-void func_ov000_0219d848(void) {
-    /* Collect the indices of type-6 map entries into a list, then install the
+void SelectAiRole6Unit(void) {
+    /* Collect the indices of AI-role-6 units into a list, then install the
        RunAiRole4Or6Action callback. */
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
@@ -67,15 +67,15 @@ void func_ov000_0219d848(void) {
 
     gAiUnitListCursor = &gAiUnitList;
     obj = *gCurrentMap;
-    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)];
+    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)];
     index = baseIndex + 1;
-    if (index < baseIndex + 0x33) {
-        stride = index * 14;
+    if (index < baseIndex + MAP_UNIT_GROUP_SCAN) {
+        stride = index * MAP_UNIT_STRIDE;
         do {
-            table = (u8 *)obj + 0x59A4;
+            table = (u8 *)obj + MAP_UNIT_RECORDS;
             type = (u32)(M2C_FIELD(table, u8 *, stride) << 26) >> 26;
             if (type != 0) {
-                if (!(M2C_FIELD((u8 *)table + stride, u16 *, 4) & 1) && gUnitKindStats[type * 0x70 + 0x14] == 6) {
+                if (!(M2C_FIELD((u8 *)table + stride, u16 *, MAP_UNIT_FLAGS) & 1) && gUnitKindStats[type * UNIT_KIND_STATS_SIZE + UNIT_KIND_STATS_AI_ROLE] == 6) {
                     out = gAiUnitListCursor;
                     gAiUnitListCursor = out + 1;
                     *out = (s8)index;
@@ -83,8 +83,8 @@ void func_ov000_0219d848(void) {
             }
             index++;
             obj = *gCurrentMap;
-            stride += 14;
-        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)] + 0x33);
+            stride += MAP_UNIT_STRIDE;
+        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
@@ -92,8 +92,8 @@ void func_ov000_0219d848(void) {
     *gAiCommandState = 2;
 }
 
-void func_ov000_0219d960(void) {
-    /* Variant of func_ov000_0219d848 installing RunAiRole6Action. */
+void SelectAiRole6UnitRunAction(void) {
+    /* Variant of SelectAiRole6Unit installing RunAiRole6Action. */
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
     extern u8 gUnitKindStats[];
@@ -112,15 +112,15 @@ void func_ov000_0219d960(void) {
 
     gAiUnitListCursor = &gAiUnitList;
     obj = *gCurrentMap;
-    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)];
+    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)];
     index = baseIndex + 1;
-    if (index < baseIndex + 0x33) {
-        stride = index * 14;
+    if (index < baseIndex + MAP_UNIT_GROUP_SCAN) {
+        stride = index * MAP_UNIT_STRIDE;
         do {
-            table = (u8 *)obj + 0x59A4;
+            table = (u8 *)obj + MAP_UNIT_RECORDS;
             type = (u32)(M2C_FIELD(table, u8 *, stride) << 26) >> 26;
             if (type != 0) {
-                if (!(M2C_FIELD((u8 *)table + stride, u16 *, 4) & 1) && gUnitKindStats[type * 0x70 + 0x14] == 6) {
+                if (!(M2C_FIELD((u8 *)table + stride, u16 *, MAP_UNIT_FLAGS) & 1) && gUnitKindStats[type * UNIT_KIND_STATS_SIZE + UNIT_KIND_STATS_AI_ROLE] == 6) {
                     out = gAiUnitListCursor;
                     gAiUnitListCursor = out + 1;
                     *out = (s8)index;
@@ -128,8 +128,8 @@ void func_ov000_0219d960(void) {
             }
             index++;
             obj = *gCurrentMap;
-            stride += 14;
-        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)] + 0x33);
+            stride += MAP_UNIT_STRIDE;
+        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
@@ -137,8 +137,8 @@ void func_ov000_0219d960(void) {
     *gAiCommandState = 2;
 }
 
-void func_ov000_0219da78(void) {
-    /* Collect the indices of type-6 map entries into a list, then install the
+void SelectAiRole6UnitByStep(void) {
+    /* Collect the indices of AI-role-6 units into a list, then install the
        RunAiRole4Or6ActionByStep callback. */
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
@@ -158,15 +158,15 @@ void func_ov000_0219da78(void) {
 
     gAiUnitListCursor = &gAiUnitList;
     obj = *gCurrentMap;
-    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)];
+    baseIndex = gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)];
     index = baseIndex + 1;
-    if (index < baseIndex + 0x33) {
-        stride = index * 14;
+    if (index < baseIndex + MAP_UNIT_GROUP_SCAN) {
+        stride = index * MAP_UNIT_STRIDE;
         do {
-            table = (u8 *)obj + 0x59A4;
+            table = (u8 *)obj + MAP_UNIT_RECORDS;
             type = (u32)(M2C_FIELD(table, u8 *, stride) << 26) >> 26;
             if (type != 0) {
-                if (!(M2C_FIELD((u8 *)table + stride, u16 *, 4) & 1) && gUnitKindStats[type * 0x70 + 0x14] == 6) {
+                if (!(M2C_FIELD((u8 *)table + stride, u16 *, MAP_UNIT_FLAGS) & 1) && gUnitKindStats[type * UNIT_KIND_STATS_SIZE + UNIT_KIND_STATS_AI_ROLE] == 6) {
                     out = gAiUnitListCursor;
                     gAiUnitListCursor = out + 1;
                     *out = index;
@@ -174,8 +174,8 @@ void func_ov000_0219da78(void) {
             }
             index++;
             obj = *gCurrentMap;
-            stride += 14;
-        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, 0x52A4)] + 0x33);
+            stride += MAP_UNIT_STRIDE;
+        } while (index < gPlayerUnitIdBase[M2C_FIELD(obj, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
@@ -462,7 +462,7 @@ void SelectAiRole2Unit(void) {
     gameState = *gCurrentMap;
     baseIndex = gPlayerUnitIdBase[M2C_FIELD(gameState, u16 *, MAP_CURRENT_PLAYER)];
     index = baseIndex + 1;
-    if (index < baseIndex + 0x33) {
+    if (index < baseIndex + MAP_UNIT_GROUP_SCAN) {
         stride = index * MAP_UNIT_STRIDE;
         do {
             unit = (u8 *)gameState + MAP_UNIT_RECORDS;
@@ -481,7 +481,7 @@ void SelectAiRole2Unit(void) {
             index++;
             gameState = *gCurrentMap;
             stride += MAP_UNIT_STRIDE;
-        } while (index < gPlayerUnitIdBase[M2C_FIELD(gameState, u16 *, MAP_CURRENT_PLAYER)] + 0x33);
+        } while (index < gPlayerUnitIdBase[M2C_FIELD(gameState, u16 *, MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
@@ -490,9 +490,10 @@ void SelectAiRole2Unit(void) {
     *gAiCommandState = 2;
 }
 
-/* Collects eligible slot indices into the slot list buffer, then installs the
-   corresponding handler callback and switches the mode to 2. */
-void func_ov000_0219e214(void) {
+/* AI turn phase starter for AI-role-2 units that carry a passenger whose AI
+   step is not set: collect them, order them by movement range and install the
+   capture-move action. */
+void SelectAiRole2CaptureUnit(void) {
     void ScoreAiUnitsByMoveRange(s32);
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
@@ -514,18 +515,18 @@ void func_ov000_0219e214(void) {
 
     gAiUnitListCursor = &gAiUnitList;
     gameState = *gCurrentMap;
-    countBase = gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,0x52A4)];
+    countBase = gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,MAP_CURRENT_PLAYER)];
     slotIndex = countBase + 1;
-    if (slotIndex < countBase + 0x33) {
-        stride = slotIndex * 14;
+    if (slotIndex < countBase + MAP_UNIT_GROUP_SCAN) {
+        stride = slotIndex * MAP_UNIT_STRIDE;
         do {
-            entry = (u8 *)gameState + 0x59A4;
+            entry = (u8 *)gameState + MAP_UNIT_RECORDS;
             entry2 = (u8 *)entry + stride;
             entryId = (u32)(M2C_FIELD(entry,u8 *,stride) << 26) >> 26;
             if (entryId != 0) {
-                if (!(M2C_FIELD(entry2,u16 *,4) & 1) && gUnitKindStats[entryId * 0x70 + 0x14] == 2) {
-                    flags = M2C_FIELD(entry2,u8 *,0xC);
-                    if (flags != 0 && ((u32)(M2C_FIELD((u8 *)gameState + flags * 14,u8 *,0x59AF) << 28) >> 28) == 0) {
+                if (!(M2C_FIELD(entry2,u16 *,MAP_UNIT_FLAGS) & 1) && gUnitKindStats[entryId * UNIT_KIND_STATS_SIZE + UNIT_KIND_STATS_AI_ROLE] == 2) {
+                    flags = M2C_FIELD(entry2,u8 *,MAP_UNIT_CARRIED);
+                    if (flags != 0 && ((u32)(M2C_FIELD((u8 *)gameState + flags * MAP_UNIT_STRIDE,u8 *,MAP_UNIT_RECORDS + MAP_UNIT_AI_STATE) << 28) >> 28) == 0) {
                         outputPtr = gAiUnitListCursor;
                         gAiUnitListCursor = outputPtr + 1;
                         *outputPtr = slotIndex;
@@ -534,8 +535,8 @@ void func_ov000_0219e214(void) {
             }
             slotIndex++;
             gameState = *gCurrentMap;
-            stride += 14;
-        } while (slotIndex < gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,0x52A4)] + 0x33);
+            stride += MAP_UNIT_STRIDE;
+        } while (slotIndex < gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
@@ -544,9 +545,10 @@ void func_ov000_0219e214(void) {
     *gAiCommandState = 2;
 }
 
-/* Collects eligible slot indices into the slot list buffer, then installs the
-   corresponding handler callback and switches the mode to 2. */
-void func_ov000_0219e358(void) {
+/* AI turn phase starter for AI-role-2 units carrying a passenger whose AI step
+   is not set: collect them, order them by movement range and install the
+   role-2 loaded action. */
+void SelectAiRole2LoadedUnit(void) {
     void ScoreAiUnitsByMoveRange(s32);
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
@@ -568,18 +570,18 @@ void func_ov000_0219e358(void) {
 
     gAiUnitListCursor = &gAiUnitList;
     gameState = *gCurrentMap;
-    countBase = gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,0x52A4)];
+    countBase = gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,MAP_CURRENT_PLAYER)];
     slotIndex = countBase + 1;
-    if (slotIndex < countBase + 0x33) {
-        stride = slotIndex * 14;
+    if (slotIndex < countBase + MAP_UNIT_GROUP_SCAN) {
+        stride = slotIndex * MAP_UNIT_STRIDE;
         do {
-            entry = (u8 *)gameState + 0x59A4;
+            entry = (u8 *)gameState + MAP_UNIT_RECORDS;
             entry2 = (u8 *)entry + stride;
             entryId = (u32)(M2C_FIELD(entry,u8 *,stride) << 26) >> 26;
             if (entryId != 0) {
-                if (!(M2C_FIELD(entry2,u16 *,4) & 1) && gUnitKindStats[entryId * 0x70 + 0x14] == 2) {
-                    flags = M2C_FIELD(entry2,u8 *,0xC);
-                    if (flags != 0 && ((u32)(M2C_FIELD((u8 *)gameState + flags * 14,u8 *,0x59AF) << 28) >> 28) == 0) {
+                if (!(M2C_FIELD(entry2,u16 *,MAP_UNIT_FLAGS) & 1) && gUnitKindStats[entryId * UNIT_KIND_STATS_SIZE + UNIT_KIND_STATS_AI_ROLE] == 2) {
+                    flags = M2C_FIELD(entry2,u8 *,MAP_UNIT_CARRIED);
+                    if (flags != 0 && ((u32)(M2C_FIELD((u8 *)gameState + flags * MAP_UNIT_STRIDE,u8 *,MAP_UNIT_RECORDS + MAP_UNIT_AI_STATE) << 28) >> 28) == 0) {
                         outputPtr = gAiUnitListCursor;
                         gAiUnitListCursor = outputPtr + 1;
                         *outputPtr = slotIndex;
@@ -588,8 +590,8 @@ void func_ov000_0219e358(void) {
             }
             slotIndex++;
             gameState = *gCurrentMap;
-            stride += 14;
-        } while (slotIndex < gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,0x52A4)] + 0x33);
+            stride += MAP_UNIT_STRIDE;
+        } while (slotIndex < gPlayerUnitIdBase[M2C_FIELD(gameState,u16 *,MAP_CURRENT_PLAYER)] + MAP_UNIT_GROUP_SCAN);
     }
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;

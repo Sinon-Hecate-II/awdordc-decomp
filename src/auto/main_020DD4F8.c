@@ -324,7 +324,7 @@ void HideUnitDeploySceneEntryThunk(void) {
    sprites, then queues either the confirm action or the slot's unit preview. */
 void SetupUnitPreviewScene(UnitMenu *menu, M2C_UNK side) {
     M2C_UNK Clear3DSpriteLayer(M2C_UNK);
-    M2C_UNK SetFileDirectory(M2C_UNK *);
+    void SetFileDirectory(char *);
     s32 WM_GetNextTgid();
     M2C_UNK AddTileRectPalette(s32, M2C_UNK, M2C_UNK, M2C_UNK);
     M2C_UNK OpenNarcArchive();
@@ -334,15 +334,15 @@ void SetupUnitPreviewScene(UnitMenu *menu, M2C_UNK side) {
     M2C_UNK Show3DSpriteSlide(s32);
     M2C_UNK SetTextById(s32, s32);
     s16 GetSpriteAnimValue(void *);
-    s32 GetLocalizedFileName(M2C_UNK *);
+    s32 GetLocalizedFileName(char *);
     s32 PickLinkPlayerSlot();
     s32 GetLinkPlayerUnit(s32);
     M2C_UNK func_ov009_02224730(M2C_UNK, M2C_UNK, s32, s32, s32);
     M2C_UNK func_ov009_022249a4(M2C_UNK, M2C_UNK, s32);
-    extern M2C_UNK data_0212d3f0;
-    extern M2C_UNK data_0212d3f8;
-    extern M2C_UNK data_0212d408;
-    extern M2C_UNK data_0212d418;
+          extern char gLinkDirectoryPath;
+      extern char gMatchingArchiveFilename;
+      extern char gMatchingFourPlayerScriptFilename;
+      extern char gMatchingTwoPlayerScriptFilename;
     extern M2C_UNK gUnitSlotIds;
     extern void *g3DSpriteEngineMain;
     extern void *gCur3DSpriteEngine;
@@ -360,8 +360,8 @@ void SetupUnitPreviewScene(UnitMenu *menu, M2C_UNK side) {
     gCur3DSpriteEngine = g3DSpriteEngineMain;
     Clear3DSpriteLayer(1);
     M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) | 2);
-    SetFileDirectory(&data_0212d3f0);
-    GetLocalizedFileName(&data_0212d3f8);
+    SetFileDirectory(&gLinkDirectoryPath);
+      GetLocalizedFileName(&gMatchingArchiveFilename);
     OpenNarcArchive();
     kind = menu->kind;
     layout = -1;
@@ -376,10 +376,10 @@ void SetupUnitPreviewScene(UnitMenu *menu, M2C_UNK side) {
     }
     if (layout != 2) {
         if (layout == 4) {
-            LoadNarcFileDecompressed(GetLocalizedFileName(&data_0212d408), M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x20));
+            LoadNarcFileDecompressed(GetLocalizedFileName(&gMatchingFourPlayerScriptFilename), M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x20));
         }
     } else {
-        LoadNarcFileDecompressed(GetLocalizedFileName(&data_0212d418), M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x20));
+        LoadNarcFileDecompressed(GetLocalizedFileName(&gMatchingTwoPlayerScriptFilename), M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x20));
     }
     CloseNarcArchive();
     AddTileRectPalette(M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x20), 0x20, 0x18, 5);

@@ -124,9 +124,9 @@ void TickNetSession(void) {
     void Qr2_DestroyConnection(void *);
 
     if (Wfc_CheckStrayLink()) WfcStrayLinkNoOp();
-    if (!gNetSession || M2C_FIELD(gNetSession, s32 *, 0x24) == 0) return;
+    if (!gNetSession || M2C_FIELD(gNetSession, s32 *, NET_SESSION_STATE) == 0) return;
     if (HasNetError() != 0) return;
-    switch (M2C_FIELD(gNetSession, s32 *, 0x24)) {
+    switch (M2C_FIELD(gNetSession, s32 *, NET_SESSION_STATE)) {
     case 1:
         switch (func_0204837c()) {
         case 1:
@@ -234,16 +234,16 @@ s32 StartHostingMatch(s32 matchType,s32 playerList,s32 eventCallback,s32 eventDa
 /* Prepares the online session to join a match (it must be idle in the lobby),
    stores the event callback, and starts the join: with the supplied player list
    if there is one, otherwise with a shuffled list of every player slot. */
-s32 func_020388d8(s32 playerList, s32 listLength, s32 matchType, s32 flag, s32 eventCallback, s32 eventData, s32 resultCallback, s32 resultData) {
+s32 StartJoiningMatch(s32 playerList, s32 listLength, s32 matchType, s32 flag, s32 eventCallback, s32 eventData, s32 resultCallback, s32 resultData) {
     s32 HasNetError(void); void ResetPlayerSlots(void); void SetNetState(s32);
     s32 GetMatchPlayerCount(void); u32 RandomBelow(u32);
     void StartJoinMatch(s32,s32,u8,s32,void *,s32,s32,s32);
     extern void *gNetSession; extern M2C_UNK DispatchMatchEvent;
     u8 shuffledSlots[64]; u8 slotPool[64];
-    if (HasNetError() != 0 || M2C_FIELD(gNetSession,s32 *,0x24) != NET_STATE_READY) return 0;
+    if (HasNetError() != 0 || M2C_FIELD(gNetSession,s32 *,NET_SESSION_STATE) != NET_STATE_READY) return 0;
     ResetPlayerSlots();
-    M2C_FIELD(gNetSession,s32 *,0x80)=eventCallback;
-    M2C_FIELD(gNetSession,s32 *,0x84)=eventData;
+    M2C_FIELD(gNetSession,s32 *,NET_SESSION_EVENT_CALLBACK)=eventCallback;
+    M2C_FIELD(gNetSession,s32 *,NET_SESSION_EVENT_DATA)=eventData;
     SetNetState(NET_STATE_STARTING);
     if(playerList != 0) {
         StartJoinMatch(playerList,listLength,(u8)(matchType-1),flag,&DispatchMatchEvent,0,resultCallback,resultData);
@@ -316,11 +316,11 @@ s32 StartMatch(s32 playerSlot, s32 eventCallback, s32 eventData, s32 mode, s32 m
     u8 scnValue;
     s32 playerId;
 
-    if (HasNetError() != 0 || M2C_FIELD(gNetSession, s32 *, 0x24) != NET_STATE_READY) return 0;
+    if (HasNetError() != 0 || M2C_FIELD(gNetSession, s32 *, NET_SESSION_STATE) != NET_STATE_READY) return 0;
 
     ResetPlayerSlots();
-    M2C_FIELD(gNetSession, s32 *, 0x88) = eventCallback;
-    M2C_FIELD(gNetSession, s32 *, 0x8C) = eventData;
+    M2C_FIELD(gNetSession, s32 *, NET_SESSION_EVENT_CALLBACK5) = eventCallback;
+    M2C_FIELD(gNetSession, s32 *, NET_SESSION_EVENT_DATA5) = eventData;
     SetNetState(NET_STATE_STARTING);
 
     playerId = GetSessionPlayerId(playerSlot);
@@ -359,7 +359,7 @@ tail:
         ((void (*)(s32, s32, s32, s32, s32, s32))notify)(status, 0, 1, 0, 0, *(s32 *)((char *)session + 0x8C));
     }
     if (gNetSession != 0) {
-        if (M2C_FIELD(gNetSession, s32 *, 0x24) == NET_STATE_STARTING) {
+        if (M2C_FIELD(gNetSession, s32 *, NET_SESSION_STATE) == NET_STATE_STARTING) {
             SetNetState(NET_STATE_READY);
             SetGpiStatus(1, &gEmptyString, 0);
         }

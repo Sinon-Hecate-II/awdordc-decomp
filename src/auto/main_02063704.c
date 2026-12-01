@@ -534,7 +534,7 @@ s32 StreamRead(u16 *arg0, s32 arg1, s32 arg2, void *arg3) {
     s32 func_02063fa8();
     s32 StreamFillBuffer(void *, M2C_UNK *, M2C_UNK);
     M2C_UNK MemCopy(void *, s32, u32);
-    s32 func_0206ad4c(void *, M2C_UNK);
+    s32 fwide(void *, M2C_UNK);
     s32 U32DivideRem(s32, s32);
     u32 sp0;
     s32 temp_r0_2;
@@ -554,8 +554,8 @@ s32 StreamRead(u16 *arg0, s32 arg1, s32 arg2, void *arg3) {
     u32 size = arg1;
     
     var_r9 = (u8 *)arg0;
-    if (func_0206ad4c(arg3, 0) == 0) {
-        func_0206ad4c(arg3, -1);
+    if (fwide(arg3, 0) == 0) {
+        fwide(arg3, -1);
     }
     var_r4 = size * arg2;
     if ((var_r4 == 0) || (M2C_FIELD(arg3, u8 *, 0xD) != 0) || (temp_r1 = M2C_FIELD(arg3, s32 *, 4), (((u32) (temp_r1 << 0x16) >> 0x1D) == 0))) {
@@ -582,7 +582,7 @@ s32 StreamRead(u16 *arg0, s32 arg1, s32 arg2, void *arg3) {
     var_r5 = 0;
     if ((var_r4 != 0) && ((u32) ((u32) (M2C_FIELD(arg3, s32 *, 8) << 0x1D) >> 0x1D) >= 3U)) {
 loop_21:
-        temp_r0_2 = func_0206ad4c(arg3, 0);
+        temp_r0_2 = fwide(arg3, 0);
         if (temp_r0_2 == 1) {
             u16 value = M2C_FIELD((arg3 + ((M2C_FIELD(arg3, u32 *, 8) << 29) >> 28)), u16 *, 0xE);
             var_r5 += 2;

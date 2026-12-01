@@ -1,11 +1,6 @@
 /* 32 functions from 0x021F15D4 to 0x021F25CC (ov003), found by ds-decomp. */
 #include "common.h"
 #include "ov003_mapselect.h"
-static inline void loadBank3(s32 k,u32 m) {
-extern s32 gCur3DSpriteEngine;
-void LoadSpriteResource(s32,s32,s32,void *);
-LoadSpriteResource(2,2,k,(u8 *)M2C_FIELD(gCur3DSpriteEngine,void **,0x30)+(m<<5));
-}
 
 /* Slide direction the ov003 scene leaves with after the map-select screen was
  * used (see GetSlideDirectionOffset): towards the next map of the list when a map
@@ -45,15 +40,15 @@ s32 GetSceneSlideOffset(void) {
 
 /* Reset the shared battle-scene state for entry, store the animation direction
  * and neighbour flags (c, d, e), then start the scene type picked by kind. */
-void Ov003_StartBattleScene(void *entry,u32 kind,M2C_UNK c,M2C_UNK d,u8 e) {
+void Ov003_StartBattleScene(void *entry, u32 kind, M2C_UNK c, M2C_UNK d, u8 e) {
     void ClearSceneLayerOverrides(void);
     void Ov003_ResetMapConfirmState(void);
     Ov003_ResetMapConfirmState();
-    SetSceneSlideDirections(c,d,e);
+    SetSceneSlideDirections(c, d, e);
     SetOv003SceneClass(0);
     ClearSceneLayerOverrides();
     Ov003_ClearSceneReady();
-    switch(kind){
+    switch (kind) {
     case 0: Ov003_CreateMapListScene(entry); return;
     case 1: func_ov003_021f01f0(entry); return;
     case 2: func_ov003_021f05fc(entry); return;
@@ -63,7 +58,7 @@ void Ov003_StartBattleScene(void *entry,u32 kind,M2C_UNK c,M2C_UNK d,u8 e) {
     case 6: Ov003_CreateMapList4Scene(entry); return;
     case 7: CreateOv003SceneView(entry); return;
     case 8:
-    case 9: CreateLocalPlayerNameLabel(0,0x6e0,entry); return;
+    case 9: CreateLocalPlayerNameLabel(0, 0x6e0, entry); return;
     case 10: func_020e0f14(entry); return;
     case 11: func_020e147c(entry); return;
     case 12: func_020e19e8(entry); return;
@@ -74,7 +69,7 @@ void Ov003_StartBattleScene(void *entry,u32 kind,M2C_UNK c,M2C_UNK d,u8 e) {
     case 17:
         ApplyBgLayerVisibility();
         DeleteVoiceChatWidgets();
-        CreateMatchNameLabel(0,0x6e0,entry);
+        CreateMatchNameLabel(0, 0x6e0, entry);
         return;
     case 18: Ov003_CreateCampaignMapListScene(entry); return;
     case 19: Ov003_CreateMapPick7Scene(entry); return;
@@ -414,7 +409,7 @@ void ApplySceneLayerVisibility(void) {
     extern M2C_UNK gCur3DSpriteEngine;
     extern M2C_UNK g3DSpriteEngineMain;
     extern M2C_UNK gSceneConfig;
-    extern s32 gSceneLayerOverrides[2][4];
+    extern s32 gSceneLayerOverrides[SCENE_ENGINE_COUNT][SCENE_LAYER_COUNT];
     extern M2C_UNK g3DSpriteEngineSub;
     u8 *descriptor;
     u8 layer;
@@ -542,10 +537,14 @@ s32 CountDownloadedMapIds(void) {
 
 /* Remove a downloaded map ID from the five-slot list, then keep the remaining IDs sorted. */
 void RemoveDownloadedMapId(u32 mapId) {
-extern M2C_UNK gDownloadedMapIds;
-u16 *mapIds=(u16 *)&gDownloadedMapIds;
-u8 slot=0;
-do { if(mapId==mapIds[slot]) mapIds[slot]=MAP_PICK_EMPTY; slot++; } while(slot<MAP_PICK_SLOTS);
-SortMapIdList((u16 *)&gDownloadedMapIds);
+    extern M2C_UNK gDownloadedMapIds;
+    u16 *mapIds = (u16 *)&gDownloadedMapIds;
+    u8 slot = 0;
+
+    do {
+        if (mapId == mapIds[slot]) mapIds[slot] = MAP_PICK_EMPTY;
+        slot++;
+    } while (slot < MAP_PICK_SLOTS);
+    SortMapIdList((u16 *)&gDownloadedMapIds);
 }
 

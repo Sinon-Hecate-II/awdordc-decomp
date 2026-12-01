@@ -310,7 +310,7 @@ s32 gpiHandleServerData(void *ctx) {
 s32 gpiThink(void **connection, s32 waitId) {
     void gpiSleep(s32); s32 gpiHandleServerData(void *); s32 gpiRemoveCallbacks(void **,s32);
     s32 gpiCheckConnect(void **); void gpiFinishOperation(void **); void gpiRemoveOperation(void **,void *);
-    s32 gpiFindOperationById(void **,void **,s32); s32 func_0205519c(void **);
+    s32 gpiFindOperationById(void **,void **,s32); s32 gpiProcessPeers(void **);
     s32 gpiProcessSearches(void **); s32 gpiDisconnect(void **,s32);
     void AssertFailed(void *,void *,void *,s32);
     extern M2C_UNK data_020fdb64,data_020fdc80,data_020fdd78,data_020fdd80;
@@ -335,7 +335,7 @@ s32 gpiThink(void **connection, s32 waitId) {
     }
     if((u32)(M2C_FIELD(session,u32 *,0x1d8)-2)<=1){
         if(!result)result=gpiHandleServerData(connection);
-        if(!result)result=func_0205519c(connection);
+        if(!result)result=gpiProcessPeers(connection);
     }
     if(!result)result=gpiProcessSearches(connection);
     pending=M2C_FIELD(session,void **,0x424);next=pending;

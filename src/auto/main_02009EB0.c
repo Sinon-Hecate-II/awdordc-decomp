@@ -1,7 +1,6 @@
 /* 21 functions from 0x02009EB0 to 0x0200AE9C (main), found by ds-decomp. */
 #include "common.h"
 #include "fs.h"
-static inline u32 LowerChar(u32 c) { c-=0x41; if(c<=25) return c+0x61;return c+0x41; }
 typedef struct { u32 a,b,c; } UnkA3Block;
 typedef struct { UnkA3Block block; u32 kind, length; u8 name[128]; } PathEntry;
 /* Post a message to the ARM7 over the IPC FIFO: `tag` picks the handler that
@@ -327,29 +326,39 @@ s32 ReadDirectoryRecord(void *request) {
  * request+0x30: a header byte packs the name length and a flag, then the name
  * (or a skip), then either a two-byte id or the next short entry index.
  * Nonzero means the directory is exhausted. */
-s32 ReadDirectoryEntry(void *request){
-PathEntry *entry=M2C_FIELD(request,PathEntry **,0x30);
-FSStreamPos pos;u8 header;u16 extra;s32 r;
-pos.file=M2C_FIELD(request,void **,8);pos.offset=M2C_FIELD(request,u32 *,0x28);
-r=FileStreamRead(&pos,(M2C_UNK)&header,1);if(r)return r;
-entry->length=header&127;
-entry->kind=(header>>7)&1;
-if(!entry->length)return 1;
-if(!M2C_FIELD(request,u32 *,FS_REQ_DIR_SKIP)){
-r=FileStreamRead(&pos,(M2C_UNK)entry->name,entry->length);if(r)return r;
-entry->name[entry->length]=0;
-}else pos.offset+=entry->length;
-if(entry->kind){
-r=FileStreamRead(&pos,(M2C_UNK)&extra,2);if(r)return r;
-M2C_FIELD(entry,u32 *,0)=M2C_FIELD(request,u32 *,8);
-M2C_FIELD(entry,u16 *,4)=extra&0xfff;
-M2C_FIELD(entry,u16 *,6)=0;M2C_FIELD(entry,u32 *,8)=0;
-}else{
-M2C_FIELD(entry,u32 *,0)=M2C_FIELD(request,u32 *,8);
-M2C_FIELD(entry,u32 *,4)=M2C_FIELD(request,u16 *,FS_REQ_DIR_INDEX);
-M2C_FIELD(request,u16 *,FS_REQ_DIR_INDEX)+=1;
-}
-M2C_FIELD(request,u32 *,FS_REQ_DIR_OFFSET)=pos.offset;return r;
+s32 ReadDirectoryEntry(void *request) {
+    PathEntry *entry = M2C_FIELD(request, PathEntry **, 0x30);
+    FSStreamPos pos;
+    u8 header;
+    u16 extra;
+    s32 r;
+
+    pos.file = M2C_FIELD(request, void **, 8);
+    pos.offset = M2C_FIELD(request, u32 *, 0x28);
+    r = FileStreamRead(&pos, (M2C_UNK) &header, 1);
+    if (r) return r;
+    entry->length = header & 127;
+    entry->kind = (header >> 7) & 1;
+    if (!entry->length) return 1;
+    if (!M2C_FIELD(request, u32 *, FS_REQ_DIR_SKIP)) {
+        r = FileStreamRead(&pos, (M2C_UNK) entry->name, entry->length);
+        if (r) return r;
+        entry->name[entry->length] = 0;
+    } else pos.offset += entry->length;
+    if (entry->kind) {
+        r = FileStreamRead(&pos, (M2C_UNK) &extra, 2);
+        if (r) return r;
+        M2C_FIELD(entry, u32 *, 0) = M2C_FIELD(request, u32 *, 8);
+        M2C_FIELD(entry, u16 *, 4) = extra & 0xfff;
+        M2C_FIELD(entry, u16 *, 6) = 0;
+        M2C_FIELD(entry, u32 *, 8) = 0;
+    } else {
+        M2C_FIELD(entry, u32 *, 0) = M2C_FIELD(request, u32 *, 8);
+        M2C_FIELD(entry, u32 *, 4) = M2C_FIELD(request, u16 *, FS_REQ_DIR_INDEX);
+        M2C_FIELD(request, u16 *, FS_REQ_DIR_INDEX) += 1;
+    }
+    M2C_FIELD(request, u32 *, FS_REQ_DIR_OFFSET) = pos.offset;
+    return r;
 }
 
 /* Resolves the path at request+0x3c one component at a time (handling "." and
@@ -359,8 +368,8 @@ s32 ResolvePathEntry(void *request) {
     s32 ExecuteFileCommand(void *, s32);
     void StartDirectoryRead(void *, s32);
     s32 CompareNamesNoCase(u8 *, u8 *, u32);
-    u8 *path = M2C_FIELD(request, u8 **, 0x3c);
-    s32 wantDirectory = M2C_FIELD(request, s32 *, 0x40);
+    u8 *path = M2C_FIELD(request, u8 **, FS_REQ_PATH);
+    s32 wantDirectory = M2C_FIELD(request, s32 *, FS_REQ_WANT_DIR);
     s32 isNameChar, firstChar, kind, nameLength;
     PathEntry entry;
 
@@ -384,27 +393,27 @@ s32 ResolvePathEntry(void *request) {
         if (firstChar == 46) {
             if (nameLength == 1) { path++; goto advance; }
             if ((nameLength == 2) & (path[1] == 46)) {
-                if (M2C_FIELD(request, u16 *, 0x24) != 0)
-                    StartDirectoryRead(request, M2C_FIELD(request, s32 *, 0x2c));
+                if (M2C_FIELD(request, u16 *, FS_REQ_PATH_DIRECTORY) != 0)
+                    StartDirectoryRead(request, M2C_FIELD(request, s32 *, FS_REQ_DIR_PARENT));
                 path += 2; goto advance;
             }
         }
         if (nameLength > 127) return 1;
-        M2C_FIELD(request, void **, 0x30) = &entry;
-        M2C_FIELD(request, u32 *, 0x34) = 0;
+        M2C_FIELD(request, void **, FS_REQ_DIR_BLOCK) = &entry;
+        M2C_FIELD(request, u32 *, FS_REQ_DIR_SKIP) = 0;
         for (;;) {
             if (ExecuteFileCommand(request, 3) != 0) return 1;
             if (kind == entry.kind && nameLength == entry.length &&
                 CompareNamesNoCase(path, entry.name, nameLength) == 0) break;
         }
         if (kind) {
-            *(UnkA3Block *)((u8 *)request + 0x30) = entry.block;
+            *(UnkA3Block *)((u8 *)request + FS_REQ_DIR_BLOCK) = entry.block;
             path += nameLength;
             ExecuteFileCommand(request, 2);
         } else {
             u32 *fileIdOut;
             if (wantDirectory) return 1;
-            fileIdOut = *(u32 * volatile *)((u8 *)request + 0x44);
+            fileIdOut = *(u32 * volatile *)((u8 *)request + FS_REQ_OUT);
             {
                 u32 b, a;
                 a = *(volatile u32 *)&entry.block.a;
@@ -419,8 +428,8 @@ s32 ResolvePathEntry(void *request) {
         firstChar = *path;
     }
     if (!wantDirectory) return 1;
-    *(UnkA3Block *)M2C_FIELD(request, void **, 0x44) =
-        *(UnkA3Block *)((u8 *)request + 0x20);
+    *(UnkA3Block *)M2C_FIELD(request, void **, FS_REQ_OUT) =
+        *(UnkA3Block *)((u8 *)request + FS_REQ_DIR_RESOLVED);
     return 0;
 }
 

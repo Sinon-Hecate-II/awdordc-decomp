@@ -13,7 +13,7 @@ extern u16 data_ov003_0220feac[64];
 extern void *gCur3DSpriteEngine;
 
 void *GetMapRecord(int);
-int func_020a8b2c(int);
+int MapData_GetDispositionFile(int);
 int IsCampaignMapRecordValid(int);
 int GetMapIconFrameIndex(int);
 void AddSprite(int,int,int,void *,int);
@@ -43,7 +43,7 @@ q=M2C_FIELD(p,u8 **,68)+n*512;
 id=M2C_FIELD(q+(u16)v*2,u16 *,46);
 }else id=M2C_FIELD(p,u16 *,60);
 if((u32)id>=225 && (u32)id<425) {q=GetMapRecord(id);if(q[47])flag=1;if(Unk021F9FE0Bit(q))flag2=1;}
-else if(func_020a8b2c(id))flag=1;
+else if(MapData_GetDispositionFile(id))flag=1;
 if(flag){
 if(flag2)dx=-64;
 tile=(u16)((GetMapIconFrameIndex(7)<<4)+320);

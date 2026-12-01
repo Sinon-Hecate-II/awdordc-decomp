@@ -613,9 +613,9 @@ Ov001_StartMapListInput kind:function(arm,size=0x34) addr:0x0217d710
 Ov001_UpdateMapListInput kind:function(arm,size=0x10) addr:0x0217d744
 Ov001_HandleMapListInput kind:function(arm,size=0x280) addr:0x0217d754
 HandleMapListTouchChoice kind:function(arm,size=0x84) addr:0x0217d9d4
-DispatchMapListChoice kind:function(arm,size=0x180) addr:0x0217da58
-MapListSetExtraEmptyA kind:function(arm,size=0x6c) addr:0x0217dbd8
-MapListSetExtraEmptyB kind:function(arm,size=0x38) addr:0x0217dc44
+MapList_DispatchChoice kind:function(arm,size=0x180) addr:0x0217da58
+MapList_SetExtraPlayerAEmpty kind:function(arm,size=0x6c) addr:0x0217dbd8
+MapList_SetExtraPlayerBEmpty kind:function(arm,size=0x38) addr:0x0217dc44
 MapListHandleState kind:function(arm,size=0x25c) addr:0x0217dc7c
 MapList_BeginExit kind:function(arm,size=0x20) addr:0x0217ded8
 Ov001_FadeOutMapList kind:function(arm,size=0x4c) addr:0x0217def8
@@ -624,7 +624,7 @@ MapListRedrawInfoPanel kind:function(arm,size=0xc0) addr:0x0217e238
 DrawMapInfoRowText kind:function(arm,size=0x19c) addr:0x0217e2f8
 DrawMapInfoRowIcon kind:function(arm,size=0x154) addr:0x0217e494
 IsMapListChoiceAvailable kind:function(arm,size=0x94) addr:0x0217e5e8
-func_ov001_0217e67c kind:function(arm,size=0x104) addr:0x0217e67c
+MapList_UpdateRowIcon kind:function(arm,size=0x104) addr:0x0217e67c
 DrawMapInfoString kind:function(arm,size=0x154) addr:0x0217e780
 DrawMapInfoDottedValue kind:function(arm,size=0x88) addr:0x0217e8d4
 MapListUpdateRowSprites kind:function(arm,size=0x210) addr:0x0217e95c
@@ -1262,12 +1262,12 @@ sOv001RegionIconTable kind:data(any) addr:0x0218f9cc
 gOv001Step11PalettePath kind:data(any) addr:0x0218f9d4
 sOv001MenuSpriteX kind:data(any) addr:0x0218f9ea
 sOv001MenuSpriteY kind:data(any) addr:0x0218f9ec
-data_ov001_0218fa02 kind:data(any) addr:0x0218fa02
+sOv001RegionTouchRects kind:data(any) addr:0x0218fa02
 gOv001MenuFrameLeft kind:data(any) addr:0x0218fa3a
 gOv001MenuFrameTop kind:data(any) addr:0x0218fa3c
 gOv001MenuFrameRight kind:data(any) addr:0x0218fa3e
 gOv001MenuFrameBottom kind:data(any) addr:0x0218fa40
-data_ov001_0218fa74 kind:data(any) addr:0x0218fa74
+sOv001MessageFrameByLanguage kind:data(any) addr:0x0218fa74
 gOv001IconTiles kind:data(any) addr:0x0218fa7c
 data_ov001_0218fa80 kind:data(any) addr:0x0218fa80
 data_ov001_0218fa96 kind:data(any) addr:0x0218fa96
@@ -1442,7 +1442,7 @@ gOv001WayObjPalettePath kind:data(any) addr:0x0219099c
 gOv001Step1TilesPath kind:data(any) addr:0x021909b0
 gOv001Step1PalettePath kind:data(any) addr:0x021909c8
 gOv001AccessPointTilemapPath kind:data(any) addr:0x021909e0
-data_ov001_021909f4 kind:data(any) addr:0x021909f4
+gOv001RegionMenuPalettePath kind:data(any) addr:0x021909f4
 data_ov001_02190a0c kind:data(any) addr:0x02190a0c
 data_ov001_02190a24 kind:data(any) addr:0x02190a24
 data_ov001_02190a3c kind:data(any) addr:0x02190a3c
@@ -1662,7 +1662,7 @@ gOv001MatchSetupSaveFrames kind:bss addr:0x02193dc0
 gOv001OptionPage2ExitToConnection kind:bss addr:0x02193dc4
 gOv001FriendListState kind:bss addr:0x02193dc8
 gOv001MenuRegion kind:bss addr:0x02193dcc
-data_ov001_02193dd0 kind:bss addr:0x02193dd0
+sOv001RegionMenuAlloc kind:bss addr:0x02193dd0
 gOv001IconMenuState kind:bss addr:0x02193dd4
 gOv001WfcConnected kind:bss addr:0x02193ddc
 gOv001WfcSuccessFrames kind:bss addr:0x02193de0

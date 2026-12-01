@@ -2,7 +2,7 @@
 #include "common.h"
 #include "string_storage.h"
 
-typedef struct { u8 value; } Flag;
+typedef StringStorageFlag Flag;
 #pragma optimization_level 0
 static inline void *AllocateStringElements(u32 count,u32 width) {
 void *MemAllocArray(u32);

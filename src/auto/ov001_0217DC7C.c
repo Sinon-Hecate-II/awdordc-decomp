@@ -188,7 +188,7 @@ case 8:if(record[0xf6])return;DrawMapInfoDottedValue(record+0xcc,line);break;
 void DrawMapInfoRowIcon(s32 row, s32 slot) {
     void *GetCurrentMapRecord(void);
     s32 IsMapListChoiceAvailable(u32);
-    void func_ov001_0217e67c(s32, s32, s32);
+    void MapList_UpdateRowIcon(s32, s32, s32);
     extern M2C_UNK gMapListState;
     u8 *record;
     s32 icon, variant;
@@ -217,7 +217,7 @@ void DrawMapInfoRowIcon(s32 row, s32 slot) {
         variant = available ? 1 : secondaryVariant;
         if (flags[5] != 0)
             secondaryVariant = 1;
-        func_ov001_0217e67c(secondary, secondaryVariant, slot);
+        MapList_UpdateRowIcon(secondary, secondaryVariant, slot);
         break;
     }
     case 3:
@@ -244,7 +244,7 @@ void DrawMapInfoRowIcon(s32 row, s32 slot) {
             variant = 1;
         if (flags[7] != 0)
             secondaryVariant = 1;
-        func_ov001_0217e67c(secondary, secondaryVariant, slot);
+        MapList_UpdateRowIcon(secondary, secondaryVariant, slot);
         break;
     }
     case 7:
@@ -257,7 +257,7 @@ void DrawMapInfoRowIcon(s32 row, s32 slot) {
         variant = 2;
         break;
     }
-    func_ov001_0217e67c(icon, variant, slot);
+    MapList_UpdateRowIcon(icon, variant, slot);
 }
 
 #pragma opt_common_subs reset
@@ -304,7 +304,7 @@ s32 IsMapListChoiceAvailable(u32 choice) {
     return available;
 }
 
-void func_ov001_0217e67c(s32 arg0, s32 arg1, s32 arg2) {
+void MapList_UpdateRowIcon(s32 arg0, s32 arg1, s32 arg2) {
     s32 GetMapListRowAt(s32);
     M2C_UNK Ov001_LoadSpriteObjLayout(M2C_UNK);
     extern u8 data_ov001_0218f8ee[][3];

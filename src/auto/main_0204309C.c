@@ -281,25 +281,25 @@ s32 EvaluateMatchmakingSessions(s32 sort) {
  void *GetConnection(void);s32 SBServerListGetCount(s32);s32 SBServerListGetServer(s32,s32);s32 SBServerGetIntValue(void *,void *,s32);s32 gpiPlayerSetInt(void *,void *,s32);s32 SBServerListSort(s32,s32,void *,s32);s32 RandomBelow(s32);void SBServerListRemoveServer(s32,void *);
  extern char sDwcKeyPid[],sDwcKeyEval[];
  s32 removed=0; s32 isLocal,score;void *session; s32 pid; s32 i=0; s32 slot;void *server;
- for(;i<SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,0xe4));i++) {
- server=(void *)SBServerListGetServer(M2C_FIELD(GetConnection(),s32 *,0xe4),i);
- if(M2C_FIELD(GetConnection(),u8 *,0x15)==0) {
+ for(;i<SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER));i++) {
+ server=(void *)SBServerListGetServer(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER),i);
+ if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==0) {
  pid=SBServerGetIntValue(server,sDwcKeyPid,0);isLocal=0;
- for(slot=1;slot<=M2C_FIELD(GetConnection(),u8 *,0xd);slot++) {
- if(pid==M2C_FIELD((u8 *)GetConnection()+slot*4,s32 *,0xf4)) {
- SBServerListRemoveServer(M2C_FIELD(GetConnection(),s32 *,0xe4),server);i--;isLocal=1;break;
+ for(slot=1;slot<=M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PLAYER_COUNT);slot++) {
+ if(pid==M2C_FIELD((u8 *)GetConnection()+slot*4,s32 *,CONN_SESSION_PEER_IDS)) {
+ SBServerListRemoveServer(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER),server);i--;isLocal=1;break;
  }}
  if(isLocal)continue;
  }
- if(M2C_FIELD(GetConnection(),s32 *,0x474)) {
+ if(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SCORE_CALLBACK)) {
  session=GetConnection();
- score=M2C_FIELD(session,s32 (**)(s32,s32),0x474)(i,M2C_FIELD(GetConnection(),s32 *,0x478));
+ score=M2C_FIELD(session,s32 (**)(s32,s32),CONN_SESSION_SCORE_CALLBACK)(i,M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SCORE_CALLBACK_DATA));
  if(score>0) {if(score>0x7fffff)score=0x7fffff;gpiPlayerSetInt(server,sDwcKeyEval,RandomBelow(256)|(score<<8));}
- else {SBServerListRemoveServer(M2C_FIELD(GetConnection(),s32 *,0xe4),server);i--;removed=1;}
+ else {SBServerListRemoveServer(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER),server);i--;removed=1;}
  }else gpiPlayerSetInt(server,sDwcKeyEval,RandomBelow(128));
  }
- if(sort && SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,0xe4))!=0)SBServerListSort(M2C_FIELD(GetConnection(),s32 *,0xe4),0,sDwcKeyEval,0);
- if(removed && SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,0xe4))==0)return 0;
+ if(sort && SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER))!=0)SBServerListSort(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER),0,sDwcKeyEval,0);
+ if(removed && SBServerListGetCount(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_SERVER_BROWSER))==0)return 0;
  return 1;
 }
 /* Pick one of the browsed matchmaking sessions and promote it to the front of
@@ -327,19 +327,19 @@ s32 SelectMatchmakingSession(void) {
     s32 eval;
     s32 scaled;
 
-    count = SBServerListGetCount(*(s32 *)((u8 *)GetConnection() + 0xE4));
+    count = SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER));
     if (count <= 1) return count;
     i = 0;
-    while (i < SBServerListGetCount(*(s32 *)((u8 *)GetConnection() + 0xE4))) {
-        eval = SBServerGetIntValue((void *)SBServerListGetServer(*(s32 *)((u8 *)GetConnection() + 0xE4), i), sDwcKeyEval, -1);
+    while (i < SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER))) {
+        eval = SBServerGetIntValue((void *)SBServerListGetServer(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER), i), sDwcKeyEval, -1);
         if (eval > maxScore) maxScore = eval;
         weightTotal += gMatchmakingSessionWeights[i];
         i++;
     }
     roll = RandomBelow(100);
     i = 0;
-    while (i < SBServerListGetCount(*(s32 *)((u8 *)GetConnection() + 0xE4))) {
-        if (i == SBServerListGetCount(*(s32 *)((u8 *)GetConnection() + 0xE4)) - 1) break;
+    while (i < SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER))) {
+        if (i == SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER)) - 1) break;
         prev = (i > 0) ? cumulative[i - 1] : 0;
         scaled = RuntimeIntDivMod(gMatchmakingSessionWeights[i] * 100, weightTotal);
         cumulative[i] = scaled + prev;
@@ -347,8 +347,8 @@ s32 SelectMatchmakingSession(void) {
         i++;
     }
     if (maxScore < 0x7FFFFFFF) maxScore++;
-    gpiPlayerSetInt((void *)SBServerListGetServer(*(s32 *)((u8 *)GetConnection() + 0xE4), i), sDwcKeyEval, maxScore);
-    return SBServerListSort(*(s32 *)((u8 *)GetConnection() + 0xE4), 0, sDwcKeyEval, 0);
+    gpiPlayerSetInt((void *)SBServerListGetServer(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER), i), sDwcKeyEval, maxScore);
+    return SBServerListSort(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER), 0, sDwcKeyEval, 0);
 }
 
 /* GameSpy QR2 append-key callback: append the value of game key `key` to the
@@ -369,11 +369,11 @@ void Qr2AppendGameKey(s32 key, void *query) {
     switch (key) {
     case QR2_GAMEKEY_CONN_14:
         conn = GetConnection();
-        Qr2AppendInt(query, ((u8 *)conn)[0x14]);
+        Qr2AppendInt(query, ((u8 *)conn)[CONN_SESSION_SLOT]);
         return;
     case QR2_GAMEKEY_CONN_16:
         conn = GetConnection();
-        Qr2AppendInt(query, ((u8 *)conn)[0x16]);
+        Qr2AppendInt(query, ((u8 *)conn)[CONN_SESSION_CAPACITY]);
         return;
     case QR2_GAMEKEY_QR2_PARAM:
         conn = GetConnection();

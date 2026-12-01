@@ -259,7 +259,7 @@ s32 ParseInt(s8 *text) {
 }
 
 #pragma opt_propagation off
-s32 func_0206ad4c(void *arg0, s32 arg1) {
+s32 fwide(void *arg0, s32 arg1) {
     s32 temp_r3;
     s32 var_r1;
     u32 temp_r2;

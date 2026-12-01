@@ -401,7 +401,7 @@ s32 Ov003BattleSetupMenu_Delete(s32 menu) {
 }
 
 /* Tears down / reinitialises an object: swaps its vtable, refreshes display-related state, checks its mode and either re-enters mode 4 or does a soft reset, then releases resources and invokes its destructor. */
-void *func_ov003_021f3e08(void *obj) {
+void *Ov003BattleSetup_Destroy(void *obj) {
     extern M2C_UNK gOv003BattleSetupVTable;
     extern void **gCurrentMap;
     s32 GetMapRecordBuffer(void);

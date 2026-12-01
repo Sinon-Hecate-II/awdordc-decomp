@@ -18,7 +18,7 @@ static inline void SpriteBankStore(s32 off,u16 n){M2C_FIELD(M2C_FIELD(gCur3DSpri
  * fade the palettes out and back in), and on both screens draw the day counter
  * and the top and bottom bars of the opening frame. */
 void Ov004_UpdateBattleStartWindow(void *state){
-s32 EaseInterpolate(s32,s16,s16,u16,s32);void StartPaletteFade(void *,s32);void StartPaletteFadeIn(void *,s32);void func_ov004_022124e0(s32,s32,s32,s32);void DrawWindowFrameBar(s32,s32,s32);
+s32 EaseInterpolate(s32,s16,s16,u16,s32);void StartPaletteFade(void *,s32);void StartPaletteFadeIn(void *,s32);void DrawDayCounter(s32,s32,s32,s32);void DrawWindowFrameBar(s32,s32,s32);
 s32 saved,screen,engine,value;
 saved=gCur3DSpriteEngine;
 for(screen=0;screen<2;screen++){
@@ -51,7 +51,7 @@ StartPaletteFadeIn(M2C_FIELD(state,void **,OV004_START_WINDOW_FADE_SUB),OV004_ST
 }
 SpriteBankStore(DS3D_BANK_CORNER_Y(0),0);SpriteBankStore(DS3D_BANK_CORNER_Y(2),0xffb0);SpriteBankStore(DS3D_BANK_CORNER_X(1),0);SpriteBankStore(DS3D_BANK_CORNER_X(3),0xffb0);
 SpriteBankStore(DS3D_BANK_CORNER_Y(1),(u8)(M2C_FIELD(state,u16 *,OV004_START_WINDOW_FRAME)>>1));SpriteBankStore(DS3D_BANK_CORNER_Y(3),0);
-func_ov004_022124e0(80,56,0,M2C_FIELD(state,u8 *,OV004_START_WINDOW_DAY));
+DrawDayCounter(80,56,0,M2C_FIELD(state,u8 *,OV004_START_WINDOW_DAY));
 DrawWindowFrameBar(32,96-M2C_FIELD(state,u8 *,OV004_START_WINDOW_SLIT),0);DrawWindowFrameBar(32,96+M2C_FIELD(state,u8 *,OV004_START_WINDOW_SLIT),0);
 }}
 gCur3DSpriteEngine=saved;M2C_FIELD(state,u16 *,OV004_START_WINDOW_FRAME)++;
@@ -252,14 +252,14 @@ s32 PlayerTwoHasFiveOrFewerUnits(void) {
     /* Battle-script condition: count player two's active units and accept five or fewer. */
     unitCount = 0;
     unitId = gPlayerUnitIdBase[2] + 1;
-    endId = gPlayerUnitIdBase[2] + 0x33;
+    endId = gPlayerUnitIdBase[2] + MAP_UNIT_GROUP_SCAN;
     if (unitId < endId) {
-        unit = (u8 *)*gCurrentMap + 0x59A4 + unitId * 14;
+        unit = (u8 *)*gCurrentMap + MAP_UNIT_RECORDS + unitId * MAP_UNIT_STRIDE;
         do {
             kindAndRank = *unit;
             if ((u32)(kindAndRank << 26) >> 26) unitCount++;
             unitId++;
-            unit += 14;
+            unit += MAP_UNIT_STRIDE;
         } while (unitId < endId);
     }
     if (unitCount <= 4) return 1;
@@ -268,7 +268,7 @@ s32 PlayerTwoHasFiveOrFewerUnits(void) {
 
 /* Mission condition: holds while the battle is still on its first turn and no
  * infantry unit (kind 1) of player 1 stands in the top five map rows (y <= 5). */
-s32 func_ov004_022134d0(void) {
+s32 IsNoPlayerOneInfantryInTopRowsOnFirstTurn(void) {
     extern void **gCurrentMap;
     extern u16 gPlayerUnitIdBase[];
     s32 result;

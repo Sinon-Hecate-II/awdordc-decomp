@@ -270,8 +270,9 @@ s32 MapData_GetFilename(void) {
     return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_MAP_FILENAME);
 }
 
-s32 func_020a8b2c(void) {
-    return M2C_FIELD(MapData_GetRecord(), s32 *, 0x4C);
+/* Returns the filename of the current map's unit-disposition data. */
+s32 MapData_GetDispositionFile(void) {
+    return M2C_FIELD(MapData_GetRecord(), s32 *, MAP_DATA_DISPOSITION_FILE);
 }
 
 /* Return the localized label of army state `armyState` (an index into the six

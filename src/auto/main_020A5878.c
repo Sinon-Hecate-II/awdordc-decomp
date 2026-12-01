@@ -6,61 +6,72 @@ typedef BattleMapUnitHead Unit5B; /* the battle-map unit record as these routine
 extern u8 gUnitKindMaxFuel[], gUnitKindMaxAmmo[];
 extern s8 *gUnitKindFuelCost[];
 extern u8 gUnitKindFlags[];
-extern s16 gPlayerUnitIdBase[];typedef struct { u8 unk0[12]; s32 money; u8 unk10[0x7c]; } UnkStruct_020A6328;
+extern s16 gPlayerUnitIdBase[];
+/* A player record's funds word, indexed by player; money sits at +0x0C of the 0x8C-byte record. */
+typedef struct { u8 unk0[12]; s32 money; u8 unk10[0x7c]; } UnkStruct_020A6328;
 
 /* Advances the unit-move animation: when a move entry is queued it eases the
  * unit's sub-tile offset toward the next facing, and at the end restores the
  * map cursor to the moving player's position. */
 void UpdateUnitMove(void *ctrl) {
-s32 IsMapViewScrolling(void);s32 GetFacingOffset(s32);
-void PlaySoundAtTile(s32,u8,u8);s32 EaseInterpolate(s32,s32,s32,s32,s32);
-s32 IsMapOrderActive(void *);void PanMapViewToTile(u8,u8);void StepMapViewToTile(u8,u8);void Sprite_ResumeAnimation(void *);
-extern s32 *gCurrentMap;
-s32 startOffset,endOffset,facing,turnCount; u8 *unit; void *map; u8 *player;
-if(IsMapViewScrolling())return;
-unit=M2C_FIELD(ctrl,u8 **,0x38);
-if(unit){
-facing=((u32)(M2C_FIELD(unit,u16 *,2)<<16)>>30);
-startOffset=GetFacingOffset(facing%3)/256;
-facing=((u32)(M2C_FIELD(unit,u16 *,2)<<16)>>30)+1;
-endOffset=GetFacingOffset(facing%3)/256;
-if(M2C_FIELD(ctrl,s32 *,0x3C)==0){
-M2C_FIELD(ctrl,s32 *,0x40)=unit[4];
-M2C_FIELD(unit,u16 *,2)=(M2C_FIELD(unit,u16 *,2)&~0x3C0)|0x200;
-PlaySoundAtTile(0x10C,unit[0],unit[1]);
-}
-M2C_FIELD(ctrl,s32 *,0x3C)++;
-unit[4]=EaseInterpolate(4,startOffset,endOffset,M2C_FIELD(ctrl,s32 *,0x3C),60);
-if(M2C_FIELD(ctrl,s32 *,0x3C)<60)return;
-M2C_FIELD(unit,u16 *,2)=(M2C_FIELD(unit,u16 *,2)&~0x3C0)|0x1C0;
-unit[4]=M2C_FIELD(ctrl,s32 *,0x40);
-endOffset=((u32)(M2C_FIELD(unit,u16 *,2)<<16)>>30)+1;
-facing=endOffset%3;
-M2C_FIELD(unit,u16 *,2)=(M2C_FIELD(unit,u16 *,2)&~0xC000)|((u32)((u16)facing<<30)>>16);
-M2C_FIELD(ctrl,void **,0x38)=0;
-return;
-}
-unit=M2C_FIELD(ctrl,u8 **,0x34);
-while(((u32)(M2C_FIELD(unit,u16 *,2)<<22)>>28)!=0){
-map=(void *)*gCurrentMap;
-if(M2C_FIELD(map,u16 *,0x52A4)==1 && (turnCount=M2C_FIELD(map,u16 *,0x52A2))>1 && ((u32)(M2C_FIELD(unit,u16 *,2)<<22)>>28)==7 && IsMapOrderActive(unit)){
-M2C_FIELD(ctrl,void **,0x38)=M2C_FIELD(ctrl,void **,0x34);
-M2C_FIELD(ctrl,s32 *,0x3C)=0;
-unit=M2C_FIELD(ctrl,u8 **,0x38);
-PanMapViewToTile(unit[0],unit[1]);
-M2C_FIELD(ctrl,u8 **,0x34)+=8;
-M2C_FIELD(ctrl,u8 *,0x44)=1;
-return;
-}
-M2C_FIELD(ctrl,u8 **,0x34)+=8;
-unit=M2C_FIELD(ctrl,u8 **,0x34);
-}
-if(M2C_FIELD(ctrl,u8 *,0x44)){
-map=(void *)*gCurrentMap;
-player=(u8 *)map+0x67A4+M2C_FIELD(map,u16 *,0x52A4)*140;
-StepMapViewToTile(player[0x2D],player[0x2E]);
-}
-Sprite_ResumeAnimation(ctrl);
+    s32 IsMapViewScrolling(void);
+    s32 GetFacingOffset(s32);
+    void PlaySoundAtTile(s32, u8, u8);
+    s32 EaseInterpolate(s32, s32, s32, s32, s32);
+    s32 IsMapOrderActive(void *);
+    void PanMapViewToTile(u8, u8);
+    void StepMapViewToTile(u8, u8);
+    void Sprite_ResumeAnimation(void *);
+    extern s32 *gCurrentMap;
+    s32 startOffset, endOffset, facing, turnCount;
+    u8 *unit;
+    void *map;
+    u8 *player;
+
+    if (IsMapViewScrolling()) return;
+    unit = M2C_FIELD(ctrl, u8 **, 0x38);
+    if (unit) {
+        facing = ((u32) (M2C_FIELD(unit, u16 *, 2) << 16) >> 30);
+        startOffset = GetFacingOffset(facing % 3) / 256;
+        facing = ((u32) (M2C_FIELD(unit, u16 *, 2) << 16) >> 30) + 1;
+        endOffset = GetFacingOffset(facing % 3) / 256;
+        if (M2C_FIELD(ctrl, s32 *, 0x3C) == 0) {
+            M2C_FIELD(ctrl, s32 *, 0x40) = unit[4];
+            M2C_FIELD(unit, u16 *, 2) = (M2C_FIELD(unit, u16 *, 2) & ~0x3C0) | 0x200;
+            PlaySoundAtTile(0x10C, unit[0], unit[1]);
+        }
+        M2C_FIELD(ctrl, s32 *, 0x3C)++;
+        unit[4] = EaseInterpolate(4, startOffset, endOffset, M2C_FIELD(ctrl, s32 *, 0x3C), 60);
+        if (M2C_FIELD(ctrl, s32 *, 0x3C) < 60) return;
+        M2C_FIELD(unit, u16 *, 2) = (M2C_FIELD(unit, u16 *, 2) & ~0x3C0) | 0x1C0;
+        unit[4] = M2C_FIELD(ctrl, s32 *, 0x40);
+        endOffset = ((u32) (M2C_FIELD(unit, u16 *, 2) << 16) >> 30) + 1;
+        facing = endOffset % 3;
+        M2C_FIELD(unit, u16 *, 2) = (M2C_FIELD(unit, u16 *, 2) & ~0xC000) | ((u32) ((u16) facing << 30) >> 16);
+        M2C_FIELD(ctrl, void **, 0x38) = 0;
+        return;
+    }
+    unit = M2C_FIELD(ctrl, u8 **, 0x34);
+    while (((u32) (M2C_FIELD(unit, u16 *, 2) << 22) >> 28) != 0) {
+        map = (void *) *gCurrentMap;
+        if (M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER) == 1 && (turnCount = M2C_FIELD(map, u16 *, MAP_TURN)) > 1 && ((u32) (M2C_FIELD(unit, u16 *, 2) << 22) >> 28) == 7 && IsMapOrderActive(unit)) {
+            M2C_FIELD(ctrl, void **, 0x38) = M2C_FIELD(ctrl, void **, 0x34);
+            M2C_FIELD(ctrl, s32 *, 0x3C) = 0;
+            unit = M2C_FIELD(ctrl, u8 **, 0x38);
+            PanMapViewToTile(unit[0], unit[1]);
+            M2C_FIELD(ctrl, u8 **, 0x34) += 8;
+            M2C_FIELD(ctrl, u8 *, 0x44) = 1;
+            return;
+        }
+        M2C_FIELD(ctrl, u8 **, 0x34) += 8;
+        unit = M2C_FIELD(ctrl, u8 **, 0x34);
+    }
+    if (M2C_FIELD(ctrl, u8 *, 0x44)) {
+        map = (void *) *gCurrentMap;
+        player = (u8 *) map + MAP_PLAYER_STATES + M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE;
+        StepMapViewToTile(player[0x2D], player[0x2E]);
+    }
+    Sprite_ResumeAnimation(ctrl);
 }
 
 /* Create the sprite that plays back the map's queued order effects (its class
@@ -122,33 +133,43 @@ s32 ChargeUnitTurnFuel(BattleMapUnitHead *unit) {
  * ground it stands on: a loaded unit pays nothing, and a unit on ground owned by
  * its own team pays nothing when its kind neither pays on that ground (kind 18/20)
  * nor is grounded there (kind 19/21). */
-s32 CanUnitSpendTurnFuel(u8 *p){
-extern s32 *gCurrentMap;
-extern u8 gUnitKindTable[];
-s32 IsSameTeam(u16,s32);
-u8 *base=(u8 *)*gCurrentMap;
-u16 flags=M2C_FIELD(p,u16 *,4);
-u8 tile=M2C_FIELD(base+(p[1]+M2C_FIELD(base+p[2]*2,u16 *,MAP_ROW_OFFSETS)),u8 *,MAP_CELL_TERRAIN);
-if(flags&8)return 0;
-if(IsSameTeam(M2C_FIELD(base,u16 *,0x52a4),(tile&0xe0)>>5)){
-switch(tile&MAP_TERRAIN_KIND_MASK){
-case 18:case 20:
-if(gUnitKindTable[((u32)(p[0]<<26)>>26)*0x70]==18)return 0;
-break;
-case 19:case 21:
-if(gUnitKindTable[((u32)(p[0]<<26)>>26)*0x70]==19)return 0;
-break;
-}
-}
-return 1;
+s32 CanUnitSpendTurnFuel(u8 *p) {
+    extern s32 *gCurrentMap;
+    extern u8 gUnitKindTable[];
+    s32 IsSameTeam(u16, s32);
+    u8 *base = (u8 *) *gCurrentMap;
+    u16 flags = M2C_FIELD(p, u16 *, 4);
+    u8 tile = M2C_FIELD(base + (p[1] + M2C_FIELD(base + p[2] * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_TERRAIN);
+
+    if (flags & 8) return 0;
+    if (IsSameTeam(M2C_FIELD(base, u16 *, MAP_CURRENT_PLAYER), (tile & 0xe0) >> 5)) {
+        switch (tile & MAP_TERRAIN_KIND_MASK) {
+        case 18:
+        case 20:
+            if (gUnitKindTable[((u32) (p[0] << 26) >> 26) * UNIT_KIND_STATS_SIZE] == 18) return 0;
+            break;
+        case 19:
+        case 21:
+            if (gUnitKindTable[((u32) (p[0] << 26) >> 26) * UNIT_KIND_STATS_SIZE] == 19) return 0;
+            break;
+        }
+    }
+    return 1;
 }
 
 #pragma opt_dead_code off
 /* Whether the unit standing on tile (x, y), if any, belongs to a team-B player. */
-u8 IsCellUnitOnTeamB(s32 x,s32 y){
-extern s32 *gCurrentMap;u8 *map=(u8 *)*gCurrentMap;
-s32 unitId=M2C_FIELD(map+(x+M2C_FIELD(map+y*2,u16 *,MAP_ROW_OFFSETS)),u8 *,MAP_CELL_UNIT_ID);u8 onTeamB;if(!unitId)return 0;
-if(M2C_FIELD(map+((unitId>>6)+1)*MAP_PLAYER_STRIDE,u8 *,PLAYER_SIDE_OFF)&SIDE_TEAM_B)onTeamB=1;else onTeamB=0;return onTeamB;}
+u8 IsCellUnitOnTeamB(s32 x, s32 y) {
+    extern s32 *gCurrentMap;
+    u8 *map = (u8 *) *gCurrentMap;
+    s32 unitId = M2C_FIELD(map + (x + M2C_FIELD(map + y * 2, u16 *, MAP_ROW_OFFSETS)), u8 *, MAP_CELL_UNIT_ID);
+    u8 onTeamB;
+
+    if (!unitId) return 0;
+    if (M2C_FIELD(map + ((unitId >> 6) + 1) * MAP_PLAYER_STRIDE, u8 *, PLAYER_SIDE_OFF) & SIDE_TEAM_B) onTeamB = 1;
+    else onTeamB = 0;
+    return onTeamB;
+}
 #pragma opt_dead_code reset
 /* Whether the (possibly submerged) unit record `unitPtr` standing on tile
  * (tileX, tileY) is revealed in the current view.  A unit that is not a submerged
@@ -330,21 +351,39 @@ s32 IsUnitInSight(s32 unitId) {
  * second team's sight bitmap counts when it is really in sight, and so does one
  * whose flags bit 0x80 is set; a unit of the human side counts while its
  * visible flag is still set. */
-s32 IsUnitVisible(void *arg0){
-s32 IsUnitInSightAt(s32,u8,u8);extern s32 *gCurrentMap;
-u8 *p=arg0;u16 flags;u8 y,x;u8 *base;u32 idx;u8 seen;u16 player;u8 side;
-flags=*(u16 *)(p+MAP_UNIT_FLAGS);if(flags&4)return 0;
-y=p[MAP_UNIT_Y];base=(u8 *)*gCurrentMap;x=p[MAP_UNIT_X];
-idx=x+M2C_FIELD(base+y*2,u16 *,MAP_ROW_OFFSETS);
-seen=M2C_FIELD(base+(idx>>3),u8 *,MAP_CELL_BITMAP)&(1u<<(idx&7));
-if(seen){if(IsUnitInSightAt((s32)p,x,y)!=0)goto ret1;}
-flags=*(u16 *)(p+MAP_UNIT_FLAGS);if(flags&128)return 1;
-base=*gCurrentMap;
-player=M2C_FIELD(base,u16 *,MAP_CURRENT_PLAYER);
-side=M2C_FIELD(base+player*MAP_PLAYER_STRIDE,u8 *,PLAYER_SIDE_OFF);
-if(side==SIDE_HUMAN){if(flags&UNIT_FLAG_VISIBLE)return 1;}
-return 0;
-ret1:return 1;
+s32 IsUnitVisible(void *arg0) {
+    s32 IsUnitInSightAt(s32, u8, u8);
+    extern s32 *gCurrentMap;
+    u8 *p = arg0;
+    u16 flags;
+    u8 y, x;
+    u8 *base;
+    u32 idx;
+    u8 seen;
+    u16 player;
+    u8 side;
+
+    flags = *(u16 *) (p + MAP_UNIT_FLAGS);
+    if (flags & UNIT_FLAG_MOVING) return 0;
+    y = p[MAP_UNIT_Y];
+    base = (u8 *) *gCurrentMap;
+    x = p[MAP_UNIT_X];
+    idx = x + M2C_FIELD(base + y * 2, u16 *, MAP_ROW_OFFSETS);
+    seen = M2C_FIELD(base + (idx >> 3), u8 *, MAP_CELL_BITMAP) & (1u << (idx & 7));
+    if (seen) {
+        if (IsUnitInSightAt((s32) p, x, y) != 0) goto ret1;
+    }
+    flags = *(u16 *) (p + MAP_UNIT_FLAGS);
+    if (flags & UNIT_FLAG_VISIBLE_TEAM_B) return 1;
+    base = *gCurrentMap;
+    player = M2C_FIELD(base, u16 *, MAP_CURRENT_PLAYER);
+    side = M2C_FIELD(base + player * MAP_PLAYER_STRIDE, u8 *, PLAYER_SIDE_OFF);
+    if (side == SIDE_HUMAN) {
+        if (flags & UNIT_FLAG_VISIBLE) return 1;
+    }
+    return 0;
+ret1:
+    return 1;
 }
 #pragma scheduling reset
 /* Whether the unit standing on the map cell (x, y) is visible: 0 when the cell
@@ -368,17 +407,22 @@ valid:
 
 /* Adds `amount`-scaled income to the funds of the player/commander that owns terrain entry `entry`, capped at 999999999, and notifies the funds display if applicable. */
 s32 AddPlayerUnitValue(u8 *entry, s32 amount) {
-extern s32 *gCurrentMap;
-s32 GetUnitBuildCost(s32,u32);
-s32 IsPlayerHuman(s32);
-s32 IsMapEditorMode(void);
-void AddRecordFunds(s32,s32);
-s32 id, income;
-if(entry){if(!entry)id=0;else id=((s32)entry-(s32)((u8 *)*gCurrentMap+0x1a4+0x5800))/14;id=(id>>6)+1;}else id=0;
-income=amount*GetUnitBuildCost(id,(u32)(entry[0]<<26)>>26);
-((UnkStruct_020A6328 *)((u8 *)*gCurrentMap+0x3a4+0x6400))[id].money+=income;
-if(((UnkStruct_020A6328 *)((u8 *)*gCurrentMap+0x3a4+0x6400))[id].money>999999999)((UnkStruct_020A6328 *)((u8 *)*gCurrentMap+0x3a4+0x6400))[id].money=999999999;
-if(IsPlayerHuman(id)&&!IsMapEditorMode())AddRecordFunds(12,income);
+    extern s32 *gCurrentMap;
+    s32 GetUnitBuildCost(s32, u32);
+    s32 IsPlayerHuman(s32);
+    s32 IsMapEditorMode(void);
+    void AddRecordFunds(s32, s32);
+    s32 id, income;
+
+    if (entry) {
+        if (!entry) id = 0;
+        else id = ((s32) entry - (s32) ((u8 *) *gCurrentMap + MAP_UNIT_RECORDS)) / MAP_UNIT_STRIDE;
+        id = (id >> 6) + 1;
+    } else id = 0;
+    income = amount * GetUnitBuildCost(id, (u32) (entry[0] << 26) >> 26);
+    ((UnkStruct_020A6328 *) ((u8 *) *gCurrentMap + MAP_PLAYER_STATES))[id].money += income;
+    if (((UnkStruct_020A6328 *) ((u8 *) *gCurrentMap + MAP_PLAYER_STATES))[id].money > 999999999) ((UnkStruct_020A6328 *) ((u8 *) *gCurrentMap + MAP_PLAYER_STATES))[id].money = 999999999;
+    if (IsPlayerHuman(id) && !IsMapEditorMode()) AddRecordFunds(12, income);
 }
 
 /* The fuel a unit spends for a move of `cost` steps: the cost scaled by the owning
@@ -391,7 +435,7 @@ s32 GetUnitMoveFuelCost(u8 *unit, s32 cost) {
     s32 player, fuel;
     if (unit) {
         if (!unit) player = 0;
-        else player = ((s32)unit - (s32)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS)) / 14;
+        else player = ((s32) unit - (s32) ((u8 *) *gCurrentMap + MAP_UNIT_RECORDS)) / MAP_UNIT_STRIDE;
         player = (player >> MAP_UNIT_OWNER_SHIFT) + 1;
     } else player = 0;
     if (UnitKindPaysNoFuel((u32)(unit[MAP_UNIT_KIND] << 26) >> 26)) return 0;
@@ -405,12 +449,13 @@ s32 GetUnitMoveFuelCost(u8 *unit, s32 cost) {
  * fuel cost from the seven fuel bits of MAP_UNIT_FUEL, leaving bit 7 (the AI's
  * MAP_UNIT_MOVE_PLANNED flag) alone. */
 void ChargeUnitMoveFuel(u8 *unit, s32 moveCost) {
- s32 cost=GetUnitMoveFuelCost(unit,moveCost);
- u8 fuel=M2C_FIELD(unit,u8 *,MAP_UNIT_FUEL);
- s32 left=(u32)(fuel<<25)>>25;
- cost=(u8)(left-cost);
- cost=cost&MAP_UNIT_FUEL_MASK;
- M2C_FIELD(unit,u8 *,MAP_UNIT_FUEL)=(u8)((fuel&~MAP_UNIT_FUEL_MASK)|cost);
+    s32 cost = GetUnitMoveFuelCost(unit, moveCost);
+    u8 fuel = M2C_FIELD(unit, u8 *, MAP_UNIT_FUEL);
+    s32 left = (u32) (fuel << 25) >> 25;
+
+    cost = (u8) (left - cost);
+    cost = cost & MAP_UNIT_FUEL_MASK;
+    M2C_FIELD(unit, u8 *, MAP_UNIT_FUEL) = (u8) ((fuel & ~MAP_UNIT_FUEL_MASK) | cost);
 }
 
 /* Tail-call thunk: start the active unit-move controller along the movement
@@ -500,7 +545,7 @@ void DestroyUnit(s32 unitId) {
 void RemoveMapUnit(s32 unitId, s32 destroyed) {
     extern s32 *gCurrentMap;
     s32 Divide(s32, s32);
-    u8 *unit = (u8 *)*gCurrentMap + 0x1a4 + 0x5800 + unitId * 14;
+    u8 *unit = (u8 *) *gCurrentMap + MAP_UNIT_RECORDS + unitId * MAP_UNIT_STRIDE;
     if (destroyed) {
         u32 health;
         AddPlayerUnitLost((unitId >> MAP_UNIT_OWNER_SHIFT) + 1, (u32)(unit[MAP_UNIT_KIND] << 26) >> 26);

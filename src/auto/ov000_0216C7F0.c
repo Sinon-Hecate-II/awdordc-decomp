@@ -7,20 +7,20 @@
 /* Deleting destructor of the army info window: restore its base vtable, destroy
  * the stat panel through its own vtable, free each of the seven icon animations
  * (its frame table first) and then the window itself. */
-void *DeleteArmyInfoWindow(void *window){
+void *DeleteArmyInfoWindow(MapInfoWindow *window){
 extern M2C_UNK gArmyInfoWindowVTable;
 void MemFree(void *);
-void *icon;
-M2C_FIELD(window,void **,0)=&gArmyInfoWindowVTable;
-icon=M2C_FIELD(window,void **,ARMY_INFO_PANEL);
-if(icon)M2C_FIELD(M2C_FIELD(icon,void **,0),void (**)(void *),4)(icon);
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x00);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x04);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x08);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x0c);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x10);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x14);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x18);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
+MapInfoIcon *icon;
+window->vtable=&gArmyInfoWindowVTable;
+icon=window->panel;
+if(icon)(*(UiNodeVTable **)icon)->destroyFree(icon);
+icon=window->icons[0];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[1];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[2];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[3];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[4];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[5];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[6];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
 MemFree(window);
 return window;
 }
@@ -28,20 +28,20 @@ return window;
 /* Non-deleting destructor of the army info window: restores the base vtable,
  * destroys the stat panel through its own vtable and frees each of the seven
  * icon animations (its frame table first), leaving the window itself allocated. */
-void *ArmyInfoWindow_Destruct(void *window){
+void *ArmyInfoWindow_Destruct(MapInfoWindow *window){
 extern M2C_UNK gArmyInfoWindowVTable;
 void MemFree(void *);
-void *icon;
-M2C_FIELD(window,void **,0)=&gArmyInfoWindowVTable;
-icon=M2C_FIELD(window,void **,ARMY_INFO_PANEL);
-if(icon)M2C_FIELD(M2C_FIELD(icon,void **,0),void (**)(void *),4)(icon);
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x00);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x04);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x08);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x0c);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x10);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x14);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
-icon=M2C_FIELD(window,void **,ARMY_INFO_ICONS+0x18);if(icon){if(M2C_FIELD(icon,void **,0))MemFree(M2C_FIELD(icon,void **,0));MemFree(icon);}
+MapInfoIcon *icon;
+window->vtable=&gArmyInfoWindowVTable;
+icon=window->panel;
+if(icon)(*(UiNodeVTable **)icon)->destroyFree(icon);
+icon=window->icons[0];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[1];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[2];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[3];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[4];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[5];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
+icon=window->icons[6];if(icon){if(icon->frames)MemFree(icon->frames);MemFree(icon);}
 return window;
 }
 
@@ -68,7 +68,7 @@ switch(M2C_FIELD(map,u8 *,MAP_TILESET)){
 case 0:if(terrainKind==29)return 32;break;
 case 4:if(terrainKind==29)return 38;if(terrainKind==4)return 39;break;
 case 8:if(terrainKind==29)return 37;if(terrainKind==2)return 36;break;
-case 9:if(terrainKind!=29)break;feature=FindMapOrderAtTile(x,y);if(feature){u32 kind=((u32)M2C_FIELD(feature,u16 *,2)<<22)>>28;if(kind==6)return 34;if(kind==7)return 35;}return 33;
+case 9:if(terrainKind!=29)break;feature=FindMapOrderAtTile(x,y);if(feature){u32 kind=((u32)M2C_FIELD(feature,u16 *,MAP_ORDER_TYPE)<<22)>>28;if(kind==MAPORDER_ATTACK_LINE)return 34;if(kind==MAPORDER_ATTACK_LINE_FACING)return 35;}return 33;
 }
 if(terrainKind==1){switch(M2C_FIELD(map+cellIndex*2,u16 *,MAP_CELL_TILE_ID)){case 4:return 40;case 5:return 41;}}
 return terrainKind;
@@ -319,7 +319,8 @@ void ArmyInfo_RefreshStateIcon(void) {
  extern void *gArmyInfoState;
  extern s32 *gCurrentMap;
  extern void *g3DSpriteEngineSub;
- s32 record = *gCurrentMap + MAP_PLAYER_STATES + M2C_FIELD(gArmyInfoState,u8 *,M2C_FIELD(gArmyInfoState,u8 *,ARMY_INFO_SELECTED))*MAP_PLAYER_STRIDE;
+ ArmyInfoSelection *selection = gArmyInfoState;
+ s32 record = *gCurrentMap + MAP_PLAYER_STATES + selection->playerRecords[selection->selected]*MAP_PLAYER_STRIDE;
  s32 dest = M2C_FIELD(g3DSpriteEngineSub,volatile s32 *,DS3D_ENGINE_TEXTURE);
  MI_CpuCopy32(GetArmyStateTiles(M2C_FIELD(record,u8 *,PLAYER_REC_ARMY_STATE)),dest+0x3000,128);
  CopyToObjPaletteShadow(GetArmyIconPalette(M2C_FIELD(record,u8 *,PLAYER_REC_ARMY_INDEX)),0x2e0,32);

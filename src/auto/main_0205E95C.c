@@ -79,7 +79,7 @@ void Qr2_DestroyConnection(void *qr2) {
     extern void *gQr2Connection;
     extern M2C_UNK gQr2DefaultConnection;
     void ghiCloseSocket(s32, s32);
-    void func_02049270(s32);
+    void GpiCleanupNoop(s32);
     void gpiFree(void *);
     if (!qr2) qr2 = gQr2Connection;
     if (M2C_FIELD(qr2, s32 *, QR2_REPORT_TO_MASTER)) Qr2_SendState(qr2, QR2_STATE_FINAL);
@@ -88,7 +88,7 @@ void Qr2_DestroyConnection(void *qr2) {
     }
     M2C_FIELD(qr2, s32 *, QR2_SOCKET) = -1;
     M2C_FIELD(qr2, s32 *, QR2_LAST_SENT) = 0;
-    if (M2C_FIELD(qr2, s32 *, QR2_RECV_BUFFER)) func_02049270(M2C_FIELD(qr2, s32 *, QR2_RECV_BUFFER));
+    if (M2C_FIELD(qr2, s32 *, QR2_RECV_BUFFER)) GpiCleanupNoop(M2C_FIELD(qr2, s32 *, QR2_RECV_BUFFER));
     if (qr2 == &gQr2DefaultConnection) return;
     gpiFree(qr2);
 }

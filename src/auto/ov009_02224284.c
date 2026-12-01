@@ -224,7 +224,7 @@ void ClearLinkConnectionDataFlag(void) {
 }
 
 #pragma cplusplus on
-extern "C" s32 func_ov009_02224560(s32 arg0, s32 arg1, s32 arg2) {
+extern "C" s32 PrepareLinkRequest(s32 arg0, s32 arg1, s32 arg2) {
     M2C_UNK SetLinkPhase(M2C_UNK);
     s32 func_ov009_02224718(s32);
     void CopyU16(void *, void *, s32);
