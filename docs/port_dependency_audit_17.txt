@@ -1,3 +1,0 @@
-23 verified-address entrypoints; 39031 resolved direct-call relocations; 29 unresolved direct-call relocations (not discarded from retail).
-1127 assembly-side routines; 53 within the selected two-hop window.
-Unseen in the window does not mean unused or safe to omit.

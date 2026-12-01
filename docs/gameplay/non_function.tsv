@@ -1,2 +1,0 @@
-review_group	module_role	symbol	module	address	size	implementation	language_category	scope	priority	evidence	incoming_calls_snapshot_17	direct_targets_snapshot_17	source	c_draft	draft_status	retention_reason	objdiff_unit	readability_screen	existing_comment
-non_function	Campaign events	func_ov004_02227ecc_unk	overlays/ov004	0x02227ecc	0	assembly data	nonroutine_marker	non_function	retain	zero-size marker, not executable routine	1		src/asm/data/ov004_1_data.s		no mapped C draft		src/asm/data/ov004_1_data	not_screened	
