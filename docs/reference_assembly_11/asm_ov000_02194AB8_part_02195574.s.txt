@@ -1,0 +1,137 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global SelectCapturablePropertyDestination
+
+    .arm
+    .type SelectCapturablePropertyDestination, %function
+SelectCapturablePropertyDestination:
+    push {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #0x8
+    ldr r1, .L_02195744
+    str r0, [sp, #0x0]
+    ldr r0, [r1, #0x0]
+    ldr r7, .L_02195748
+    ldr r0, [r0, #0x0]
+    add r0, r0, #0x5000
+    ldr r0, [r0, #0x2d0]
+    ldrb r0, [r0, #0x0]
+    lsl r0, r0, #0x1a
+    lsr r0, r0, #0x1a
+    bl GetUnitAttackClass
+    cmp r0, #0x1
+    moveq r10, #0x2
+    movne r10, #0x1
+    bl GetAiUnitRange
+    bl BuildAiUnitThreatRange
+    ldr r0, .L_02195744
+    mov r9, #0x0
+    ldr r0, [r0, #0x0]
+    ldr r0, [r0, #0x0]
+    add r1, r0, #0x5100
+    ldrh r1, [r1, #0x46]
+    cmp r1, #0x0
+    ble .L_021956f8
+.L_021955dc:
+    add r1, r0, #0x5100
+    ldrh r1, [r1, #0x44]
+    mov r8, #0x0
+    cmp r1, #0x0
+    ble .L_021956e4
+    lsl r1, r9, #0x10
+    ldr r5, .L_02195744
+    ldr r4, .L_0219574c
+    asr r6, r1, #0x10
+    mov r11, #0x6
+.L_02195604:
+    add r0, r0, r9, lsl #0x2
+    add r0, r0, #0x5000
+    ldr r0, [r0, #0x2e8]
+    ldrsb r0, [r0, r8]
+    cmp r0, #0x0
+    blt .L_021956c8
+    mov r0, r8
+    mov r1, r9
+    bl GetTerrainPropertyFlagsAt
+    cmp r0, #0x0
+    beq .L_021956c8
+    ldr r0, [r5, #0x0]
+    ldr r1, [r4, #0x0]
+    ldr r0, [r0, #0x0]
+    ldrb r2, [r1, #0xd]
+    add r1, r0, r9, lsl #0x1
+    add r1, r1, #0x3700
+    ldrh r3, [r1, #0x58]
+    add r1, r0, r8
+    add r1, r3, r1
+    add r1, r1, #0x1900
+    ldrsb r3, [r1, #0x28]
+    mla r1, r3, r11, r0
+    add r1, r10, r1
+    add r1, r1, #0x6000
+    ldrb r1, [r1, #0xc63]
+    cmp r1, r2
+    bhs .L_021956c8
+    add r0, r0, r9, lsl #0x2
+    add r0, r0, #0x5000
+    ldr r0, [r0, #0x2e8]
+    ldrsb r0, [r0, r8]
+    cmp r7, r0
+    blt .L_021956c8
+    mov r0, r8
+    mov r1, r9
+    mov r2, #0x2
+    mov r3, #0x5
+    bl CanReachEnemyUnit
+    cmp r0, #0x0
+    beq .L_021956c8
+    ldr r0, [r5, #0x0]
+    strh r8, [sp, #0x4]
+    strh r6, [sp, #0x6]
+    ldr r0, [r0, #0x0]
+    add r0, r0, r9, lsl #0x2
+    add r0, r0, #0x5000
+    ldr r0, [r0, #0x2e8]
+    ldrsb r7, [r0, r8]
+.L_021956c8:
+    ldr r0, [r5, #0x0]
+    add r8, r8, #0x1
+    ldr r0, [r0, #0x0]
+    add r1, r0, #0x5100
+    ldrh r1, [r1, #0x44]
+    cmp r8, r1
+    blt .L_02195604
+.L_021956e4:
+    add r1, r0, #0x5100
+    ldrh r1, [r1, #0x46]
+    add r9, r9, #0x1
+    cmp r9, r1
+    blt .L_021955dc
+.L_021956f8:
+    ldr r0, .L_02195748
+    cmp r7, r0
+    addeq sp, sp, #0x8
+    moveq r0, #0x0
+    popeq {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    add r0, sp, #0x4
+    bl FindAttackPosition
+    cmp r0, #0x0
+    addeq sp, sp, #0x8
+    moveq r0, #0x0
+    popeq {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    ldrsh r2, [sp, #0x4]
+    ldr r1, [sp, #0x0]
+    mov r0, #0x1
+    strh r2, [r1, #0x0]
+    ldrsh r2, [sp, #0x6]
+    strh r2, [r1, #0x2]
+    add sp, sp, #0x8
+    pop {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+.L_02195744: .word gCurrentMap
+.L_02195748: .word 0x7fff
+.L_0219574c: .word gAiSettings
+
+.size SelectCapturablePropertyDestination, 476

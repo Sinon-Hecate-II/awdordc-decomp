@@ -1,0 +1,195 @@
+/* Split from ov005_0221E5A0.c; original range 0x0221F084–0x0221F3E8. */
+#include "common.h"
+#include "battle_map.h"
+#include "ds3dsprite.h"
+extern u8 data_ov005_02220b70[];
+extern u8 gResultsMapVtbl[];
+extern u8 data_ov005_02220a34[];
+extern u8 data_ov005_02220f3c[];
+extern u8 data_ov005_02220eac[];
+extern u8 data_ov005_02220ecc[];
+extern u8 data_ov005_02220f0c[];
+extern u8 data_ov005_02220e8c[];
+extern u8 data_ov005_02220e3c[];
+extern u8 data_ov005_02220e6c[];
+extern u8 data_ov005_02220e4c[];
+extern u8 data_ov005_02220edc[];
+extern u8 data_ov005_02220a1c[];
+extern u8 data_ov005_02220f1c[];
+extern u8 data_ov005_02220e5c[];
+extern u8 data_ov005_02220eec[];
+
+/* Music tracks handed to PlayMusicTrack. */
+#define MUSIC_MAP_BATTLE          0x10017 /* the standard map battle theme */
+#define MUSIC_MAP_BATTLE_SPECIAL  0x10018 /* the theme of maps 0xAA, 0xB0, 0xB5 and 0xBA */
+
+#pragma opt_strength_reduction off
+#pragma opt_loop_invariants off
+#pragma opt_propagation off
+#pragma opt_lifetimes off
+void func_ov005_0221e5a0(M2C_UNK parent);
+#pragma opt_loop_invariants reset
+#pragma opt_strength_reduction reset
+#pragma opt_lifetimes reset
+#pragma opt_propagation reset
+void func_ov005_0221e88c(void *arg0);
+#pragma opt_strength_reduction on
+/* Per-frame update of the results-screen object: on every fourth frame it scrolls
+ * both 3D sprite screens down one pixel, and when START is pressed it creates the
+ * object described by data_ov005_02220ad0 (unless a screen fade is running). */
+void UpdateResultsScreen(void *parent);
+
+/* Class-script action thunk: forward the results-screen object in r0 to UpdateResultsScreen. */
+void UpdateResultsScreenEntry(void *parent);
+
+/* Play the current map's battle music: the standard theme, except on the special
+ * maps 0xAA, 0xB0, 0xB5 and 0xBA while the battle mode (the low three bits of
+ * gMapConfig) is 0, which use the alternate theme. */
+void PlayMapBattleMusic(void);
+
+/* Create the results screen object under `parent`: give it the results screen's
+ * vtable and load the bird animation it shows from the /result directory. */
+void CreateResultsScreen(M2C_UNK parent);
+
+#pragma peephole off
+/* Prepare graphics resources for this scene: select VRAM banks, load archives and palettes, configure layers, and create animated unit sprite controls.
+ * Unlinked C draft: canonical global addresses confirmed by original relocations;
+ * exact instruction generation is still under review. */
+void func_ov005_0221f084(void *arg0) {
+    M2C_UNK QueueBGExtPaletteUpload(s32, M2C_UNK, M2C_UNK, M2C_UNK, s32);
+    M2C_UNK LoadDecompressedFileTo(s32, s32);
+    M2C_UNK LoadFileToSpriteBuffer(M2C_UNK *, M2C_UNK, M2C_UNK);
+    M2C_UNK OpenNarcArchive(M2C_UNK *);
+    M2C_UNK CloseNarcArchive();
+    M2C_UNK LoadNarcFileDecompressed(M2C_UNK *, s32);
+    s32 LoadNarcFileToNewBuffer(M2C_UNK *, M2C_UNK);
+    M2C_UNK Apply3DSpriteDisplayConfig();
+    M2C_UNK Configure3DSpriteLayer(M2C_UNK, u16 *);
+    M2C_UNK Set3DSpriteVramBanks();
+    M2C_UNK SpriteCellListSetCellRect(void *, M2C_UNK, s16, s16, s32, s32);
+    M2C_UNK Hide3DSprite(void *);
+    M2C_UNK Set3DSpriteSlideTargetAndStart(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
+    M2C_UNK LoadScenePanelGraphicsOnBothEngines();
+    M2C_UNK InitUnitSprite(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
+    M2C_UNK RefreshUnitSpriteCell(void *);
+    s32 GetUnitSpriteWidth(void *);
+    s32 GetUnitSpriteHeight(void *);
+    M2C_UNK CreateUnitSpriteButtonTask(void *, M2C_UNK);
+    void *CreateUnitSprite(void *);
+    s32 GetLocalizedFileName(M2C_UNK *);
+    extern void **g3DSpriteEngineSub;
+    extern void **g3DSpriteEngineMain;
+    extern void *gCur3DSpriteEngine;
+    extern u16 data_ov005_02220078;
+    extern M2C_UNK data_ov005_02221230;
+    extern M2C_UNK data_ov005_02221238;
+    extern M2C_UNK data_ov005_0222124c;
+    extern M2C_UNK data_ov005_02221260;
+    extern M2C_UNK data_ov005_02221274;
+    extern M2C_UNK data_ov005_02221288;
+    extern M2C_UNK data_ov005_0222129c;
+    extern M2C_UNK data_ov005_022212b0;
+    extern M2C_UNK data_ov005_022212c4;
+    extern M2C_UNK data_ov005_022212d4;
+    extern M2C_UNK data_ov005_022212e4;
+    u16 *volatile sp1C;
+    u16 *volatile sp18;
+    u16 *volatile sp14;
+    u16 *volatile sp10;
+    u16 *volatile spC;
+    u16 sp8;
+    s32 var_r0_2;
+    s32 var_r9;
+    u16 *temp_r0;
+    u16 *temp_r0_2;
+    u16 *temp_r0_3;
+    u16 *temp_r0_4;
+    u16 *temp_r0_5;
+    s32 temp_r7;
+    void *temp_r11;
+    void *var_r0;
+
+    sp8 = data_ov005_02220078;
+    Set3DSpriteVramBanks();
+    LoadScenePanelGraphicsOnBothEngines();
+    SetFileDirectory(&data_ov005_02221230);
+    temp_r11 = gCur3DSpriteEngine;
+    var_r9 = 0;
+    do {
+        if (var_r9 == 0) {
+            var_r0 = (void*)g3DSpriteEngineMain;
+        } else {
+            var_r0 = (void*)g3DSpriteEngineSub;
+        }
+        gCur3DSpriteEngine = var_r0;
+        Apply3DSpriteDisplayConfig();
+        Configure3DSpriteLayer(3, &sp8);
+        var_r9 += 1;
+        temp_r0 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
+        sp1C = temp_r0;
+        *sp1C = *sp1C & ~0x10;
+        temp_r0_2 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
+        sp18 = temp_r0_2;
+        *sp18 = *sp18 & ~0x20;
+        temp_r0_3 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
+        sp14 = temp_r0_3;
+        *sp14 = *sp14 & ~0x40;
+        temp_r0_4 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
+        sp10 = temp_r0_4;
+        *sp10 = *sp10 | 0x80;
+        temp_r0_5 = M2C_FIELD(gCur3DSpriteEngine, u16 **, 0);
+        spC = temp_r0_5;
+        *spC = *spC | 0x100;
+    } while (var_r9 < 2);
+    gCur3DSpriteEngine = (void*)g3DSpriteEngineMain;
+    OpenNarcArchive(&data_ov005_02221238);
+    LoadNarcFileDecompressed(&data_ov005_0222124c, M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x18));
+    LoadNarcFileDecompressed(&data_ov005_02221260, M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x2C));
+    M2C_FIELD(arg0, s32 *, 0x3C) = LoadNarcFileToNewBuffer(&data_ov005_02221274, 0x200);
+    QueueBGExtPaletteUpload(M2C_FIELD(arg0, s32 *, 0x3C), 3, 0, 0x200, 0);
+    M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) | 8);
+    CloseNarcArchive();
+    LoadDecompressedFileTo(GetLocalizedFileName(&data_ov005_02221288), M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x1C) + 0x2800);
+    LoadFileToSpriteBuffer(&data_ov005_0222129c, 0x2C0, 0x20);
+    OpenNarcArchive((gCur3DSpriteEngine = (void*)g3DSpriteEngineSub, &data_ov005_022212b0));
+    LoadNarcFileDecompressed(&data_ov005_022212c4, M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x18));
+    LoadNarcFileDecompressed(&data_ov005_022212d4, M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x2C));
+    M2C_FIELD(arg0, s32 *, 0x40) = LoadNarcFileToNewBuffer(&data_ov005_022212e4, 0x200);
+    QueueBGExtPaletteUpload(M2C_FIELD(arg0, s32 *, 0x40), 3, 0, 0x200, 0);
+    M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) = (u8) (M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) | 8);
+    CloseNarcArchive();
+    gCur3DSpriteEngine = (void*)g3DSpriteEngineMain;
+    M2C_FIELD(arg0, void **, 0x34) = CreateUnitSprite(arg0);
+    InitUnitSprite(M2C_FIELD(arg0, void **, 0x34), 1, 0x120, 3, 1);
+    {
+    void *temp_r4 = M2C_FIELD(arg0, void **, 0x34);
+    Set3DSpriteSlideTargetAndStart(temp_r4, 0xE0, 0xA0, 0xE0, 0xC0);
+    if (M2C_FIELD(M2C_FIELD(temp_r4, void **, 0x64), u8 *, 0x12) != 0) {
+        var_r0_2 = 1;
+    } else {
+        var_r0_2 = 0;
+    }
+    if (var_r0_2 & 0xFF) {
+        s16 temp_r5 = M2C_FIELD(temp_r4, s16 *, 0x52);
+        s16 temp_r6 = M2C_FIELD(temp_r4, s16 *, 0x50);
+        temp_r7 = GetUnitSpriteWidth(temp_r4);
+        SpriteCellListSetCellRect(M2C_FIELD(temp_r4, void **, 0x64), 1, temp_r6, temp_r5, (u16) temp_r7, (u16) GetUnitSpriteHeight(temp_r4));
+    }
+    }
+    CreateUnitSpriteButtonTask(M2C_FIELD(arg0, void **, 0x34), 1);
+    RefreshUnitSpriteCell(M2C_FIELD(arg0, void **, 0x34));
+    Hide3DSprite(M2C_FIELD(arg0, void **, 0x34));
+    gCur3DSpriteEngine = temp_r11;
+    M2C_FIELD(arg0, s32 *, 0x38) = 0;
+}
+#pragma peephole reset
+/* Per-frame handler of the results screen: once the player presses an action
+ * key (A/B/START/X/Y) or starts a touch, hand the sprite back to its animation;
+ * until then count the waiting frames at +0x38, capped at 0x84. */
+void WaitForResultsInput(void *sprite);
+
+/* Tear down the results screen's 3D sprite: hide it on both screens (clear the
+ * sprite bank's OBJ priority and split) and free the two 0x200-byte graphic
+ * buffers it loaded for the main and sub screens. */
+void FreeResultsScreenGraphics(void *object);
+

@@ -1,0 +1,93 @@
+/* Split from main_02018FF0.c; original range 0x02019334–0x02019424. */
+#include "common.h"
+typedef struct { s32 left; char *current,*start; } Print195;
+typedef struct { char prefix[2]; Print195 out; char digits[24]; } Format195;
+typedef struct Work19334 { s32 (*first)(struct Work19334 *); void (*second)(struct Work19334 *); s32 result; s32 rest[6]; } Work19334;
+
+void Mb_SendBootParams(void);
+
+/* Multiboot boot-ready handler (FIFO tag MB_FIFO_TAG): the ARM7 reports that it
+ * is ready for the boot parameters, so raise the sync flag Mb_SendBootParams
+ * waits on; any other status halts this console. */
+void Mb_BootHandshakeHandler(s32 unused, s32 message);
+
+/* ARM7 multiboot message handler: on the boot-complete status, run the boot
+ * state's optional completion callback and record that the boot finished, aborting
+ * the boot when that callback fails; halt on any other status. */
+void Mb_BootCompleteHandler(s32 unused,s32 message);
+
+/* Abort a multiboot boot: tell the ARM7 to abort and halt this console. */
+void Mb_AbortBoot(void);
+
+/* The ARM7 reports it is ready: clear the "remote ready" flag Mb_BootInit set. */
+void Mb_RemoteReadyHandler(void);
+
+/* Start the multiboot worker thread on thread object `task`, once: empty the
+ * thread's own job record, hand it the network stack's memory as its 0x400-byte
+ * stack at priority 20 and wake it. */
+void Mb_StartTask(M2C_UNK task);
+
+/* Zero a multiboot job record: its first and second callbacks, its result and
+ * the six words after them (MB_JOB_SIZE bytes). */
+void MbJob_Clear(M2C_UNK job);
+
+void MbWorker_Main(void *arg0) {
+extern s32 gMbJobTask;
+s32 OS_DisableInterrupts(void); void OS_RestoreInterrupts(s32);
+void OS_SleepThread(s32); void TaskExitCurrent(void);
+s32 saved; Work19334 w; void (*second)(Work19334 *);
+for(;;) {
+MI_CpuFill8((s32)&w,0,0x24);
+saved=OS_DisableInterrupts();
+while(!M2C_FIELD(arg0,Work19334 * volatile *,0xc0)) OS_SleepThread(0);
+w=*M2C_FIELD((short)arg0,Work19334 **,0xc0);
+OS_RestoreInterrupts(saved);
+if(w.first) w.result=w.first(&w);
+saved=OS_DisableInterrupts();
+second=w.second;
+M2C_FIELD(&gMbJobTask,u8 *,0x26)=0;
+if(second) second(&w);
+if(!gMbJobTask) break;
+M2C_FIELD(arg0,Work19334 **,0xc0)=0;
+OS_RestoreInterrupts(saved);
+}
+TaskExitCurrent();
+}
+
+/* Copy the NUL-terminated string `src` to `dst`, terminator included, and return
+ * `dst`. */
+s8 *Mb_StringCopy(s8 *dst, volatile s8 *src);
+
+/* Copy the NUL-terminated string `src` into `dst`, at most `size - 1` bytes,
+ * always NUL-terminating, and return the length of `src` (strlcpy semantics). */
+s32 Mb_StringCopyBounded(s8 *dst, s8 *src, s32 size);
+
+/* Return the length of the NUL-terminated string `string`. */
+s32 Mb_StringLength(s8 *string);
+
+#pragma opt_propagation off
+/* Compare the NUL-terminated strings `a` and `b` byte by byte and return the
+ * difference of the first pair that differs (0 when they are equal). */
+s32 Mb_StringCompare(s8 *a, s8 *b);
+#pragma opt_propagation reset
+/* Write one character into a formatter output buffer: store it and shrink the
+ * remaining capacity only while there is room, but always advance the write
+ * cursor so the final length counts every character the format asked for. */
+void FormatPutChar(Print195 *out, s8 c);
+
+/* Formatter helper: write `count` copies of fill byte `c` into the output buffer,
+ * but only as many as still fit; reduce the remaining capacity by the bytes
+ * written and advance the write cursor by the whole count. */
+void FormatWriteFill(Print195 *out, s8 c, s32 count);
+
+/* Bounded write into a formatter output buffer: copy `count` bytes from `src`
+ * into the buffer, but only as many as still fit in the buffer's remaining
+ * capacity (+0); reduce that remaining count by the bytes written and advance
+ * the write cursor (+4) by the whole field width. */
+void FormatWriteBytes(void *out, s8 *src, s32 count);
+
+#pragma opt_common_subs off
+#pragma opt_lifetimes off
+s32 VStringFormatCore(char *dst,s32 capacity,const char *format,char *args);
+#pragma opt_lifetimes reset
+#pragma opt_common_subs reset

@@ -1,0 +1,28 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global CopySpritePaletteBlock
+
+    .arm
+    .type CopySpritePaletteBlock, %function
+/* Copy the 32-byte palette template into the selected current-engine palette block.
+ * The destination is the palette base at +0x30 plus the aligned block offset. */
+CopySpritePaletteBlock:
+    ldr r1, .L_0208879c
+    lsl r0, r0, #0x5
+    ldr r2, [r1, #0x0]
+    bic r1, r0, #0x1
+    ldr r2, [r2, #0x30]
+    ldr ip, .L_020887a0
+    add r1, r2, r1
+    ldr r0, .L_020887a4
+    mov r2, #0x20
+    bx ip
+.L_0208879c: .word gCur3DSpriteEngine
+.L_020887a0: .word CopyU16
+.L_020887a4: .word data_021577c0
+
+.size CopySpritePaletteBlock, 52

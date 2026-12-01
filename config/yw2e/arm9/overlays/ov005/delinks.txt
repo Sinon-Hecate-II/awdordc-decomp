@@ -4,53 +4,219 @@
     .data       start:0x022200a0 end:0x02221300 kind:data align:32
     .bss        start:0x02221300 end:0x02221320 kind:bss align:32
 
-src/auto/ov005_02211200.c:
-    .text start:0x02211200 end:0x022121f8
+src/asm/code/asm_ov005_02211200_part_02211200.s:
+    complete
+    .text start:0x02211200 end:0x0221174c
 
-src/auto/ov005_022121F8.c:
-    .text start:0x022121f8 end:0x022131f8
+src/auto/ov005_02211200_part_0221174C.c:
+    complete
+    .text start:0x0221174c end:0x02211a8c
 
-src/auto/ov005_022131F8.c:
-    .text start:0x022131f8 end:0x022141cc
+src/auto/ov005_02211200_part_02211A8C_cp14_02211A8C.c:
+    complete
+    .text start:0x02211a8c end:0x02211b4c
 
-src/auto/ov005_022141CC.c:
-    .text start:0x022141cc end:0x02215168
+src/auto/ov005_02211200_part_02211B4C.c:
+    complete
+    .text start:0x02211b4c end:0x022121f8
+
+src/auto/ov005_022121F8_part_022121F8.c:
+    complete
+    .text start:0x022121f8 end:0x022122e0
+
+src/asm/code/asm_ov005_022121F8_part_022122E0.s:
+    complete
+    .text start:0x022122e0 end:0x02212944
+
+src/auto/ov005_022121F8_part_02212944.c:
+    complete
+    .text start:0x02212944 end:0x0221298c
+
+src/asm/code/asm_ov005_022121F8_part_0221298C.s:
+    complete
+    .text start:0x0221298c end:0x02212db8
+
+src/auto/ov005_022121F8_part_02212DB8.c:
+    complete
+    .text start:0x02212db8 end:0x02212f54
+
+src/asm/code/asm_ov005_022121F8_part_02212F54.s:
+    complete
+    .text start:0x02212f54 end:0x022131f8
+
+src/auto/ov005_022131F8_part_022131F8.c:
+    complete
+    .text start:0x022131f8 end:0x022133c8
+
+src/asm/code/asm_ov005_022131F8_part_022133C8.s:
+    complete
+    .text start:0x022133c8 end:0x02213cf4
+
+src/auto/ov005_022131F8_part_02213CF4.c:
+    complete
+    .text start:0x02213cf4 end:0x022141cc
+
+src/auto/ov005_022141CC_part_022141CC.c:
+    complete
+    .text start:0x022141cc end:0x0221425c
+
+src/asm/code/asm_ov005_022141CC_part_0221425C.s:
+    complete
+    .text start:0x0221425c end:0x022147ac
+
+src/auto/ov005_022141CC_part_022147AC.c:
+    complete
+    .text start:0x022147ac end:0x02214b98
+
+src/asm/code/asm_ov005_022141CC_part_02214B98.s:
+    complete
+    .text start:0x02214b98 end:0x02214e18
+
+src/auto/ov005_022141CC_part_02214E18.c:
+    complete
+    .text start:0x02214e18 end:0x02215168
 
 src/auto/ov005_02215168.c:
+    complete
     .text start:0x02215168 end:0x02215664
 
-src/auto/ov005_02215664.c:
-    .text start:0x02215664 end:0x02216518
+src/asm/code/asm_ov005_02215664_part_02215664.s:
+    complete
+    .text start:0x02215664 end:0x02216498
 
-src/auto/ov005_02216518.c:
-    .text start:0x02216518 end:0x022174f4
+src/auto/ov005_02215664_part_02216498.c:
+    complete
+    .text start:0x02216498 end:0x02216518
 
-src/auto/ov005_022174F4.c:
-    .text start:0x022174f4 end:0x02218008
+src/asm/code/asm_ov005_02216518_part_02216518.s:
+    complete
+    .text start:0x02216518 end:0x0221720c
 
-src/auto/ov005_02218008.c:
-    .text start:0x02218008 end:0x02218fd0
+src/auto/ov005_02216518_part_0221720C.c:
+    complete
+    .text start:0x0221720c end:0x022174f4
 
-src/auto/ov005_02218FD0.c:
-    .text start:0x02218fd0 end:0x02219fa0
+src/auto/ov005_022174F4_part_022174F4.c:
+    complete
+    .text start:0x022174f4 end:0x022176a0
 
-src/auto/ov005_02219FA0.c:
-    .text start:0x02219fa0 end:0x0221abf8
+src/asm/code/asm_ov005_022174F4_part_022176A0.s:
+    complete
+    .text start:0x022176a0 end:0x02217dc0
+
+src/auto/ov005_022174F4_part_02217DC0.c:
+    complete
+    .text start:0x02217dc0 end:0x02218008
+
+src/asm/code/asm_ov005_02218008_part_02218008.s:
+    complete
+    .text start:0x02218008 end:0x0221885c
+
+src/auto/ov005_02218008_part_0221885C.c:
+    complete
+    .text start:0x0221885c end:0x02218fd0
+
+src/asm/code/asm_ov005_02218FD0_part_02218FD0.s:
+    complete
+    .text start:0x02218fd0 end:0x02219bb4
+
+src/auto/ov005_02218FD0_part_02219BB4.c:
+    complete
+    .text start:0x02219bb4 end:0x02219fa0
+
+src/auto/ov005_02219FA0_part_02219FA0.c:
+    complete
+    .text start:0x02219fa0 end:0x0221a7f4
+
+src/asm/code/asm_ov005_02219FA0_part_0221A7F4.s:
+    complete
+    .text start:0x0221a7f4 end:0x0221ab38
+
+src/auto/ov005_02219FA0_part_0221AB38.c:
+    complete
+    .text start:0x0221ab38 end:0x0221abf8
 
 src/auto/ov005_0221ABF8.c:
+    complete
     .text start:0x0221abf8 end:0x0221bb70
 
-src/auto/ov005_0221BB70.c:
-    .text start:0x0221bb70 end:0x0221caa0
+src/auto/ov005_0221BB70_part_0221BB70.c:
+    complete
+    .text start:0x0221bb70 end:0x0221bcb0
 
-src/auto/ov005_0221CAA0.c:
-    .text start:0x0221caa0 end:0x0221d818
+src/asm/code/asm_ov005_0221BB70_part_0221BCB0.s:
+    complete
+    .text start:0x0221bcb0 end:0x0221c9c0
 
-src/auto/ov005_0221D818.c:
-    .text start:0x0221d818 end:0x0221e5a0
+src/auto/ov005_0221BB70_part_0221C9C0.c:
+    complete
+    .text start:0x0221c9c0 end:0x0221caa0
 
-src/auto/ov005_0221E5A0.c:
-    .text start:0x0221e5a0 end:0x0221f4f8
+src/auto/ov005_0221CAA0_part_0221CAA0.c:
+    complete
+    .text start:0x0221caa0 end:0x0221cff8
 
-src/auto/ov005_0221F4F8.c:
-    .text start:0x0221f4f8 end:0x02220018
+src/asm/code/asm_ov005_0221CAA0_part_0221CFF8.s:
+    complete
+    .text start:0x0221cff8 end:0x0221d818
+
+src/asm/code/asm_ov005_0221D818_part_0221D818.s:
+    complete
+    .text start:0x0221d818 end:0x0221e1b8
+
+src/auto/ov005_0221D818_part_0221E1B8.c:
+    complete
+    .text start:0x0221e1b8 end:0x0221e5a0
+
+src/asm/code/asm_ov005_0221E5A0_part_0221E5A0.s:
+    complete
+    .text start:0x0221e5a0 end:0x0221eef4
+
+src/auto/ov005_0221E5A0_part_0221EEF4.c:
+    complete
+    .text start:0x0221eef4 end:0x0221f084
+
+src/asm/code/asm_ov005_0221E5A0_part_0221F084.s:
+    complete
+    .text start:0x0221f084 end:0x0221f3e8
+
+src/auto/ov005_0221E5A0_part_0221F3E8.c:
+    complete
+    .text start:0x0221f3e8 end:0x0221f4f8
+
+src/asm/code/asm_ov005_0221F4F8_part_0221F4F8.s:
+    complete
+    .text start:0x0221f4f8 end:0x0221fa00
+
+src/auto/ov005_0221F4F8_part_0221FA00.c:
+    complete
+    .text start:0x0221fa00 end:0x02220018
+
+
+src/asm/data/cp09_ov005_2_bss.s:
+    complete
+    .bss start:0x02221300 end:0x02221320
+
+src/asm/data/cp09_ov005_2_data.s:
+    complete
+    .data start:0x022200a0 end:0x02221300
+
+src/auto/data_records_display_layout_a.c:
+    complete
+    .rodata start:0x02220018 end:0x02220030
+
+src/auto/data_records_display_layout_b.c:
+    complete
+    .rodata start:0x02220030 end:0x02220048
+
+src/auto/data_records_interpolation_targets.c:
+    complete
+    .rodata start:0x02220048 end:0x02220058
+
+src/auto/data_records_auxiliary_words.c:
+    complete
+    .rodata start:0x02220058 end:0x02220078
+
+src/auto/data_records_layer_config.c:
+    complete
+    .rodata start:0x02220078 end:0x02220084

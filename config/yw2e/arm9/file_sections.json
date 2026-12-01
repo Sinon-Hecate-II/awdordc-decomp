@@ -1,0 +1,9 @@
+{
+  "src/auto/main_02026164_part_020267CC_cp15_02026B70.c": "func_02026b70",
+  "src/auto/main_02058CA4_part_0205954C_cp15_0205954C.c": "gpiInfoFreeProfiles",
+  "src/auto/main_020739F8_part_020741C4_part_020741C4_cp15_020741C4.c": "DestroyArray",
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222638_cp15_02222638.c": "IsLinkPacketQueued",
+  "src/auto/ov009_02224284_part_02224688_cp14_022246AC_cp15_022246AC.c": "GetLinkPlayerUnit",
+  "src/auto/ov010_02225F60_part_02226BE8_cp14_02226BE8_cp15_02226BE8.c": "IsOnlinePacketKindQueued",
+  "src/auto/ov010_02228D1C_part_02229850_cp14_022298A0_cp15_022298A0.c": "Ov010Online_GetQueuedPacketSize"
+}

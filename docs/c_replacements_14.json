@@ -1,0 +1,3076 @@
+[
+  {
+    "name": "AutoloadCallback",
+    "old": "src/asm/code/cp10_main_02000000.s",
+    "draft": "src/auto/main_02000000.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p2",
+    "offset": 2732,
+    "size": 4,
+    "source": "src/auto/main_02000000_cp14_02000AAC.c",
+    "start": 33557164,
+    "end": 33557168,
+    "c": true,
+    "original_compiler": "2.0/sp2p2",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02000000.s.txt"
+  },
+  {
+    "name": "Boot_NoopHook",
+    "old": "src/asm/code/cp10_main_02000000.s",
+    "draft": "src/auto/main_02000000.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p2",
+    "offset": 2968,
+    "size": 4,
+    "source": "src/auto/main_02000000_cp14_02000B98.c",
+    "start": 33557400,
+    "end": 33557404,
+    "c": true,
+    "original_compiler": "2.0/sp2p2",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02000000.s.txt"
+  },
+  {
+    "name": "Main_Noop",
+    "old": "src/asm/code/cp10_main_02000000.s",
+    "draft": "src/auto/main_02000000.c",
+    "compiler": "2.0/sp2p2",
+    "original_compiler": "2.0/sp2p2",
+    "offset": 2972,
+    "size": 4,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "exact",
+    "trials": 1,
+    "source": "src/auto/main_02000000_cp14_02000B9C.c",
+    "start": 33557404,
+    "end": 33557408,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02000000.s.txt"
+  },
+  {
+    "name": "MTX_TransApply43",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 0,
+    "size": 172,
+    "source": "src/auto/main_02001068_cp14_02001068.c",
+    "start": 33558632,
+    "end": 33558804,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "MTX_LookAt",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 948,
+    "size": 264,
+    "source": "src/auto/main_02001068_cp14_0200141C.c",
+    "start": 33559580,
+    "end": 33559844,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "MTX_TransApply44",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 1252,
+    "size": 216,
+    "source": "src/auto/main_02001068_cp14_0200154C.c",
+    "start": 33559884,
+    "end": 33560100,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "MatrixScale44",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 1468,
+    "size": 292,
+    "source": "src/auto/main_02001068_cp14_02001624.c",
+    "start": 33560100,
+    "end": 33560392,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "FX_Div",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 3916,
+    "size": 16,
+    "source": "src/auto/main_02001068_cp14_02001FB4.c",
+    "start": 33562548,
+    "end": 33562564,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "FX_Reciprocal",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 3932,
+    "size": 16,
+    "source": "src/auto/main_02001068_cp14_02001FC4.c",
+    "start": 33562564,
+    "end": 33562580,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "Div_GetResult64",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 3948,
+    "size": 36,
+    "source": "src/auto/main_02001068_cp14_02001FD4.c",
+    "start": 33562580,
+    "end": 33562616,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "Div_GetResultRounded",
+    "old": "src/asm/code/cp10_main_02001068.s",
+    "draft": "src/auto/main_02001068.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/base",
+    "offset": 3984,
+    "size": 56,
+    "source": "src/auto/main_02001068_cp14_02001FF8.c",
+    "start": 33562616,
+    "end": 33562672,
+    "c": true,
+    "original_compiler": "2.0/base",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02001068.s.txt"
+  },
+  {
+    "name": "func_02003104",
+    "old": "src/asm/code/asm_main_02003058_part_02003058.s",
+    "draft": "src/auto/main_02003058_part_02003058.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 172,
+    "size": 32,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Return the selected VRAM banks to the available mask and release them.",
+    "trials": 1,
+    "source": "src/auto/main_02003058_part_02003058_cp14_02003104.c",
+    "start": 33566980,
+    "end": 33567012,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_main_02003058_part_02003058.s.txt"
+  },
+  {
+    "name": "HmacSha1",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 0,
+    "size": 148,
+    "source": "src/auto/main_0200CD68_cp14_0200CD68.c",
+    "start": 33607016,
+    "end": 33607164,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_Init",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 2012,
+    "size": 120,
+    "source": "src/auto/main_0200CD68_cp14_0200D544.c",
+    "start": 33609028,
+    "end": 33609148,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_GetFirmwareCalibration",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "original_compiler": "2.0/sp1",
+    "offset": 2132,
+    "size": 148,
+    "source": "src/auto/main_0200CD68_cp14_0200D5BC.c",
+    "start": 33609148,
+    "end": 33609296,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "SetTouchCalibration",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 2280,
+    "size": 296,
+    "source": "src/auto/main_0200CD68_cp14_0200D650.c",
+    "start": 33609296,
+    "end": 33609592,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_ReadTouchSample",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 2724,
+    "size": 80,
+    "source": "src/auto/main_0200CD68_cp14_0200D80C.c",
+    "start": 33609740,
+    "end": 33609820,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_StopSampling",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 3060,
+    "size": 152,
+    "source": "src/auto/main_0200CD68_cp14_0200D95C.c",
+    "start": 33610076,
+    "end": 33610228,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_GetSampleIndex",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 3212,
+    "size": 16,
+    "source": "src/auto/main_0200CD68_cp14_0200D9F4.c",
+    "start": 33610228,
+    "end": 33610244,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "CalibrateTouchSample",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 3720,
+    "size": 292,
+    "source": "src/auto/main_0200CD68_cp14_0200DBF0.c",
+    "start": 33610736,
+    "end": 33611028,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_WaitBusy",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 4012,
+    "size": 24,
+    "source": "src/auto/main_0200CD68_cp14_0200DD14.c",
+    "start": 33611028,
+    "end": 33611052,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "TP_CheckBusy",
+    "old": "src/asm/code/cp10_main_0200CD68.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 4036,
+    "size": 20,
+    "source": "src/auto/main_0200CD68_cp14_0200DD2C.c",
+    "start": 33611052,
+    "end": 33611072,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0200CD68.s.txt"
+  },
+  {
+    "name": "RunTransferTask",
+    "old": "src/asm/code/asm_main_0200FC58_part_0200FE94.s",
+    "draft": "src/auto/main_0200FC58_part_0200FE94.c",
+    "options": [
+      "-O4,s"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 720,
+    "size": 472,
+    "source": "src/auto/main_0200FC58_part_0200FE94_cp14_02010164.c",
+    "start": 33620324,
+    "end": 33620796,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/asm_main_0200FC58_part_0200FE94.s.txt"
+  },
+  {
+    "name": "SaveDevice_ReadChipId",
+    "old": "src/asm/code/asm_main_0200FC58_part_020106DC.s",
+    "draft": "src/auto/main_0200FC58_part_020106DC.c",
+    "options": [
+      "-O2,s"
+    ],
+    "compiler": "2.0/sp1",
+    "offset": 844,
+    "size": 92,
+    "source": "src/auto/main_0200FC58_part_020106DC_cp14_02010A28.c",
+    "start": 33622568,
+    "end": 33622660,
+    "c": true,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_14/asm_main_0200FC58_part_020106DC.s.txt"
+  },
+  {
+    "name": "func_0204063c",
+    "old": "src/asm/code/asm_main_02040340_part_0204063C.s",
+    "draft": "src/auto/main_02040340_part_0204063C.c",
+    "options": [
+      "-O4,p",
+      "-pragma",
+      "opt_dead_assignments off"
+    ],
+    "compiler": "2.0/sp2p4",
+    "offset": 0,
+    "size": 448,
+    "source": "src/auto/main_02040340_part_0204063C_cp14_0204063C.c",
+    "start": 33818172,
+    "end": 33818620,
+    "c": true,
+    "original_compiler": "2.0/sp2p4",
+    "reference_assembly": "docs/reference_assembly_14/asm_main_02040340_part_0204063C.s.txt"
+  },
+  {
+    "name": "BuildWebGetRequest",
+    "old": "src/asm/code/asm_main_02047B84_part_02047B84.s",
+    "draft": "src/auto/main_02047B84_part_02047B84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p3",
+    "original_compiler": "2.0/base",
+    "offset": 0,
+    "size": 592,
+    "source": "src/auto/main_02047B84_part_02047B84_cp14_02047B84.c",
+    "start": 33848196,
+    "end": 33848788,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_main_02047B84_part_02047B84.s.txt"
+  },
+  {
+    "name": "BuildWebSyncRequest",
+    "old": "src/asm/code/asm_main_02047B84_part_02047B84.s",
+    "draft": "src/auto/main_02047B84_part_02047B84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p3",
+    "original_compiler": "2.0/base",
+    "offset": 592,
+    "size": 568,
+    "source": "src/auto/main_02047B84_part_02047B84_cp14_02047DD4.c",
+    "start": 33848788,
+    "end": 33849356,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_main_02047B84_part_02047B84.s.txt"
+  },
+  {
+    "name": "GetLocalHostAddresses",
+    "old": "src/asm/code/asm_main_STRINGTOLOWER_GHISETNONBLOCKING_part_02049584.s",
+    "draft": "src/auto/main_STRINGTOLOWER_GHISETNONBLOCKING_part_02049584.c",
+    "compiler": "2.0/sp2p4",
+    "original_compiler": "2.0/sp2p4",
+    "offset": 0,
+    "size": 140,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "equivalent address relocations",
+    "trials": 22,
+    "source": "src/auto/main_STRINGTOLOWER_GHISETNONBLOCKING_part_02049584_cp14_02049584.c",
+    "start": 33854852,
+    "end": 33854992,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_main_STRINGTOLOWER_GHISETNONBLOCKING_part_02049584.s.txt"
+  },
+  {
+    "name": "gpiSendOrBufferSingleChar",
+    "old": "src/asm/code/asm_main_0204FED0_part_0204FF08.s",
+    "draft": "src/auto/main_0204FED0_part_0204FF08.c",
+    "compiler": "2.0/sp2",
+    "original_compiler": "2.0/sp2",
+    "offset": 240,
+    "size": 224,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "exact",
+    "trials": 1,
+    "source": "src/auto/main_0204FED0_part_0204FF08_cp14_0204FFF8.c",
+    "start": 33882104,
+    "end": 33882328,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_main_0204FED0_part_0204FF08.s.txt"
+  },
+  {
+    "name": "StringStorageAssignRange",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 940,
+    "size": 72,
+    "source": "src/auto/main_0206FC18_cp14_0206FFC4.c",
+    "start": 34013124,
+    "end": 34013196,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "StringStorageReplaceRange",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1012,
+    "size": 36,
+    "source": "src/auto/main_0206FC18_cp14_0207000C.c",
+    "start": 34013196,
+    "end": 34013232,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "ExceptionDestructor",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1048,
+    "size": 24,
+    "source": "src/auto/main_0206FC18_cp14_02070030.c",
+    "start": 34013232,
+    "end": 34013256,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "DeleteException",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1072,
+    "size": 32,
+    "source": "src/auto/main_0206FC18_cp14_02070048.c",
+    "start": 34013256,
+    "end": 34013288,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "LengthErrorDestructor",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1104,
+    "size": 24,
+    "source": "src/auto/main_0206FC18_cp14_02070068.c",
+    "start": 34013288,
+    "end": 34013312,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "DeleteLengthError",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1128,
+    "size": 32,
+    "source": "src/auto/main_0206FC18_cp14_02070080.c",
+    "start": 34013312,
+    "end": 34013344,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "OutOfRangeDestructor",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1160,
+    "size": 24,
+    "source": "src/auto/main_0206FC18_cp14_020700A0.c",
+    "start": 34013344,
+    "end": 34013368,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "DeleteOutOfRange",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1184,
+    "size": 32,
+    "source": "src/auto/main_0206FC18_cp14_020700B8.c",
+    "start": 34013368,
+    "end": 34013400,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "ReleaseStringBuffer",
+    "old": "src/asm/code/cp10_main_0206FC18.s",
+    "draft": "src/auto/main_0206FC18.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1264,
+    "size": 44,
+    "source": "src/auto/main_0206FC18_cp14_02070108.c",
+    "start": 34013448,
+    "end": 34013492,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_0206FC18.s.txt"
+  },
+  {
+    "name": "SoftFloat_MaxInt",
+    "old": "src/asm/code/cp10_main_02070B70.s",
+    "draft": "src/auto/main_02070B70.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1488,
+    "size": 8,
+    "source": "src/auto/main_02070B70_cp14_02071140.c",
+    "start": 34017600,
+    "end": 34017608,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02070B70.s.txt"
+  },
+  {
+    "name": "func_02072a3c",
+    "old": "src/asm/code/cp10_main_02071A64.s",
+    "draft": "src/auto/main_02071A64.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p2",
+    "offset": 4056,
+    "size": 4,
+    "source": "src/auto/main_02071A64_cp14_02072A3C.c",
+    "start": 34023996,
+    "end": 34024000,
+    "c": true,
+    "original_compiler": "2.0/sp2p2",
+    "reference_assembly": "docs/reference_assembly_14/cp10_main_02071A64.s.txt"
+  },
+  {
+    "name": "func_ov001_0216b87c",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2824,
+    "size": 24,
+    "source": "src/auto/ov001_0216AD74_cp14_0216B87C.c",
+    "start": 35043452,
+    "end": 35043476,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_FreeRoomBuffers",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2848,
+    "size": 44,
+    "source": "src/auto/ov001_0216AD74_cp14_0216B894.c",
+    "start": 35043476,
+    "end": 35043520,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_SetRoomError",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2980,
+    "size": 12,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Store the room-protocol error code in its shared state.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216AD74_cp14_0216B918.c",
+    "start": 35043608,
+    "end": 35043620,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "func_ov001_0216b924",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2992,
+    "size": 12,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Return the last room-protocol error code.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216AD74_cp14_0216B924.c",
+    "start": 35043620,
+    "end": 35043632,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "BuildRoomSetupPacket",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3004,
+    "size": 504,
+    "source": "src/auto/ov001_0216AD74_cp14_0216B930.c",
+    "start": 35043632,
+    "end": 35044136,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "IsPrintableString",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3508,
+    "size": 34,
+    "source": "src/auto/ov001_0216AD74_cp14_0216BB28.c",
+    "start": 35044136,
+    "end": 35044172,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "InitBuiltinWifiAp",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3668,
+    "size": 68,
+    "source": "src/auto/ov001_0216AD74_cp14_0216BBC8.c",
+    "start": 35044296,
+    "end": 35044364,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_CopyTaggedRecords",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3736,
+    "size": 48,
+    "source": "src/auto/ov001_0216AD74_cp14_0216BC0C.c",
+    "start": 35044364,
+    "end": 35044412,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_SetRoomRequestType",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 3784,
+    "size": 44,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Change the pending room request type and invoke the registered callback when it changes; -1 clears it.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216AD74_cp14_0216BC3C.c",
+    "start": 35044412,
+    "end": 35044456,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_DispatchRoomPacket",
+    "old": "src/asm/code/cp10_ov001_0216AD74.s",
+    "draft": "src/auto/ov001_0216AD74.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3828,
+    "size": 160,
+    "source": "src/auto/ov001_0216AD74_cp14_0216BC68.c",
+    "start": 35044456,
+    "end": 35044616,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216AD74.s.txt"
+  },
+  {
+    "name": "Ov001_HandleRoomData",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 220,
+    "size": 216,
+    "source": "src/auto/ov001_0216BD08_cp14_0216BDE4.c",
+    "start": 35044836,
+    "end": 35045052,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001_HandleRoomResult",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 436,
+    "size": 162,
+    "source": "src/auto/ov001_0216BD08_cp14_0216BEBC.c",
+    "start": 35045052,
+    "end": 35045216,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "func_ov001_0216c098",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 912,
+    "size": 76,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Scramble and compare a wireless token, then check its sequence number.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C098.c",
+    "start": 35045528,
+    "end": 35045604,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001UnpackPlayerStrings",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1212,
+    "size": 338,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C1C4.c",
+    "start": 35045828,
+    "end": 35046168,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001UnpackPlayerRecord",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1552,
+    "size": 184,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C318.c",
+    "start": 35046168,
+    "end": 35046352,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001_UnpackUserDataPacket",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1736,
+    "size": 48,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C3D0.c",
+    "start": 35046352,
+    "end": 35046400,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Wfc_IsConnectionCode",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2056,
+    "size": 14,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C510.c",
+    "start": 35046672,
+    "end": 35046688,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001_DispatchRoomRequest",
+    "old": "src/asm/code/cp10_ov001_0216BD08.s",
+    "draft": "src/auto/ov001_0216BD08.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2072,
+    "size": 82,
+    "source": "src/auto/ov001_0216BD08_cp14_0216C520.c",
+    "start": 35046688,
+    "end": 35046772,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216BD08.s.txt"
+  },
+  {
+    "name": "Ov001_WriteRoomPayload",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 248,
+    "size": 84,
+    "source": "src/auto/ov001_0216C794_cp14_0216C88C.c",
+    "start": 35047564,
+    "end": 35047648,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_WriteRoomPacketHeader",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 332,
+    "size": 86,
+    "source": "src/auto/ov001_0216C794_cp14_0216C8E0.c",
+    "start": 35047648,
+    "end": 35047736,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_SendRoomTransfer",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 420,
+    "size": 104,
+    "source": "src/auto/ov001_0216C794_cp14_0216C938.c",
+    "start": 35047736,
+    "end": 35047840,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_EncryptRoomData",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 524,
+    "size": 124,
+    "source": "src/auto/ov001_0216C794_cp14_0216C9A0.c",
+    "start": 35047840,
+    "end": 35047964,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_DecryptRoomData",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 648,
+    "size": 136,
+    "source": "src/auto/ov001_0216C794_cp14_0216CA1C.c",
+    "start": 35047964,
+    "end": 35048100,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001Rc4Init",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 784,
+    "size": 98,
+    "source": "src/auto/ov001_0216C794_cp14_0216CAA4.c",
+    "start": 35048100,
+    "end": 35048200,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001Rc4NextByte",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 928,
+    "size": 62,
+    "source": "src/auto/ov001_0216C794_cp14_0216CB34.c",
+    "start": 35048244,
+    "end": 35048308,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "func_ov001_0216cb74",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 992,
+    "size": 40,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Compute the low byte of the complemented CRC32 of a message.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216C794_cp14_0216CB74.c",
+    "start": 35048308,
+    "end": 35048348,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_Crc32Update",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1032,
+    "size": 54,
+    "source": "src/auto/ov001_0216C794_cp14_0216CB9C.c",
+    "start": 35048348,
+    "end": 35048404,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_ScrambleToken",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1144,
+    "size": 122,
+    "source": "src/auto/ov001_0216C794_cp14_0216CC0C.c",
+    "start": 35048460,
+    "end": 35048584,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_BuildKeyMask",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1268,
+    "size": 52,
+    "source": "src/auto/ov001_0216C794_cp14_0216CC88.c",
+    "start": 35048584,
+    "end": 35048636,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_XorSecondHalf",
+    "old": "src/asm/code/cp10_ov001_0216C794.s",
+    "draft": "src/auto/ov001_0216C794.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1320,
+    "size": 36,
+    "source": "src/auto/ov001_0216C794_cp14_0216CCBC.c",
+    "start": 35048636,
+    "end": 35048672,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216C794.s.txt"
+  },
+  {
+    "name": "Ov001_SwapHalves",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 46,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CCE0.c",
+    "start": 35048672,
+    "end": 35048720,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_AllocRoomBuffer",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 48,
+    "size": 24,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CD10.c",
+    "start": 35048720,
+    "end": 35048744,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_FreeRoomBuffer",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 72,
+    "size": 16,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CD28.c",
+    "start": 35048744,
+    "end": 35048760,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhInitNetwork",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 88,
+    "size": 88,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CD38.c",
+    "start": 35048760,
+    "end": 35048848,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskShutdown",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 176,
+    "size": 34,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CD90.c",
+    "start": 35048848,
+    "end": 35048884,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001CompareBytes",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 212,
+    "size": 32,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CDB4.c",
+    "start": 35048884,
+    "end": 35048916,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001MemCopy",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 244,
+    "size": 16,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CDD4.c",
+    "start": 35048916,
+    "end": 35048932,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001MemClear",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 260,
+    "size": 12,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CDE4.c",
+    "start": 35048932,
+    "end": 35048944,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_RecvFromAddress",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 272,
+    "size": 18,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CDF0.c",
+    "start": 35048944,
+    "end": 35048964,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_SendToAddress",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 376,
+    "size": 16,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE58.c",
+    "start": 35049048,
+    "end": 35049064,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_Noop",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 392,
+    "size": 2,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE68.c",
+    "start": 35049064,
+    "end": 35049068,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_SocketCreate",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 396,
+    "size": 8,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE6C.c",
+    "start": 35049068,
+    "end": 35049076,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_BindAddress",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 404,
+    "size": 12,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE74.c",
+    "start": 35049076,
+    "end": 35049088,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_SocketClose",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 416,
+    "size": 8,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE80.c",
+    "start": 35049088,
+    "end": 35049096,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001SwapEndian32",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 424,
+    "size": 40,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CE88.c",
+    "start": 35049096,
+    "end": 35049136,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001SwapEndian16Alt",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 464,
+    "size": 22,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CEB0.c",
+    "start": 35049136,
+    "end": 35049160,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001SwapEndian32Alt",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 488,
+    "size": 40,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CEC8.c",
+    "start": 35049160,
+    "end": 35049200,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001SwapEndian16",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 528,
+    "size": 22,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CEF0.c",
+    "start": 35049200,
+    "end": 35049224,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001StringLength",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 552,
+    "size": 20,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CF08.c",
+    "start": 35049224,
+    "end": 35049244,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001GetRandomSeed",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 572,
+    "size": 112,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CF1C.c",
+    "start": 35049244,
+    "end": 35049356,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_ClearPollFd",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 684,
+    "size": 10,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CF8C.c",
+    "start": 35049356,
+    "end": 35049368,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_InitPollFdRead",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 696,
+    "size": 8,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216CF98.c",
+    "start": 35049368,
+    "end": 35049376,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_SetConnectionCode",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 844,
+    "size": 34,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D02C.c",
+    "start": 35049516,
+    "end": 35049552,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_StoreConnectionResult",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 880,
+    "size": 16,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D050.c",
+    "start": 35049552,
+    "end": 35049568,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskPostMessage",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 896,
+    "size": 20,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D060.c",
+    "start": 35049568,
+    "end": 35049588,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskPostMessage2",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 916,
+    "size": 20,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D074.c",
+    "start": 35049588,
+    "end": 35049608,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskReceiveLinkStatus",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O1"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 1284,
+    "size": 56,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D1E4.c",
+    "start": 35049956,
+    "end": 35050012,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_SleepMilliseconds",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2180,
+    "size": 8,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D564.c",
+    "start": 35050852,
+    "end": 35050860,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_InvokeRoomCallback",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2188,
+    "size": 20,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D56C.c",
+    "start": 35050860,
+    "end": 35050880,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "Ov001_CopyPlayerRecords",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3008,
+    "size": 66,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D8A0.c",
+    "start": 35051680,
+    "end": 35051748,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskProcessConnectStep",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3316,
+    "size": 60,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216D9D4.c",
+    "start": 35051988,
+    "end": 35052048,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskProcessLinkStep",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3376,
+    "size": 56,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216DA10.c",
+    "start": 35052048,
+    "end": 35052104,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskBeginConnection",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 3432,
+    "size": 88,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216DA48.c",
+    "start": 35052104,
+    "end": 35052192,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhConnTaskStartConnection",
+    "old": "src/asm/code/cp10_ov001_0216CCE0.s",
+    "draft": "src/auto/ov001_0216CCE0.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3520,
+    "size": 132,
+    "source": "src/auto/ov001_0216CCE0_cp14_0216DAA0.c",
+    "start": 35052192,
+    "end": 35052324,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216CCE0.s.txt"
+  },
+  {
+    "name": "WhAdvanceConnectionState",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 780,
+    "size": 104,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216DEE8.c",
+    "start": 35053288,
+    "end": 35053392,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhCopyPlayerRecords",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 884,
+    "size": 66,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216DF50.c",
+    "start": 35053392,
+    "end": 35053460,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhProcessLinkStep",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1184,
+    "size": 56,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E07C.c",
+    "start": 35053692,
+    "end": 35053748,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhBeginWirelessConnection",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1240,
+    "size": 88,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E0B4.c",
+    "start": 35053748,
+    "end": 35053836,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhStartConnection",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1328,
+    "size": 132,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E10C.c",
+    "start": 35053836,
+    "end": 35053968,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhStartSession",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1460,
+    "size": 188,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E190.c",
+    "start": 35053968,
+    "end": 35054156,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "func_ov001_0216e24c",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 1648,
+    "size": 12,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Read the wireless state word at offset 0x2c; its specific meaning remains under review.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E24C.c",
+    "start": 35054156,
+    "end": 35054168,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "func_ov001_0216e258",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 1660,
+    "size": 48,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Allocate a positive-sized wireless buffer under the cleanup mutex.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E258.c",
+    "start": 35054168,
+    "end": 35054216,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhCleanupContext",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1708,
+    "size": 40,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E288.c",
+    "start": 35054216,
+    "end": 35054256,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhResetEventQueue",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1748,
+    "size": 40,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E2B0.c",
+    "start": 35054256,
+    "end": 35054296,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPopEvent",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 1788,
+    "size": 56,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Remove one queued wireless event under the interrupt lock, wrapping the four-slot ring.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E2D8.c",
+    "start": 35054296,
+    "end": 35054352,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPushEvent",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1844,
+    "size": 48,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E310.c",
+    "start": 35054352,
+    "end": 35054400,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhEventTimerCallback",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1892,
+    "size": 12,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E340.c",
+    "start": 35054400,
+    "end": 35054412,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhConnectWireless",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2068,
+    "size": 88,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E3F0.c",
+    "start": 35054576,
+    "end": 35054664,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhJoinSelectedHost",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2156,
+    "size": 292,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216E448.c",
+    "start": 35054664,
+    "end": 35054956,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhSendPacketToAddress",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3668,
+    "size": 24,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EA30.c",
+    "start": 35056176,
+    "end": 35056200,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhBroadcastLocalIp",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3692,
+    "size": 60,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EA48.c",
+    "start": 35056200,
+    "end": 35056260,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhBroadcastLocalIpThunk",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3752,
+    "size": 12,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EA84.c",
+    "start": 35056260,
+    "end": 35056272,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPacket_Unwrap",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3764,
+    "size": 110,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EA90.c",
+    "start": 35056272,
+    "end": 35056384,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPacket_ReadEntry",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3876,
+    "size": 78,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EB00.c",
+    "start": 35056384,
+    "end": 35056464,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPacket_ReadFirstField",
+    "old": "src/asm/code/cp10_ov001_0216DBDC.s",
+    "draft": "src/auto/ov001_0216DBDC.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3956,
+    "size": 50,
+    "source": "src/auto/ov001_0216DBDC_cp14_0216EB50.c",
+    "start": 35056464,
+    "end": 35056516,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216DBDC.s.txt"
+  },
+  {
+    "name": "WhPacket_AddField",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 196,
+    "size": 94,
+    "source": "src/auto/ov001_0216EB84_cp14_0216EC48.c",
+    "start": 35056712,
+    "end": 35056808,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "WhPacket_BuildSingleField",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 292,
+    "size": 40,
+    "source": "src/auto/ov001_0216EB84_cp14_0216ECA8.c",
+    "start": 35056808,
+    "end": 35056848,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "WhPacket_ExtractPayload",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 544,
+    "size": 80,
+    "source": "src/auto/ov001_0216EB84_cp14_0216EDA4.c",
+    "start": 35057060,
+    "end": 35057140,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "WhReadMacAddress",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 780,
+    "size": 10,
+    "source": "src/auto/ov001_0216EB84_cp14_0216EE90.c",
+    "start": 35057296,
+    "end": 35057308,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "HexToBytes",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1512,
+    "size": 180,
+    "source": "src/auto/ov001_0216EB84_cp14_0216F16C.c",
+    "start": 35058028,
+    "end": 35058208,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "func_ov001_0216f78c",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 3080,
+    "size": 56,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Finish the wireless task and publish its result and state.",
+    "trials": 1,
+    "source": "src/auto/ov001_0216EB84_cp14_0216F78C.c",
+    "start": 35059596,
+    "end": 35059652,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "WhXor8Bytes",
+    "old": "src/asm/code/cp10_ov001_0216EB84.s",
+    "draft": "src/auto/ov001_0216EB84.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 4016,
+    "size": 70,
+    "source": "src/auto/ov001_0216EB84_cp14_0216FB34.c",
+    "start": 35060532,
+    "end": 35060604,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216EB84.s.txt"
+  },
+  {
+    "name": "AES_KeyExpansion",
+    "old": "src/asm/code/cp10_ov001_0216FB7C.s",
+    "draft": "src/auto/ov001_0216FB7C.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 696,
+    "source": "src/auto/ov001_0216FB7C_cp14_0216FB7C.c",
+    "start": 35060604,
+    "end": 35061300,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216FB7C.s.txt"
+  },
+  {
+    "name": "func_ov001_0216ffc4",
+    "old": "src/asm/code/cp10_ov001_0216FB7C.s",
+    "draft": "src/auto/ov001_0216FB7C.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 1096,
+    "size": 956,
+    "source": "src/auto/ov001_0216FB7C_cp14_0216FFC4.c",
+    "start": 35061700,
+    "end": 35062656,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216FB7C.s.txt"
+  },
+  {
+    "name": "Ov001_MD5_Init",
+    "old": "src/asm/code/cp10_ov001_0216FB7C.s",
+    "draft": "src/auto/ov001_0216FB7C.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3008,
+    "size": 40,
+    "source": "src/auto/ov001_0216FB7C_cp14_0217073C.c",
+    "start": 35063612,
+    "end": 35063652,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216FB7C.s.txt"
+  },
+  {
+    "name": "Ov001_MD5_Update",
+    "old": "src/asm/code/cp10_ov001_0216FB7C.s",
+    "draft": "src/auto/ov001_0216FB7C.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3048,
+    "size": 118,
+    "source": "src/auto/ov001_0216FB7C_cp14_02170764.c",
+    "start": 35063652,
+    "end": 35063772,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216FB7C.s.txt"
+  },
+  {
+    "name": "Ov001_MD5_Final",
+    "old": "src/asm/code/cp10_ov001_0216FB7C.s",
+    "draft": "src/auto/ov001_0216FB7C.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3168,
+    "size": 84,
+    "source": "src/auto/ov001_0216FB7C_cp14_021707DC.c",
+    "start": 35063772,
+    "end": 35063856,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_0216FB7C.s.txt"
+  },
+  {
+    "name": "Ov001_StoreWordsBigEndian",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2120,
+    "size": 44,
+    "source": "src/auto/ov001_02170830_cp14_02171078.c",
+    "start": 35065976,
+    "end": 35066020,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_LoadWordsLittleEndian",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2164,
+    "size": 42,
+    "source": "src/auto/ov001_02170830_cp14_021710A4.c",
+    "start": 35066020,
+    "end": 35066064,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_CopyBytes",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2208,
+    "size": 22,
+    "source": "src/auto/ov001_02170830_cp14_021710D0.c",
+    "start": 35066064,
+    "end": 35066088,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_MemSet",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2232,
+    "size": 22,
+    "source": "src/auto/ov001_02170830_cp14_021710E8.c",
+    "start": 35066088,
+    "end": 35066112,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_MD5Digest",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2256,
+    "size": 38,
+    "source": "src/auto/ov001_02170830_cp14_02171100.c",
+    "start": 35066112,
+    "end": 35066152,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "WhGetTime",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2296,
+    "size": 28,
+    "source": "src/auto/ov001_02170830_cp14_02171128.c",
+    "start": 35066152,
+    "end": 35066180,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "func_ov001_02171144",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2324,
+    "size": 36,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Allocate and zero an array through the wireless allocator callback.",
+    "trials": 1,
+    "source": "src/auto/ov001_02170830_cp14_02171144.c",
+    "start": 35066180,
+    "end": 35066216,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "func_ov001_02171168",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2360,
+    "size": 16,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Release wireless heap memory through the installed free callback.",
+    "trials": 1,
+    "source": "src/auto/ov001_02170830_cp14_02171168.c",
+    "start": 35066216,
+    "end": 35066232,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_FormatMacAddress",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 2428,
+    "size": 52,
+    "source": "src/auto/ov001_02170830_cp14_021711AC.c",
+    "start": 35066284,
+    "end": 35066336,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_CopyLinkMatchSetup",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2916,
+    "size": 20,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Copy the 232-byte shared link-match setup to the caller.",
+    "trials": 1,
+    "source": "src/auto/ov001_02170830_cp14_02171394.c",
+    "start": 35066772,
+    "end": 35066792,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "func_ov001_021713a8",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 2936,
+    "size": 28,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Build the wireless status report and call the installed status callback.",
+    "trials": 1,
+    "source": "src/auto/ov001_02170830_cp14_021713A8.c",
+    "start": 35066792,
+    "end": 35066820,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_FreeOptionSprites",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 3172,
+    "size": 60,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "equivalent address relocations",
+    "trials": 22,
+    "source": "src/auto/ov001_02170830_cp14_02171494.c",
+    "start": 35067028,
+    "end": 35067088,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_AnimSpriteTask",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3232,
+    "size": 204,
+    "source": "src/auto/ov001_02170830_cp14_021714D0.c",
+    "start": 35067088,
+    "end": 35067292,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_CreateIconRow",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3436,
+    "size": 248,
+    "source": "src/auto/ov001_02170830_cp14_0217159C.c",
+    "start": 35067292,
+    "end": 35067540,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_StartIconRowSlideOut",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3684,
+    "size": 48,
+    "source": "src/auto/ov001_02170830_cp14_02171694.c",
+    "start": 35067540,
+    "end": 35067588,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_GetIconRowSelection",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3732,
+    "size": 20,
+    "source": "src/auto/ov001_02170830_cp14_021716C4.c",
+    "start": 35067588,
+    "end": 35067608,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_LatchIconRowSelection",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3752,
+    "size": 32,
+    "source": "src/auto/ov001_02170830_cp14_021716D8.c",
+    "start": 35067608,
+    "end": 35067640,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_SetIconRowSelection",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3784,
+    "size": 20,
+    "source": "src/auto/ov001_02170830_cp14_021716F8.c",
+    "start": 35067640,
+    "end": 35067660,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_IsIconRowIdle",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3804,
+    "size": 44,
+    "source": "src/auto/ov001_02170830_cp14_0217170C.c",
+    "start": 35067660,
+    "end": 35067704,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_UnlockIconRow",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3848,
+    "size": 24,
+    "source": "src/auto/ov001_02170830_cp14_02171738.c",
+    "start": 35067704,
+    "end": 35067728,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_LockIconRow",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3872,
+    "size": 24,
+    "source": "src/auto/ov001_02170830_cp14_02171750.c",
+    "start": 35067728,
+    "end": 35067752,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_IconRow_Layout",
+    "old": "src/asm/code/cp10_ov001_02170830.s",
+    "draft": "src/auto/ov001_02170830.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 3896,
+    "size": 148,
+    "source": "src/auto/ov001_02170830_cp14_02171768.c",
+    "start": 35067752,
+    "end": 35067900,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov001_02170830.s.txt"
+  },
+  {
+    "name": "Ov001_KeypadCloseDone",
+    "old": "src/asm/code/asm_ov001_02175600_part_02175600.s",
+    "draft": "src/auto/ov001_02175600_part_02175600.c",
+    "compiler": "2.0/sp1p2",
+    "original_compiler": "2.0/sp1p2",
+    "offset": 0,
+    "size": 192,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "equivalent address relocations",
+    "trials": 22,
+    "source": "src/auto/ov001_02175600_part_02175600_cp14_02175600.c",
+    "start": 35083776,
+    "end": 35083968,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_ov001_02175600_part_02175600.s.txt"
+  },
+  {
+    "name": "func_ov001_02184ff8",
+    "old": "src/asm/code/asm_ov001_02184960_part_02184FF8.s",
+    "draft": "src/auto/ov001_02184960_part_02184FF8.c",
+    "compiler": "2.0/sp2p4",
+    "original_compiler": "2.0/sp2p4",
+    "offset": 0,
+    "size": 44,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "equivalent address relocations",
+    "trials": 22,
+    "source": "src/auto/ov001_02184960_part_02184FF8_cp14_02184FF8.c",
+    "start": 35147768,
+    "end": 35147812,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_ov001_02184960_part_02184FF8.s.txt"
+  },
+  {
+    "name": "Ov001_FreeTasks",
+    "old": "src/asm/code/asm_ov001_0218C228_part_0218C78C.s",
+    "draft": "src/auto/ov001_0218C228_part_0218C78C.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 72,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "equivalent address relocations",
+    "trials": 22,
+    "source": "src/auto/ov001_0218C228_part_0218C78C_cp14_0218C78C.c",
+    "start": 35178380,
+    "end": 35178452,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_ov001_0218C228_part_0218C78C.s.txt"
+  },
+  {
+    "name": "func_ov003_022059d0",
+    "old": "src/asm/code/asm_ov003_022056BC_part_022056BC.s",
+    "draft": "src/auto/ov003_022056BC_part_022056BC.c",
+    "options": [
+      "-O4,p",
+      "-pragma",
+      "opt_common_subs off"
+    ],
+    "compiler": "2.0/sp2p4",
+    "offset": 788,
+    "size": 792,
+    "source": "src/auto/ov003_022056BC_part_022056BC_cp14_022059D0.c",
+    "start": 35674576,
+    "end": 35675368,
+    "c": true,
+    "original_compiler": "2.0/sp2p4",
+    "reference_assembly": "docs/reference_assembly_14/asm_ov003_022056BC_part_022056BC.s.txt"
+  },
+  {
+    "name": "HistoryMenu_SetRecordText",
+    "old": "src/asm/code/asm_ov005_02211200_part_02211A8C.s",
+    "draft": "src/auto/ov005_02211200_part_02211A8C.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 192,
+    "options": [
+      "-O4,p"
+    ],
+    "match_method": "exact",
+    "trials": 64,
+    "source": "src/auto/ov005_02211200_part_02211A8C_cp14_02211A8C.c",
+    "start": 35723916,
+    "end": 35724108,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/asm_ov005_02211200_part_02211A8C.s.txt"
+  },
+  {
+    "name": "HandleLinkWfcEvent",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O1"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 128,
+    "size": 144,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_022226B8.c",
+    "start": 35792568,
+    "end": 35792712,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "SignalLinkEvent",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 272,
+    "size": 72,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222748.c",
+    "start": 35792712,
+    "end": 35792784,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "StartLinkCommandChannel",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O1"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 344,
+    "size": 68,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222790.c",
+    "start": 35792784,
+    "end": 35792852,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "SignalLinkError",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 412,
+    "size": 72,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_022227D4.c",
+    "start": 35792852,
+    "end": 35792924,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "HandleLinkStartResult",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O1"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 484,
+    "size": 96,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_0222281C.c",
+    "start": 35792924,
+    "end": 35793020,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "AnnounceNextLinkPlayer",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 580,
+    "size": 148,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_0222287C.c",
+    "start": 35793020,
+    "end": 35793168,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "SignalLinkResult",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 728,
+    "size": 72,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222910.c",
+    "start": 35793168,
+    "end": 35793240,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "HandleLinkAnnounceEvent",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 800,
+    "size": 168,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222958.c",
+    "start": 35793240,
+    "end": 35793408,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "RequestLinkPlayerAnnounce",
+    "old": "src/asm/code/cp10_ov009_022222D0_part_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "options": [
+      "-O1"
+    ],
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 968,
+    "size": 32,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222A00.c",
+    "start": 35793408,
+    "end": 35793440,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_022222D0_part_02222638.s.txt"
+  },
+  {
+    "name": "AdvanceLinkRequestToPending",
+    "old": "src/asm/code/cp10_ov009_02224284_part_02224688.s",
+    "draft": "src/auto/ov009_02224284_part_02224688.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p2",
+    "offset": 0,
+    "size": 36,
+    "source": "src/auto/ov009_02224284_part_02224688_cp14_02224688.c",
+    "start": 35800712,
+    "end": 35800748,
+    "c": true,
+    "original_compiler": "2.0/sp2p2",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_02224284_part_02224688.s.txt"
+  },
+  {
+    "name": "func_ov009_02224718",
+    "old": "src/asm/code/cp10_ov009_02224284_part_02224688.s",
+    "draft": "src/auto/ov009_02224284_part_02224688.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp2p2",
+    "offset": 144,
+    "size": 24,
+    "source": "src/auto/ov009_02224284_part_02224688_cp14_02224718.c",
+    "start": 35800856,
+    "end": 35800880,
+    "c": true,
+    "original_compiler": "2.0/sp2p2",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov009_02224284_part_02224688.s.txt"
+  },
+  {
+    "name": "TickOnlinePeerKeepAlive",
+    "old": "src/asm/code/cp10_ov010_02225F60_part_02226BE8.s",
+    "draft": "src/auto/ov010_02225F60_part_02226BE8.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 128,
+    "size": 268,
+    "source": "src/auto/ov010_02225F60_part_02226BE8_cp14_02226C68.c",
+    "start": 35810408,
+    "end": 35810676,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov010_02225F60_part_02226BE8.s.txt"
+  },
+  {
+    "name": "Ov010Connection_ResetPacket",
+    "old": "src/asm/code/cp10_ov010_02225F60_part_02226BE8.s",
+    "draft": "src/auto/ov010_02225F60_part_02226BE8.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 396,
+    "size": 40,
+    "source": "src/auto/ov010_02225F60_part_02226BE8_cp14_02226D74.c",
+    "start": 35810676,
+    "end": 35810716,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/cp10_ov010_02225F60_part_02226BE8.s.txt"
+  },
+  {
+    "name": "Ov010Online_IsSendQueueEmpty",
+    "old": "src/asm/code/asm_ov010_02228D1C_part_02229850.s",
+    "draft": "src/auto/ov010_02228D1C_part_02229850.c",
+    "options": [
+      "-O4,p"
+    ],
+    "compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 80,
+    "source": "src/auto/ov010_02228D1C_part_02229850_cp14_02229850.c",
+    "start": 35821648,
+    "end": 35821728,
+    "c": true,
+    "original_compiler": "2.0/sp1p5",
+    "reference_assembly": "docs/reference_assembly_14/asm_ov010_02228D1C_part_02229850.s.txt"
+  }
+]

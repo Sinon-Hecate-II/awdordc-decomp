@@ -163,7 +163,7 @@ if (!buffer) return;
 M2C_FIELD(*(void **)buffer,void (**)(void *),4)(buffer);
 }
 
-double RuntimeDoubleAdd(double a, double b) {
+double _dadd(double a, double b) {
     return a + b;
 }
 
@@ -268,7 +268,7 @@ return 0ULL;
 overflow:return ~0ULL;
 }
 
-s32 func_020705dc(s32 arg0) {
+s32 _dflt(s32 arg0) {
     s32 var_r0;
 
     var_r0 = arg0;

@@ -1,0 +1,213 @@
+[
+  {
+    "name": "Sound_DispatchChannelCallback",
+    "old": "src/asm/code/asm_main_02008EF0_part_020097BC.s",
+    "draft": "src/auto/main_02008EF0_part_020097BC.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 68,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Dispatch a sound channel callback when the message tag matches.",
+    "selected": false,
+    "source": "src/auto/main_02008EF0_part_020097BC_cp15_020097BC.c",
+    "start": 33593276,
+    "end": 33593344,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_02008EF0_part_020097BC.s.txt"
+  },
+  {
+    "name": "Hmac",
+    "old": "src/asm/code/asm_main_0200CD68_cp14_0200CDFC.s",
+    "draft": "src/auto/main_0200CD68.c",
+    "compiler": "2.0/sp1",
+    "options": [
+      "-O4,p"
+    ],
+    "source": "src/auto/main_0200CD68_cp15_0200CDFC.c",
+    "start": 33607164,
+    "end": 33607604,
+    "size": 440,
+    "c": true,
+    "comment": "Compute the keyed message authentication code using the provided hash callbacks; preserve the next function\u2019s pre-entry constant pool separately.",
+    "selected": false,
+    "original_compiler": "2.0/sp1",
+    "reference_assembly": "docs/reference_assembly_15/asm_main_0200CD68_cp14_0200CDFC.s.txt"
+  },
+  {
+    "name": "GhiSocketSendTo",
+    "old": "src/asm/code/asm_main_020216CC_part_020216CC.s",
+    "draft": "src/auto/main_020216CC_part_020216CC.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 132,
+    "options": [
+      "-O4,p"
+    ],
+    "selected": false,
+    "comment": "inverted branch; verified against original compiled instructions and relocations.",
+    "trials": 5,
+    "source": "src/auto/main_020216CC_part_020216CC_cp15_020216CC.c",
+    "start": 33691340,
+    "end": 33691472,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_020216CC_part_020216CC.s.txt"
+  },
+  {
+    "name": "func_02026b70",
+    "old": "src/asm/code/asm_main_02026164_part_020267CC.s",
+    "draft": "src/auto/main_02026164_part_020267CC.c",
+    "compiler": "1.2/sp4",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 932,
+    "size": 332,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Extended Euclidean modular inverse using temporary arrays in the caller-provided big-number workspace.",
+    "selected": true,
+    "source": "src/auto/main_02026164_part_020267CC_cp15_02026B70.c",
+    "start": 33713008,
+    "end": 33713340,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_02026164_part_020267CC.s.txt"
+  },
+  {
+    "name": "gpiInfoFreeProfiles",
+    "old": "src/asm/code/asm_main_02058CA4_part_0205954C.s",
+    "draft": "src/auto/main_02058CA4_part_0205954C.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 244,
+    "options": [
+      "-O2,p"
+    ],
+    "comment": "Report each profile removal, then free and clear the profile vector.",
+    "selected": true,
+    "source": "src/auto/main_02058CA4_part_0205954C_cp15_0205954C.c",
+    "start": 33920332,
+    "end": 33920576,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_02058CA4_part_0205954C.s.txt"
+  },
+  {
+    "name": "DestroyArray",
+    "old": "src/asm/code/asm_main_020739F8_part_020741C4_part_020741C4.s",
+    "draft": "src/auto/main_020739F8_part_020741C4_part_020741C4.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 72,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Destroy array elements in reverse order; original exception metadata is reconstructed separately.",
+    "selected": true,
+    "source": "src/auto/main_020739F8_part_020741C4_part_020741C4_cp15_020741C4.c",
+    "start": 34030020,
+    "end": 34030092,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_020739F8_part_020741C4_part_020741C4.s.txt"
+  },
+  {
+    "name": "CopySpritePaletteBlock",
+    "old": "src/asm/code/asm_main_02088044_part_02088774.s",
+    "draft": "src/auto/main_02088044_part_02088774.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 52,
+    "options": [
+      "-O4,p",
+      "-pragma",
+      "opt_propagation off"
+    ],
+    "comment": "Copy a 32-byte palette block from the current 3D sprite engine.",
+    "selected": false,
+    "source": "src/auto/main_02088044_part_02088774_cp15_02088774.c",
+    "start": 34113396,
+    "end": 34113448,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_main_02088044_part_02088774.s.txt"
+  },
+  {
+    "name": "IsLinkPacketQueued",
+    "old": "src/asm/code/asm_ov009_022222D0_part_02222638_cp14_02222638.s",
+    "draft": "src/auto/ov009_022222D0_part_02222638.c",
+    "compiler": "2.0/sp1p6",
+    "original_compiler": "2.0/sp1p6",
+    "offset": 0,
+    "size": 128,
+    "options": [
+      "-O3,p"
+    ],
+    "comment": "Walk the pending link queue with interrupts disabled, restoring the previous state through the C++ guard.",
+    "selected": true,
+    "source": "src/auto/ov009_022222D0_part_02222638_cp14_02222638_cp15_02222638.c",
+    "start": 35792440,
+    "end": 35792568,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_ov009_022222D0_part_02222638_cp14_02222638.s.txt"
+  },
+  {
+    "name": "GetLinkPlayerUnit",
+    "old": "src/asm/code/asm_ov009_02224284_part_02224688_cp14_022246AC.s",
+    "draft": "src/auto/ov009_02224284_part_02224688.c",
+    "compiler": "2.0/sp2p2",
+    "original_compiler": "2.0/sp2p2",
+    "offset": 0,
+    "size": 108,
+    "options": [
+      "-O3,p"
+    ],
+    "comment": "Check the peer slot is active and contains a unit record while interrupts are disabled.",
+    "selected": true,
+    "source": "src/auto/ov009_02224284_part_02224688_cp14_022246AC_cp15_022246AC.c",
+    "start": 35800748,
+    "end": 35800856,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_ov009_02224284_part_02224688_cp14_022246AC.s.txt"
+  },
+  {
+    "name": "IsOnlinePacketKindQueued",
+    "old": "src/asm/code/asm_ov010_02225F60_part_02226BE8_cp14_02226BE8.s",
+    "draft": "src/auto/ov010_02225F60_part_02226BE8.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 128,
+    "options": [
+      "-O3,p"
+    ],
+    "comment": "Search pending online packets by kind under the scoped interrupt guard.",
+    "selected": true,
+    "source": "src/auto/ov010_02225F60_part_02226BE8_cp14_02226BE8_cp15_02226BE8.c",
+    "start": 35810280,
+    "end": 35810408,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_ov010_02225F60_part_02226BE8_cp14_02226BE8.s.txt"
+  },
+  {
+    "name": "Ov010Online_GetQueuedPacketSize",
+    "old": "src/asm/code/asm_ov010_02228D1C_part_02229850_cp14_022298A0.s",
+    "draft": "src/auto/ov010_02228D1C_part_02229850.c",
+    "compiler": "2.0/sp1p5",
+    "original_compiler": "2.0/sp1p5",
+    "offset": 0,
+    "size": 128,
+    "options": [
+      "-O4,p"
+    ],
+    "comment": "Return the queued payload size plus its twelve-byte header, or zero for an empty queue.",
+    "selected": true,
+    "source": "src/auto/ov010_02228D1C_part_02229850_cp14_022298A0_cp15_022298A0.c",
+    "start": 35821728,
+    "end": 35821856,
+    "c": true,
+    "reference_assembly": "docs/reference_assembly_15/asm_ov010_02228D1C_part_02229850_cp14_022298A0.s.txt"
+  }
+]

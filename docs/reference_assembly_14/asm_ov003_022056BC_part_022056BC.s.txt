@@ -1,0 +1,436 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global func_ov003_022056bc
+
+    .arm
+    .type func_ov003_022056bc, %function
+func_ov003_022056bc:
+    push {r3, r4, r5, lr}
+    mov r4, r0
+    ldr r0, .L_022059a8
+    bl SetOv003SceneClass
+    ldr r0, .L_022059a8
+    mov r1, r4
+    bl CreateSpriteFromClass
+    movs r4, r0
+    popeq {r3, r4, r5, pc}
+    ldr r1, .L_022059ac
+    ldr r0, .L_022059b0
+    str r1, [r4, #0x0]
+    str r0, [r4, #0x34]
+    ldr r1, .L_022059b4
+    ldr r0, .L_022059b8
+    str r1, [r4, #0x0]
+    str r0, [r4, #0x34]
+    mov r5, #0x0
+    strb r5, [r4, #0x38]
+    strb r5, [r4, #0x39]
+    ldrb r1, [r4, #0x3a]
+    mov r0, #0x12
+    bic r3, r1, #0x3f
+    and r1, r3, #0xff
+    bic r2, r1, #0x40
+    and r1, r2, #0xff
+    strb r3, [r4, #0x3a]
+    bic r1, r1, #0x80
+    strb r1, [r4, #0x3a]
+    str r5, [r4, #0x3c]
+    str r5, [r4, #0x40]
+    str r5, [r4, #0x44]
+    str r5, [r4, #0x48]
+    str r5, [r4, #0x4c]
+    str r5, [r4, #0x50]
+    str r5, [r4, #0x54]
+    str r5, [r4, #0x58]
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205798
+    mov r1, #0x4
+    strb r1, [r0, #0x0]
+    mov r2, r5
+    strb r2, [r0, #0x1]
+    strh r2, [r0, #0x2]
+    strh r2, [r0, #0x4]
+    mov r1, #0x1
+    strh r1, [r0, #0x6]
+    strh r2, [r0, #0x8]
+    strh r1, [r0, #0xa]
+    strh r1, [r0, #0xc]
+    strh r2, [r0, #0xe]
+    strh r2, [r0, #0x10]
+    ldrh r1, [r0, #0x4]
+    strh r1, [r0, #0x2]
+.L_02205798:
+    str r0, [r4, #0x3c]
+    mov r0, #0x12
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_022057e8
+    mov r1, #0x4
+    strb r1, [r0, #0x0]
+    mov r2, #0x0
+    strb r2, [r0, #0x1]
+    strh r2, [r0, #0x2]
+    strh r2, [r0, #0x4]
+    mov r1, #0x1
+    strh r1, [r0, #0x6]
+    strh r2, [r0, #0x8]
+    strh r1, [r0, #0xa]
+    strh r1, [r0, #0xc]
+    strh r2, [r0, #0xe]
+    strh r2, [r0, #0x10]
+    ldrh r1, [r0, #0x4]
+    strh r1, [r0, #0x2]
+.L_022057e8:
+    str r0, [r4, #0x48]
+    mov r0, #0x48
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205828
+    mov r1, #0x0
+    str r1, [r0, #0x0]
+    str r1, [r0, #0x4]
+    mov r3, r1
+.L_0220580c:
+    add r2, r0, r1, lsl #0x2
+    add r1, r1, #0x1
+    str r3, [r2, #0x8]
+    and r1, r1, #0xff
+    str r3, [r2, #0x28]
+    cmp r1, #0x8
+    blo .L_0220580c
+.L_02205828:
+    str r0, [r4, #0x40]
+    mov r0, #0x34
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205864
+    ldr r1, .L_022059bc
+    mov r3, #0x0
+    str r1, [r0, #0x0]
+    mov r2, r3
+.L_0220584c:
+    add r1, r0, r3, lsl #0x2
+    str r2, [r1, #0x14]
+    add r3, r3, #0x1
+    str r2, [r1, #0x24]
+    cmp r3, #0x4
+    blt .L_0220584c
+.L_02205864:
+    str r0, [r4, #0x50]
+    mov r0, #0x134
+    bl MemAlloc
+    movs r5, r0
+    beq .L_02205924
+    ldr r1, .L_022059c0
+    mvn r0, #0x0
+    str r1, [r5, #0x0]
+    strb r0, [r5, #0x4]
+    strb r0, [r5, #0x5]
+    mov r0, #0x0
+    strb r0, [r5, #0x6]
+    ldr ip, .L_022059c4
+    ldr r3, .L_022059c8
+    add r0, r5, #0x8
+    mov r1, #0x8
+    mov r2, #0x18
+    str ip, [sp, #0x0]
+    bl ConstructArray
+    mov r2, #0x0
+    str r2, [r5, #0x10c]
+    mov r3, r2
+.L_022058bc:
+    add r0, r2, #0x1
+    add r1, r5, r2, lsl #0x2
+    and r2, r0, #0xff
+    str r3, [r1, #0xc8]
+    cmp r2, #0x8
+    blo .L_022058bc
+    mov r2, #0x0
+.L_022058d8:
+    add r0, r3, #0x1
+    add r1, r5, r3, lsl #0x2
+    and r3, r0, #0xff
+    str r2, [r1, #0xe8]
+    cmp r3, #0x9
+    blo .L_022058d8
+    bl IsSessionHostAlt
+    cmp r0, #0x0
+    beq .L_02205924
+    add r1, r5, #0x110
+    mov r0, #0x0
+    mov r2, #0x24
+    bl ReadActivePlayerRecord
+    mov r2, #0x0
+    add r0, r5, #0x110
+    mov r1, #0x24
+    str r2, [r5, #0x110]
+    bl Link_SendPacket
+    bl Link_FlushSend
+.L_02205924:
+    mov r0, #0x2c
+    str r5, [r4, #0x44]
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_022059a0
+    ldr r1, .L_022059cc
+    mov r5, #0x0
+    str r1, [r0, #0x0]
+    strb r5, [r0, #0x4]
+    strh r5, [r0, #0x12]
+    mov r2, #0x8
+    strb r2, [r0, #0x14]
+    strb r2, [r0, #0x15]
+    mov r1, #0x1
+    strb r1, [r0, #0x16]
+    strb r2, [r0, #0x17]
+    strb r2, [r0, #0x18]
+    ldrb r1, [r0, #0x20]
+    bic r3, r1, #0x1
+    and r1, r3, #0xff
+    bic r2, r1, #0x1e
+    and r1, r2, #0xff
+    bic r1, r1, #0xe0
+    orr r1, r1, #0x40
+    strb r1, [r0, #0x20]
+    strb r5, [r0, #0x21]
+    str r5, [r0, #0x24]
+    ldrb r1, [r0, #0x28]
+    bic r1, r1, #0xe0
+    strb r1, [r0, #0x28]
+    strb r5, [r0, #0x29]
+.L_022059a0:
+    str r0, [r4, #0x54]
+    pop {r3, r4, r5, pc}
+.L_022059a8: .word data_ov003_02210544
+.L_022059ac: .word gSceneBaseVTable
+.L_022059b0: .word gSceneBaseIfaceVTable
+.L_022059b4: .word data_ov003_022108b4
+.L_022059b8: .word data_ov003_022108e0
+.L_022059bc: .word gSceneDisplayGroupVTable
+.L_022059c0: .word data_ov003_02210764
+.L_022059c4: .word Ov003OptionValue_Destructor
+.L_022059c8: .word InitOv003OptionValue
+.L_022059cc: .word gHeapObjectVTable
+
+    .global func_ov003_022059d0
+
+    .arm
+    .type func_ov003_022059d0, %function
+func_ov003_022059d0:
+    push {r3, r4, r5, lr}
+    mov r1, r0
+    ldr r0, .L_02205cc0
+    bl CreateSpriteObject
+    movs r4, r0
+    beq .L_02205cac
+    ldr r1, .L_02205cc4
+    ldr r0, .L_02205cc8
+    str r1, [r4, #0x0]
+    str r0, [r4, #0x34]
+    ldr r1, .L_02205ccc
+    ldr r0, .L_02205cd0
+    str r1, [r4, #0x0]
+    str r0, [r4, #0x34]
+    mov r5, #0x0
+    strb r5, [r4, #0x38]
+    strb r5, [r4, #0x39]
+    ldrb r1, [r4, #0x3a]
+    mov r0, #0x12
+    bic r3, r1, #0x3f
+    and r1, r3, #0xff
+    bic r2, r1, #0x40
+    and r1, r2, #0xff
+    strb r3, [r4, #0x3a]
+    bic r1, r1, #0x80
+    strb r1, [r4, #0x3a]
+    str r5, [r4, #0x3c]
+    str r5, [r4, #0x40]
+    str r5, [r4, #0x44]
+    str r5, [r4, #0x48]
+    str r5, [r4, #0x4c]
+    str r5, [r4, #0x50]
+    str r5, [r4, #0x54]
+    str r5, [r4, #0x58]
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205aa0
+    mov r1, #0x4
+    strb r1, [r0, #0x0]
+    mov r2, r5
+    strb r2, [r0, #0x1]
+    strh r2, [r0, #0x2]
+    strh r2, [r0, #0x4]
+    mov r1, #0x1
+    strh r1, [r0, #0x6]
+    strh r2, [r0, #0x8]
+    strh r1, [r0, #0xa]
+    strh r1, [r0, #0xc]
+    strh r2, [r0, #0xe]
+    strh r2, [r0, #0x10]
+    ldrh r1, [r0, #0x4]
+    strh r1, [r0, #0x2]
+.L_02205aa0:
+    str r0, [r4, #0x3c]
+    mov r0, #0x12
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205af0
+    mov r1, #0x4
+    strb r1, [r0, #0x0]
+    mov r2, #0x0
+    strb r2, [r0, #0x1]
+    strh r2, [r0, #0x2]
+    strh r2, [r0, #0x4]
+    mov r1, #0x1
+    strh r1, [r0, #0x6]
+    strh r2, [r0, #0x8]
+    strh r1, [r0, #0xa]
+    strh r1, [r0, #0xc]
+    strh r2, [r0, #0xe]
+    strh r2, [r0, #0x10]
+    ldrh r1, [r0, #0x4]
+    strh r1, [r0, #0x2]
+.L_02205af0:
+    str r0, [r4, #0x48]
+    mov r0, #0x48
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205b30
+    mov r1, #0x0
+    str r1, [r0, #0x0]
+    str r1, [r0, #0x4]
+    mov r3, r1
+.L_02205b14:
+    add r2, r0, r1, lsl #0x2
+    add r1, r1, #0x1
+    str r3, [r2, #0x8]
+    and r1, r1, #0xff
+    str r3, [r2, #0x28]
+    cmp r1, #0x8
+    blo .L_02205b14
+.L_02205b30:
+    str r0, [r4, #0x40]
+    mov r0, #0x34
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205b6c
+    ldr r1, .L_02205cd4
+    mov r3, #0x0
+    str r1, [r0, #0x0]
+    mov r2, r3
+.L_02205b54:
+    add r1, r0, r3, lsl #0x2
+    str r2, [r1, #0x14]
+    add r3, r3, #0x1
+    str r2, [r1, #0x24]
+    cmp r3, #0x4
+    blt .L_02205b54
+.L_02205b6c:
+    str r0, [r4, #0x50]
+    mov r0, #0x134
+    bl MemAlloc
+    movs r5, r0
+    beq .L_02205c2c
+    ldr r1, .L_02205cd8
+    mvn r0, #0x0
+    str r1, [r5, #0x0]
+    strb r0, [r5, #0x4]
+    strb r0, [r5, #0x5]
+    mov r0, #0x0
+    strb r0, [r5, #0x6]
+    ldr ip, .L_02205cdc
+    ldr r3, .L_02205ce0
+    add r0, r5, #0x8
+    mov r1, #0x8
+    mov r2, #0x18
+    str ip, [sp, #0x0]
+    bl ConstructArray
+    mov r2, #0x0
+    str r2, [r5, #0x10c]
+    mov r3, r2
+.L_02205bc4:
+    add r0, r2, #0x1
+    add r1, r5, r2, lsl #0x2
+    and r2, r0, #0xff
+    str r3, [r1, #0xc8]
+    cmp r2, #0x8
+    blo .L_02205bc4
+    mov r2, #0x0
+.L_02205be0:
+    add r0, r3, #0x1
+    add r1, r5, r3, lsl #0x2
+    and r3, r0, #0xff
+    str r2, [r1, #0xe8]
+    cmp r3, #0x9
+    blo .L_02205be0
+    bl IsSessionHostAlt
+    cmp r0, #0x0
+    beq .L_02205c2c
+    add r1, r5, #0x110
+    mov r0, #0x0
+    mov r2, #0x24
+    bl ReadActivePlayerRecord
+    mov r2, #0x0
+    add r0, r5, #0x110
+    mov r1, #0x24
+    str r2, [r5, #0x110]
+    bl Link_SendPacket
+    bl Link_FlushSend
+.L_02205c2c:
+    mov r0, #0x2c
+    str r5, [r4, #0x44]
+    bl MemAlloc
+    cmp r0, #0x0
+    beq .L_02205ca8
+    ldr r1, .L_02205ce4
+    mov r5, #0x0
+    str r1, [r0, #0x0]
+    strb r5, [r0, #0x4]
+    strh r5, [r0, #0x12]
+    mov r2, #0x8
+    strb r2, [r0, #0x14]
+    strb r2, [r0, #0x15]
+    mov r1, #0x1
+    strb r1, [r0, #0x16]
+    strb r2, [r0, #0x17]
+    strb r2, [r0, #0x18]
+    ldrb r1, [r0, #0x20]
+    bic r3, r1, #0x1
+    and r1, r3, #0xff
+    bic r2, r1, #0x1e
+    and r1, r2, #0xff
+    bic r1, r1, #0xe0
+    orr r1, r1, #0x40
+    strb r1, [r0, #0x20]
+    strb r5, [r0, #0x21]
+    str r5, [r0, #0x24]
+    ldrb r1, [r0, #0x28]
+    bic r1, r1, #0xe0
+    strb r1, [r0, #0x28]
+    strb r5, [r0, #0x29]
+.L_02205ca8:
+    str r0, [r4, #0x54]
+.L_02205cac:
+    ldrb r0, [r4, #0x3a]
+    bic r0, r0, #0x3f
+    orr r0, r0, #0x1
+    strb r0, [r4, #0x3a]
+    pop {r3, r4, r5, pc}
+.L_02205cc0: .word data_ov003_02210544
+.L_02205cc4: .word gSceneBaseVTable
+.L_02205cc8: .word gSceneBaseIfaceVTable
+.L_02205ccc: .word data_ov003_022108b4
+.L_02205cd0: .word data_ov003_022108e0
+.L_02205cd4: .word gSceneDisplayGroupVTable
+.L_02205cd8: .word data_ov003_02210764
+.L_02205cdc: .word Ov003OptionValue_Destructor
+.L_02205ce0: .word InitOv003OptionValue
+.L_02205ce4: .word gHeapObjectVTable
+
+.size func_ov003_022056bc, 788
+.size func_ov003_022059d0, 792

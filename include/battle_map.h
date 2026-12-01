@@ -88,16 +88,21 @@ typedef struct UnitStatBlock {
 #define UNIT_STAT_DAMAGE_BONUS       0x08
 #define UNIT_STAT_ATTACK_POWER_BONUS 0x0A
 
-/* One commander's bonus record in the commander bonus table, 0x48 bytes: the
- * stat bonuses every unit of the commander gets, then per-unit-kind
- * availability flags.  The table is indexed by commander id. */
+/* One of 28 CO-zone rule records, 0x48 bytes from gCommanderBonusTable.
+ * Two rows per commander represent normal zone / power active.
+ * Legacy gCoZone* symbols alias fields INSIDE record zero.
+ * Unit kinds use the 0..26 index of UnitKindRecord. */
 typedef struct CommanderBonus {
-    UnitStatBlock base;      /* +0x00 stat bonuses applied to the commander's units */
-    u8  unk0C[5];            /* +0x0C */
-    s8  canDeploy[27];       /* +0x11 nonzero when the commander may deploy that unit kind */
-    s8  canUse[27];          /* +0x2C nonzero when the commander may use that unit kind */
-    u8  pad47;               /* +0x47 */
+    UnitStatBlock base;      /* +0x00: luck, movement, capture, veterancy, terrain, range; two halfword bonuses */
+    s8 zoneRadius;           /* +0x0C: base CO-zone radius, before charged levels */
+    u8 unknown0D[4];         /* +0x0D..0x10: not yet understood */
+    s8 kindEnabled[27];      /* +0x11: receives the bonus */
+    s8 kindSelectable[27];   /* +0x2C: selectable for orders */
+    u8 pad47;                /* +0x47: retained byte */
 } CommanderBonus;
+#define COMMANDER_BONUS_RECORD_COUNT 28
+extern CommanderBonus gCommanderBonusTable[COMMANDER_BONUS_RECORD_COUNT];
+typedef char CommanderBonusSizeCheck[(sizeof(CommanderBonus)==0x48)?1:-1];
 
 typedef struct { u8 pad[0x3758];u16 rows[64];u8 pad2[0x196c];u16 width,height;u8 pad3[0x1a0];s8 *grid[64]; } Map16E8;
 
@@ -723,6 +728,8 @@ typedef struct MapTargetList {
 #define MAP_BATTLE_DEFENDER_UNK1A  (MAP_BATTLE_DEFENDER + 0x1A) /* s16 BattleUnit::unk1A of the defender */
 #define MAP_GRID            0x52e8 /* s8 *rows[64]: per-cell grid value; <0 impassable, >110 holds a unit */
 #define MAP_GRID_ROW_INDEX  0x14ba /* MAP_GRID seen as an s8 * array: index of row y (MAP_GRID / 4) */
+#define MAP_GRID_ROW_PREV   0x52e4 /* MAP_GRID - 4: the grid row pointer of row y-1 */
+#define MAP_GRID_ROW_NEXT   0x52ec /* MAP_GRID + 4: the grid row pointer of row y+1 */
 #define MAP_GRID_NO_UNIT_MAX 0x6E  /* largest MAP_GRID value of a cell that holds no unit */
 #define MAP_GRID_HOLDS_UNIT  0x6F  /* MAP_GRID value marking a cell as holding a unit */
 #define MAP_GRID_TAKEN       0x40  /* bit of a cell an attack range covers */
@@ -1039,7 +1046,9 @@ typedef struct PlayerRecordSprite {
 
 /* CO-zone bonuses (the gCoZone* field symbols): one 0x48-byte record per
  * commander and power state, selected by GetCoZoneBonusIndex() as
- * (commander - 1) * 2 + powerActive.  A record holds the zone's percentages at
+ * (commander - 1) * 2 + powerActive. These legacy offsets use the interior
+ * base gCoZoneMoveBonus (gCommanderBonusTable + 2), NOT the physical record.
+ * See CommanderBonus above for physical offsets. The legacy field offsets are
  * +0x00 (s8 move), +0x04 (s8 range), +0x06 (s16 attack) and +0x08 (s16
  * defense), then one byte per unit kind at +0x0F saying whether the
  * commander's zone boosts that kind, and a second per-kind table at +0x2A
@@ -1066,7 +1075,7 @@ typedef struct PlayerRecordSprite {
 
 /* gCurrentMap[1] is the map-view controller: it owns the scroll task and gets
  * a callback run each time a scroll pan finishes. */
-#define MAPVIEW_SCROLL_DONE 0x1c /* void (*)(void): run when a view pan reaches its target */
+/* MAPVIEW_SCROLL_DONE is declared above (same callback offset). */
 #define MAPVIEW_CURSOR_CB   0x08 /* void (*)(s16 x, s16 y, s32 kind): place a map cursor at a
                                  * 1/16-cell position; kind selects which cursor, MAP_CURSOR_KIND_* */
 #define MAPVIEW_UPLOAD_GRAPHICS 0x54 /* void (*)(void): upload the map's tiles, terrain and army palettes */

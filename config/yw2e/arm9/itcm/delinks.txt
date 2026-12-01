@@ -1,20 +1,134 @@
     .text       start:0x01ff8000 end:0x01ffc778 kind:code align:32
     .bss        start:0x01ffc780 end:0x01ffc780 kind:bss align:32
 
-src/auto/itcm_01FF8000.c:
-    .text start:0x01ff8000 end:0x01ff8f90
+src/asm/code/cp10_itcm_01FF8000_part_01FF8000.s:
+    complete
+    .text start:0x01ff8000 end:0x01ff81e4
 
-src/auto/itcm_01FF8F90.c:
-    .text start:0x01ff8f90 end:0x01ff9e44
+src/auto/itcm_01FF8000_part_01FF81E4.c:
+    complete
+    .text start:0x01ff81e4 end:0x01ff8218
+
+src/asm/code/asm_itcm_01FF8000_part_01FF8218.s:
+    complete
+    .text start:0x01ff8218 end:0x01ff8300
+
+src/auto/itcm_01FF8000_part_01FF8300.c:
+    complete
+    .text start:0x01ff8300 end:0x01ff8624
+
+src/asm/code/asm_itcm_01FF8000_part_01FF8624.s:
+    complete
+    .text start:0x01ff8624 end:0x01ff873c
+
+src/auto/itcm_01FF8000_part_01FF873C.c:
+    complete
+    .text start:0x01ff873c end:0x01ff8930
+
+src/asm/code/asm_itcm_01FF8000_part_01FF8930.s:
+    complete
+    .text start:0x01ff8930 end:0x01ff8ddc
+
+src/auto/itcm_01FF8000_part_01FF8DDC.c:
+    complete
+    .text start:0x01ff8ddc end:0x01ff8f90
+
+src/asm/code/asm_itcm_01FF8F90_part_01FF8F90.s:
+    complete
+    .text start:0x01ff8f90 end:0x01ff90e4
+
+src/auto/itcm_01FF8F90_part_01FF90E4.c:
+    complete
+    .text start:0x01ff90e4 end:0x01ff91d8
+
+src/asm/code/asm_itcm_01FF8F90_part_01FF91D8.s:
+    complete
+    .text start:0x01ff91d8 end:0x01ff9690
+
+src/asm/code/asm_itcm_01FF8F90_part_01FF9690.s:
+    complete
+    .text start:0x01ff9690 end:0x01ff9ab4
+
+src/auto/itcm_01FF8F90_part_01FF9AB4.c:
+    complete
+    .text start:0x01ff9ab4 end:0x01ff9b38
+
+src/auto/itcm_01FF8F90_part_01FF9B38.c:
+    complete
+    .text start:0x01ff9b38 end:0x01ff9b50
+
+src/asm/code/itcm_sprite_bank_constants_01FF9B50.s:
+    complete
+    .text start:0x01ff9b50 end:0x01ff9b70
+
+src/auto/itcm_01FF8F90_part_01FF9B70.c:
+    complete
+    .text start:0x01ff9b70 end:0x01ff9bcc
+
+src/auto/itcm_01FF8F90_part_01FF9BCC.c:
+    complete
+    .text start:0x01ff9bcc end:0x01ff9c34
+
+src/asm/code/asm_itcm_01FF8F90_part_01FF9C34.s:
+    complete
+    .text start:0x01ff9c34 end:0x01ff9ce8
+
+src/auto/itcm_01FF8F90_part_01FF9CE8.c:
+    complete
+    .text start:0x01ff9ce8 end:0x01ff9d38
+
+src/auto/itcm_01FF8F90_part_01FF9D38.c:
+    complete
+    .text start:0x01ff9d38 end:0x01ff9d88
+
+src/auto/itcm_01FF8F90_part_01FF9D88.c:
+    complete
+    .text start:0x01ff9d88 end:0x01ff9dd8
+
+src/auto/itcm_01FF8F90_part_01FF9DD8.c:
+    complete
+    .text start:0x01ff9dd8 end:0x01ff9e00
+
+src/auto/itcm_01FF8F90_part_01FF9E00.c:
+    complete
+    .text start:0x01ff9e00 end:0x01ff9e44
 
 src/auto/itcm_01FF9E44.c:
+    complete
     .text start:0x01ff9e44 end:0x01ff9ed0
 
 src/auto/itcm_01FF9ED0.c:
-    .text start:0x01ff9ed0 end:0x01ffada0
+    complete
+    .text start:0x01ff9ed0 end:0x01ffa068
 
-src/auto/itcm_01FFADA0.c:
-    .text start:0x01ffada0 end:0x01ffbd90
+src/auto/itcm_sprite_state_handlers.c:
+    complete
+    .text start:0x01ffa068 end:0x01ffa13c
+
+src/auto/itcm_01FFA13C.c:
+    complete
+    .text start:0x01ffa13c end:0x01ffada0
+
+src/auto/itcm_01FFADA0_part_01FFADA0.c:
+    complete
+    .text start:0x01ffada0 end:0x01ffb114
+
+src/asm/code/asm_itcm_01FFADA0_part_01FFB114.s:
+    complete
+    .text start:0x01ffb114 end:0x01ffb3d0
+
+src/auto/itcm_01FFADA0_part_01FFB3D0.c:
+    complete
+    .text start:0x01ffb3d0 end:0x01ffb5ec
+
+src/asm/code/asm_itcm_01FFADA0_part_01FFB5EC.s:
+    complete
+    .text start:0x01ffb5ec end:0x01ffb80c
+
+src/auto/itcm_01FFADA0_part_01FFB80C.c:
+    complete
+    .text start:0x01ffb80c end:0x01ffbd90
 
 src/auto/itcm_01FFBD90.c:
+    complete
     .text start:0x01ffbd90 end:0x01ffc778

@@ -61,8 +61,8 @@ if(update&&M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)!=3)ResetServerBrowse
 s32 AreAllConnectionMembers(s32 *playerIds,u32 count) {
  s32 IsConnectionMember();
  u32 i;
- if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_JOIN_FLAG)!=0 && M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)==4)return 1;
- for(i=0;i<count;i++) {
+   if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_JOIN_FLAG)!=0 && M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)==CONN_STATE_JOINING)return 1;
+  for(i=0;i<count;i++) {
  if(!IsConnectionMember(playerIds[i]))return 0;
  if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_JOIN_FLAG)!=0 && M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)==1)return 1;
  }return 1;
@@ -72,7 +72,6 @@ s32 AreAllConnectionMembers(s32 *playerIds,u32 count) {
    our slot is leaving when a peer session is running, release the NAT
    negotiation session and finally close the connection. */
 void DisconnectConnection(void) {
-    void *GetConnection(void);
     void CloseConnection(void);
     s32 SendMatchAddress(void);
     M2C_UNK GT2NotifyConnectionClosed(s32);
@@ -81,7 +80,7 @@ void DisconnectConnection(void) {
     s32 ReportConnectionCommandResult(void);
 
     M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_TARGET_ID) = 0;
-    if (M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 2) {
+    if (M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == CONN_STATE_HOST_WAITING) {
         CloseConnection();
         return;
     }
@@ -97,9 +96,9 @@ void DisconnectConnection(void) {
         CloseConnection();
         return;
     }
-    if (M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 4 ||
-        M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 5 ||
-        M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 6 ||
+    if (M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == CONN_STATE_JOINING ||
+        M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == CONN_STATE_JOINED ||
+        M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == CONN_STATE_CONNECTING ||
         M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 7 ||
         M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 0xb ||
         M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_STATE) == 0xc) {
@@ -168,14 +167,14 @@ void RefreshConnection(s32 refresh) {
     s32 b,c; void *p;
     if(refresh==0){CloseConnection();return;}
     ResetConnection();
-    if(M2C_FIELD(GetConnection(),u8*,0x15)==2 || M2C_FIELD(GetConnection(),u8*,0x15)==3) {
-        b=M2C_FIELD(GetConnection(),s32*,0x20c)==0;
+    if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==2 || M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==3) {
+        b=M2C_FIELD(GetConnection(),s32*,CONN_SESSION_TARGET_ID)==0;
         p=GetConnection();
-        c=GetSessionPlayerSlot(M2C_FIELD(GetConnection(),s32*,0x20c));
-        ((void (*)(s32,s32,s32,s32,s32,s32))M2C_FIELD(p,void**,0x464))(0,1,b,0,c,M2C_FIELD(GetConnection(),s32*,0x468));
-    } else if(M2C_FIELD(GetConnection(),u8*,0x15)==0) {
+        c=GetSessionPlayerSlot(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_TARGET_ID));
+        ((void (*)(s32,s32,s32,s32,s32,s32))M2C_FIELD(p,void**,CONN_SESSION_EVENT_CALLBACK))(0,1,b,0,c,M2C_FIELD(GetConnection(),s32*,CONN_SESSION_EVENT_DATA));
+    } else if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==0) {
         if(refresh==1){SendMatchmakingParameter(0);if(ReportMatchmakingResult())return;}
-    } else if(M2C_FIELD(GetConnection(),u8*,0x15)==1 && refresh==1)TryConnectToPeer(0,0,0);
+    } else if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==1 && refresh==1)TryConnectToPeer(0,0,0);
 }
 
 /* Unless the session is serving a match (mode 2/3), drop the GT2 connection and
@@ -240,7 +239,6 @@ s32 ClosePeerConnection(s32 playerId) {
 /* Close the connection's GT2 transport: flag the session teardown, fail the
  * connections held in the GT2 socket's connection table and clear the flag. */
 void CloseGt2Connection(void) {
-    void *GetConnection();
     M2C_UNK GT2NotifyConnectionClosed(s32);
 
     M2C_FIELD(GetConnection(), s8 *, CONN_SESSION_TEARDOWN) = 2;
@@ -279,12 +277,12 @@ void SendConnectionPacket(s8 arg0, s32 arg1) {
     switch (arg1) {
     case 2:
         p = GetConnection();
-        if (arg0 == M2C_FIELD((u8 *)p + M2C_FIELD(GetConnection(), u8 *, 0xd), u8 *, 0x2d0))
+        if (arg0 == M2C_FIELD((u8 *)p + M2C_FIELD(GetConnection(), u8 *, CONN_SESSION_PLAYER_COUNT), u8 *, CONN_SESSION_PEER_SLOTS))
             buf[0] = 1;
         else
             buf[0] = 0;
-        for (i = 1; i <= M2C_FIELD(GetConnection(), u8 *, 0xd); i++) {
-            if (arg0 == M2C_FIELD((u8 *)GetConnection() + i, u8 *, 0x2d0)) {
+        for (i = 1; i <= M2C_FIELD(GetConnection(), u8 *, CONN_SESSION_PLAYER_COUNT); i++) {
+            if (arg0 == M2C_FIELD((u8 *)GetConnection() + i, u8 *, CONN_SESSION_PEER_SLOTS)) {
                 buf[1] = i;
                 buf[2] = arg0;
                 break;
@@ -292,12 +290,12 @@ void SendConnectionPacket(s8 arg0, s32 arg1) {
         }
         break;
     case 3:
-        buf[0] = M2C_FIELD(GetConnection(), u16 *, 0x1b0);
-        buf[1] = (s32)M2C_FIELD(GetConnection(), u16 *, 0x1b0) >> 8;
+        buf[0] = M2C_FIELD(GetConnection(), u16 *, CONN_SESSION_SYNC_LATENCY);
+        buf[1] = (s32)M2C_FIELD(GetConnection(), u16 *, CONN_SESSION_SYNC_LATENCY) >> 8;
         break;
     }
     SendTransfer(arg1, arg0, buf, 4);
     p = GetConnection();
-    M2C_FIELD(p, u64 *, 0x1e0) = GetSystemTick();
+    M2C_FIELD(p, u64 *, CONN_SESSION_LAST_PACKET_TICK) = GetSystemTick();
 }
 

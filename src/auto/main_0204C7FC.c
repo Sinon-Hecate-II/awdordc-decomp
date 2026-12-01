@@ -88,7 +88,7 @@ void ghiDoConnect(GHIConnection *connection) {
 void ghiProcessConnected(GHIConnection *connection){
 s32 StringCompareN(void *,void *,s32);M2C_UNK ghiCallProgressCallback(void *,s32,s32);s32 SendBufferedData(void *);void ghiResetBuffer(void *);M2C_UNK ghiReceiveData(void *,void *,s32 *);
 M2C_UNK AssertFailed(M2C_UNK *,M2C_UNK *,M2C_UNK *,s32);
-extern M2C_UNK sUrlSchemeHttps,gGhttpAssertZero,gGhttpProcessFileName,data_020fd804;
+extern M2C_UNK sUrlSchemeHttps,gGhttpAssertZero,gGhttpProcessFileName,gGhiDoSecuringSessionName;
 u8 buf[1024];s32 size;
 if(!M2C_FIELD(connection,s32 *,0x168)){
 if(!StringCompareN(connection->url,&sUrlSchemeHttps,8)){
@@ -98,7 +98,7 @@ connection->state=3;ghiCallProgressCallback(connection,0,0);return;
 }
 if(connection->encryptorFlag){connection->state=3;ghiCallProgressCallback(connection,0,0);return;}
 if(!connection->encryptor&& connection->encryptorProcess(connection,(u8 *)connection+0x164)==3){
-AssertFailed(&gGhttpAssertZero,&gGhttpProcessFileName,&data_020fd804,0x146);return;
+AssertFailed(&gGhttpAssertZero,&gGhttpProcessFileName,&gGhiDoSecuringSessionName,0x146);return;
 }
 if(connection->buffer.pos>=connection->buffer.len)goto done;
 if(!SendBufferedData(connection))return;

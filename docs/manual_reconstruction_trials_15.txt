@@ -1,0 +1,23 @@
+IsFifoMessageReady entry (11155, 11206, 11421, 11205)
+entry (11155, 11206, 11421, 11205)
+Mb_IsGameCodeCompared entry (7102, 7134, 7237, 7133)
+entry (7102, 7134, 7237, 7133)
+func_0200fb0c entry (7225, 7254, 7629, 7253)
+entry (6703, 6732, 7107, 6731)
+CopySpritePaletteBlock entry (3889, 3923, 4121, 3923)
+entry (3889, 3923, 4121, 3923)
+Gti2_CloseUnlessClosed entry (2185, 2224, 2581, 2223)
+entry (2185, 2224, 2581, 2223)
+Sound_DispatchChannelCallback entry (6742, 6782, 7004, 6782)
+entry (6742, 6782, 7004, 6782)
+func_ov001_0216c1a0 entry (5172, 5216, 5566, 5215)
+entry (1605, 1649, 1999, 1648)
+IsFifoMessageReady no match
+Mb_IsGameCodeCompared no match
+func_0200fb0c no match
+CopySpritePaletteBlock exact
+entry (2185, 2224, 2581, 2223)
+entry (1605, 1649, 1999, 1648)
+Gti2_CloseUnlessClosed no match
+Sound_DispatchChannelCallback exact
+func_ov001_0216c1a0 no match

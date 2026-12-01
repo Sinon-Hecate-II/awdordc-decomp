@@ -3,6 +3,7 @@
 #include "ds3dsprite.h"
 #include "sprite_grid.h"
 #include "waypoint_panel.h"
+#include "unit_sprite.h"
 s32 IsSessionHost(void);
 s32 IsSessionGuest(void);
 s32 GetLocalPlayerIdForOverlay(void);
@@ -85,34 +86,34 @@ s32 IsWaypointOptionValid(s32 option) {
  * over the slot groups (previous/next), place the currently held unit into a
  * slot, or scroll the map view. The selected action is then passed to the
  * display refresh (FindObjectByZ) and stored as the list's current handle. */
-void HandleWaypointInput(void *arg0,int action){
+void HandleWaypointInput(void *listObj,int action){
 s32 IsSessionHost(void);s32 IsSessionGuest(void);s32 GetLocalPlayerIdForOverlay(void);s32 IsLinkSessionActive(void);
 s32 FindObjectByZ(s32);
-u8 *list=arg0;
+u8 *list=listObj;
 switch((u32)action){
 case 0:case 1:case 2:case 3:SelectSlot(list,action);break;
-case 27:action=list[7];break;
+case 27:action=list[WAYPOINT_LIST_SELECTED];break;
 case 4:case 5:case 6:case 7:SelectSlot(list,action-4);break;
-case 28:action=(u16)(list[7]+4);break;
+case 28:action=(u16)(list[WAYPOINT_LIST_SELECTED]+4);break;
 case 8:case 9:case 10:case 11:case 12:case 13:case 14:case 15:case 16:case 17:case 18:case 19:case 20:
 if(IsLinkSessionActive()){
-s32 canUseSlot;u8 slot=list[7];
+s32 canUseSlot;u8 slot=list[WAYPOINT_LIST_SELECTED];
 if(!IsLinkSessionActive())canUseSlot=0;
-else {u8 *owners=list+0x74;u8 owner=owners[slot];if(owner==GetLocalPlayerIdForOverlay())canUseSlot=1;else if(IsSessionHost() && ((u8)(owners[slot]==255)))canUseSlot=1;else canUseSlot=0;}
+else {u8 *owners=list+WAYPOINT_LIST_IDS;u8 owner=owners[slot];if(owner==GetLocalPlayerIdForOverlay())canUseSlot=1;else if(IsSessionHost() && ((u8)(owners[slot]==WAYPOINT_NO_PLAYER)))canUseSlot=1;else canUseSlot=0;}
 if(!canUseSlot){
 s32 playerId=GetLocalPlayerIdForOverlay();u8 i; s32 foundSlot;
-for(i=0;i<list[4];i++){if(playerId==M2C_FIELD(list+i,u8 *,0x74)){foundSlot=(s8)i;goto found_slot;}}
+for(i=0;i<list[WAYPOINT_LIST_COUNT];i++){if(playerId==M2C_FIELD(list+i,u8 *,WAYPOINT_LIST_IDS)){foundSlot=(s8)i;goto found_slot;}}
 foundSlot=-1;
 found_slot:SelectSlot(list,foundSlot);
 }}
 SetSlotValue(list,action-8);
 break;
-case 29:action=(u16)(list[8]+8);break;
+case 29:action=(u16)(list[WAYPOINT_LIST_OPTION]+8);break;
 case 21:case 22:case 23:case 24:SelectSlot(list,action-21);break;
-case 30:action=(u16)(list[7]+21);break;
-case 25:M2C_FIELD(M2C_FIELD(list,void **,0xdc),u16 *,0x68)=list[0xe4]+list[7];M2C_FIELD(M2C_FIELD(list,void **,0xdc),u16 *,0x6a)=list[0xe5]+list[7];break;
+case 30:action=(u16)(list[WAYPOINT_LIST_SELECTED]+21);break;
+case 25:M2C_FIELD(M2C_FIELD(list,void **,0xdc),u16 *,0x68)=list[0xe4]+list[WAYPOINT_LIST_SELECTED];M2C_FIELD(M2C_FIELD(list,void **,0xdc),u16 *,0x6a)=list[0xe5]+list[WAYPOINT_LIST_SELECTED];break;
 }
-M2C_FIELD(list,s32 *,0xe0)=FindObjectByZ(action);
+M2C_FIELD(list,s32 *,WAYPOINT_LIST_UNIT)=FindObjectByZ(action);
 }
 
 /* Player id owning waypoint-list slot `slot` (WAYPOINT_NO_PLAYER when unowned). */
@@ -170,14 +171,14 @@ u8 GetWaypointOption(void *list) {
  * slot's sub-cell so an unused slot shows nothing. */
 void RefreshWaypointSlotSprite(void *list, s32 slot, s32 groupFirst) {
     M2C_UNK RemoveSpriteCell(void *, M2C_UNK);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 active;
     s32 count;
     void *sprite;
     count = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT);
     sprite = M2C_FIELD(list + slot * 4, void **, WAYPOINT_LIST_SLOTS);
     if (slot < groupFirst + count) {
-        func_020aad18(sprite);
+        RefreshUnitSpriteCell(sprite);
         return;
     }
     sprite = M2C_FIELD(sprite, void **, DS3D_SPRITE_CELLS);
@@ -192,17 +193,18 @@ s8 GetWaypointListCount(void *list) {
     return M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT);
 }
 
-/* Re-initialize a 26-slot waypoint/segment list. Each slot (p+i*4, +0x78) is a
- * segment; seg+0x64 is its sub-object whose +0x12 entry count tells whether it
- * is active. In mode 0 (path), slots 0-20 are (re)built for the current path
- * state (RefreshWaypointSlotSprite) or cleared (func_020aad18), and slots 21-25 are
- * released if active; in mode 1 (grid), slots 0-20 are released and 21-25 built.
- * The list's head/tail next-pointers are re-linked to the active range, then the
- * display is refreshed (HandleWaypointInput). */
+/* Re-initialize a 26-slot waypoint/segment list. Each slot (p+i*4,
+ * WAYPOINT_LIST_SLOTS) is a segment whose DS3D_SPRITE_CELLS sub-object tells
+ * (via SPRITE_CELL_LIST_USED) whether it is active. In mode 0 (path), slots 0-20
+ * are (re)built for the current path state (RefreshWaypointSlotSprite) or rebuilt
+ * by RefreshUnitSpriteCell, and slots 21-25 are released if active; in mode 1
+ * (grid), slots 0-20 are released and 21-25 built. The active range's first and
+ * last slots get their left/right unit-sprite links set, then the display is
+ * refreshed (HandleWaypointInput). */
 void SetWaypointListLayout(void *list, s32 mode) {
     s32 IsLinkSessionActive(void);
     M2C_UNK RemoveSpriteCell(void *, M2C_UNK);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 InRange(s32, s32, s32);
     void HandleWaypointInput(void *, s32);
     u32 i;
@@ -220,21 +222,21 @@ void SetWaypointListLayout(void *list, s32 mode) {
             if (!InRange(i, 21, 24)) {
                 if (InRange(i, 0, 3)) RefreshWaypointSlotSprite(list, i, 0);
                 else if (InRange(i, 4, 7)) RefreshWaypointSlotSprite(list, i, 4);
-                else func_020aad18(M2C_FIELD(list + i * 4, void **, 0x78));
+                else RefreshUnitSpriteCell(M2C_FIELD(list + i * 4, void **, WAYPOINT_LIST_SLOTS));
             } else {
-                sub = M2C_FIELD(M2C_FIELD(list + i * 4, void **, 0x78), void **, 0x64);
-                if (M2C_FIELD(sub, u8 *, 0x12)) active = 1;
+                sub = M2C_FIELD(M2C_FIELD(list + i * 4, void **, WAYPOINT_LIST_SLOTS), void **, DS3D_SPRITE_CELLS);
+                if (M2C_FIELD(sub, u8 *, SPRITE_CELL_LIST_USED)) active = 1;
                 else active = 0;
                 if (active & 255) RemoveSpriteCell(sub, 1);
             }
             i = (u8)(i + 1);
         } while (i < 26);
-        M2C_FIELD(M2C_FIELD(list, void **, 0x78), s16 *, 0x6c) = M2C_FIELD(list, s8 *, 4) - 1;
-        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, 4) - 1) * 4, void **, 0x78), s16 *, 0x6e) = 0;
-        M2C_FIELD(M2C_FIELD(list, void **, 0x88), s16 *, 0x6c) = M2C_FIELD(list, s8 *, 4) + 3;
-        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, 4) + 3) * 4, void **, 0x78), s16 *, 0x6e) = 4;
-        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, 0x6c) = M2C_FIELD(list, s8 *, 4) - 1;
-        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, 0x6e) = 0;
+        M2C_FIELD(M2C_FIELD(list, void **, WAYPOINT_LIST_SLOTS), s16 *, UNIT_SPRITE_LEFT) = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) - 1;
+        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) - 1) * 4, void **, WAYPOINT_LIST_SLOTS), s16 *, UNIT_SPRITE_RIGHT) = 0;
+        M2C_FIELD(M2C_FIELD(list, void **, WAYPOINT_LIST_SLOTS + 4 * 4), s16 *, UNIT_SPRITE_LEFT) = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) + 3;
+        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) + 3) * 4, void **, WAYPOINT_LIST_SLOTS), s16 *, UNIT_SPRITE_RIGHT) = 4;
+        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, UNIT_SPRITE_LEFT) = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) - 1;
+        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, UNIT_SPRITE_RIGHT) = 0;
         break;
     case 1:
         M2C_FIELD(list, s8 *, 0xe5) = 21;
@@ -243,19 +245,19 @@ void SetWaypointListLayout(void *list, s32 mode) {
         do {
             if (j >= 21) {
                 if (InRange(j, 21, 24)) RefreshWaypointSlotSprite(list, j, 21);
-                else func_020aad18(M2C_FIELD(list + j * 4, void **, 0x78));
+                else RefreshUnitSpriteCell(M2C_FIELD(list + j * 4, void **, WAYPOINT_LIST_SLOTS));
             } else {
-                sub = M2C_FIELD(M2C_FIELD(list + j * 4, void **, 0x78), void **, 0x64);
-                if (M2C_FIELD(sub, u8 *, 0x12)) active = 1;
+                sub = M2C_FIELD(M2C_FIELD(list + j * 4, void **, WAYPOINT_LIST_SLOTS), void **, DS3D_SPRITE_CELLS);
+                if (M2C_FIELD(sub, u8 *, SPRITE_CELL_LIST_USED)) active = 1;
                 else active = 0;
                 if (active & 255) RemoveSpriteCell(sub, 1);
             }
             j = (u8)(j + 1);
         } while (j < 26);
-        M2C_FIELD(M2C_FIELD(list, void **, 0xcc), s16 *, 0x6c) = M2C_FIELD(list, s8 *, 4) + 20;
-        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, 4) + 20) * 4, void **, 0x78), s16 *, 0x6e) = 21;
-        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, 0x6c) = M2C_FIELD(list, s8 *, 4) + 20;
-        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, 0x6e) = 21;
+        M2C_FIELD(M2C_FIELD(list, void **, 0xcc), s16 *, UNIT_SPRITE_LEFT) = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) + 20;
+        M2C_FIELD(M2C_FIELD(list + (M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) + 20) * 4, void **, WAYPOINT_LIST_SLOTS), s16 *, UNIT_SPRITE_RIGHT) = 21;
+        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, UNIT_SPRITE_LEFT) = M2C_FIELD(list, s8 *, WAYPOINT_LIST_COUNT) + 20;
+        M2C_FIELD(M2C_FIELD(list, void **, 0xdc), s16 *, UNIT_SPRITE_RIGHT) = 21;
         break;
     }
     HandleWaypointInput(list, 25);

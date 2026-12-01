@@ -1,0 +1,37 @@
+[
+  {
+    "symbol": "data_ov005_02220018",
+    "source": "src/auto/data_records_display_layout_a.c",
+    "address": "0x02220018",
+    "size": 24,
+    "description": "Two display-layout records, each six halfwords. Individual fields remain unknown."
+  },
+  {
+    "symbol": "data_ov005_02220030",
+    "source": "src/auto/data_records_display_layout_b.c",
+    "address": "0x02220030",
+    "size": 24,
+    "description": "Two six-halfword display-layout records copied to the main/sub screen configuration before Apply3DSpriteLayout."
+  },
+  {
+    "symbol": "data_ov005_02220048",
+    "source": "src/auto/data_records_interpolation_targets.c",
+    "address": "0x02220048",
+    "size": 16,
+    "description": "Eight cyclic targets for the records-panel interpolation, selected at six-frame intervals."
+  },
+  {
+    "symbol": "data_ov005_02220058",
+    "source": "src/auto/data_records_auxiliary_words.c",
+    "address": "0x02220058",
+    "size": 32,
+    "description": "Halfword data referenced by overlay 005. Field meanings are not yet established."
+  },
+  {
+    "symbol": "data_ov005_02220078",
+    "source": "src/auto/data_records_layer_config.c",
+    "address": "0x02220078",
+    "size": 12,
+    "description": "Three 32-bit words; first halfword is used in a layer configuration. Remaining field meanings are unknown."
+  }
+]

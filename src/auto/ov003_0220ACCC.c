@@ -3,26 +3,28 @@
 #include "ov003_menu.h"
 #include "sound.h"
 
-/* Configures the path entries for the selected table index, using the simple path for 0/1 entries. */
-void func_ov003_0220accc(void *obj, s32 index) {
+/* Configure the unit-list help panel from menu layout `index`: copy its label
+ * count and, for the full layouts, point each label at its entry in
+ * gOv003HelpPanelLabels; the simple layouts (0/1 labels) hide the panel. */
+void Ov003_SetupHelpPanel(void *obj, s32 index) {
     extern u8 gUnitListLayouts[];
-    extern u8 data_ov003_02210a4c[];
+    extern u8 gOv003HelpPanelLabels[];
 
-    void *table = gUnitListLayouts + index * 16;
+    void *table = gUnitListLayouts + index * MENU_LAYOUT_SIZE;
     void *state;
     u8 count;
     u8 i;
     s32 active;
 
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x58), u8 *, 8) = M2C_FIELD(table, u8 *, 2);
-    state = M2C_FIELD(obj, void **, 0x58);
+    M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), u8 *, 8) = M2C_FIELD(table, u8 *, 2);
+    state = M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL);
     count = M2C_FIELD(state, u8 *, 8);
 
     if (count <= 1U) {
         goto simple;
     }
 
-    if (M2C_FIELD(M2C_FIELD(obj, void **, 0x3C), u8 *, 15) == 8) {
+    if (M2C_FIELD(M2C_FIELD(obj, void **, MENU_SELECTION), u8 *, MENU_SELECTION_MODE) == MENU_SELECT_MODE_SPLIT_ROWS) {
         active = 1;
     } else {
         active = 0;
@@ -31,22 +33,22 @@ void func_ov003_0220accc(void *obj, s32 index) {
     if (active & 255) {
     simple:
         M2C_FIELD(state, u8 *, 0) = 0;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x58), u8 *, 8) = 1;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x58), s16 *, 4) = 0xC0;
-        M2C_FIELD(M2C_FIELD(obj, void **, 0x58), s16 *, 6) = 6;
+        M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), u8 *, 8) = 1;
+        M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), s16 *, 4) = 0xC0;
+        M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), s16 *, 6) = OV003_HELP_PANEL_HIDE_STEP;
         return;
     }
 
     for (i = 0; i < count; i++) {
-        M2C_FIELD(state + i * 4, void **, 12) = data_ov003_02210a4c + M2C_FIELD(table + i, u8 *, 3) * 8;
-        state = M2C_FIELD(obj, void **, 0x58);
+        M2C_FIELD(state + i * 4, void **, 12) = gOv003HelpPanelLabels + M2C_FIELD(table + i, u8 *, 3) * 8;
+        state = M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL);
         count = M2C_FIELD(state, u8 *, 8);
     }
 
     M2C_FIELD(state, u8 *, 1) = 0;
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x58), u8 *, 0) = 1;
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x58), s16 *, 4) = 0xA0;
-    M2C_FIELD(M2C_FIELD(obj, void **, 0x58), s16 *, 6) = -4;
+    M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), u8 *, 0) = 1;
+    M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), s16 *, 4) = 0xA0;
+    M2C_FIELD(M2C_FIELD(obj, void **, OV003_MENU_HELP_PANEL), s16 *, 6) = OV003_HELP_PANEL_SHOW_STEP;
 }
 
 /* Handle one frame of the unit-list menu's input (up/down pick a row, left/right
@@ -66,7 +68,7 @@ void Ov003_StepOptionCounter0(void *,s32);
 void Ov003_StepOptionCounter1(void *,s32);
 void ScrollA9SliderBy(void *,s32);
 void MarkMenuSplitSelection(void *);
-void func_ov003_0220bbcc(void *);
+void Ov003_ReturnToMapConfirm(void *);
 s32 row,musicStart,sfxStart,active,touchRow,oldRow;u16 repeat,pressed;
 if(!((u32)(M2C_FIELD(menu,u8 *,MENU_FLAGS)<<31)>>31))return;
 row=Ov003_GetSelectedRowIndex(menu);
@@ -97,10 +99,10 @@ MarkMenuSplitSelection(menu);
 }
 
 if((M2C_FIELD(gKeyState,u16 *,0)&KEY_Y)&&!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE)){
-if(Ov003_IsSplitRowMode(menu)&&IsMenuAtRootMode(menu))func_ov003_0220bbcc(menu);active=0;
+if(Ov003_IsSplitRowMode(menu)&&IsMenuAtRootMode(menu))Ov003_ReturnToMapConfirm(menu);active=0;
 }
 if(active&&(M2C_FIELD(gKeyState,u16 *,0)&KEY_SELECT)&&!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE)){
-if(Ov003_IsSplitRowMode(menu)){PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_RESET));func_ov003_0220bcac(menu);PlaySoundEffect(SOUND_MENU_CONFIRM);MarkMenuSplitSelection(menu);}
+if(Ov003_IsSplitRowMode(menu)){PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_RESET));Ov003_ResetUnitListOptions(menu);PlaySoundEffect(SOUND_MENU_CONFIRM);MarkMenuSplitSelection(menu);}
 if(Ov003_IsCampaignSaveSlotMode(menu)){
 if(CampaignSaveSlotInUse(row)){RequestMenuMode(menu,2);PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_SUBMENU));CreateCampaignSaveSlotPanel(row,menu);PlaySoundEffect(SOUND_MENU_CONFIRM);}
 else PlaySoundEffect(SOUND_MENU_DENIED);
@@ -117,9 +119,9 @@ if((active&&(M2C_FIELD(gKeyState,u16 *,0)&(KEY_A|KEY_START))&&!M2C_FIELD(gTouchS
 else if((active&&(M2C_FIELD(gKeyState,u16 *,0)&KEY_B)&&!M2C_FIELD(gTouchState,u8 *,TOUCH_ACTIVE))||MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_CONFIRM))){
 PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_CONFIRM));Ov003_ConfirmRowValue(menu,(u16)oldRow);PlaySoundEffect(SOUND_MENU_CANCEL);active=0;
 }else if(active&&IsMenuAtRootMode(menu)&&MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_BACK))){
-if(Ov003_IsSplitRowMode(menu))func_ov003_0220bbcc(menu);active=0;
+if(Ov003_IsSplitRowMode(menu))Ov003_ReturnToMapConfirm(menu);active=0;
 }else if(active&&MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_RESET))){
-if(Ov003_IsSplitRowMode(menu)){PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_RESET));func_ov003_0220bcac(menu);PlaySoundEffect(SOUND_MENU_CONFIRM);MarkMenuSplitSelection(menu);}active=0;
+if(Ov003_IsSplitRowMode(menu)){PressWaypointSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_RESET));Ov003_ResetUnitListOptions(menu);PlaySoundEffect(SOUND_MENU_CONFIRM);MarkMenuSplitSelection(menu);}active=0;
 }
 if(Ov003_IsCampaignSaveSlotMode(menu)){if(CampaignSaveSlotInUse(oldRow))EnableMenuSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_SUBMENU));else DisableMenuSprite(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_SUBMENU));}
 if(active&&IsMenuEnabled(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_SUBMENU))&&MenuSpriteIsClicked(M2C_FIELD(M2C_FIELD(menu,void **,MENU_BUTTONS),void **,MENU_BUTTON_SUBMENU))){
@@ -310,8 +312,11 @@ void MarkMenuSplitSelection(void *menu) {
     }
 }
 
-/* Updates the entity's linked object orientation and commits derived state to globals. */
-void func_ov003_0220bbcc(void *entity) {
+/* Back out of the unit list to the map-confirm screen (the Y key and the back
+ * button): advance and reset the back sprite's frame, enable the map confirm
+ * screen, resume the menu sprite, then copy the three split options out of the
+ * entity's linked object into gOptionBits. */
+void Ov003_ReturnToMapConfirm(void *entity) {
     M2C_UNK Sprite_ResumeAnimation(void *);
     M2C_UNK PlaySoundEffect(s32);
     M2C_UNK EnableMapConfirm();

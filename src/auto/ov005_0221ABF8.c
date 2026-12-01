@@ -153,9 +153,9 @@ void ResultScoreRow_CountUp(void *row) {
  * its cell list from the sprite's position and size. */
 void RefreshResultPageSprite(void) {
     void *FindObjectByClass(M2C_UNK *);
-    M2C_UNK func_020aad18(s32);
+    M2C_UNK RefreshUnitSpriteCell(s32);
     extern M2C_UNK gResultsScreenClass;
-    func_020aad18(M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, RESULTS_SCREEN_PAGE));
+    RefreshUnitSpriteCell(M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, RESULTS_SCREEN_PAGE));
 }
 
 /* Results-screen dismiss step: once the player presses A, play the dismiss
@@ -285,11 +285,7 @@ void ResultScoreRow_CountUpEntry(void *row) {
     ResultScoreRow_CountUp(row);
 }
 
-/* Create the result screen's slide transition object: a slide of the slide class
- * under the owner's parent, with the slide vtable and a back pointer to the owner
- * (whose child count it raises), its timer/Y/active fields set, and the page
- * sprite it slides taken from the results screen.  Does nothing when the sprite
- * cannot be allocated. */
+/* Create the results-screen wipe sprite, attach it to its owner, and use the results page sprite as its slide target. */
 void CreateResultSlideObject(void *owner) {
     void *CreateSpriteFromClass(M2C_UNK *, s32);
     void *FindObjectByClass(M2C_UNK *);
@@ -310,7 +306,7 @@ void CreateResultSlideObject(void *owner) {
     M2C_FIELD(slide, s32 *, RESULT_SLIDE_TIMER) = 0;
     M2C_FIELD(slide, s32 *, RESULT_SLIDE_Y) = 0x20;
     M2C_FIELD(slide, s8 *, RESULT_SLIDE_ACTIVE) = 1;
-    M2C_FIELD(slide, s32 *, 0x34) = (s32) M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, 0x38);
+    M2C_FIELD(slide, s32 *, 0x34) = (s32) M2C_FIELD(FindObjectByClass(&gResultsScreenClass), s32 *, RESULTS_SCREEN_PAGE);
 }
 
 /* Class-script action thunk: refresh the results screen's page sprite. */

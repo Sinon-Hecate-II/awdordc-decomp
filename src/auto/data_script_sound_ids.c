@@ -1,0 +1,3 @@
+/* Text-script sound effect index to sound ID. */
+#include "common.h"
+s32 gScriptSoundIds[8] = {0xf1, 0xf2, 0xf3, 0xf4, 0xf5, 0xf6, 0xfb, 0x10d};

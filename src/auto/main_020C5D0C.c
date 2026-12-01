@@ -245,6 +245,107 @@ s32 CanJoinUnitAtCursor(void) {
     return 0;
 }
 
+/* Battle-command availability for Capture: 0 when the unit under the cursor can
+ * capture a property, 2 when it cannot.  Joining or loading another unit blocks
+ * the command; otherwise the move-range grid is cleared and the unit's own cell
+ * made passable, then the reachable enemy and neutral properties are counted. */
+s32 CanCapturePropertyAtCursor(void) {
+    s32 CanJoinUnitAtCursor();
+    s32 CanLoadUnitAtCursor();
+    M2C_UNK FillMapLayer(s32);
+    s32 CollectCapturableProperties();
+    extern void **gCurrentMap;
+    void *base;
+    s16 cursorY;
+    s16 cursorX;
+
+    if (CanJoinUnitAtCursor() == 0) {
+        return 2;
+    }
+    if (CanLoadUnitAtCursor() == 0) {
+        return 2;
+    }
+    FillMapLayer(-1);
+    base = *gCurrentMap;
+    cursorY = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
+    cursorX = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
+    M2C_FIELD(M2C_FIELD((s8 *)base + cursorY * 4, u8 **, MAP_GRID), u8 *, cursorX) = 0;
+    if (CollectCapturableProperties() != 0) {
+        return 0;
+    }
+    return 2;
+}
+
+/* Availability of the Missile command: 0 when the unit under the cursor can
+ * reach a loaded missile silo this turn, 2 when it cannot.  Joining or loading
+ * another unit blocks the command; otherwise the move-range grid is cleared and
+ * the unit's own cell made passable, then the reachable silos are counted. */
+s32 CanLaunchMissileAtCursor(void) {
+    s32 CanJoinUnitAtCursor();
+    s32 CanLoadUnitAtCursor();
+    M2C_UNK FillMapLayer(s32);
+    s32 CollectReachableMissileSilos();
+    extern void **gCurrentMap;
+    void *base;
+    s16 cursorY;
+    s16 cursorX;
+
+    if (CanJoinUnitAtCursor() == 0) {
+        return 2;
+    }
+    if (CanLoadUnitAtCursor() == 0) {
+        return 2;
+    }
+    FillMapLayer(-1);
+    base = *gCurrentMap;
+    cursorY = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
+    cursorX = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
+    M2C_FIELD(M2C_FIELD((s8 *)base + cursorY * 4, u8 **, MAP_GRID), u8 *, cursorX) = 0;
+    if (CollectReachableMissileSilos() != 0) {
+        return 0;
+    }
+    return 2;
+}
+
+/* Returns 0 on success, 2 if the attempted move/attack is blocked. */
+s32 CanAttackAtCursor(void) {
+    extern void **gCurrentMap;
+    extern u8 gUnitMaxAttackRange[], gUnitMinAttackRange[];
+    s32 GetHeldDirection(s32);
+    s32 IsMobileIndirectUnitKind(s32);
+    s32 func_0209f990(void);
+    s32 FillMapLayer(s32);
+    void MarkUnitAttackRingCells(s32, s32, void *);
+    void *base;
+    s32 x, y;
+
+    if (GetHeldDirection(0) != 0 || GetHeldDirection(1) != 0) {
+        return 2;
+    }
+    base = *gCurrentMap;
+    y = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
+    x = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
+    if (M2C_FIELD(base, u8 *, x + M2C_FIELD((u8 *)base + y * 2, u16 *, MAP_ROW_OFFSETS)) != 0) {
+        return 2;
+    }
+    if (x != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_X) || y != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_Y)) {
+        s32 id = ((BattleMapUnitHead *)M2C_FIELD(base, void **, MAP_CURSOR_UNIT))->kind;
+        if (gUnitMaxAttackRange[id * 0x70] != 1 && IsMobileIndirectUnitKind(id) == 0) {
+            return 2;
+        }
+    }
+    if (gUnitMinAttackRange[((BattleMapUnitHead *)M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT))->kind * 0x70] == 0) {
+        return 2;
+    }
+    FillMapLayer(-1);
+    base = *gCurrentMap;
+    MarkUnitAttackRingCells(M2C_FIELD(base, s16 *, MAP_CURSOR_X), M2C_FIELD(base, s16 *, MAP_CURSOR_Y), M2C_FIELD(base, void **, MAP_CURSOR_UNIT));
+    if (func_0209f990() != 0) {
+        return 0;
+    }
+    return 2;
+}
+
 /* Whether a unit load is being aimed at the cursor, in the 0 = yes, 2 = no
  * convention the command checks use: the cursor's unit can be loaded into the
  * transport on the tile the cursor points at. */
@@ -382,107 +483,6 @@ s32 CanSubmergeUnitAtCursor(void) {
  if(CanJoinUnitAtCursor()==0)return 2;
  if(CanLoadUnitAtCursor()==0)return 2;
  return 0;
-}
-
-/* Battle-command availability for Capture: 0 when the unit under the cursor can
- * capture a property, 2 when it cannot.  Joining or loading another unit blocks
- * the command; otherwise the move-range grid is cleared and the unit's own cell
- * made passable, then the reachable enemy and neutral properties are counted. */
-s32 CanCapturePropertyAtCursor(void) {
-    s32 CanJoinUnitAtCursor();
-    s32 CanLoadUnitAtCursor();
-    M2C_UNK FillMapLayer(s32);
-    s32 CollectCapturableProperties();
-    extern void **gCurrentMap;
-    void *base;
-    s16 cursorY;
-    s16 cursorX;
-
-    if (CanJoinUnitAtCursor() == 0) {
-        return 2;
-    }
-    if (CanLoadUnitAtCursor() == 0) {
-        return 2;
-    }
-    FillMapLayer(-1);
-    base = *gCurrentMap;
-    cursorY = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
-    cursorX = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
-    M2C_FIELD(M2C_FIELD((s8 *)base + cursorY * 4, u8 **, MAP_GRID), u8 *, cursorX) = 0;
-    if (CollectCapturableProperties() != 0) {
-        return 0;
-    }
-    return 2;
-}
-
-/* Availability of the Missile command: 0 when the unit under the cursor can
- * reach a loaded missile silo this turn, 2 when it cannot.  Joining or loading
- * another unit blocks the command; otherwise the move-range grid is cleared and
- * the unit's own cell made passable, then the reachable silos are counted. */
-s32 CanLaunchMissileAtCursor(void) {
-    s32 CanJoinUnitAtCursor();
-    s32 CanLoadUnitAtCursor();
-    M2C_UNK FillMapLayer(s32);
-    s32 CollectReachableMissileSilos();
-    extern void **gCurrentMap;
-    void *base;
-    s16 cursorY;
-    s16 cursorX;
-
-    if (CanJoinUnitAtCursor() == 0) {
-        return 2;
-    }
-    if (CanLoadUnitAtCursor() == 0) {
-        return 2;
-    }
-    FillMapLayer(-1);
-    base = *gCurrentMap;
-    cursorY = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
-    cursorX = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
-    M2C_FIELD(M2C_FIELD((s8 *)base + cursorY * 4, u8 **, MAP_GRID), u8 *, cursorX) = 0;
-    if (CollectReachableMissileSilos() != 0) {
-        return 0;
-    }
-    return 2;
-}
-
-/* Returns 0 on success, 2 if the attempted move/attack is blocked. */
-s32 CanAttackAtCursor(void) {
-    extern void **gCurrentMap;
-    extern u8 gUnitMaxAttackRange[], gUnitMinAttackRange[];
-    s32 GetHeldDirection(s32);
-    s32 IsMobileIndirectUnitKind(s32);
-    s32 func_0209f990(void);
-    s32 FillMapLayer(s32);
-    void MarkUnitAttackRingCells(s32, s32, void *);
-    void *base;
-    s32 x, y;
-
-    if (GetHeldDirection(0) != 0 || GetHeldDirection(1) != 0) {
-        return 2;
-    }
-    base = *gCurrentMap;
-    y = M2C_FIELD(base, s16 *, MAP_CURSOR_Y);
-    x = M2C_FIELD(base, s16 *, MAP_CURSOR_X);
-    if (M2C_FIELD(base, u8 *, x + M2C_FIELD((u8 *)base + y * 2, u16 *, MAP_ROW_OFFSETS)) != 0) {
-        return 2;
-    }
-    if (x != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_X) || y != M2C_FIELD(base, s16 *, MAP_CURSOR_OLD_Y)) {
-        s32 id = ((BattleMapUnitHead *)M2C_FIELD(base, void **, MAP_CURSOR_UNIT))->kind;
-        if (gUnitMaxAttackRange[id * 0x70] != 1 && IsMobileIndirectUnitKind(id) == 0) {
-            return 2;
-        }
-    }
-    if (gUnitMinAttackRange[((BattleMapUnitHead *)M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT))->kind * 0x70] == 0) {
-        return 2;
-    }
-    FillMapLayer(-1);
-    base = *gCurrentMap;
-    MarkUnitAttackRingCells(M2C_FIELD(base, s16 *, MAP_CURSOR_X), M2C_FIELD(base, s16 *, MAP_CURSOR_Y), M2C_FIELD(base, void **, MAP_CURSOR_UNIT));
-    if (func_0209f990() != 0) {
-        return 0;
-    }
-    return 2;
 }
 
 /* Availability of the Dive command: offered only while the unit under the

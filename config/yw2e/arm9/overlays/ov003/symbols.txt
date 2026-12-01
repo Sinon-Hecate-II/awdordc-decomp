@@ -297,7 +297,7 @@ Ov003_ExitMapSelect kind:function(arm,size=0x20) addr:0x021f35d8
 Ov003_UpdateMapConfirmState kind:function(arm,size=0x50) addr:0x021f35f8
 Ov003_EnterMatchScene kind:function(arm,size=0x40) addr:0x021f3648
 Ov003_InitBattleSetup kind:function(arm,size=0x664) addr:0x021f3688
-DestroyOv003BattleSetup kind:function(arm,size=0x108) addr:0x021f3cec
+Ov003BattleSetup_Delete kind:function(arm,size=0x108) addr:0x021f3cec
 Ov003BattleSetupMenu_Delete kind:function(arm,size=0x14) addr:0x021f3df4
 Ov003BattleSetup_Destroy kind:function(arm,size=0x100) addr:0x021f3e08
 Ov003BattleSetupMenu_Destroy kind:function(arm,size=0x4) addr:0x021f3f08
@@ -415,7 +415,7 @@ Ov003_IsLinkSessionGuest kind:function(arm,size=0x2c) addr:0x02200ca8
 RequestBattleSceneMatchStart4 kind:function(arm,size=0x18) addr:0x02200cd4
 Ov003_GetEntryValueIconTile kind:function(arm,size=0x94) addr:0x02200cec
 Ov003_GetEntryValueTextId kind:function(arm,size=0x48) addr:0x02200d80
-func_ov003_02200dc8 kind:function(arm,size=0x54) addr:0x02200dc8
+Ov003_SelectSetupMenuEntry kind:function(arm,size=0x54) addr:0x02200dc8
 Ov003_UpdateSetupMenuButtons kind:function(arm,size=0xc8) addr:0x02200e1c
 func_ov003_02200ee4 kind:function(arm,size=0x61c) addr:0x02200ee4
 Ov003_IsSetupPlayerSelectLayout kind:function(arm,size=0x1c) addr:0x02201500
@@ -589,7 +589,7 @@ Ov003_SetRowAnimation kind:function(arm,size=0x24) addr:0x0220a698
 func_ov003_0220a6bc kind:function(arm,size=0x1a8) addr:0x0220a6bc
 func_ov003_0220a864 kind:function(arm,size=0x3f4) addr:0x0220a864
 Ov003_UpdateHelpPanelSlide kind:function(arm,size=0x74) addr:0x0220ac58
-func_ov003_0220accc kind:function(arm,size=0xe8) addr:0x0220accc
+Ov003_SetupHelpPanel kind:function(arm,size=0xe8) addr:0x0220accc
 Ov003_HandleMenuInput kind:function(arm,size=0xa04) addr:0x0220adb4
 ScrollBar_GetValue kind:function(arm,size=0x8) addr:0x0220b7b8
 Ov003_AnimateUnitListButtons kind:function(arm,size=0x3c) addr:0x0220b7c0
@@ -601,8 +601,8 @@ Ov003_StepOptionCounter1 kind:function(arm,size=0xd0) addr:0x0220b9a0
 ScrollA9SliderBy kind:function(arm,size=0xd0) addr:0x0220ba70
 IsMenuSplitOptionRow kind:function(arm,size=0x48) addr:0x0220bb40
 MarkMenuSplitSelection kind:function(arm,size=0x44) addr:0x0220bb88
-func_ov003_0220bbcc kind:function(arm,size=0xe0) addr:0x0220bbcc
-func_ov003_0220bcac kind:function(arm,size=0x2bc) addr:0x0220bcac
+Ov003_ReturnToMapConfirm kind:function(arm,size=0xe0) addr:0x0220bbcc
+Ov003_ResetUnitListOptions kind:function(arm,size=0x2bc) addr:0x0220bcac
 Ov003_GetSelectedUnitClickedTile kind:function(arm,size=0x8) addr:0x0220bf68
 Ov003_ClearSubSpriteLayer1 kind:function(arm,size=0x28) addr:0x0220bf70
 func_ov003_0220bf98 kind:function(arm,size=0x150) addr:0x0220bf98
@@ -725,12 +725,12 @@ data_ov003_0220fc60 kind:data(any) addr:0x0220fc60
 gSceneConfig kind:data(any) addr:0x0220fc78
 gSceneLayerOverrides kind:data(any) addr:0x0220fc88
 gSceneLayerOverridesSub kind:data(any) addr:0x0220fc98
-data_ov003_0220fca8 kind:data(any) addr:0x0220fca8
+gMapCategoryListTable kind:data(any) addr:0x0220fca8
 data_ov003_0220fcb4 kind:data(any) addr:0x0220fcb4
-data_ov003_0220fcdc kind:data(any) addr:0x0220fcdc
+gOv003BattleSetupObjectClass kind:data(any) addr:0x0220fcdc
 gOv003BattleSetupMenuVTable kind:data(any) addr:0x0220fd9c
 gOv003BattleSetupVTable kind:data(any) addr:0x0220fdac
-data_ov003_0220fdb8 kind:data(any) addr:0x0220fdb8
+gMapCategoryListItemIds kind:data(any) addr:0x0220fdb8
 data_ov003_0220fde4 kind:data(any) addr:0x0220fde4
 data_ov003_0220fde6 kind:data(any) addr:0x0220fde6
 data_ov003_0220fde8 kind:data(any) addr:0x0220fde8
@@ -837,7 +837,7 @@ data_ov003_022109cc kind:data(any) addr:0x022109cc
 data_ov003_022109d4 kind:data(any) addr:0x022109d4
 data_ov003_022109e0 kind:data(any) addr:0x022109e0
 data_ov003_022109ec kind:data(any) addr:0x022109ec
-data_ov003_02210a4c kind:data(any) addr:0x02210a4c
+gOv003HelpPanelLabels kind:data(any) addr:0x02210a4c
 data_ov003_02210ac4 kind:data(any) addr:0x02210ac4
 data_ov003_02210b0c kind:data(any) addr:0x02210b0c
 data_ov003_02210c44 kind:data(any) addr:0x02210c44

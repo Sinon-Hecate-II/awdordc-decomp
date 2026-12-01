@@ -1,0 +1,265 @@
+/* Split from main_0208EE90.c; original range 0x0208F404–0x0208F478. */
+#include "common.h"
+#include "battle_map.h"
+#include "sound.h"
+#include "ds3dsprite.h"
+extern M2C_UNK gSoundTimerState;
+extern u32 gSoundTimerTicks[9], gSoundTimerElapsed[9];
+extern s32 gCurrentMusicTrack;
+
+#pragma push
+#pragma optimization_level 3
+M2C_UNK func_0208ee90(void *p);
+#pragma pop
+/* Forward to the key-driven 3D sprite number editor/drawer func_0208ee90. */
+M2C_UNK func_0208f3a4(void *p);
+
+/* Create a number-display sprite in `mode` (the engine it is made on) and set it
+ * up to show nine empty digits; nothing happens when it could not be made. */
+void CreateNumberDisplay(M2C_UNK mode);
+
+/* Delayed-call task step: count the delay (DS3D_CALL_DELAY) down; once it is
+ * over, run the function the task stored (DS3D_CALL_FUNCTION, no argument) and
+ * carry on with the task sprite's animation. */
+void UpdateDelayedCallTask(void *task);
+
+#pragma opt_common_subs off
+u16 Crc16(u8 *arg0, s32 arg1) {
+    u32 crc = 0;
+    u32 byte;
+    s32 i;
+    u32 poly;
+
+    if (arg1 > 0) {
+        poly = 0x18003;
+        do {
+            byte = *arg0;
+            i = 0;
+            do {
+                crc = crc << 1;
+                if (crc & 0x10000) {
+                    crc = crc << 16;
+                    crc = poly ^ (crc >> 16);
+                }
+                byte = byte << 17;
+                crc = crc << 16;
+                byte = byte >> 16;
+                crc = crc >> 16;
+                if (byte & 0x100) {
+                    crc = crc ^ 1;
+                }
+                i = i + 1;
+            } while (i < 8);
+            arg1 = arg1 - 1;
+            arg0 = arg0 + 1;
+        } while (arg1 > 0);
+    }
+    return (u16)crc;
+}
+#pragma opt_common_subs reset
+/* Non-deleting destructor of the base 3D-sprite class (g3DSpriteVtable slot 0):
+ * the base sprite owns nothing to release, so it does nothing. Its deleting
+ * twin is the free-and-return destructor at 0x0208f47c. */
+void G3DSprite_Destroy(void);
+
+/* Deleting destructor of an empty class: free the object, then return it. */
+s32 func_0208f47c(s32 object);
+
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f494). */
+void func_0208f490(void);
+
+/* Deleting destructor of an empty class: free the object, then return it. */
+s32 func_0208f494(s32 object);
+
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f4ac). */
+void func_0208f4a8(void);
+
+/* Deleting destructor of an empty class: free the object, then return it. */
+s32 func_0208f4ac(s32 object);
+
+/* Non-deleting destructor at a class vtable's slot 0: the class owns nothing to
+ * release, so it does nothing (its deleting twin is func_0208f4c4). */
+void func_0208f4c0(void);
+
+/* Deleting destructor of an empty class: free the object, then return it. */
+s32 func_0208f4c4(s32 object);
+
+/* Capture the hardware tick at the start of a frame for the sound timer. */
+void SoundEngineStartFrameTimer(void);
+
+/* End-of-frame sound driver tick: measures the system ticks elapsed since the
+ * frame start and converts that, plus the pending per-slot tick counts, to the
+ * sound engine's time base (1000 / TICKS_TO_MS_DIVISOR per tick). */
+void SoundEngineUpdateTimers(void);
+
+/* Forward to the default music fade-out (over MUSIC_FADE_DEFAULT_FRAMES). */
+s32 func_0208f5cc(void);
+
+/* Start the front-end menu music (track 4). */
+void PlayMenuMusic(void);
+
+/* The console's language as an index the front end supports: the six localized
+ * languages map to themselves, anything else (unset or Korean) falls back to
+ * English. */
+s32 GetLanguageIndex(void);
+
+/* Runs the ov001 front end (title and menu screens): shuts down the FIFO
+ * receive handler, the IRQ mask, VBlank interrupts and the sound engine, loads
+ * resource set 2, then runs the overlay with the console's language on a
+ * temporary work buffer.  Afterwards it restores the handlers and interrupts,
+ * resets the sound engine and turns the display back on. */
+void RunFrontEndOverlay(void);
+
+/* Create a sprite object of the front-end sequence's state class for `owner` and
+ * install the sequence's vtable (its destroy method and draw callback) on it. */
+void CreateFrontEndSequenceSprite(M2C_UNK owner);
+
+/* Non-deleting destructor of the front-end sequence sprite
+ * (gFrontEndSequenceVtable slot 0): it owns nothing to release, so it is empty. */
+void FrontEndSequence_Destroy(void);
+
+/* Deleting destructor of an empty class: free the object, then return it. */
+s32 FrontEndSequence_Delete(s32 object);
+
+/* Return the music track currently playing (MUSIC_NONE when no track plays). */
+s32 GetCurrentMusicTrack(void);
+
+/* Switch the running music to `track`: unless it is already playing, cancel any
+ * pending fades, start the track, remember it, and mark its records-menu entry as
+ * heard. */
+s32 PlayMusicTrack(s32 track);
+
+/* Step of the music-play-after-fade sprite: start the track queued while the
+ * previous one faded out. */
+void PlayMusicAfterFadeStep(void *sprite);
+
+/* Switch the music to `track` across a fade: unless it is already playing, fade
+ * the current track out and spawn the object that starts `track` when the fade
+ * has finished. */
+void ChangeMusicTrackWithFade(s32 track);
+
+/* Record that no music track is playing. */
+void ClearCurrentMusicTrack(void);
+
+/* Music fade-out sprite's per-frame wait step: count MUSIC_FADE_FRAMES down and
+ * resume the sprite's animation (which stops the track) once it reaches zero. */
+void WaitForMusicFadeFrames(void *sprite);
+
+/* Fade the running music out over `frames` frames (0 means one frame) by
+ * spawning the fade-out timer object; does nothing when music is stopped. */
+void FadeOutMusicOverFrames(s32 frames);
+
+/* Fade the current music out over its default duration. */
+s32 FadeOutMusicDefault(void);
+
+/* TRUE while a music fade-out (gMusicFadeOutClass sprite) is still running. */
+u8 IsMusicFadingOut(void);
+
+/* Fade the music down to half volume (used while a voice or link panel talks over
+ * the battle). */
+void FadeMusicToHalfVolume(void);
+
+/* Fade the music back up to full volume (undoes FadeMusicToHalfVolume). */
+void FadeMusicToFullVolume(void);
+
+/* Fade both music players to `targetVolume` (0..SOUND_VOLUME_MAX) over `frames`
+ * frames without snapping the volume first; returns 0 while the sound system is
+ * off. */
+s32 FadeMusicToVolume(s32 targetVolume, s32 frames);
+
+/* Stop all music: delete the pending fade-out and play-after-fade sprite objects,
+ * cut the current track and mark that no track is playing. */
+void StopMusicAndFades(void);
+
+/* Class init callback of the delayed one-shot sound-effect sprite: clear its
+ * elapsed-frame counter so it waits the full delay before playing. */
+void InitDelayedSoundEffect(void *sprite);
+
+/* Update the delayed one-shot sound-effect sprite: count the elapsed frames and,
+ * once SOUND_EFFECT_DELAY is reached, play SOUND_EFFECT_ID at SOUND_EFFECT_VOLUME,
+ * pan it by SOUND_EFFECT_PAN and delete the sprite. */
+void UpdateDelayedSoundEffect(void *sprite);
+
+/* Spawn a delayed one-shot sound effect that plays `soundId` at maximum volume,
+ * centered, after `delay` frames. */
+void SpawnSoundEffectFullVolume(s32 soundId, s16 delay);
+
+/* Play the looping sound effect's sound once every SOUND_LOOP_INTERVAL frames. */
+void UpdateLoopingSoundEffect(void *sprite);
+
+/* Spawn the looping-sound-effect sprite; it repeats sound effect `effect` every
+ * `interval` frames for as long as it lives. */
+void StartLoopingSoundEffect(s32 effect, s32 interval);
+
+/* Stop every looping sound effect by deleting the loop sprite objects (the ones
+ * StartLoopingSoundEffect spawned). */
+void StopLoopingSoundEffects(void);
+
+/* Volume map sound effects play at: reduced while the view is zoomed out (small
+ * cells), full while it is zoomed in. */
+s32 GetSoundEffectVolume(void);
+
+/* Stereo pan (-32..32) for a sound played at map tile (tileX, tileY): based on
+ * the tile's screen x, clamped at the screen edges and eased across its width. */
+s32 MapTileToSoundPan(s32 tileX,s32 tileY);
+
+/* Play sound effect `soundId` at the map's current zoom-based effect volume,
+ * without panning it (used when it has no map tile to play at). */
+void PlaySoundAtCurrentVolume(s32 soundId);
+
+/* Play the packed sound effect `packedSoundId` on scripted sound slot 0 (any
+ * channel) at the current sound-effect volume. */
+void PlaySoundEffectOnChannel0(M2C_UNK packedSoundId);
+
+/* Play sound effect soundId at the current zoom-based volume and pan it by the
+ * map tile (tileX, tileY) it plays at. */
+void PlaySoundAtTile(s32 soundId, s32 tileX, s32 tileY);
+
+/* Spawn a delayed one-shot sound effect: record the effect id, the current
+ * zoom-based volume, the stereo pan of the tile it plays at and the delay. */
+void SpawnSoundEffectAtTile(s32 soundId, s32 tileX, s32 tileY, s32 delay);
+
+#pragma opt_common_subs on
+#pragma opt_strength_reduction on
+/* Bring the game's sound system up: initialise the SDK sound handles (one per
+ * sound slot), clear the driver state (disabled, no sound started this frame,
+ * frame counter stamped) and the per-frame played list, then open the sound
+ * player and configure it. */
+void InitSound(void);
+/* Intentional no-op step of InitSound: the release build has nothing to do
+ * here, but the start-up sequence still calls it before and after loading the
+ * main sound data. */
+void InitSoundNoOp(void);
+
+/* Bring the sound player up: take the driver's heap from the game heap, create
+ * the driver's own sound heap inside it, open the sound archive into that heap,
+ * initialise the archive's channels and the sound worker, then mark the driver
+ * enabled and apply its settings. */
+void OpenSoundPlayer(void);
+
+/* Shut the game's sound system down: reset the sound engine, destroy the driver's
+   sound heap and, when the raw heap block is still allocated, release it and
+   clear the state. */
+void ShutdownSound(void);
+
+/* Play a sound effect from a packed id: the high 16 bits name the archive the
+ * sound comes from (0 for a plain sequence), the low 16 bits the sequence or
+ * archive entry. */
+void Sound_PlayPackedId(M2C_UNK *player,s32 channel,u32 packedId);
+
+/* Fades out (or releases, when `fadeLength` is 0) the player voice at
+ * `player`: a tail-call thunk to Sound_FadeOutPlayerVoice. */
+void Sound_StopPlayerVoice(void *volatile *player, s32 fadeLength);
+
+#pragma opt_strength_reduction off
+/* Claims one of the SOUND_PLAYED_MAX per-frame sound-id slots for `soundId`:
+ * returns 1 and remembers the id when it has not been started yet this frame, 0
+ * when it already has.  A frame change clears the list first. */
+s32 Sound_ClaimPlaySlot(s32 soundId);
+/* Plays packed sound `soundId` on the sound-effect player, at most once per
+ * frame: returns 0 while the sound system is off or the sound was already
+ * started this frame, 1 once it was handed to the driver. */
+s32 PlaySoundEffect(s32 soundId);
+

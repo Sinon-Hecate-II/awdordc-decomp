@@ -556,12 +556,12 @@ void StartOnlineMatchLabelSplitTransitions(void *label) {
  * confirmation and restore the sub-screen link indicator. */
 void Ov010Online_DismissNetError(void) {
     void DisableMapConfirm(void);
-    void ClearNetError(void);
+    M2C_UNK ClearNetErrorVeneer();
     M2C_UNK Ov010Online_ClearStepFlag(M2C_UNK);
     void CreateSubScreenLinkIndicator(void);
 
     DisableMapConfirm();
-    ClearNetError();
+    ClearNetErrorVeneer();
     Ov010Online_ClearStepFlag(OV010_FLAG_ERROR);
     CreateSubScreenLinkIndicator();
 }

@@ -1,0 +1,51 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global Ov001_LoadSpriteObjLayout
+
+    .arm
+    .type Ov001_LoadSpriteObjLayout, %function
+Ov001_LoadSpriteObjLayout:
+    push {r4, r5, r6, r7, r8, r9, r10, lr}
+    sub sp, sp, #0x8
+    ldr r3, .L_0218a5ec
+    mov r5, r2
+    ldr r6, [r3, r0, lsl #0x2]
+    lsl r2, r1, #0x3
+    add r0, r6, r1, lsl #0x3
+    ldr r3, [r0, #0x4]
+    ldrh r4, [r6, r2]
+    add r1, sp, #0x0
+    mov r0, #0x0
+    mov r2, #0x8
+    add r9, r6, r3
+    bl CpuFill
+    cmp r4, #0x0
+    mov r10, #0x0
+    addle sp, sp, #0x8
+    pople {r4, r5, r6, r7, r8, r9, r10, pc}
+    add r8, sp, #0x0
+    mov r7, #0x6
+    mov r6, #0x8
+.L_0218a5b0:
+    mov r0, r9
+    mov r1, r8
+    mov r2, r7
+    bl CopyU16
+    mov r0, r8
+    mov r1, r5
+    mov r2, r6
+    bl MIi_CpuCopy32
+    add r10, r10, #0x1
+    cmp r10, r4
+    add r9, r9, #0x6
+    add r5, r5, #0x8
+    blt .L_0218a5b0
+    add sp, sp, #0x8
+    pop {r4, r5, r6, r7, r8, r9, r10, pc}
+.L_0218a5ec: .word gOv001CharBanks
+
+.size Ov001_LoadSpriteObjLayout, 148

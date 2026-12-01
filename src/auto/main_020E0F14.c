@@ -14,7 +14,7 @@ void func_020e0f14(M2C_UNK arg0) {
     M2C_UNK SetSpriteText(void *, M2C_UNK *);
     void *CreateScrollingTextSprite(void *);
     M2C_UNK InitUnitSprite(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 GetUnitSpriteWidth(void *);
     s32 GetUnitSpriteHeight(void *);
     void *CreateUnitSprite(void *);
@@ -119,7 +119,7 @@ void func_020e0f14(M2C_UNK arg0) {
     temp_r1 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x50));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x50));
     temp_r1_2 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1_2, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_2, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_2, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_2, s8 *, 0x5A) = 0;
@@ -141,7 +141,7 @@ void func_020e0f14(M2C_UNK arg0) {
     temp_r1_3 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_3, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1_3, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x54));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x54));
     temp_r1_4 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_4, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_4, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_4, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_4, s8 *, 0x5A) = 0;
@@ -163,7 +163,7 @@ void func_020e0f14(M2C_UNK arg0) {
     temp_r1_5 = M2C_FIELD(temp_r0, void **, 0x58);
     M2C_FIELD(temp_r1_5, s16 *, 0x34) = 0xE0;
     M2C_FIELD(temp_r1_5, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x58));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x58));
     M2C_FIELD(temp_r0, void **, 0x5C) = CreateUnitSprite(temp_r0);
     InitUnitSprite(M2C_FIELD(temp_r0, void **, 0x5C), 0x2A, 0x370, 3, 0);
     temp_r6_4 = M2C_FIELD(temp_r0, void **, 0x5C);
@@ -182,7 +182,7 @@ void func_020e0f14(M2C_UNK arg0) {
     temp_r1_6 = M2C_FIELD(temp_r0, void **, 0x5C);
     M2C_FIELD(temp_r1_6, s16 *, 0x34) = -0x9F;
     M2C_FIELD(temp_r1_6, s16 *, 0x36) = 0xA4;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x5C));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x5C));
     temp_r0_3 = Create3DSprite(temp_r0);
     M2C_FIELD(temp_r0, void **, 0x60) = temp_r0_3;
     M2C_FIELD(temp_r0_3, s16 *, 0x34) = 0x9C;
@@ -218,7 +218,7 @@ void func_020e147c(M2C_UNK arg0) {
     M2C_UNK SetSpriteText(void *, M2C_UNK *);
     void *CreateScrollingTextSprite(void *);
     M2C_UNK InitUnitSprite(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 GetUnitSpriteWidth(void *);
     s32 GetUnitSpriteHeight(void *);
     void *CreateUnitSprite(void *);
@@ -324,7 +324,7 @@ void func_020e147c(M2C_UNK arg0) {
     temp_r1 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x50));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x50));
     temp_r1_2 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1_2, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_2, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_2, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_2, s8 *, 0x5A) = 0;
@@ -346,7 +346,7 @@ void func_020e147c(M2C_UNK arg0) {
     temp_r1_3 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_3, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1_3, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x54));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x54));
     temp_r1_4 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_4, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_4, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_4, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_4, s8 *, 0x5A) = 0;
@@ -368,7 +368,7 @@ void func_020e147c(M2C_UNK arg0) {
     temp_r1_5 = M2C_FIELD(temp_r0, void **, 0x58);
     M2C_FIELD(temp_r1_5, s16 *, 0x34) = 0xE0;
     M2C_FIELD(temp_r1_5, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x58));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x58));
     M2C_FIELD(temp_r0, void **, 0x5C) = CreateUnitSprite(temp_r0);
     InitUnitSprite(M2C_FIELD(temp_r0, void **, 0x5C), 0x2A, 0x370, 3, 0);
     temp_r6_4 = M2C_FIELD(temp_r0, void **, 0x5C);
@@ -387,7 +387,7 @@ void func_020e147c(M2C_UNK arg0) {
     temp_r1_6 = M2C_FIELD(temp_r0, void **, 0x5C);
     M2C_FIELD(temp_r1_6, s16 *, 0x34) = -0x9F;
     M2C_FIELD(temp_r1_6, s16 *, 0x36) = 0xA4;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x5C));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x5C));
     temp_r0_3 = Create3DSprite(temp_r0);
     M2C_FIELD(temp_r0, void **, 0x60) = temp_r0_3;
     M2C_FIELD(temp_r0_3, s16 *, 0x34) = 0x9C;

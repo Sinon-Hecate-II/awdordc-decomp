@@ -1,0 +1,8 @@
+Metadata-only checkpoint. 3499 pre-existing files unchanged (all except README.md).
+Original Windows scripts, build.ninja, objdiff.json, compiler assignments, source and headers unchanged.
+Independent cmp of existing checkpoint-21 ROM: PASS (67108864 bytes).
+Original SHA-256: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Existing built ROM SHA-256: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Fresh full objdiff report: 2360 units; fuzzy 99.992516%; exact data 100.0%. Measures identical to checkpoint 21.
+All 10,500 tracked function records mapped to active objdiff source units.
+No new compilation or gameplay test performed; previous verified source and build inputs reused.

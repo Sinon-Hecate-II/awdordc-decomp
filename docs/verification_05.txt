@@ -1,0 +1,22 @@
+ninja -j 8 -k 0 verify_link: exit 0
+[INFO ] Check ARM9 main: OK
+[INFO ] Check ITCM: OK
+[INFO ] Check DTCM: OK
+[INFO ] Check overlay 0: OK
+[INFO ] Check overlay 1: OK
+[INFO ] Check overlay 2: OK
+[INFO ] Check overlay 3: OK
+[INFO ] Check overlay 4: OK
+[INFO ] Check overlay 5: OK
+[INFO ] Check overlay 6: OK
+[INFO ] Check overlay 7: OK
+[INFO ] Check overlay 8: OK
+[INFO ] Check overlay 9: OK
+[INFO ] Check overlay 10: OK
+[INFO ] Check overlay 11: OK
+Strict ROM match: 67108864 bytes; SHA-256 aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Symbol address check: exit 0
+Independent cmp: exit 0
+SHA-256 original and rebuilt: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+All-source compilation + objdiff configuration: exit 0 (incremental)
+objdiff-cli report generate: exit 0

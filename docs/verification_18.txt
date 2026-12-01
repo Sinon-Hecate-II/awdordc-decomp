@@ -1,0 +1,26 @@
+Checkpoint 18 — verified C battle data
+25 C data objects and 2 residual assembly data objects freshly built and individually compared against the checkpoint 17 object.
+All bytes and symbolic relocations match; unit records: 3024 bytes, 52 relocations, 28 preserved interior aliases.
+All 15 ARM9 module hashes match the clean baseline; DSD check symbols --fail PASS.
+Active sources: 2357; original fallbacks: 0 (normal DSD delinks inventory).
+Normal configure/Ninja alias compilation PASS in isolated directory. Host battle data smoke test PASS.
+arm9.bin 12286c9961a1e7dc80f01b421384927ee6df03fa413e3402c852a03f32cda5ed PASS
+arm9_ov000.bin 9148f0f32c93a57b4f3eaa9a01a8091f0770e0d6149b93654f796a7e7bd9c3ef PASS
+arm9_ov001.bin 96c053a3e09af864027fd25546e99ec69a6ff27f51dbafb55eaa43d2c34e1f00 PASS
+arm9_ov002.bin ed3d84b45e11eea17b5d72da82aaa019a8de0d913fdff7b16407212d5c46b1e9 PASS
+arm9_ov003.bin 35e515931011b2b8d3f2e7c619ed0efa8ae801d3f8c3dd94c5719cd7d8a4e2bf PASS
+arm9_ov004.bin 7d043ba8eda0d7560ba99533afef7ffcfd9c22aefb7b1beed6df59bf97f9ae51 PASS
+arm9_ov005.bin 5de60bb5480c0b34791454542c0652deea650e8ecaa9b9384c0bcae5c9433418 PASS
+arm9_ov006.bin 746efd755d3df8ad78ab65d9a7b76b57786a6b160b84ee2c7a59c56b6b39329d PASS
+arm9_ov007.bin d30655ebaefb6f0c3a0570deb65d772d57997d6a4bebc6b49e8dd3a880aa52f7 PASS
+arm9_ov008.bin 66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925 PASS
+arm9_ov009.bin 53dc632a284354e3ee04a3479f357f242fff869af1a34e1b7cb4ef7b9a932ffc PASS
+arm9_ov010.bin 404cc8ace663a04d719237b3065f2c96201e30567c28d6ea78ef5baafe3638e1 PASS
+arm9_ov011.bin 6a677e9c80ef83f225193bdd1032fdbbe9fc9d2cb25892809c04f7bb26785cf6 PASS
+dtcm.bin d31c03f41fddd4a2e67092506923fcc8478587503f858f2d5e7293c586b4c823 PASS
+itcm.bin c588e8f0bf9103402c20cef0373f9279baf48e84d44e1a035593fa2f75a49532 PASS
+Independent full ROM cmp: PASS (67108864 bytes).
+SHA-256 aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Secure-area checksum normalization retained. ARM7 unchanged.
+Incremental integrated link; unchanged checkpoint 17 objects reused. Existing TextState warnings. No fresh overall objdiff report or emulator test.
+Final comments-only refinements recompiled and object comparison passed.

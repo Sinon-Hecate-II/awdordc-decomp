@@ -100,37 +100,36 @@ extern M2C_UNK gTcpResetSocket,gTcpResetConn,gNetStack;
 void MI_CpuFill8(void *,s32,s32);
 u16 dstPort,srcPort,ipSrcLo,ipSrcHi,ackLo,ackHi,seqLo,seqHi; s32 ackNum;void *conn=&gTcpResetConn;
 MI_CpuFill8(conn,0,100);
-dstPort=M2C_FIELD(seg,u16 *,2);M2C_FIELD(&gTcpResetSocket,u16 *,78)=((s32)dstPort>>8)|(dstPort<<8);
-srcPort=M2C_FIELD(seg,u16 *,0);M2C_FIELD(&gTcpResetSocket,u16 *,92)=((s32)srcPort>>8)|(srcPort<<8);
-ipSrcLo=M2C_FIELD(ipHeader,u16 *,14);ipSrcHi=M2C_FIELD(ipHeader,u16 *,12);
+dstPort=M2C_FIELD(seg,u16 *,TCPH_DST_PORT);M2C_FIELD(&gTcpResetSocket,u16 *,78)=((s32)dstPort>>8)|(dstPort<<8);
+srcPort=M2C_FIELD(seg,u16 *,TCPH_SRC_PORT);M2C_FIELD(&gTcpResetSocket,u16 *,92)=((s32)srcPort>>8)|(srcPort<<8);
+ipSrcLo=M2C_FIELD(ipHeader,u16 *,IPH_SRC_IP_LO);ipSrcHi=M2C_FIELD(ipHeader,u16 *,IPH_SRC_IP_HI);
 M2C_FIELD(&gNetStack,u32 *,352)=((u16)(((s32)ipSrcHi>>8)|(ipSrcHi<<8))<<16)|(u16)(((s32)ipSrcLo>>8)|(ipSrcLo<<8));
-if(M2C_FIELD(seg,u8 *,13)&16){
-ackLo=M2C_FIELD(seg,u16 *,10);ackHi=M2C_FIELD(seg,u16 *,8);
+if(M2C_FIELD(seg,u8 *,TCPH_FLAGS)&TCP_FLAG_ACK){
+ackLo=M2C_FIELD(seg,u16 *,TCPH_ACK+2);ackHi=M2C_FIELD(seg,u16 *,TCPH_ACK);
 M2C_FIELD(conn,u32 *,TCP_CONN_SEND_SEQ)=((u16)(((s32)ackHi>>8)|(ackHi<<8))<<16)|(u16)(((s32)ackLo>>8)|(ackLo<<8));
-TcpTransmitSegment((s32)conn,4,arg);return;
+TcpTransmitSegment((s32)conn,TCP_FLAG_RST,arg);return;
 }
 M2C_FIELD(conn,s32 *,TCP_CONN_SEND_SEQ)=0;
-seqLo=M2C_FIELD(seg,u16 *,6);seqHi=M2C_FIELD(seg,u16 *,4);
+seqLo=M2C_FIELD(seg,u16 *,TCPH_SEQ+2);seqHi=M2C_FIELD(seg,u16 *,TCPH_SEQ);
 ackNum=len+(((u16)(((s32)seqHi>>8)|(seqHi<<8))<<16)|(u16)(((s32)seqLo>>8)|(seqLo<<8)));
 M2C_FIELD(conn,s32 *,TCP_CONN_ACK_NUM)=ackNum;
-if(M2C_FIELD(seg,u8 *,13)&3)M2C_FIELD(conn,s32 *,TCP_CONN_ACK_NUM)=ackNum+1;
-TcpTransmitSegment((s32)conn,20,arg);
+if(M2C_FIELD(seg,u8 *,TCPH_FLAGS)&(TCP_FLAG_SYN|TCP_FLAG_FIN))M2C_FIELD(conn,s32 *,TCP_CONN_ACK_NUM)=ackNum+1;
+TcpTransmitSegment((s32)conn,TCP_FLAG_RST|TCP_FLAG_ACK,arg);
 }
 
-/* Answers an incoming segment on a connection in SYN_RCVD (a SYN segment):
- * fills the socket with its SYN_ACK state, the tick it was sent at, the peer
- * address/port and the sequence numbers (the peer's sequence plus one in
- * TCP_CONN_ACK_NUM), copies the connection's SYN options into the reply and
- * sends it as segment type 18 with no flags. */
+/* Answer an incoming SYN segment on a connection in SYN_RCVD: fill the socket
+ * with the SYN_ACK state, the tick it was sent at, the peer address/port and the
+ * sequence numbers (the peer's sequence plus one in TCP_CONN_ACK_NUM), copy the
+ * connection's SYN options into the reply and send it as segment type 18. */
 M2C_UNK TcpSendSynAck(void *ipHeader,void *seg,void *conn){
 u64 GetSystemTick(void);
 u16 dstPortLo,dstPortHi,srcLo,srcHi,peerLo,peerHi,seqLo,seqHi;
 u64 tick;
-M2C_FIELD(conn,u8 *,SOCKET_STATE)=TCP_STATE_SYN_RCVD;tick=GetSystemTick();M2C_FIELD(conn,u32 *,16)=tick>>16;
-dstPortLo=M2C_FIELD(ipHeader,u16 *,18);dstPortHi=M2C_FIELD(ipHeader,u16 *,16);
+M2C_FIELD(conn,u8 *,SOCKET_STATE)=TCP_STATE_SYN_RCVD;tick=GetSystemTick();M2C_FIELD(conn,u32 *,SOCKET_STATE_TICK)=tick>>16;
+dstPortLo=M2C_FIELD(ipHeader,u16 *,IPH_DST_IP_LO);dstPortHi=M2C_FIELD(ipHeader,u16 *,IPH_DST_IP_HI);
 M2C_FIELD(conn,u32 *,SOCKET_LOCAL_ADDR)=((u16)(((s32)dstPortHi>>8)|(dstPortHi<<8))<<16)|(u16)(((s32)dstPortLo>>8)|(dstPortLo<<8));
-seqLo=M2C_FIELD(seg,u16 *,0);M2C_FIELD(conn,u16 *,SOCKET_PEER_PORT)=((s32)seqLo>>8)|(seqLo<<8);
-srcLo=M2C_FIELD(ipHeader,u16 *,14);srcHi=M2C_FIELD(ipHeader,u16 *,12);
+seqLo=M2C_FIELD(seg,u16 *,TCPH_SRC_PORT);M2C_FIELD(conn,u16 *,SOCKET_PEER_PORT)=((s32)seqLo>>8)|(seqLo<<8);
+srcLo=M2C_FIELD(ipHeader,u16 *,IPH_SRC_IP_LO);srcHi=M2C_FIELD(ipHeader,u16 *,IPH_SRC_IP_HI);
 M2C_FIELD(conn,u32 *,SOCKET_PEER_ADDR)=((u16)(((s32)srcHi>>8)|(srcHi<<8))<<16)|(u16)(((s32)srcLo>>8)|(srcLo<<8));
 peerLo=M2C_FIELD(seg,u16 *,6);peerHi=M2C_FIELD(seg,u16 *,4);
 M2C_FIELD(conn,u32 *,TCP_CONN_ACK_NUM)=(((u16)(((s32)peerHi>>8)|(peerHi<<8))<<16)|(u16)(((s32)peerLo>>8)|(peerLo<<8)))+1;
@@ -169,10 +168,10 @@ void TcpProcessSyn(void *ipHeader, void *seg, s32 len) {
     u32 srcAddress, dstAddress;
     void *conn;
 
-    ipDstLo = M2C_FIELD(ipHeader, u16 *, 0x12);
-    ipDstHi = M2C_FIELD(ipHeader, u16 *, 0x10);
-    ipSrcLo = M2C_FIELD(ipHeader, u16 *, 0xe);
-    ipSrcHi = M2C_FIELD(ipHeader, u16 *, 0xc);
+    ipDstLo = M2C_FIELD(ipHeader, u16 *, IPH_DST_IP_LO);
+    ipDstHi = M2C_FIELD(ipHeader, u16 *, IPH_DST_IP_HI);
+    ipSrcLo = M2C_FIELD(ipHeader, u16 *, IPH_SRC_IP_LO);
+    ipSrcHi = M2C_FIELD(ipHeader, u16 *, IPH_SRC_IP_HI);
     srcAddress = ((u32)(u16)((ipSrcHi >> 8) | (ipSrcHi << 8)) << 16) | (u16)((ipSrcLo >> 8) | (ipSrcLo << 8));
     dstAddress = ((u32)(u16)((ipDstHi >> 8) | (ipDstHi << 8)) << 16) | (u16)((ipDstLo >> 8) | (ipDstLo << 8));
     if (!IsValidIpAddressPair(srcAddress, dstAddress)) return;
@@ -187,18 +186,21 @@ void TcpProcessSyn(void *ipHeader, void *seg, s32 len) {
     if (conn) TcpSendSynAck(ipHeader, seg, conn);
 }
 
-/* Build a response packet from a received request and mark it ready. */
-void TcpProcessSynAck(s32 a,void *b,s32 c) {
-void *p=TcpFindConnection(a,(s32)b);u16 d,e,f,g,h;
-if(!p || M2C_FIELD(p,u8 *,8)!=2){TcpSendReset(a,b,c,0);return;}
+/* Answer a SYN/ACK for an existing connection that is still in SYN_SENT:
+ * record the peer's sequence (plus one) as the acknowledgement to send, keep
+ * its ack number and window, copy the SYN options and send the ACK; move the
+ * connection to ESTABLISHED and wake the task that was waiting on it. */
+void TcpProcessSynAck(s32 ipHeader,void *seg,s32 len) {
+void *conn=TcpFindConnection(ipHeader,(s32)seg);u16 seqLo,seqHi,ackLo,ackHi,window;
+if(!conn || M2C_FIELD(conn,u8 *,SOCKET_STATE)!=2){TcpSendReset(ipHeader,seg,len,0);return;}
 TaskYield();
-d=M2C_FIELD(b,u16 *,6);e=M2C_FIELD(b,u16 *,4);
-M2C_FIELD(p,u32 *,36)=(((u16)(((s32)e>>8)|(e<<8))<<16)|(u16)(((s32)d>>8)|(d<<8)))+1;
-f=M2C_FIELD(b,u16 *,10);g=M2C_FIELD(b,u16 *,8);
-M2C_FIELD(p,u32 *,48)=((u16)(((s32)g>>8)|(g<<8))<<16)|(u16)(((s32)f>>8)|(f<<8));
-h=M2C_FIELD(b,u16 *,14);M2C_FIELD(p,u16 *,44)=((s32)h>>8)|(h<<8);
-TcpReadPeerMss(b,p);TcpSendAck(p,0);M2C_FIELD(p,u8 *,8)=4;
-if(M2C_FIELD(p,s32 *,4)==1){M2C_FIELD(p,s32 *,4)=0;TaskWake(M2C_FIELD(p,s32 *,0));}
+seqLo=M2C_FIELD(seg,u16 *,6);seqHi=M2C_FIELD(seg,u16 *,4);
+M2C_FIELD(conn,u32 *,CONN_SEQUENCE)=(((u16)(((s32)seqHi>>8)|(seqHi<<8))<<16)|(u16)(((s32)seqLo>>8)|(seqLo<<8)))+1;
+ackLo=M2C_FIELD(seg,u16 *,10);ackHi=M2C_FIELD(seg,u16 *,8);
+M2C_FIELD(conn,u32 *,TCP_SOCK_SENTPOS)=((u16)(((s32)ackHi>>8)|(ackHi<<8))<<16)|(u16)(((s32)ackLo>>8)|(ackLo<<8));
+window=M2C_FIELD(seg,u16 *,14);M2C_FIELD(conn,u16 *,TCP_SOCK_ACKFLAG)=((s32)window>>8)|(window<<8);
+TcpReadPeerMss(seg,conn);TcpSendAck(conn,0);M2C_FIELD(conn,u8 *,SOCKET_STATE)=TCP_STATE_ESTABLISHED;
+if(M2C_FIELD(conn,s32 *,SOCKET_TASK_STATE)==1){M2C_FIELD(conn,s32 *,SOCKET_TASK_STATE)=0;TaskWake(M2C_FIELD(conn,s32 *,SOCKET_OWNER));}
 }
 
 /* Consume one incoming TCP segment for an established connection: track the
@@ -230,37 +232,37 @@ void TcpProcessAck(void *net, void *seg, s32 len) {
   ackHi = M2C_FIELD(seg, u16 *, 0x8);
   value = ((u32)(u16)(((s32)ackHi >> 8) | (ackHi << 8)) << 16) | (u16)(((s32)ackLo >> 8) | (ackLo << 8));
   tcpFlags = M2C_FIELD(seg, u8 *, 0xd);
-  if ((s32)(value - M2C_FIELD(conn, u32 *, 0x30)) > 0) {
-    M2C_FIELD(conn, u32 *, 0x30) = value;
+  if ((s32)(value - M2C_FIELD(conn, u32 *, TCP_SOCK_SENTPOS)) > 0) {
+    M2C_FIELD(conn, u32 *, TCP_SOCK_SENTPOS) = value;
   }
 
   seqLo = M2C_FIELD(seg, u16 *, 0x6);
   seqHi = M2C_FIELD(seg, u16 *, 0x4);
   value = ((u32)(u16)(((s32)seqHi >> 8) | (seqHi << 8)) << 16) | (u16)(((s32)seqLo >> 8) | (seqLo << 8));
-  if (M2C_FIELD(conn, u8 *, 0x8) == TCP_STATE_ESTABLISHED && M2C_FIELD(conn, u32 *, 0x24) != value) {
+  if (M2C_FIELD(conn, u8 *, SOCKET_STATE) == TCP_STATE_ESTABLISHED && M2C_FIELD(conn, u32 *, CONN_SEQUENCE) != value) {
     TcpSendAck(conn, 0);
     return;
   }
 
   window = M2C_FIELD(seg, u16 *, 0xe);
-  M2C_FIELD(conn, u16 *, 0x2c) = (u16)(((s32)window >> 8) | (window << 8));
+  M2C_FIELD(conn, u16 *, TCP_SOCK_ACKFLAG) = (u16)(((s32)window >> 8) | (window << 8));
 
-  switch (M2C_FIELD(conn, u8 *, 0x8)) {
+  switch (M2C_FIELD(conn, u8 *, SOCKET_STATE)) {
   case TCP_STATE_CLOSED:
   case TCP_STATE_SYN_SENT:
     TcpSendReset(net, seg, len, 0);
     break;
   case TCP_STATE_SYN_RCVD:
-    M2C_FIELD(conn, u8 *, 0x8) = TCP_STATE_ESTABLISHED;
-    if (M2C_FIELD(conn, s32 *, 0x4) == 1) {
-      M2C_FIELD(conn, s32 *, 0x4) = 0;
-      TaskWake(M2C_FIELD(conn, s32 *, 0));
+    M2C_FIELD(conn, u8 *, SOCKET_STATE) = TCP_STATE_ESTABLISHED;
+    if (M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) == 1) {
+      M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) = 0;
+      TaskWake(M2C_FIELD(conn, s32 *, SOCKET_OWNER));
     }
     if (len == 0) break;
   case TCP_STATE_ESTABLISHED: {
     M2C_UNK irq;
     M2C_FIELD(conn, u32 *, 0x34)++;
-    space = M2C_FIELD(conn, u32 *, 0x3c) - M2C_FIELD(conn, u32 *, 0x44);
+    space = M2C_FIELD(conn, u32 *, CONN_IN_WINDOW) - M2C_FIELD(conn, u32 *, CONN_RX_POS);
     if ((u32)len > space) {
       isComplete = 0;
       len = space;
@@ -270,22 +272,22 @@ void TcpProcessAck(void *net, void *seg, s32 len) {
     if (len != 0) {
       irq = OS_DisableInterrupts();
       MI_CpuCopy8((u8 *)seg + (((u8)M2C_FIELD(seg, u8 *, 0xc) & 0xf0) / 4),
-                  M2C_FIELD(conn, u32 *, 0x40) + M2C_FIELD(conn, u32 *, 0x44), (u32)len);
-      M2C_FIELD(conn, u32 *, 0x44) += (u32)len;
-      M2C_FIELD(conn, u32 *, 0x24) += (u32)len;
+                  M2C_FIELD(conn, u32 *, CONN_RX_BUFFER) + M2C_FIELD(conn, u32 *, CONN_RX_POS), (u32)len);
+      M2C_FIELD(conn, u32 *, CONN_RX_POS) += (u32)len;
+      M2C_FIELD(conn, u32 *, CONN_SEQUENCE) += (u32)len;
       OS_RestoreInterrupts(irq);
-      if (M2C_FIELD(conn, s32 *, 0x4) == 2) {
-        M2C_FIELD(conn, s32 *, 0x4) = 0;
-        TaskWake(M2C_FIELD(conn, s32 *, 0));
+      if (M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) == 2) {
+        M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) = 0;
+        TaskWake(M2C_FIELD(conn, s32 *, SOCKET_OWNER));
       }
     }
     if (isComplete && (tcpFlags & TCP_FLAG_FIN)) {
-      M2C_FIELD(conn, u8 *, 0x8) = TCP_STATE_LAST_ACK;
-      M2C_FIELD(conn, u32 *, 0x24)++;
+      M2C_FIELD(conn, u8 *, SOCKET_STATE) = TCP_STATE_LAST_ACK;
+      M2C_FIELD(conn, u32 *, CONN_SEQUENCE)++;
       TcpSendFinAck(conn, 0);
-      if (len == 0 && M2C_FIELD(conn, s32 *, 0x4) == 2) {
-        M2C_FIELD(conn, s32 *, 0x4) = 0;
-        TaskWake(M2C_FIELD(conn, s32 *, 0));
+      if (len == 0 && M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) == 2) {
+        M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) = 0;
+        TaskWake(M2C_FIELD(conn, s32 *, SOCKET_OWNER));
       }
     } else if (len != 0) {
       TcpSendAck(conn, 0);
@@ -295,32 +297,32 @@ void TcpProcessAck(void *net, void *seg, s32 len) {
   case TCP_STATE_FIN_WAIT1:
   case TCP_STATE_FIN_WAIT2:
     if (tcpFlags & TCP_FLAG_FIN) {
-      M2C_FIELD(conn, u32 *, 0x24) += (u32)len + 1;
+      M2C_FIELD(conn, u32 *, CONN_SEQUENCE) += (u32)len + 1;
       TcpSendAck(conn, 0);
-      M2C_FIELD(conn, u8 *, 0x8) = TCP_STATE_CLOSED;
-      if (M2C_FIELD(conn, s32 *, 0x4) == 2) {
-        M2C_FIELD(conn, s32 *, 0x4) = 0;
-        TaskWake(M2C_FIELD(conn, s32 *, 0));
+      M2C_FIELD(conn, u8 *, SOCKET_STATE) = TCP_STATE_CLOSED;
+      if (M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) == 2) {
+        M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) = 0;
+        TaskWake(M2C_FIELD(conn, s32 *, SOCKET_OWNER));
       }
     } else {
       if (len != 0) {
-        M2C_FIELD(conn, u32 *, 0x24) += (u32)len;
+        M2C_FIELD(conn, u32 *, CONN_SEQUENCE) += (u32)len;
         TcpSendAck(conn, 0);
       }
-      M2C_FIELD(conn, u8 *, 0x8) = TCP_STATE_FIN_WAIT2;
+      M2C_FIELD(conn, u8 *, SOCKET_STATE) = TCP_STATE_FIN_WAIT2;
     }
     break;
   case TCP_STATE_LAST_ACK:
   case TCP_STATE_TIME_WAIT:
-    M2C_FIELD(conn, u8 *, 0x8) = TCP_STATE_CLOSED;
-    if (M2C_FIELD(conn, s32 *, 0x4) == 2) {
-      M2C_FIELD(conn, s32 *, 0x4) = 0;
-      TaskWake(M2C_FIELD(conn, s32 *, 0));
+    M2C_FIELD(conn, u8 *, SOCKET_STATE) = TCP_STATE_CLOSED;
+    if (M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) == 2) {
+      M2C_FIELD(conn, s32 *, SOCKET_TASK_STATE) = 0;
+      TaskWake(M2C_FIELD(conn, s32 *, SOCKET_OWNER));
     }
     break;
   default:
     if (tcpFlags & TCP_FLAG_FIN) {
-      M2C_FIELD(conn, u32 *, 0x24)++;
+      M2C_FIELD(conn, u32 *, CONN_SEQUENCE)++;
     }
     TcpSendAck(conn, 0);
     break;

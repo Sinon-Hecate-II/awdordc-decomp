@@ -208,9 +208,9 @@ int Ov001_ScrambleToken(void *data,int size,void *key,int keyLength) {
  * buffer): byte i is i XORed with the round's key byte, the key repeating from
  * its start and shifted along by the round number. */
 void Ov001_BuildKeyMask(int round, signed char *mask, int size, signed char *key, int keyLength) {
-    unsigned long long RuntimeIntDivMod(s32, s32);
+    unsigned long long _s32_div_f(s32, s32);
     int half = size / 2;
-    int keyIndex = (s32)(RuntimeIntDivMod(round, keyLength) >> 32);
+    int keyIndex = (s32)(_s32_div_f(round, keyLength) >> 32);
     int i;
     for (i = 0; i < half; i++) {
         mask[i] = i;

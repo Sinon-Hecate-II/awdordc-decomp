@@ -5,38 +5,351 @@
     .data       start:0x0222c000 end:0x0222c960 kind:data align:32
     .bss        start:0x0222c960 end:0x02230000 kind:bss align:32
 
-src/auto/ov010_02221320.c:
-    .text start:0x02221320 end:0x022221b8
+src/auto/ov010_02221320_part_02221320.c:
+    complete
+    .text start:0x02221320 end:0x02221474
 
-src/auto/ov010_022221B8.c:
-    .text start:0x022221b8 end:0x02223114
+src/asm/code/asm_ov010_02221320_part_02221474.s:
+    complete
+    .text start:0x02221474 end:0x022221b8
 
-src/auto/ov010_02223114.c:
-    .text start:0x02223114 end:0x02224080
+src/asm/code/asm_ov010_022221B8_part_022221B8.s:
+    complete
+    .text start:0x022221b8 end:0x022223e8
 
-src/auto/ov010_02224080.c:
-    .text start:0x02224080 end:0x02224f94
+src/auto/ov010_022221B8_part_022223E8.c:
+    complete
+    .text start:0x022223e8 end:0x022224b4
 
-src/auto/ov010_02224F94.c:
-    .text start:0x02224f94 end:0x02225f60
+src/auto/ov010_022221B8_part_022224B4.c:
+    complete
+    .text start:0x022224b4 end:0x022225b0
 
-src/auto/ov010_02225F60.c:
-    .text start:0x02225f60 end:0x02226d9c
+src/auto/ov010_022221B8_part_022225B0.c:
+    complete
+    .text start:0x022225b0 end:0x022226fc
 
-src/auto/ov010_02226D9C.c:
-    .text start:0x02226d9c end:0x02227d34
+src/asm/code/asm_ov010_022221B8_part_022226FC.s:
+    complete
+    .text start:0x022226fc end:0x022228c0
 
-src/auto/ov010_02227D34.c:
-    .text start:0x02227d34 end:0x02228d1c
+src/auto/ov010_022221B8_part_022228C0.c:
+    complete
+    .text start:0x022228c0 end:0x02222f28
 
-src/auto/ov010_02228D1C.c:
-    .text start:0x02228d1c end:0x02229d0c
+src/asm/code/asm_ov010_022221B8_part_02222F28.s:
+    complete
+    .text start:0x02222f28 end:0x02223114
 
-src/auto/ov010_02229D0C.c:
-    .text start:0x02229d0c end:0x0222a9dc
+src/asm/code/asm_ov010_02223114_part_02223114.s:
+    complete
+    .text start:0x02223114 end:0x022232e0
+
+src/auto/ov010_02223114_part_022232E0.c:
+    complete
+    .text start:0x022232e0 end:0x022234f8
+
+src/asm/code/asm_ov010_02223114_part_022234F8.s:
+    complete
+    .text start:0x022234f8 end:0x022235a4
+
+src/auto/ov010_02223114_part_022235A4.c:
+    complete
+    .text start:0x022235a4 end:0x02223654
+
+src/asm/code/asm_ov010_02223114_part_02223654.s:
+    complete
+    .text start:0x02223654 end:0x0222369c
+
+src/auto/ov010_02223114_part_0222369C.c:
+    complete
+    .text start:0x0222369c end:0x02223b18
+
+src/asm/code/asm_ov010_02223114_part_02223B18.s:
+    complete
+    .text start:0x02223b18 end:0x02223ec8
+
+src/auto/ov010_02223114_part_02223EC8.c:
+    complete
+    .text start:0x02223ec8 end:0x02224080
+
+src/auto/ov010_02224080_part_02224080.c:
+    complete
+    .text start:0x02224080 end:0x02224748
+
+src/asm/code/asm_ov010_02224080_part_02224748.s:
+    complete
+    .text start:0x02224748 end:0x02224820
+
+src/auto/ov010_02224080_part_02224820.c:
+    complete
+    .text start:0x02224820 end:0x0222486c
+
+src/asm/code/asm_ov010_02224080_part_0222486C.s:
+    complete
+    .text start:0x0222486c end:0x022248f4
+
+src/auto/ov010_02224080_part_022248F4.c:
+    complete
+    .text start:0x022248f4 end:0x02224f28
+
+src/asm/code/asm_ov010_02224080_part_02224F28.s:
+    complete
+    .text start:0x02224f28 end:0x02224f74
+
+src/auto/ov010_02224080_part_02224F74.c:
+    complete
+    .text start:0x02224f74 end:0x02224f94
+
+src/asm/code/asm_ov010_02224F94_part_02224F94.s:
+    complete
+    .text start:0x02224f94 end:0x02225174
+
+src/auto/ov010_02224F94_part_02225174.c:
+    complete
+    .text start:0x02225174 end:0x0222519c
+
+src/asm/code/asm_ov010_02224F94_part_0222519C.s:
+    complete
+    .text start:0x0222519c end:0x02225288
+
+src/auto/ov010_02224F94_part_02225288.c:
+    complete
+    .text start:0x02225288 end:0x0222531c
+
+src/asm/code/asm_ov010_02224F94_part_0222531C.s:
+    complete
+    .text start:0x0222531c end:0x02225538
+
+src/auto/ov010_02224F94_part_02225538.c:
+    complete
+    .text start:0x02225538 end:0x02225640
+
+src/auto/ov010_02224F94_part_02225640.c:
+    complete
+    .text start:0x02225640 end:0x02225778
+
+src/auto/ov010_02224F94_part_02225778.c:
+    complete
+    .text start:0x02225778 end:0x02225858
+
+src/asm/code/asm_ov010_02224F94_part_02225858.s:
+    complete
+    .text start:0x02225858 end:0x02225934
+
+src/auto/ov010_02224F94_part_02225934.c:
+    complete
+    .text start:0x02225934 end:0x02225f60
+
+src/auto/ov010_02225F60_part_02225F60.c:
+    complete
+    .text start:0x02225f60 end:0x02226060
+
+src/auto/ov010_02225F60_part_02226060.c:
+    complete
+    .text start:0x02226060 end:0x022260b8
+
+src/auto/ov010_02225F60_part_022260B8.c:
+    complete
+    .text start:0x022260b8 end:0x02226a88
+
+src/asm/code/asm_ov010_02225F60_part_02226A88.s:
+    complete
+    .text start:0x02226a88 end:0x02226be8
+
+src/auto/ov010_02225F60_part_02226BE8_cp14_02226BE8_cp15_02226BE8.c:
+    complete
+    .text start:0x02226be8 end:0x02226c68
+
+src/auto/ov010_02225F60_part_02226BE8_cp14_02226C68.c:
+    complete
+    .text start:0x02226c68 end:0x02226d74
+
+src/auto/ov010_02225F60_part_02226BE8_cp14_02226D74.c:
+    complete
+    .text start:0x02226d74 end:0x02226d9c
+
+src/asm/code/asm_ov010_02226D9C_part_02226D9C.s:
+    complete
+    .text start:0x02226d9c end:0x02227264
+
+src/auto/ov010_02226D9C_part_02227264.c:
+    complete
+    .text start:0x02227264 end:0x022272cc
+
+src/asm/code/asm_ov010_02226D9C_part_022272CC.s:
+    complete
+    .text start:0x022272cc end:0x0222791c
+
+src/auto/ov010_02226D9C_part_0222791C.c:
+    complete
+    .text start:0x0222791c end:0x02227954
+
+src/asm/code/asm_ov010_02226D9C_part_02227954.s:
+    complete
+    .text start:0x02227954 end:0x02227bc8
+
+src/auto/ov010_02226D9C_part_02227BC8.c:
+    complete
+    .text start:0x02227bc8 end:0x02227c5c
+
+src/asm/code/asm_ov010_02226D9C_part_02227C5C.s:
+    complete
+    .text start:0x02227c5c end:0x02227d34
+
+src/auto/ov010_02227D34_part_02227D34.c:
+    complete
+    .text start:0x02227d34 end:0x02228760
+
+src/asm/code/asm_ov010_02227D34_part_02228760.s:
+    complete
+    .text start:0x02228760 end:0x02228a38
+
+src/auto/ov010_02227D34_part_02228A38.c:
+    complete
+    .text start:0x02228a38 end:0x02228d1c
+
+src/auto/ov010_02228D1C_part_02228D1C.c:
+    complete
+    .text start:0x02228d1c end:0x02228d48
+
+src/asm/code/asm_ov010_02228D1C_part_02228D48.s:
+    complete
+    .text start:0x02228d48 end:0x02229438
+
+src/auto/ov010_02228D1C_part_02229438.c:
+    complete
+    .text start:0x02229438 end:0x02229608
+
+src/asm/code/asm_ov010_02228D1C_part_02229608.s:
+    complete
+    .text start:0x02229608 end:0x02229850
+
+src/auto/ov010_02228D1C_part_02229850_cp14_02229850.c:
+    complete
+    .text start:0x02229850 end:0x022298a0
+
+src/auto/ov010_02228D1C_part_02229850_cp14_022298A0_cp15_022298A0.c:
+    complete
+    .text start:0x022298a0 end:0x02229920
+
+src/asm/code/asm_ov010_02228D1C_part_02229920.s:
+    complete
+    .text start:0x02229920 end:0x02229a08
+
+src/auto/ov010_02228D1C_part_02229A08.c:
+    complete
+    .text start:0x02229a08 end:0x02229d0c
+
+src/auto/ov010_02229D0C_part_02229D0C.c:
+    complete
+    .text start:0x02229d0c end:0x0222a320
+
+src/asm/code/asm_ov010_02229D0C_part_0222A320.s:
+    complete
+    .text start:0x0222a320 end:0x0222a694
+
+src/auto/ov010_02229D0C_part_0222A694.c:
+    complete
+    .text start:0x0222a694 end:0x0222a9dc
 
 src/auto/ov010_0222A9DC.c:
+    complete
     .text start:0x0222a9dc end:0x0222b9dc
 
 src/auto/ov010_0222B9DC.c:
+    complete
     .text start:0x0222b9dc end:0x0222bd5c
+
+src/auto/data_gLinkPacketBuffers.c:
+    complete
+    .bss start:0x0222cfa0 end:0x0222d6b8
+
+src/auto/data_gVoiceCodecSampleBuffer.c:
+    complete
+    .bss start:0x0222d974 end:0x0222ddb4
+
+src/auto/data_gLinkChannelStates.c:
+    complete
+    .bss start:0x0222c998 end:0x0222cb54
+
+src/auto/data_gOv010PlayerRecords.c:
+    complete
+    .bss start:0x0222f02c end:0x0222f1dc
+
+src/auto/data_gStreamSoundPlayer.c:
+    complete
+    .bss start:0x0222ee14 end:0x0222ee70
+
+src/auto/data_gLocalPlayerStatus.c:
+    complete
+    .bss start:0x0222efc0 end:0x0222efec
+
+src/auto/data_gVoiceLinkState.c:
+    complete
+    .bss start:0x0222d8b4 end:0x0222d8d8
+
+src/auto/data_gStreamVoiceState.c:
+    complete
+    .bss start:0x0222edd8 end:0x0222edf8
+
+src/auto/data_gOv010OnlineSession.c:
+    complete
+    .bss start:0x0222eee0 end:0x0222ef08
+
+
+src/asm/data/cp09_ov010_12_data.s:
+    complete
+    .data start:0x0222c000 end:0x0222c960
+
+src/asm/data/cp09_ov010_12_rodata.s:
+    complete
+    .rodata start:0x0222bd5c end:0x0222bf68
+
+src/asm/data/cp09_ov010_12_bss.s:
+    complete
+    .bss start:0x0222c960 end:0x0222c998
+
+src/asm/data/cp09_ov010_1_bss.s:
+    complete
+    .bss start:0x0222cb54 end:0x0222cfa0
+
+src/asm/data/cp09_ov010_2_bss.s:
+    complete
+    .bss start:0x0222d6b8 end:0x0222d8b4
+
+src/asm/data/cp09_ov010_3_bss.s:
+    complete
+    .bss start:0x0222d8d8 end:0x0222d974
+
+src/asm/data/cp09_ov010_4_bss.s:
+    complete
+    .bss start:0x0222ddb4 end:0x0222edd8
+
+src/asm/data/cp09_ov010_5_bss.s:
+    complete
+    .bss start:0x0222edf8 end:0x0222ee14
+
+src/asm/data/cp09_ov010_6_bss.s:
+    complete
+    .bss start:0x0222ee70 end:0x0222eee0
+
+src/asm/data/cp09_ov010_7_bss.s:
+    complete
+    .bss start:0x0222ef08 end:0x0222efc0
+
+src/asm/data/cp09_ov010_8_bss.s:
+    complete
+    .bss start:0x0222efec end:0x0222f02c
+
+src/asm/data/cp09_ov010_13_bss.s:
+    complete
+    .bss start:0x0222f1dc end:0x02230000
+
+src/asm/data/cp09_ov010_constructors.s:
+    complete
+    .ctor start:0x0222bff4 end:0x0222bff8
+
+src/asm/code/cp10__dsd_gap_ov010_0.s:
+    complete
+    .init start:0x0222bf68 end:0x0222bff4

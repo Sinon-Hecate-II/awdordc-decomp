@@ -1,0 +1,1140 @@
+/* YW2E matching ARM/Thumb source. C draft retained when available.
+ * Exact encodings preserve legacy instructions; comments show disassembly.
+ * Branch and pointer relocations remain symbolic. Embedded padding is untyped. */
+.syntax unified
+.section .text,"ax",%progbits
+.balign 4
+.arm
+.global MTX_TransApply43
+.type MTX_TransApply43, %function
+MTX_TransApply43:
+.size MTX_TransApply43, 172
+    push {r3, r4, r5, r6, r7, lr}
+    mov r7, r0
+    mov r6, r1
+    mov r5, r2
+    mov r4, r3
+    cmp r7, r6
+    .inst 0x0a000000 @ beq 0x20 <.L_02001088>      @ imm = #0x0
+    .reloc ., R_ARM_PC24, MTX_Copy33
+    .inst 0xebfffffe @ branch to MTX_Copy33
+.arm
+.L_02001088:
+    ldr r0, [r7, #0xc]
+    ldr r1, [r7]
+    .inst 0xe0c23094 @ <unknown>
+    .inst 0xe0e23195 @ <unknown>
+    ldr r0, [sp, #0x18]
+    ldr r1, [r7, #0x18]
+    ldr r12, [r7, #0x24]
+    .inst 0xe0e23190 @ <unknown>
+    lsr r1, r3, #12
+    orr r1, r1, r2, lsl #20
+    add r1, r12, r1
+    str r1, [r6, #0x24]
+    ldr r1, [r7, #0x10]
+    ldr r2, [r7, #0x4]
+    .inst 0xe0c3c194 @ <unknown>
+    .inst 0xe0e3c295 @ <unknown>
+    ldr r1, [r7, #0x1c]
+    ldr r2, [r7, #0x28]
+    .inst 0xe0e3c190 @ <unknown>
+    lsr r1, r12, #12
+    orr r1, r1, r3, lsl #20
+    add r1, r2, r1
+    str r1, [r6, #0x28]
+    ldr r1, [r7, #0x14]
+    ldr r2, [r7, #0x8]
+    .inst 0xe0c3c194 @ <unknown>
+    .inst 0xe0e3c295 @ <unknown>
+    ldr r1, [r7, #0x20]
+    ldr r2, [r7, #0x2c]
+    .inst 0xe0e3c190 @ <unknown>
+    lsr r0, r12, #12
+    orr r0, r0, r3, lsl #20
+    add r0, r2, r0
+    str r0, [r6, #0x2c]
+    pop {r3, r4, r5, r6, r7, pc}
+.thumb
+.global MTX_Scale43
+.thumb_func
+.type MTX_Scale43, %function
+MTX_Scale43:
+.size MTX_Scale43, 22
+    stm r0!, {r1}
+    movs r1, #0x0
+    str r3, [r0, #0x1c]
+    movs r3, #0x0
+    stm r0!, {r1, r3}
+    stm r0!, {r1, r2, r3}
+    movs r2, #0x0
+    stm r0!, {r1, r3}
+    adds r0, #0x4
+    stm r0!, {r1, r2, r3}
+    bx lr
+    movs r0, r0
+.thumb
+.global MTX_RotZ43
+.thumb_func
+.type MTX_RotZ43, %function
+MTX_RotZ43:
+.size MTX_RotZ43, 26
+    stm r0!, {r2}
+    movs r3, #0x0
+    stm r0!, {r1, r3}
+    rsbs r1, r1, #0
+    stm r0!, {r1, r2, r3}
+    movs r1, #0x0
+    movs r2, #0x0
+    movs r3, #0x1
+    lsls r3, r3, #0xc
+    stm r0!, {r1, r2, r3}
+    movs r3, #0x0
+    stm r0!, {r1, r2, r3}
+    bx lr
+    movs r0, r0
+.arm
+.global MTX_Concat43
+.type MTX_Concat43, %function
+MTX_Concat43:
+.size MTX_Concat43, 724
+    push {r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #76
+    mov r12, r2
+    ldr r2, [r0, #0x4]
+    ldr r3, [r1, #0xc]
+    cmp r12, r1
+    .inst 0xe0c47392 @ <unknown>
+    ldr r6, [r0]
+    ldr r3, [r1]
+    addeq r10, sp, #28
+    .inst 0xe0e47396 @ <unknown>
+    ldr r5, [r0, #0x8]
+    ldr r3, [r1, #0x18]
+    movne r10, r12
+    .inst 0xe0e47395 @ <unknown>
+    lsr r3, r7, #12
+    orr r3, r3, r4, lsl #20
+    str r3, [r10]
+    ldr r3, [r1, #0x10]
+    ldr r4, [r1, #0x4]
+    .inst 0xe0c78392 @ <unknown>
+    .inst 0xe0e78496 @ <unknown>
+    ldr r3, [r1, #0x1c]
+    .inst 0xe0e78395 @ <unknown>
+    lsr r3, r8, #12
+    orr r3, r3, r7, lsl #20
+    str r3, [r10, #0x4]
+    ldr r3, [r1, #0x14]
+    ldr r4, [r1, #0x8]
+    .inst 0xe0c78392 @ <unknown>
+    .inst 0xe0e78496 @ <unknown>
+    ldr r2, [r1, #0x20]
+    .inst 0xe0e78295 @ <unknown>
+    lsr r5, r8, #12
+    orr r5, r5, r7, lsl #20
+    str r5, [r10, #0x8]
+    ldr r8, [r0, #0x10]
+    ldr r9, [r0, #0xc]
+    .inst 0xe0c35398 @ <unknown>
+    .inst 0xe0e35499 @ <unknown>
+    ldr r7, [r0, #0x14]
+    asr r6, r9, #31
+    .inst 0xe0e35297 @ <unknown>
+    lsr r2, r5, #12
+    orr r2, r2, r3, lsl #20
+    str r2, [r10, #0x14]
+    ldr r2, [r1, #0x10]
+    ldr r3, [r1, #0x4]
+    .inst 0xe0c45298 @ <unknown>
+    .inst 0xe0e45399 @ <unknown>
+    ldr r3, [r1, #0x1c]
+    asr r2, r8, #31
+    .inst 0xe0e45397 @ <unknown>
+    str r2, [sp, #0x14]
+    lsr r2, r5, #12
+    orr r2, r2, r4, lsl #20
+    str r2, [r10, #0x10]
+    asr r2, r7, #31
+    ldr r5, [r1]
+    str r2, [sp]
+    ldr r4, [r1, #0xc]
+    ldr lr, [r1, #0x18]
+    asr r2, r4, #31
+    str r2, [sp, #0x4]
+    asr r2, r5, #31
+    str r2, [sp, #0x8]
+    .inst 0xe0832e97 @ <unknown>
+    asr r11, lr, #31
+    .inst 0xe0233b97 @ <unknown>
+    str r2, [sp, #0xc]
+    ldr r2, [sp]
+    ldr r7, [sp, #0x8]
+    .inst 0xe0233e92 @ <unknown>
+    .inst 0xe082b599 @ <unknown>
+    .inst 0xe0222799 @ <unknown>
+    .inst 0xe0222596 @ <unknown>
+    ldr r6, [sp, #0x4]
+    .inst 0xe0879498 @ <unknown>
+    .inst 0xe0277698 @ <unknown>
+    ldr r8, [sp, #0x14]
+    adds r6, r11, r9
+    .inst 0xe0277498 @ <unknown>
+    adc r7, r2, r7
+    ldr r2, [sp, #0xc]
+    adds r6, r2, r6
+    adc r2, r3, r7
+    lsr r3, r6, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r10, #0xc]
+    ldr r3, [r0, #0x1c]
+    ldr r6, [r0, #0x18]
+    .inst 0xe0c47493 @ <unknown>
+    .inst 0xe0e47596 @ <unknown>
+    ldr r2, [r0, #0x20]
+    .inst 0xe0e47e92 @ <unknown>
+    lsr r5, r7, #12
+    orr r5, r5, r4, lsl #20
+    str r5, [r10, #0x18]
+    ldr r4, [r1, #0x10]
+    ldr r5, [r1, #0x4]
+    .inst 0xe0c48493 @ <unknown>
+    .inst 0xe0e48596 @ <unknown>
+    ldr r7, [r1, #0x1c]
+    .inst 0xe0e48792 @ <unknown>
+    lsr r5, r8, #12
+    orr r5, r5, r4, lsl #20
+    str r5, [r10, #0x1c]
+    ldr r5, [r1, #0x14]
+    ldr r4, [r1, #0x8]
+    .inst 0xe0c78593 @ <unknown>
+    .inst 0xe0e78496 @ <unknown>
+    ldr r3, [r1, #0x20]
+    .inst 0xe0e78392 @ <unknown>
+    lsr r2, r8, #12
+    orr r2, r2, r7, lsl #20
+    str r2, [r10, #0x20]
+    ldr r2, [r0, #0x28]
+    ldr r9, [r0, #0x24]
+    ldr r7, [r0, #0x2c]
+    .inst 0xe0c05592 @ <unknown>
+    .inst 0xe0e05499 @ <unknown>
+    .inst 0xe0e05397 @ <unknown>
+    lsr r3, r5, #12
+    orr r3, r3, r0, lsl #20
+    asr r0, r7, #31
+    str r0, [sp, #0x18]
+    ldr r0, [r1, #0x2c]
+    asr r11, r2, #31
+    adds r0, r0, r3
+    str r0, [r10, #0x2c]
+    ldr r3, [r1, #0x10]
+    ldr r4, [r1, #0x4]
+    .inst 0xe0c36392 @ <unknown>
+    .inst 0xe0e36499 @ <unknown>
+    ldr r5, [r1, #0x1c]
+    ldr r0, [r1, #0x28]
+    .inst 0xe0e36597 @ <unknown>
+    lsr r4, r6, #12
+    orr r4, r4, r3, lsl #20
+    adds r0, r0, r4
+    asr r8, r9, #31
+    str r0, [r10, #0x28]
+    ldr r4, [r1]
+    ldr r3, [r1, #0xc]
+    .inst 0xe0850499 @ <unknown>
+    asr lr, r4, #31
+    .inst 0xe0255e99 @ <unknown>
+    asr r9, r3, #31
+    str r0, [sp, #0x10]
+    .inst 0xe0255498 @ <unknown>
+    .inst 0xe0808392 @ <unknown>
+    .inst 0xe0200992 @ <unknown>
+    ldr r4, [sp, #0x10]
+    .inst 0xe020039b @ <unknown>
+    adds r4, r4, r8
+    adc r2, r5, r0
+    ldr r6, [r1, #0x18]
+    ldr r8, [r1, #0x24]
+    asr r1, r6, #31
+    .inst 0xe0835697 @ <unknown>
+    .inst 0xe0233197 @ <unknown>
+    adds r1, r5, r4
+    ldr r0, [sp, #0x18]
+    lsr r1, r1, #12
+    .inst 0xe0233690 @ <unknown>
+    adc r0, r3, r2
+    orr r1, r1, r0, lsl #20
+    adds r0, r8, r1
+    add r4, sp, #28
+    cmp r10, r4
+    addne sp, sp, #76
+    str r0, [r10, #0x24]
+    popne {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    ldm r4!, {r0, r1, r2, r3}
+    stm r12!, {r0, r1, r2, r3}
+    ldm r4!, {r0, r1, r2, r3}
+    stm r12!, {r0, r1, r2, r3}
+    ldm r4, {r0, r1, r2, r3}
+    stm r12, {r0, r1, r2, r3}
+    add sp, sp, #76
+    pop {r4, r5, r6, r7, r8, r9, r10, r11, pc}
+.arm
+.global MTX_LookAt
+.type MTX_LookAt, %function
+MTX_LookAt:
+.size MTX_LookAt, 264
+    push {r3, r4, r5, r6, lr}
+    sub sp, sp, #36
+    mov r6, r0
+    ldr r5, [r6]
+    ldr r4, [r2]
+    add r0, sp, #24
+    sub r4, r5, r4
+    str r4, [sp, #0x18]
+    ldr r12, [r6, #0x4]
+    ldr r4, [r2, #0x4]
+    mov r5, r1
+    sub r1, r12, r4
+    str r1, [sp, #0x1c]
+    ldr r4, [r6, #0x8]
+    ldr r2, [r2, #0x8]
+    mov r1, r0
+    sub r2, r4, r2
+    mov r4, r3
+    str r2, [sp, #0x20]
+    .reloc ., R_ARM_PC24, Vec3Normalize
+    .inst 0xebfffffe @ branch to Vec3Normalize
+    add r1, sp, #24
+    add r2, sp, #12
+    mov r0, r5
+    .reloc ., R_ARM_PC24, Vec3CrossProduct
+    .inst 0xebfffffe @ branch to Vec3CrossProduct
+    add r0, sp, #12
+    mov r1, r0
+    .reloc ., R_ARM_PC24, Vec3Normalize
+    .inst 0xebfffffe @ branch to Vec3Normalize
+    add r0, sp, #24
+    add r1, sp, #12
+    add r2, sp, #0
+    .reloc ., R_ARM_PC24, Vec3CrossProduct
+    .inst 0xebfffffe @ branch to Vec3CrossProduct
+    ldr r1, [sp, #0xc]
+    mov r0, r6
+    str r1, [r4]
+    ldr r2, [sp]
+    add r1, sp, #12
+    str r2, [r4, #0x4]
+    ldr r2, [sp, #0x18]
+    str r2, [r4, #0x8]
+    ldr r2, [sp, #0x10]
+    str r2, [r4, #0xc]
+    ldr r2, [sp, #0x4]
+    str r2, [r4, #0x10]
+    ldr r2, [sp, #0x1c]
+    str r2, [r4, #0x14]
+    ldr r2, [sp, #0x14]
+    str r2, [r4, #0x18]
+    ldr r2, [sp, #0x8]
+    str r2, [r4, #0x1c]
+    ldr r2, [sp, #0x20]
+    str r2, [r4, #0x20]
+    .reloc ., R_ARM_PC24, Vec3DotProduct
+    .inst 0xebfffffe @ branch to Vec3DotProduct
+    rsb r0, r0, #0
+    str r0, [r4, #0x24]
+    mov r0, r6
+    add r1, sp, #0
+    .reloc ., R_ARM_PC24, Vec3DotProduct
+    .inst 0xebfffffe @ branch to Vec3DotProduct
+    rsb r0, r0, #0
+    str r0, [r4, #0x28]
+    mov r0, r6
+    add r1, sp, #24
+    .reloc ., R_ARM_PC24, Vec3DotProduct
+    .inst 0xebfffffe @ branch to Vec3DotProduct
+    rsb r0, r0, #0
+    str r0, [r4, #0x2c]
+    add sp, sp, #36
+    pop {r3, r4, r5, r6, pc}
+.arm
+.global MTX_Copy33From44
+.type MTX_Copy33From44, %function
+MTX_Copy33From44:
+.size MTX_Copy33From44, 40
+    ldm r0!, {r2, r3, r12}
+    add r0, r0, #4
+    stm r1!, {r2, r3, r12}
+    ldm r0!, {r2, r3, r12}
+    add r0, r0, #4
+    stm r1!, {r2, r3, r12}
+    ldm r0!, {r2, r3, r12}
+    add r0, r0, #4
+    stm r1!, {r2, r3, r12}
+    bx lr
+.arm
+.global MTX_TransApply44
+.type MTX_TransApply44, %function
+MTX_TransApply44:
+.size MTX_TransApply44, 216
+    push {r3, r4, r5, r6, r7, lr}
+    mov r7, r0
+    mov r6, r1
+    mov r5, r2
+    mov r4, r3
+    cmp r7, r6
+    .inst 0x0a000000 @ beq 0x504 <.L_0200156c>     @ imm = #0x0
+    .reloc ., R_ARM_PC24, MTX_Copy43
+    .inst 0xebfffffe @ branch to MTX_Copy43
+.arm
+.L_0200156c:
+    ldr r0, [r7, #0x10]
+    ldr r1, [r7]
+    .inst 0xe0c23094 @ <unknown>
+    .inst 0xe0e23195 @ <unknown>
+    ldr r0, [sp, #0x18]
+    ldr r1, [r7, #0x20]
+    ldr r12, [r7, #0x30]
+    .inst 0xe0e23190 @ <unknown>
+    lsr r1, r3, #12
+    orr r1, r1, r2, lsl #20
+    add r1, r12, r1
+    str r1, [r6, #0x30]
+    ldr r1, [r7, #0x14]
+    ldr r2, [r7, #0x4]
+    .inst 0xe0c3c194 @ <unknown>
+    .inst 0xe0e3c295 @ <unknown>
+    ldr r1, [r7, #0x24]
+    ldr r2, [r7, #0x34]
+    .inst 0xe0e3c190 @ <unknown>
+    lsr r1, r12, #12
+    orr r1, r1, r3, lsl #20
+    add r1, r2, r1
+    str r1, [r6, #0x34]
+    ldr r1, [r7, #0x18]
+    ldr r2, [r7, #0x8]
+    .inst 0xe0c3c194 @ <unknown>
+    .inst 0xe0e3c295 @ <unknown>
+    ldr r1, [r7, #0x28]
+    ldr r2, [r7, #0x38]
+    .inst 0xe0e3c190 @ <unknown>
+    lsr r1, r12, #12
+    orr r1, r1, r3, lsl #20
+    add r1, r2, r1
+    str r1, [r6, #0x38]
+    ldr r1, [r7, #0x1c]
+    ldr r2, [r7, #0xc]
+    .inst 0xe0c3c194 @ <unknown>
+    .inst 0xe0e3c295 @ <unknown>
+    ldr r1, [r7, #0x2c]
+    ldr r2, [r7, #0x3c]
+    .inst 0xe0e3c190 @ <unknown>
+    lsr r0, r12, #12
+    orr r0, r0, r3, lsl #20
+    add r0, r2, r0
+    str r0, [r6, #0x3c]
+    pop {r3, r4, r5, r6, r7, pc}
+.arm
+.global MatrixScale44
+.type MatrixScale44, %function
+MatrixScale44:
+.size MatrixScale44, 292
+    push {r4, lr}
+    ldr r4, [r0]
+    ldr r12, [sp, #0x8]
+    .inst 0xe0c4e492 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r4, lsl #20
+    str lr, [r1]
+    ldr r4, [r0, #0x4]
+    cmp r0, r1
+    .inst 0xe0c4e492 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r4, lsl #20
+    str lr, [r1, #0x4]
+    ldr r4, [r0, #0x8]
+    .inst 0xe0c4e492 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r4, lsl #20
+    str lr, [r1, #0x8]
+    ldr lr, [r0, #0xc]
+    .inst 0xe0ce4e92 @ <unknown>
+    lsr r2, r4, #12
+    orr r2, r2, lr, lsl #20
+    str r2, [r1, #0xc]
+    ldr r2, [r0, #0x10]
+    .inst 0xe0c2e293 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r2, lsl #20
+    str lr, [r1, #0x10]
+    ldr r2, [r0, #0x14]
+    .inst 0xe0c2e293 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r2, lsl #20
+    str lr, [r1, #0x14]
+    ldr r2, [r0, #0x18]
+    .inst 0xe0c2e293 @ <unknown>
+    lsr lr, lr, #12
+    orr lr, lr, r2, lsl #20
+    str lr, [r1, #0x18]
+    ldr r2, [r0, #0x1c]
+    .inst 0xe0c2e293 @ <unknown>
+    lsr r3, lr, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r1, #0x1c]
+    ldr r2, [r0, #0x20]
+    .inst 0xe0c2329c @ <unknown>
+    lsr r3, r3, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r1, #0x20]
+    ldr r2, [r0, #0x24]
+    .inst 0xe0c2329c @ <unknown>
+    lsr r3, r3, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r1, #0x24]
+    ldr r2, [r0, #0x28]
+    .inst 0xe0c2329c @ <unknown>
+    lsr r3, r3, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r1, #0x28]
+    ldr r2, [r0, #0x2c]
+    .inst 0xe0c2329c @ <unknown>
+    lsr r3, r3, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r1, #0x2c]
+    popeq {r4, pc}
+    ldr r3, [r0, #0x34]
+    ldr r2, [r0, #0x30]
+    str r2, [r1, #0x30]
+    str r3, [r1, #0x34]
+    ldr r2, [r0, #0x3c]
+    ldr r0, [r0, #0x38]
+    str r0, [r1, #0x38]
+    str r2, [r1, #0x3c]
+    pop {r4, pc}
+.arm
+.global MTX_Mult4x4
+.type MTX_Mult4x4, %function
+MTX_Mult4x4:
+.size MTX_Mult4x4, 1636
+    push {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #232
+    cmp r2, r1
+    addeq r10, sp, #168
+    str r2, [sp]
+    movne r10, r2
+    ldr r4, [r0, #0x4]
+    ldr r2, [r1, #0x10]
+    ldr r5, [r0]
+    .inst 0xe0c78294 @ <unknown>
+    ldr r2, [r1]
+    ldr r3, [r0, #0x8]
+    .inst 0xe0e78295 @ <unknown>
+    ldr r6, [r1, #0x20]
+    ldr r2, [r0, #0xc]
+    .inst 0xe0e78693 @ <unknown>
+    ldr r6, [r1, #0x30]
+    .inst 0xe0e78692 @ <unknown>
+    lsr r6, r8, #12
+    orr r6, r6, r7, lsl #20
+    str r6, [r10]
+    ldr r6, [r1, #0x14]
+    ldr r7, [r1, #0x4]
+    .inst 0xe0c89694 @ <unknown>
+    .inst 0xe0e89795 @ <unknown>
+    ldr r6, [r1, #0x24]
+    ldr r7, [r1, #0x34]
+    .inst 0xe0e89693 @ <unknown>
+    .inst 0xe0e89792 @ <unknown>
+    lsr r6, r9, #12
+    orr r6, r6, r8, lsl #20
+    str r6, [r10, #0x4]
+    ldr r6, [r1, #0x1c]
+    ldr r7, [r1, #0xc]
+    .inst 0xe0c89694 @ <unknown>
+    .inst 0xe0e89795 @ <unknown>
+    ldr r6, [r1, #0x2c]
+    ldr r7, [r1, #0x3c]
+    .inst 0xe0e89693 @ <unknown>
+    .inst 0xe0e89792 @ <unknown>
+    lsr r6, r9, #12
+    orr r6, r6, r8, lsl #20
+    str r6, [r10, #0xc]
+    ldr r11, [r1, #0x18]
+    ldr r12, [r1, #0x8]
+    .inst 0xe0c67b94 @ <unknown>
+    ldr r8, [r1, #0x38]
+    .inst 0xe0e67c95 @ <unknown>
+    ldr r9, [r1, #0x28]
+    asr lr, r8, #31
+    .inst 0xe0e67993 @ <unknown>
+    .inst 0xe0e67892 @ <unknown>
+    lsr r2, r7, #12
+    orr r2, r2, r6, lsl #20
+    str r2, [r10, #0x8]
+    asr r2, r11, #31
+    str r2, [sp, #0x4]
+    asr r2, r12, #31
+    str r2, [sp, #0x8]
+    asr r2, r9, #31
+    str r2, [sp, #0x8c]
+    ldr r6, [r0, #0x14]
+    ldr r7, [r0, #0x10]
+    asr r2, r6, #31
+    str r2, [sp, #0xc]
+    asr r2, r7, #31
+    ldr r5, [r0, #0x18]
+    str r2, [sp, #0x10]
+    asr r2, r5, #31
+    ldr r4, [r0, #0x1c]
+    str r2, [sp, #0x14]
+    asr r2, r4, #31
+    str r2, [sp, #0x18]
+    .inst 0xe0832894 @ <unknown>
+    str r2, [sp, #0x1c]
+    .inst 0xe0233e94 @ <unknown>
+    ldr r2, [sp, #0x18]
+    .inst 0xe0233892 @ <unknown>
+    .inst 0xe0828995 @ <unknown>
+    str r8, [sp, #0x20]
+    ldr r8, [sp, #0x8c]
+    .inst 0xe0222895 @ <unknown>
+    ldr r8, [sp, #0x14]
+    .inst 0xe0222998 @ <unknown>
+    ldr r8, [sp, #0x8]
+    .inst 0xe089ec97 @ <unknown>
+    .inst 0xe0299897 @ <unknown>
+    ldr r8, [sp, #0x10]
+    .inst 0xe0299c98 @ <unknown>
+    .inst 0xe088cb96 @ <unknown>
+    adds lr, lr, r12
+    ldr r12, [sp, #0x4]
+    .inst 0xe0288c96 @ <unknown>
+    ldr r12, [sp, #0xc]
+    .inst 0xe0288b9c @ <unknown>
+    adc r9, r9, r8
+    ldr r8, [sp, #0x20]
+    adds r11, r8, lr
+    adc r8, r2, r9
+    ldr r2, [sp, #0x1c]
+    adds r9, r2, r11
+    adc r2, r3, r8
+    lsr r3, r9, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r10, #0x18]
+    ldr r2, [r1, #0x14]
+    ldr r3, [r1, #0x4]
+    .inst 0xe0c2b296 @ <unknown>
+    .inst 0xe0e2b397 @ <unknown>
+    ldr r8, [r1, #0x24]
+    ldr r9, [r1, #0x34]
+    .inst 0xe0e2b895 @ <unknown>
+    .inst 0xe0e2b994 @ <unknown>
+    lsr r3, r11, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r10, #0x14]
+    ldr r2, [r1, #0x1c]
+    ldr r3, [r1, #0xc]
+    .inst 0xe0c2b296 @ <unknown>
+    .inst 0xe0e2b397 @ <unknown>
+    ldr r8, [r1, #0x2c]
+    ldr r9, [r1, #0x3c]
+    .inst 0xe0e2b895 @ <unknown>
+    .inst 0xe0e2b994 @ <unknown>
+    lsr r3, r11, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r10, #0x1c]
+    ldr r9, [r1, #0x10]
+    ldr r11, [r1, #0x30]
+    .inst 0xe0c8c996 @ <unknown>
+    ldr r3, [r1]
+    ldr r2, [r1, #0x20]
+    .inst 0xe0e8c397 @ <unknown>
+    .inst 0xe0e8c295 @ <unknown>
+    .inst 0xe0e8cb94 @ <unknown>
+    lsr r4, r12, #12
+    orr r4, r4, r8, lsl #20
+    str r4, [r10, #0x10]
+    asr r4, r3, #31
+    asr r5, r9, #31
+    str r4, [sp, #0x28]
+    asr r4, r2, #31
+    str r5, [sp, #0x24]
+    ldr r7, [r0, #0x24]
+    str r4, [sp, #0x2c]
+    asr r4, r7, #31
+    ldr r8, [r0, #0x20]
+    ldr r6, [r0, #0x28]
+    ldr r5, [r0, #0x2c]
+    asr lr, r11, #31
+    str r4, [sp, #0x90]
+    asr r4, r8, #31
+    str r4, [sp, #0x30]
+    asr r4, r6, #31
+    str r4, [sp, #0x34]
+    asr r4, r5, #31
+    str r4, [sp, #0x38]
+    .inst 0xe084cb95 @ <unknown>
+    str r12, [sp, #0x3c]
+    .inst 0xe0244e95 @ <unknown>
+    ldr r12, [sp, #0x38]
+    .inst 0xe0244b9c @ <unknown>
+    .inst 0xe08eb296 @ <unknown>
+    str r11, [sp, #0x40]
+    ldr r11, [sp, #0x2c]
+    .inst 0xe02eeb96 @ <unknown>
+    ldr r11, [sp, #0x34]
+    .inst 0xe02ee29b @ <unknown>
+    .inst 0xe08c2398 @ <unknown>
+    str r2, [sp, #0x44]
+    ldr r2, [sp, #0x28]
+    .inst 0xe02cc298 @ <unknown>
+    ldr r2, [sp, #0x30]
+    .inst 0xe02cc392 @ <unknown>
+    .inst 0xe08b3997 @ <unknown>
+    ldr r2, [sp, #0x44]
+    adds r3, r2, r3
+    ldr r2, [sp, #0x24]
+    .inst 0xe02bb297 @ <unknown>
+    ldr r2, [sp, #0x90]
+    .inst 0xe02bb992 @ <unknown>
+    ldr r2, [sp, #0x40]
+    adc r9, r12, r11
+    adds r11, r2, r3
+    ldr r2, [sp, #0x3c]
+    adc r3, lr, r9
+    adds r9, r2, r11
+    adc r2, r4, r3
+    lsr r3, r9, #12
+    orr r3, r3, r2, lsl #20
+    str r3, [r10, #0x20]
+    ldr r2, [r1, #0x14]
+    ldr lr, [r1, #0x4]
+    str r2, [sp, #0x48]
+    ldr r3, [sp, #0x48]
+    asr r2, r2, #31
+    .inst 0xe08bc397 @ <unknown>
+    .inst 0xe02bb297 @ <unknown>
+    ldr r2, [sp, #0x90]
+    ldr r4, [r1, #0x24]
+    .inst 0xe02bb392 @ <unknown>
+    .inst 0xe0ebce98 @ <unknown>
+    .inst 0xe0ebc496 @ <unknown>
+    ldr r9, [r1, #0x34]
+    .inst 0xe0ebc995 @ <unknown>
+    lsr r2, r12, #12
+    orr r2, r2, r11, lsl #20
+    str r2, [r10, #0x24]
+    ldr r2, [r1, #0x1c]
+    ldr lr, [r1, #0xc]
+    str r2, [sp, #0x4c]
+    ldr r3, [sp, #0x4c]
+    asr r2, r2, #31
+    .inst 0xe08bc397 @ <unknown>
+    .inst 0xe02bb297 @ <unknown>
+    ldr r2, [sp, #0x90]
+    ldr r4, [r1, #0x2c]
+    .inst 0xe02bb392 @ <unknown>
+    .inst 0xe0ebce98 @ <unknown>
+    .inst 0xe0ebc496 @ <unknown>
+    ldr r9, [r1, #0x3c]
+    .inst 0xe0ebc995 @ <unknown>
+    lsr r2, r12, #12
+    orr r2, r2, r11, lsl #20
+    str r2, [r10, #0x2c]
+    ldr r11, [r1, #0x18]
+    ldr r3, [r1, #0x38]
+    asr r12, r11, #31
+    str r3, [sp, #0x50]
+    .inst 0xe0834b97 @ <unknown>
+    .inst 0xe0233c97 @ <unknown>
+    ldr r7, [sp, #0x90]
+    ldr r2, [r1, #0x8]
+    .inst 0xe0233b97 @ <unknown>
+    .inst 0xe0e34298 @ <unknown>
+    ldr r9, [r1, #0x28]
+    .inst 0xe0e34996 @ <unknown>
+    ldr r6, [sp, #0x50]
+    .inst 0xe0e34695 @ <unknown>
+    lsr r4, r4, #12
+    orr r4, r4, r3, lsl #20
+    str r4, [r10, #0x28]
+    ldr r4, [r0, #0x34]
+    ldr r3, [r0, #0x30]
+    .inst 0xe0c56b94 @ <unknown>
+    .inst 0xe0e56293 @ <unknown>
+    asr r2, r4, #31
+    str r2, [sp, #0x54]
+    asr r2, r3, #31
+    str r2, [sp, #0x58]
+    ldr r2, [r0, #0x38]
+    ldr r12, [r0, #0x3c]
+    .inst 0xe0e56992 @ <unknown>
+    ldr r0, [sp, #0x50]
+    .inst 0xe0e5609c @ <unknown>
+    lsr r0, r6, #12
+    orr r0, r0, r5, lsl #20
+    str r0, [r10, #0x38]
+    asr r0, r2, #31
+    str r0, [sp, #0x5c]
+    asr r0, r12, #31
+    str r0, [sp, #0x60]
+    ldr r8, [r1, #0x24]
+    ldr r7, [r1, #0x4]
+    asr r0, r8, #31
+    ldr r9, [r1, #0x34]
+    str r0, [sp, #0x98]
+    asr r0, r7, #31
+    ldr r6, [r1, #0x14]
+    str r0, [sp, #0x6c]
+    asr r0, r6, #31
+    str r0, [sp, #0x70]
+    .inst 0xe08b099c @ <unknown>
+    asr lr, r9, #31
+    str r0, [sp, #0x64]
+    .inst 0xe02bbe9c @ <unknown>
+    ldr r0, [sp, #0x60]
+    add r5, sp, #168
+    .inst 0xe02bb990 @ <unknown>
+    .inst 0xe0890892 @ <unknown>
+    str r0, [sp, #0x94]
+    ldr r0, [sp, #0x98]
+    .inst 0xe0299092 @ <unknown>
+    ldr r0, [sp, #0x5c]
+    .inst 0xe0299890 @ <unknown>
+    .inst 0xe0880793 @ <unknown>
+    str r0, [sp, #0x68]
+    ldr r0, [sp, #0x6c]
+    .inst 0xe0288093 @ <unknown>
+    ldr r0, [sp, #0x58]
+    .inst 0xe0288790 @ <unknown>
+    .inst 0xe08e7694 @ <unknown>
+    ldr r0, [sp, #0x68]
+    adds r7, r0, r7
+    ldr r0, [sp, #0x70]
+    .inst 0xe02ee094 @ <unknown>
+    ldr r0, [sp, #0x54]
+    .inst 0xe02ee690 @ <unknown>
+    ldr r0, [sp, #0x94]
+    adc r6, r8, lr
+    adds r7, r0, r7
+    ldr r0, [sp, #0x64]
+    adc r6, r9, r6
+    adds r7, r0, r7
+    adc r0, r11, r6
+    lsr r6, r7, #12
+    orr r6, r6, r0, lsl #20
+    str r6, [r10, #0x34]
+    ldr r8, [r1, #0x20]
+    ldr r9, [r1, #0x30]
+    asr r0, r8, #31
+    ldr r7, [r1]
+    str r0, [sp, #0xa0]
+    asr r0, r7, #31
+    ldr r6, [r1, #0x10]
+    str r0, [sp, #0x7c]
+    asr r0, r6, #31
+    str r0, [sp, #0x80]
+    .inst 0xe08b099c @ <unknown>
+    asr lr, r9, #31
+    str r0, [sp, #0x74]
+    .inst 0xe02bbe9c @ <unknown>
+    ldr r0, [sp, #0x60]
+    .inst 0xe02bb990 @ <unknown>
+    .inst 0xe0890892 @ <unknown>
+    str r0, [sp, #0x9c]
+    ldr r0, [sp, #0xa0]
+    .inst 0xe0299092 @ <unknown>
+    ldr r0, [sp, #0x5c]
+    .inst 0xe0299890 @ <unknown>
+    .inst 0xe0880793 @ <unknown>
+    str r0, [sp, #0x78]
+    ldr r0, [sp, #0x7c]
+    .inst 0xe0288093 @ <unknown>
+    ldr r0, [sp, #0x58]
+    .inst 0xe0288790 @ <unknown>
+    .inst 0xe08e7694 @ <unknown>
+    ldr r0, [sp, #0x78]
+    adds r7, r0, r7
+    ldr r0, [sp, #0x80]
+    .inst 0xe02ee094 @ <unknown>
+    ldr r0, [sp, #0x54]
+    .inst 0xe02ee690 @ <unknown>
+    ldr r0, [sp, #0x9c]
+    adc r6, r8, lr
+    adds r7, r0, r7
+    ldr r0, [sp, #0x74]
+    adc r6, r9, r6
+    adds r7, r0, r7
+    adc r0, r11, r6
+    lsr r6, r7, #12
+    orr r6, r6, r0, lsl #20
+    str r6, [r10, #0x30]
+    ldr r8, [r1, #0x3c]
+    ldr r6, [r1, #0xc]
+    asr r0, r8, #31
+    str r0, [sp, #0x84]
+    ldr r7, [r1, #0x2c]
+    ldr r11, [sp, #0x84]
+    asr r0, r7, #31
+    str r0, [sp, #0x88]
+    ldr r0, [r1, #0x1c]
+    asr lr, r6, #31
+    asr r1, r0, #31
+    str r1, [sp, #0xa4]
+    .inst 0xe081989c @ <unknown>
+    .inst 0xe0211b9c @ <unknown>
+    ldr r11, [sp, #0x60]
+    .inst 0xe021189b @ <unknown>
+    ldr r8, [sp, #0x88]
+    .inst 0xe08bc792 @ <unknown>
+    .inst 0xe02bb892 @ <unknown>
+    ldr r2, [sp, #0x5c]
+    ldr r8, [sp, #0xa4]
+    .inst 0xe02bb792 @ <unknown>
+    .inst 0xe0827693 @ <unknown>
+    .inst 0xe0222e93 @ <unknown>
+    ldr r3, [sp, #0x58]
+    .inst 0xe0222693 @ <unknown>
+    .inst 0xe0836094 @ <unknown>
+    .inst 0xe0233894 @ <unknown>
+    ldr r4, [sp, #0x54]
+    .inst 0xe0233094 @ <unknown>
+    adds r4, r7, r6
+    adc r0, r2, r3
+    adds r2, r12, r4
+    adc r0, r11, r0
+    adds r2, r9, r2
+    adc r0, r1, r0
+    lsr r1, r2, #12
+    orr r1, r1, r0, lsl #20
+    cmp r10, r5
+    addne sp, sp, #232
+    str r1, [r10, #0x3c]
+    popne {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+    ldr r4, [sp]
+    ldm r5!, {r0, r1, r2, r3}
+    stm r4!, {r0, r1, r2, r3}
+    str r4, [sp]
+    ldm r5!, {r0, r1, r2, r3}
+    stm r4!, {r0, r1, r2, r3}
+    str r4, [sp]
+    ldm r5!, {r0, r1, r2, r3}
+    stm r4!, {r0, r1, r2, r3}
+    ldm r5, {r0, r1, r2, r3}
+    stm r4, {r0, r1, r2, r3}
+    str r4, [sp]
+    add sp, sp, #232
+    pop {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+.arm
+.global GX_BuildOrthoMatrix
+.type GX_BuildOrthoMatrix, %function
+GX_BuildOrthoMatrix:
+.size GX_BuildOrthoMatrix, 520
+    push {r3, r4, r5, r6, r7, r8, r9, r10, r11, lr}
+    sub sp, sp, #8
+    str r2, [sp]
+    mov r10, r0
+    ldr r0, [sp]
+    mov r2, r3
+    sub r0, r2, r0
+    ldr r8, [sp, #0x3c]
+    str r3, [sp, #0x4]
+    mov r11, r1
+    ldr r9, [sp, #0x38]
+    .reloc ., R_ARM_PC24, Div_StartReciprocal
+    .inst 0xebfffffe @ branch to Div_StartReciprocal
+    mov r0, #0
+    str r0, [r8, #0x4]
+    str r0, [r8, #0x8]
+    str r0, [r8, #0xc]
+    str r0, [r8, #0x10]
+    str r0, [r8, #0x18]
+    str r0, [r8, #0x1c]
+    str r0, [r8, #0x20]
+    str r0, [r8, #0x24]
+    str r0, [r8, #0x2c]
+    str r9, [r8, #0x3c]
+    .reloc ., R_ARM_PC24, Div_GetResult64
+    .inst 0xebfffffe @ branch to Div_GetResult64
+    mov r6, r1
+    mov r4, r0
+    ldr r1, [pc, #0x194]
+    mov r3, #0
+    mov r2, #4096
+    str r3, [r1]
+    sub r0, r10, r11
+    str r2, [r1, #0x4]
+    str r0, [r1, #0x8]
+    mov r0, r3
+    cmp r9, #4096
+    str r0, [r1, #0xc]
+    .inst 0x0a000006 @ beq 0xdf4 <.L_02001e5c>     @ imm = #0x18
+    asr r5, r9, #31
+    .inst 0xe0810994 @ <unknown>
+    .inst 0xe0211594 @ <unknown>
+    .inst 0xe0211996 @ <unknown>
+    .reloc ., R_ARM_PC24, RuntimeDiv64SignedEntry
+    .inst 0xebfffffe @ branch to RuntimeDiv64SignedEntry
+    mov r4, r0
+    mov r6, r1
+.arm
+.L_02001e5c:
+    lsl r1, r6, #13
+    mov r0, #-2147483648
+    orr r1, r1, r4, lsr #19
+    adds r0, r0, r4, lsl #13
+    adc r0, r1, #0
+    str r0, [r8]
+    .reloc ., R_ARM_PC24, Div_GetResult64
+    .inst 0xebfffffe @ branch to Div_GetResult64
+    mov r5, r0
+    mov r7, r1
+    mov r3, #0
+    ldr r12, [pc, #0x124]
+    ldr r1, [sp, #0x30]
+    ldr r0, [sp, #0x34]
+    str r3, [r12]
+    mov r2, #4096
+    str r2, [r12, #0x4]
+    sub r0, r1, r0
+    mov lr, r3
+    str r0, [r12, #0x8]
+    cmp r9, #4096
+    str lr, [r12, #0xc]
+    .inst 0x0a000006 @ beq 0xe68 <.L_02001ed0>     @ imm = #0x18
+    asr r12, r9, #31
+    .inst 0xe0810995 @ <unknown>
+    .inst 0xe0211c95 @ <unknown>
+    .inst 0xe0211997 @ <unknown>
+    .reloc ., R_ARM_PC24, RuntimeDiv64SignedEntry
+    .inst 0xebfffffe @ branch to RuntimeDiv64SignedEntry
+    mov r5, r0
+    mov r7, r1
+.arm
+.L_02001ed0:
+    lsl r1, r7, #13
+    mov r0, #-2147483648
+    orr r1, r1, r5, lsr #19
+    adds r0, r0, r5, lsl #13
+    adc r0, r1, #0
+    str r0, [r8, #0x14]
+    .reloc ., R_ARM_PC24, Div_GetResult64
+    .inst 0xebfffffe @ branch to Div_GetResult64
+    cmp r9, #4096
+    .inst 0x0a000008 @ beq 0xeb0 <.L_02001f18>     @ imm = #0x20
+    asr r2, r9, #31
+    .inst 0xe083c990 @ <unknown>
+    .inst 0xe0233290 @ <unknown>
+    .inst 0xe0233991 @ <unknown>
+    mov r0, r12
+    mov r1, r3
+    mov r2, #4096
+    mov r3, #0
+    .reloc ., R_ARM_PC24, RuntimeDiv64SignedEntry
+    .inst 0xebfffffe @ branch to RuntimeDiv64SignedEntry
+.arm
+.L_02001f18:
+    ldr r3, [sp, #0x4]
+    ldr r2, [sp]
+    add r2, r3, r2
+    rsb r12, r2, #0
+    add r2, r10, r11
+    rsb r3, r2, #0
+    ldr r10, [sp, #0x34]
+    ldr r2, [sp, #0x30]
+    asr r9, r12, #31
+    add r2, r10, r2
+    .inst 0xe08abc94 @ <unknown>
+    .inst 0xe02aa994 @ <unknown>
+    mov r4, #-2147483648
+    .inst 0xe02aac96 @ <unknown>
+    adds r4, r4, r0, lsl #13
+    lsl r9, r1, #13
+    asr r6, r3, #31
+    .inst 0xe084c395 @ <unknown>
+    .inst 0xe0244695 @ <unknown>
+    orr r9, r9, r0, lsr #19
+    .inst 0xe0244397 @ <unknown>
+    adc r3, r9, #0
+    str r3, [r8, #0x28]
+    adds r3, r11, #-2147483648
+    adc r7, r10, #0
+    adds r3, r12, #-2147483648
+    asr r3, r2, #31
+    .inst 0xe0856290 @ <unknown>
+    .inst 0xe0255390 @ <unknown>
+    adc r3, r4, #0
+    str r7, [r8, #0x30]
+    .inst 0xe0255291 @ <unknown>
+    adds r0, r6, #-2147483648
+    str r3, [r8, #0x34]
+    adc r0, r5, #0
+    str r0, [r8, #0x38]
+    add sp, sp, #8
+    pop {r3, r4, r5, r6, r7, r8, r9, r10, r11, pc}
+.L_02001fb0:
+    .byte 0x90, 0x02, 0x00, 0x04
+.arm
+.global FX_Div
+.type FX_Div, %function
+FX_Div:
+.size FX_Div, 16
+    push {r3, lr}
+    .reloc ., R_ARM_PC24, Div_Start64By32
+    .inst 0xebfffffe @ branch to Div_Start64By32
+    .reloc ., R_ARM_PC24, Div_GetResultRounded
+    .inst 0xebfffffe @ branch to Div_GetResultRounded
+    pop {r3, pc}
+.arm
+.global FX_Reciprocal
+.type FX_Reciprocal, %function
+FX_Reciprocal:
+.size FX_Reciprocal, 16
+    push {r3, lr}
+    .reloc ., R_ARM_PC24, Div_StartReciprocal
+    .inst 0xebfffffe @ branch to Div_StartReciprocal
+    .reloc ., R_ARM_PC24, Div_GetResultRounded
+    .inst 0xebfffffe @ branch to Div_GetResultRounded
+    pop {r3, pc}
+.arm
+.global Div_GetResult64
+.type Div_GetResult64, %function
+Div_GetResult64:
+.size Div_GetResult64, 36
+    ldr r1, [pc, #0x14]
+.arm
+.L_02001fd8:
+    ldrh r0, [r1]
+    tst r0, #32768
+    .inst 0x1afffffc @ bne 0xf70 <.L_02001fd8>     @ imm = #-0x10
+    ldr r1, [pc, #0x8]
+    ldm r1, {r0, r1}
+    bx lr
+.L_02001ff0:
+    .byte 0x80, 0x02, 0x00, 0x04
+.L_02001ff4:
+    .byte 0xa0, 0x02, 0x00, 0x04
+.arm
+.global Div_GetResultRounded
+.type Div_GetResultRounded, %function
+Div_GetResultRounded:
+.size Div_GetResultRounded, 56
+    ldr r1, [pc, #0x28]
+.arm
+.L_02001ffc:
+    ldrh r0, [r1]
+    tst r0, #32768
+    .inst 0x1afffffc @ bne 0xf94 <.L_02001ffc>     @ imm = #-0x10
+    ldr r0, [pc, #0x1c]
+    ldr r1, [r0]
+    ldr r0, [r0, #0x4]
+    adds r2, r1, #524288
+    adc r1, r0, #0
+    lsr r0, r2, #20
+    orr r0, r0, r1, lsl #12
+    bx lr
+.L_02002028:
+    .byte 0x80, 0x02, 0x00, 0x04
+.L_0200202c:
+    .byte 0xa0, 0x02, 0x00, 0x04

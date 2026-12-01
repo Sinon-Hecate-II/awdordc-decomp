@@ -1,0 +1,1098 @@
+[
+  {
+    "source": "src/auto/data_gBattleMapBuffer.c",
+    "symbol": "gBattleMapBuffer",
+    "section": ".bss",
+    "addr": "0x2144f98",
+    "size": 28684,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_g3DSpriteObjectPool.c",
+    "symbol": "g3DSpriteObjectPool",
+    "section": ".bss",
+    "addr": "0x21583e0",
+    "size": 14848,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gCampaignMapHeaders.c",
+    "symbol": "gCampaignMapHeaders",
+    "section": ".bss",
+    "addr": "0x2164d64",
+    "size": 12892,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSaveRecordList.c",
+    "symbol": "gSaveRecordList",
+    "section": ".bss",
+    "addr": "0x213f664",
+    "size": 5044,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapCellCornerA.c",
+    "symbol": "gMapCellCornerA",
+    "section": ".bss",
+    "addr": "0x2142ebc",
+    "size": 3840,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapCellCornerB.c",
+    "symbol": "gMapCellCornerB",
+    "section": ".bss",
+    "addr": "0x2143dbc",
+    "size": 3840,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapMoveRangeFlags.c",
+    "symbol": "gMapMoveRangeFlags",
+    "section": ".bss",
+    "addr": "0x2141008",
+    "size": 1920,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapCellShades.c",
+    "symbol": "gMapCellShades",
+    "section": ".bss",
+    "addr": "0x2141788",
+    "size": 1920,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapCellCodes.c",
+    "symbol": "gMapCellCodes",
+    "section": ".bss",
+    "addr": "0x2141f08",
+    "size": 1920,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gMapCellCornerColors.c",
+    "symbol": "gMapCellCornerColors",
+    "section": ".bss",
+    "addr": "0x2142688",
+    "size": 2100,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSpriteSlots.c",
+    "symbol": "gSpriteSlots",
+    "section": ".bss",
+    "addr": "0x215c45c",
+    "size": 5100,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSoundCommandNodes.c",
+    "symbol": "gSoundCommandNodes",
+    "section": ".bss",
+    "addr": "0x212e300",
+    "size": 3360,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSoundWork.c",
+    "symbol": "gSoundWork",
+    "section": ".bss",
+    "addr": "0x212f020",
+    "size": 2760,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSaveManager.c",
+    "symbol": "gSaveManager",
+    "section": ".bss",
+    "addr": "0x213ea18",
+    "size": 3148,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSessionPlayerValue.c",
+    "symbol": "gSessionPlayerValue",
+    "section": ".bss",
+    "addr": "0x213d3c4",
+    "size": 1840,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gSaveRecordBuffer.c",
+    "symbol": "gSaveRecordBuffer",
+    "section": ".bss",
+    "addr": "0x215deec",
+    "size": 1784,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gWfcConnectionData.c",
+    "symbol": "gWfcConnectionData",
+    "section": ".bss",
+    "addr": "0x2156e64",
+    "size": 2000,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_g3DSpriteLayerTilesSub.c",
+    "symbol": "g3DSpriteLayerTilesSub",
+    "section": ".bss",
+    "addr": "0x214ecdc",
+    "size": 5432,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiInfluenceMap.c",
+    "symbol": "gAiInfluenceMap",
+    "section": ".bss",
+    "addr": "0x21e0a58",
+    "size": 1288,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiRangeLayer.c",
+    "symbol": "gAiRangeLayer",
+    "section": ".bss",
+    "addr": "0x21e0f60",
+    "size": 1288,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiProductionSiteAreaBitmap.c",
+    "symbol": "gAiProductionSiteAreaBitmap",
+    "section": ".bss",
+    "addr": "0x21df918",
+    "size": 164,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiSafeDirectRangeBitmap.c",
+    "symbol": "gAiSafeDirectRangeBitmap",
+    "section": ".bss",
+    "addr": "0x21df9bc",
+    "size": 164,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiIndirectRangeBitmap.c",
+    "symbol": "gAiIndirectRangeBitmap",
+    "section": ".bss",
+    "addr": "0x21dfba8",
+    "size": 164,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiSafeIndirectRangeBitmap.c",
+    "symbol": "gAiSafeIndirectRangeBitmap",
+    "section": ".bss",
+    "addr": "0x21dfc4c",
+    "size": 164,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiRangeBitmap.c",
+    "symbol": "gAiRangeBitmap",
+    "section": ".bss",
+    "addr": "0x21dfcf0",
+    "size": 164,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gUnitKindScores.c",
+    "symbol": "gUnitKindScores",
+    "section": ".bss",
+    "addr": "0x21df8ac",
+    "size": 108,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiUnitList.c",
+    "symbol": "gAiUnitList",
+    "section": ".bss",
+    "addr": "0x21df824",
+    "size": 68,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiUnitScores.c",
+    "symbol": "gAiUnitScores",
+    "section": ".bss",
+    "addr": "0x21df868",
+    "size": 68,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiUnitActionContext.c",
+    "symbol": "gAiUnitActionContext",
+    "section": ".bss",
+    "addr": "0x21df604",
+    "size": 64,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAiUnitLoadCounts.c",
+    "symbol": "gAiUnitLoadCounts",
+    "section": ".bss",
+    "addr": "0x21df7e4",
+    "size": 64,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv001RoomRecords.c",
+    "symbol": "gOv001RoomRecords",
+    "section": ".bss",
+    "addr": "0x2191840",
+    "size": 640,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gRoomRecord6.c",
+    "symbol": "gRoomRecord6",
+    "section": ".bss",
+    "addr": "0x2192198",
+    "size": 968,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gRoomTeamA.c",
+    "symbol": "gRoomTeamA",
+    "section": ".bss",
+    "addr": "0x2191ec8",
+    "size": 304,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gRoomTeamB.c",
+    "symbol": "gRoomTeamB",
+    "section": ".bss",
+    "addr": "0x2191ff8",
+    "size": 304,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gWhConnRecord.c",
+    "symbol": "gWhConnRecord",
+    "section": ".bss",
+    "addr": "0x2192620",
+    "size": 192,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gWhState.c",
+    "symbol": "gWhState",
+    "section": ".bss",
+    "addr": "0x2192790",
+    "size": 80,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv001LocalizedPath.c",
+    "symbol": "gOv001LocalizedPath",
+    "section": ".bss",
+    "addr": "0x2193cd0",
+    "size": 64,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gVramBankGrants.c",
+    "symbol": "gVramBankGrants",
+    "section": ".bss",
+    "addr": "0x2193e70",
+    "size": 52,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gWhConnTaskState.c",
+    "symbol": "gWhConnTaskState",
+    "section": ".bss",
+    "addr": "0x2192740",
+    "size": 40,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gWhConnTaskQueue.c",
+    "symbol": "gWhConnTaskQueue",
+    "section": ".bss",
+    "addr": "0x2192600",
+    "size": 32,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv001ScreenState.c",
+    "symbol": "gOv001ScreenState",
+    "section": ".bss",
+    "addr": "0x2193d2c",
+    "size": 32,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv001Tasks.c",
+    "symbol": "gOv001Tasks",
+    "section": ".bss",
+    "addr": "0x2193ea4",
+    "size": 28,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkTransferData.c",
+    "symbol": "gLinkTransferData",
+    "section": ".bss",
+    "addr": "0x22270e0",
+    "size": 1728,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkCommandChannelWork.c",
+    "symbol": "gLinkCommandChannelWork",
+    "section": ".bss",
+    "addr": "0x22277a0",
+    "size": 1284,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkPlayers.c",
+    "symbol": "gLinkPlayers",
+    "section": ".bss",
+    "addr": "0x2226b40",
+    "size": 384,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkConnectionData.c",
+    "symbol": "gLinkConnectionData",
+    "section": ".bss",
+    "addr": "0x2226a80",
+    "size": 192,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkPeerSlots.c",
+    "symbol": "gLinkPeerSlots",
+    "section": ".bss",
+    "addr": "0x2226cc0",
+    "size": 192,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkTransferExtra.c",
+    "symbol": "gLinkTransferExtra",
+    "section": ".bss",
+    "addr": "0x2227000",
+    "size": 176,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkState.c",
+    "symbol": "gLinkState",
+    "section": ".bss",
+    "addr": "0x22268e0",
+    "size": 128,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkDownloadHeader.c",
+    "symbol": "gLinkDownloadHeader",
+    "section": ".bss",
+    "addr": "0x22269e0",
+    "size": 64,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkLocalPlayerInfo.c",
+    "symbol": "gLinkLocalPlayerInfo",
+    "section": ".bss",
+    "addr": "0x2226a20",
+    "size": 32,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkConnectionExtraData.c",
+    "symbol": "gLinkConnectionExtraData",
+    "section": ".bss",
+    "addr": "0x2226fe0",
+    "size": 32,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkPacketBuffers.c",
+    "symbol": "gLinkPacketBuffers",
+    "section": ".bss",
+    "addr": "0x222cfa0",
+    "size": 1816,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gVoiceCodecSampleBuffer.c",
+    "symbol": "gVoiceCodecSampleBuffer",
+    "section": ".bss",
+    "addr": "0x222d974",
+    "size": 1088,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLinkChannelStates.c",
+    "symbol": "gLinkChannelStates",
+    "section": ".bss",
+    "addr": "0x222c998",
+    "size": 444,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv010PlayerRecords.c",
+    "symbol": "gOv010PlayerRecords",
+    "section": ".bss",
+    "addr": "0x222f02c",
+    "size": 432,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gStreamSoundPlayer.c",
+    "symbol": "gStreamSoundPlayer",
+    "section": ".bss",
+    "addr": "0x222ee14",
+    "size": 92,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gLocalPlayerStatus.c",
+    "symbol": "gLocalPlayerStatus",
+    "section": ".bss",
+    "addr": "0x222efc0",
+    "size": 44,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gVoiceLinkState.c",
+    "symbol": "gVoiceLinkState",
+    "section": ".bss",
+    "addr": "0x222d8b4",
+    "size": 36,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gStreamVoiceState.c",
+    "symbol": "gStreamVoiceState",
+    "section": ".bss",
+    "addr": "0x222edd8",
+    "size": 32,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gOv010OnlineSession.c",
+    "symbol": "gOv010OnlineSession",
+    "section": ".bss",
+    "addr": "0x222eee0",
+    "size": 40,
+    "description": "Original named zero-initialized storage range; internal layout remains to be recovered where not yet typed."
+  },
+  {
+    "source": "src/auto/data_gAesTe0.c",
+    "symbol": "gAesTe0",
+    "section": ".rodata",
+    "addr": "0x218d678",
+    "size": 1024,
+    "description": "AES forward round table 0, generated from GF(2^8) and the Rijndael S-box."
+  },
+  {
+    "source": "src/auto/data_gAesTe1.c",
+    "symbol": "gAesTe1",
+    "section": ".rodata",
+    "addr": "0x218da78",
+    "size": 1024,
+    "description": "AES forward round table 1, generated from GF(2^8) and the Rijndael S-box."
+  },
+  {
+    "source": "src/auto/data_gAesTe2.c",
+    "symbol": "gAesTe2",
+    "section": ".rodata",
+    "addr": "0x218de78",
+    "size": 1024,
+    "description": "AES forward round table 2, generated from GF(2^8) and the Rijndael S-box."
+  },
+  {
+    "source": "src/auto/data_gAesTe3.c",
+    "symbol": "gAesTe3",
+    "section": ".rodata",
+    "addr": "0x218e278",
+    "size": 1024,
+    "description": "AES forward round table 3, generated from GF(2^8) and the Rijndael S-box."
+  },
+  {
+    "source": "src/auto/data_gAesSbox.c",
+    "symbol": "gAesSbox",
+    "section": ".rodata",
+    "addr": "0x218e678",
+    "size": 1024,
+    "description": "AES forward S-box replicated across four byte lanes."
+  },
+  {
+    "source": "src/auto/data_gAesTd2.c",
+    "symbol": "gAesTd2",
+    "section": ".rodata",
+    "addr": "0x218ca78",
+    "size": 1024,
+    "description": "AES inverse round table Td2, generated using inverse S-box and inverse MixColumns."
+  },
+  {
+    "source": "src/auto/data_gAesTd3.c",
+    "symbol": "gAesTd3",
+    "section": ".rodata",
+    "addr": "0x218ce78",
+    "size": 1024,
+    "description": "AES inverse round table Td3, generated using inverse S-box and inverse MixColumns."
+  },
+  {
+    "source": "src/auto/data_gAesTd0.c",
+    "symbol": "gAesTd0",
+    "section": ".rodata",
+    "addr": "0x218ea78",
+    "size": 1024,
+    "description": "AES inverse round table Td0, generated using inverse S-box and inverse MixColumns."
+  },
+  {
+    "source": "src/auto/data_gAesTd1.c",
+    "symbol": "gAesTd1",
+    "section": ".rodata",
+    "addr": "0x218ee78",
+    "size": 1024,
+    "description": "AES inverse round table Td1, generated using inverse S-box and inverse MixColumns."
+  },
+  {
+    "source": "src/auto/data_gAesInvSbox.c",
+    "symbol": "gAesInvSbox",
+    "section": ".rodata",
+    "addr": "0x218d278",
+    "size": 1024,
+    "description": "AES inverse S-box replicated across four byte lanes."
+  },
+  {
+    "source": "src/auto/data_gMd5Constants.c",
+    "symbol": "gMd5Constants",
+    "section": ".data",
+    "addr": "0x20fb0e4",
+    "size": 256,
+    "description": "MD5 RFC 1321 constants: floor(2^32 * abs(sin(i))), i=1..64."
+  },
+  {
+    "source": "src/auto/data_gOv001Md5Padding.c",
+    "symbol": "gOv001Md5Padding",
+    "section": ".data",
+    "addr": "0x218fe68",
+    "size": 64,
+    "description": "MD5 message padding block, one set bit followed by zeros."
+  },
+  {
+    "source": "src/auto/data_gAsciiLower.c",
+    "symbol": "gAsciiLower",
+    "section": ".rodata",
+    "addr": "0x20eac40",
+    "size": 128,
+    "description": "ASCII lowercase conversion lookup."
+  },
+  {
+    "source": "src/auto/data_gAsciiUpper.c",
+    "symbol": "gAsciiUpper",
+    "section": ".rodata",
+    "addr": "0x20eacc0",
+    "size": 128,
+    "description": "ASCII uppercase conversion lookup."
+  },
+  {
+    "source": "src/auto/data_gIdleThread.c",
+    "symbol": "gIdleThread",
+    "section": ".bss",
+    "addr": "0x212dcb4",
+    "size": 192,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundCommandBuffer.c",
+    "symbol": "gSoundCommandBuffer",
+    "section": ".bss",
+    "addr": "0x212e080",
+    "size": 640,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundChannelCallbacks.c",
+    "symbol": "gSoundChannelCallbacks",
+    "section": ".bss",
+    "addr": "0x212fb00",
+    "size": 96,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gFifoMessageHandlers.c",
+    "symbol": "gFifoMessageHandlers",
+    "section": ".bss",
+    "addr": "0x212fb68",
+    "size": 128,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gCardArchive.c",
+    "symbol": "gCardArchive",
+    "section": ".bss",
+    "addr": "0x212fc14",
+    "size": 92,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSaveDeviceCommand.c",
+    "symbol": "gSaveDeviceCommand",
+    "section": ".bss",
+    "addr": "0x2130420",
+    "size": 544,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gWfcRequestBuffer.c",
+    "symbol": "gWfcRequestBuffer",
+    "section": ".bss",
+    "addr": "0x2131100",
+    "size": 128,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gDownloadSendState.c",
+    "symbol": "gDownloadSendState",
+    "section": ".bss",
+    "addr": "0x21311a0",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMbTask.c",
+    "symbol": "gMbTask",
+    "section": ".bss",
+    "addr": "0x2136d80",
+    "size": 232,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gTcpResetSocket.c",
+    "symbol": "gTcpResetSocket",
+    "section": ".bss",
+    "addr": "0x2137390",
+    "size": 68,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gTcpResetConn.c",
+    "symbol": "gTcpResetConn",
+    "section": ".bss",
+    "addr": "0x21373d4",
+    "size": 100,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gNetworkTask.c",
+    "symbol": "gNetworkTask",
+    "section": ".bss",
+    "addr": "0x2137438",
+    "size": 192,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gNetReceiveThread.c",
+    "symbol": "gNetReceiveThread",
+    "section": ".bss",
+    "addr": "0x21374f8",
+    "size": 192,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gHostName.c",
+    "symbol": "gHostName",
+    "section": ".bss",
+    "addr": "0x2138bbc",
+    "size": 260,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gTlsSessionCache.c",
+    "symbol": "gTlsSessionCache",
+    "section": ".bss",
+    "addr": "0x2138cc8",
+    "size": 368,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gVoicePool.c",
+    "symbol": "gVoicePool",
+    "section": ".bss",
+    "addr": "0x213b2c4",
+    "size": 1088,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundChannelMixVolumes.c",
+    "symbol": "gSoundChannelMixVolumes",
+    "section": ".bss",
+    "addr": "0x213b724",
+    "size": 1120,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundSegmentOffsets.c",
+    "symbol": "gSoundSegmentOffsets",
+    "section": ".bss",
+    "addr": "0x213bb94",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundCommandQueue.c",
+    "symbol": "gSoundCommandQueue",
+    "section": ".bss",
+    "addr": "0x213bc5c",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gStreamVoice.c",
+    "symbol": "gStreamVoice",
+    "section": ".bss",
+    "addr": "0x213bc9c",
+    "size": 1460,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundRequestPool.c",
+    "symbol": "gSoundRequestPool",
+    "section": ".bss",
+    "addr": "0x213c2c0",
+    "size": 384,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundWorker.c",
+    "symbol": "gSoundWorker",
+    "section": ".bss",
+    "addr": "0x213c440",
+    "size": 1224,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundPlayerSlots.c",
+    "symbol": "gSoundPlayerSlots",
+    "section": ".bss",
+    "addr": "0x213c92c",
+    "size": 1492,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundDecodeState.c",
+    "symbol": "gSoundDecodeState",
+    "section": ".bss",
+    "addr": "0x213cf00",
+    "size": 512,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gPlayerConnections.c",
+    "symbol": "gPlayerConnections",
+    "section": ".bss",
+    "addr": "0x213d200",
+    "size": 128,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gPlayerPeers.c",
+    "symbol": "gPlayerPeers",
+    "section": ".bss",
+    "addr": "0x213d280",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gOverrideDnsName.c",
+    "symbol": "gOverrideDnsName",
+    "section": ".bss",
+    "addr": "0x213dbe0",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gServiceNameBuffer.c",
+    "symbol": "gServiceNameBuffer",
+    "section": ".bss",
+    "addr": "0x213dc20",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gGpiProfileScratch.c",
+    "symbol": "gGpiProfileScratch",
+    "section": ".bss",
+    "addr": "0x213dd10",
+    "size": 512,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSessionGameName.c",
+    "symbol": "gSessionGameName",
+    "section": ".bss",
+    "addr": "0x213df10",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSessionGamePassword.c",
+    "symbol": "gSessionGamePassword",
+    "section": ".bss",
+    "addr": "0x213e010",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gNatNegRecvBuffer.c",
+    "symbol": "gNatNegRecvBuffer",
+    "section": ".bss",
+    "addr": "0x213e158",
+    "size": 512,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMasterHostOverride.c",
+    "symbol": "gMasterHostOverride",
+    "section": ".bss",
+    "addr": "0x213e370",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gQr2RecvBuffer.c",
+    "symbol": "gQr2RecvBuffer",
+    "section": ".bss",
+    "addr": "0x213e3b0",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSocketEventCallbacks.c",
+    "symbol": "gSocketEventCallbacks",
+    "section": ".bss",
+    "addr": "0x213e4d4",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gStreamMutexes.c",
+    "symbol": "gStreamMutexes",
+    "section": ".bss",
+    "addr": "0x213e61c",
+    "size": 72,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gStreamMutexStdout.c",
+    "symbol": "gStreamMutexStdout",
+    "section": ".bss",
+    "addr": "0x213e664",
+    "size": 96,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSaveListState.c",
+    "symbol": "gSaveListState",
+    "section": ".bss",
+    "addr": "0x2140a18",
+    "size": 1368,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapViewProjection.c",
+    "symbol": "gMapViewProjection",
+    "section": ".bss",
+    "addr": "0x2140f88",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gToonTable.c",
+    "symbol": "gToonTable",
+    "section": ".bss",
+    "addr": "0x2140fc8",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapScrollSpeedRamp.c",
+    "symbol": "gMapScrollSpeedRamp",
+    "section": ".bss",
+    "addr": "0x2144ce0",
+    "size": 128,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapViewController.c",
+    "symbol": "gMapViewController",
+    "section": ".bss",
+    "addr": "0x2144d64",
+    "size": 100,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapEffectState.c",
+    "symbol": "gMapEffectState",
+    "section": ".bss",
+    "addr": "0x2144dc8",
+    "size": 464,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gDefaultMapCamera.c",
+    "symbol": "gDefaultMapCamera",
+    "section": ".bss",
+    "addr": "0x214bfac",
+    "size": 276,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gNarcArchive.c",
+    "symbol": "gNarcArchive",
+    "section": ".bss",
+    "addr": "0x214c0e4",
+    "size": 104,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gNarcPathBuffer.c",
+    "symbol": "gNarcPathBuffer",
+    "section": ".bss",
+    "addr": "0x214c14c",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gLocalPlayerName.c",
+    "symbol": "gLocalPlayerName",
+    "section": ".bss",
+    "addr": "0x214c1bc",
+    "size": 80,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gTextLabelSlotState.c",
+    "symbol": "gTextLabelSlotState",
+    "section": ".bss",
+    "addr": "0x2156cdc",
+    "size": 328,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gUiGraphicsBanks.c",
+    "symbol": "gUiGraphicsBanks",
+    "section": ".bss",
+    "addr": "0x2157678",
+    "size": 160,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSoundArchive.c",
+    "symbol": "gSoundArchive",
+    "section": ".bss",
+    "addr": "0x2157880",
+    "size": 144,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gSpritePool.c",
+    "symbol": "gSpritePool",
+    "section": ".bss",
+    "addr": "0x2157918",
+    "size": 1664,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gCarriedUnitIconTable.c",
+    "symbol": "gCarriedUnitIconTable",
+    "section": ".bss",
+    "addr": "0x21580a8",
+    "size": 256,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gDefaultMapListEntries.c",
+    "symbol": "gDefaultMapListEntries",
+    "section": ".bss",
+    "addr": "0x215be10",
+    "size": 1208,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapProgressRecords.c",
+    "symbol": "gMapProgressRecords",
+    "section": ".bss",
+    "addr": "0x215d8a8",
+    "size": 232,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gRecordValues.c",
+    "symbol": "gRecordValues",
+    "section": ".bss",
+    "addr": "0x215da2c",
+    "size": 376,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gCarriedUnitMenuStateStack.c",
+    "symbol": "gCarriedUnitMenuStateStack",
+    "section": ".bss",
+    "addr": "0x2163ef0",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gPreviewRowOffset.c",
+    "symbol": "gPreviewRowOffset",
+    "section": ".bss",
+    "addr": "0x2163fdc",
+    "size": 80,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gPreviewColumnOffset.c",
+    "symbol": "gPreviewColumnOffset",
+    "section": ".bss",
+    "addr": "0x216402c",
+    "size": 96,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gLocalizedFileName.c",
+    "symbol": "gLocalizedFileName",
+    "section": ".bss",
+    "addr": "0x2168f90",
+    "size": 64,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gRoomRecord5.c",
+    "symbol": "gRoomRecord5",
+    "section": ".bss",
+    "addr": "0x2192128",
+    "size": 112,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapMarkerGrid.c",
+    "symbol": "gMapMarkerGrid",
+    "section": ".bss",
+    "addr": "0x2221a84",
+    "size": 800,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  },
+  {
+    "source": "src/auto/data_gMapEditObjectList.c",
+    "symbol": "gMapEditObjectList",
+    "section": ".bss",
+    "addr": "0x2221e10",
+    "size": 80,
+    "description": "Named zero-initialized storage; preserve its exact original byte extent. Consult callers and the data catalog for the known role; field types are not inferred from its name alone."
+  }
+]

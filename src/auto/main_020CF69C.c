@@ -62,12 +62,12 @@ void UpdateMapCursorInput(void) {
  * held D-pad direction and onto the touch position, playing `sound` each time
  * the target moves.  Does nothing while the cursor is not idle. */
 void StepMapCursorTargetFromInput(s32 sound) {
-    M2C_UNK func_020bc610(M2C_UNK);
+    M2C_UNK MoveMapCursorWithSound(M2C_UNK);
     M2C_UNK UpdateMapCursorTargetFromTouchWithSound(M2C_UNK);
     if (IsMapCursorIdle() == 0) {
         return;
     }
-    func_020bc610(sound);
+    MoveMapCursorWithSound(sound);
     UpdateMapCursorTargetFromTouchWithSound(sound);
 }
 

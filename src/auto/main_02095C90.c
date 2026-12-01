@@ -261,7 +261,7 @@ void UpdateMessageWidget(void *widget) {
     keyAction = GetMessageWidgetKeyAction();
     actions = keyAction | GetScreenTouchConfirm();
     if ((IsMessageBoxIdle() != 0) && (actions & PANEL_INPUT_SKIP)) {
-        func_02095ff8(1);
+        SetMessageBoxState(1);
     }
     if (!(actions & (PANEL_INPUT_SKIP | PANEL_INPUT_CONFIRM | PANEL_INPUT_CANCEL))) {
         return;

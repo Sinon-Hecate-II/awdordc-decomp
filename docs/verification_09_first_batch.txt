@@ -1,0 +1,147 @@
+[1/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_13_bss.s build/yw2e/src/asm/data/cp09_main_13_bss.o
+[2/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_dtcm_2_data.s build/yw2e/src/asm/data/cp09_dtcm_2_data.o
+[3/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_12_bss.s build/yw2e/src/asm/data/cp09_main_12_bss.o
+[4/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_dtcm_1_bss.s build/yw2e/src/asm/data/cp09_dtcm_1_bss.o
+[5/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_11_bss.s build/yw2e/src/asm/data/cp09_main_11_bss.o
+[6/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_15_bss.s build/yw2e/src/asm/data/cp09_main_15_bss.o
+[7/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_dtcm_3_bss.s build/yw2e/src/asm/data/cp09_dtcm_3_bss.o
+[8/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_17_bss.s build/yw2e/src/asm/data/cp09_main_17_bss.o
+[9/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_10_bss.s build/yw2e/src/asm/data/cp09_main_10_bss.o
+[10/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_1_bss.s build/yw2e/src/asm/data/cp09_main_1_bss.o
+[11/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_18_bss.s build/yw2e/src/asm/data/cp09_main_18_bss.o
+[12/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_19_bss.s build/yw2e/src/asm/data/cp09_main_19_bss.o
+[13/125] /mnt/data/dsd-linux-x86_64 delink --config-path config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[INFO ] Function at 0x0200cfc8 was adjusted to include pre-code constant pool at 0x0200cfb4
+[14/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_22_bss.s build/yw2e/src/asm/data/cp09_main_22_bss.o
+[15/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_14_bss.s build/yw2e/src/asm/data/cp09_main_14_bss.o
+[16/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_23_bss.s build/yw2e/src/asm/data/cp09_main_23_bss.o
+[17/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_21_bss.s build/yw2e/src/asm/data/cp09_main_21_bss.o
+[18/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_24_bss.s build/yw2e/src/asm/data/cp09_main_24_bss.o
+[19/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_26_bss.s build/yw2e/src/asm/data/cp09_main_26_bss.o
+[20/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_20_bss.s build/yw2e/src/asm/data/cp09_main_20_bss.o
+[21/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_27_bss.s build/yw2e/src/asm/data/cp09_main_27_bss.o
+[22/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_29_bss.s build/yw2e/src/asm/data/cp09_main_29_bss.o
+[23/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_28_bss.s build/yw2e/src/asm/data/cp09_main_28_bss.o
+[24/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_32_bss.s build/yw2e/src/asm/data/cp09_main_32_bss.o
+[25/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_30_bss.s build/yw2e/src/asm/data/cp09_main_30_bss.o
+[26/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_2_bss.s build/yw2e/src/asm/data/cp09_main_2_bss.o
+[27/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_33_bss.s build/yw2e/src/asm/data/cp09_main_33_bss.o
+[28/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_31_bss.s build/yw2e/src/asm/data/cp09_main_31_bss.o
+[29/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_36_bss.s build/yw2e/src/asm/data/cp09_main_36_bss.o
+[30/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_35_bss.s build/yw2e/src/asm/data/cp09_main_35_bss.o
+[31/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_38_bss.s build/yw2e/src/asm/data/cp09_main_38_bss.o
+[32/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_37_bss.s build/yw2e/src/asm/data/cp09_main_37_bss.o
+[33/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_41_bss.s build/yw2e/src/asm/data/cp09_main_41_bss.o
+[34/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_40_bss.s build/yw2e/src/asm/data/cp09_main_40_bss.o
+[35/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_3_bss.s build/yw2e/src/asm/data/cp09_main_3_bss.o
+[36/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_42_bss.s build/yw2e/src/asm/data/cp09_main_42_bss.o
+[37/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_44_bss.s build/yw2e/src/asm/data/cp09_main_44_bss.o
+[38/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_45_bss.s build/yw2e/src/asm/data/cp09_main_45_bss.o
+[39/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_46_bss.s build/yw2e/src/asm/data/cp09_main_46_bss.o
+[40/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_43_bss.s build/yw2e/src/asm/data/cp09_main_43_bss.o
+[41/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_47_bss.s build/yw2e/src/asm/data/cp09_main_47_bss.o
+[42/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_16_bss.s build/yw2e/src/asm/data/cp09_main_16_bss.o
+[43/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_48_bss.s build/yw2e/src/asm/data/cp09_main_48_bss.o
+[44/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_25_bss.s build/yw2e/src/asm/data/cp09_main_25_bss.o
+[45/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_34_bss.s build/yw2e/src/asm/data/cp09_main_34_bss.o
+[46/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_39_bss.s build/yw2e/src/asm/data/cp09_main_39_bss.o
+[47/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_49_rodata.s build/yw2e/src/asm/data/cp09_main_49_rodata.o
+[48/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_4_bss.s build/yw2e/src/asm/data/cp09_main_4_bss.o
+[49/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_52_data.s build/yw2e/src/asm/data/cp09_main_52_data.o
+[50/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_55_rodata.s build/yw2e/src/asm/data/cp09_main_55_rodata.o
+[51/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_53_rodata.s build/yw2e/src/asm/data/cp09_main_53_rodata.o
+[52/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_57_data.s build/yw2e/src/asm/data/cp09_main_57_data.o
+[53/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_50_rodata.s build/yw2e/src/asm/data/cp09_main_50_rodata.o
+[54/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_56_bss.s build/yw2e/src/asm/data/cp09_main_56_bss.o
+[55/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_56_data.s build/yw2e/src/asm/data/cp09_main_56_data.o
+[56/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_7_bss.s build/yw2e/src/asm/data/cp09_main_7_bss.o
+[57/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_8_bss.s build/yw2e/src/asm/data/cp09_main_8_bss.o
+[58/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_5_bss.s build/yw2e/src/asm/data/cp09_main_5_bss.o
+[59/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_58_bss.s build/yw2e/src/asm/data/cp09_main_58_bss.o
+[60/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_6_bss.s build/yw2e/src/asm/data/cp09_main_6_bss.o
+[61/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_1_bss.s build/yw2e/src/asm/data/cp09_ov000_1_bss.o
+[62/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_2_bss.s build/yw2e/src/asm/data/cp09_ov000_2_bss.o
+[63/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_main_9_bss.s build/yw2e/src/asm/data/cp09_main_9_bss.o
+[64/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_7_bss.s build/yw2e/src/asm/data/cp09_ov000_7_bss.o
+[65/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_3_bss.s build/yw2e/src/asm/data/cp09_ov000_3_bss.o
+[66/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_7_rodata.s build/yw2e/src/asm/data/cp09_ov000_7_rodata.o
+[67/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_7_data.s build/yw2e/src/asm/data/cp09_ov000_7_data.o
+[68/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_2_bss.s build/yw2e/src/asm/data/cp09_ov001_2_bss.o
+[69/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_11_data.s build/yw2e/src/asm/data/cp09_ov001_11_data.o
+[70/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov000_8_bss.s build/yw2e/src/asm/data/cp09_ov000_8_bss.o
+[71/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_2_data.s build/yw2e/src/asm/data/cp09_ov001_2_data.o
+[72/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_2_rodata.s build/yw2e/src/asm/data/cp09_ov001_2_rodata.o
+[73/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_10_rodata.s build/yw2e/src/asm/data/cp09_ov001_10_rodata.o
+[74/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_3_bss.s build/yw2e/src/asm/data/cp09_ov001_3_bss.o
+[75/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_6_bss.s build/yw2e/src/asm/data/cp09_ov001_6_bss.o
+[76/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_9_bss.s build/yw2e/src/asm/data/cp09_ov001_9_bss.o
+[77/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_4_bss.s build/yw2e/src/asm/data/cp09_ov001_4_bss.o
+[78/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_8_bss.s build/yw2e/src/asm/data/cp09_ov001_8_bss.o
+[79/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_5_bss.s build/yw2e/src/asm/data/cp09_ov001_5_bss.o
+[80/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov001_7_bss.s build/yw2e/src/asm/data/cp09_ov001_7_bss.o
+[81/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov002_1_bss.s build/yw2e/src/asm/data/cp09_ov002_1_bss.o
+[82/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov002_1_data.s build/yw2e/src/asm/data/cp09_ov002_1_data.o
+[83/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov003_2_data.s build/yw2e/src/asm/data/cp09_ov003_2_data.o
+[84/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov003_2_rodata.s build/yw2e/src/asm/data/cp09_ov003_2_rodata.o
+[85/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov003_2_bss.s build/yw2e/src/asm/data/cp09_ov003_2_bss.o
+[86/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov005_2_rodata.s build/yw2e/src/asm/data/cp09_ov005_2_rodata.o
+[87/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov005_2_bss.s build/yw2e/src/asm/data/cp09_ov005_2_bss.o
+[88/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov005_2_data.s build/yw2e/src/asm/data/cp09_ov005_2_data.o
+[89/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov006_2_bss.s build/yw2e/src/asm/data/cp09_ov006_2_bss.o
+[90/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov006_2_rodata.s build/yw2e/src/asm/data/cp09_ov006_2_rodata.o
+[91/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov007_1_bss.s build/yw2e/src/asm/data/cp09_ov007_1_bss.o
+[92/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov007_3_rodata.s build/yw2e/src/asm/data/cp09_ov007_3_rodata.o
+[93/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov006_2_data.s build/yw2e/src/asm/data/cp09_ov006_2_data.o
+[94/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_1_bss.s build/yw2e/src/asm/data/cp09_ov009_1_bss.o
+[95/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov007_3_bss.s build/yw2e/src/asm/data/cp09_ov007_3_bss.o
+[96/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_2_bss.s build/yw2e/src/asm/data/cp09_ov009_2_bss.o
+[97/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov007_3_data.s build/yw2e/src/asm/data/cp09_ov007_3_data.o
+[98/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_7_data.s build/yw2e/src/asm/data/cp09_ov009_7_data.o
+[99/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_3_bss.s build/yw2e/src/asm/data/cp09_ov009_3_bss.o
+[100/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_0_bss.s build/yw2e/src/asm/data/cp09_ov009_0_bss.o
+[101/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_8_bss.s build/yw2e/src/asm/data/cp09_ov009_8_bss.o
+[102/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov009_7_rodata.s build/yw2e/src/asm/data/cp09_ov009_7_rodata.o
+[103/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_12_rodata.s build/yw2e/src/asm/data/cp09_ov010_12_rodata.o
+[104/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_12_data.s build/yw2e/src/asm/data/cp09_ov010_12_data.o
+[105/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_1_bss.s build/yw2e/src/asm/data/cp09_ov010_1_bss.o
+[106/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_3_bss.s build/yw2e/src/asm/data/cp09_ov010_3_bss.o
+[107/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_12_bss.s build/yw2e/src/asm/data/cp09_ov010_12_bss.o
+[108/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_2_bss.s build/yw2e/src/asm/data/cp09_ov010_2_bss.o
+[109/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_13_bss.s build/yw2e/src/asm/data/cp09_ov010_13_bss.o
+[110/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_4_bss.s build/yw2e/src/asm/data/cp09_ov010_4_bss.o
+[111/125] /mnt/data/dsd-linux-x86_64 lcf -c config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[112/125] /mnt/data/dsd-linux-x86_64 objdiff --config-path config/yw2e/arm9/config.yaml --custom-make ninja
+[113/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_5_bss.s build/yw2e/src/asm/data/cp09_ov010_5_bss.o
+[114/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_6_bss.s build/yw2e/src/asm/data/cp09_ov010_6_bss.o
+[115/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_7_bss.s build/yw2e/src/asm/data/cp09_ov010_7_bss.o
+[116/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov011_2_bss.s build/yw2e/src/asm/data/cp09_ov011_2_bss.o
+[117/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov010_8_bss.s build/yw2e/src/asm/data/cp09_ov010_8_bss.o
+[118/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov011_2_rodata.s build/yw2e/src/asm/data/cp09_ov011_2_rodata.o
+[119/125] "/opt/pyvenv/bin/python" tools/assemble_arm.py "clang" src/asm/data/cp09_ov011_2_data.s build/yw2e/src/asm/data/cp09_ov011_2_data.o
+[120/125] "/mnt/data/wibo-x86_64" "/tmp/dortools/mwccarm/2.0/sp1p5/mwldarm.exe" -proc arm946e -nodead -nostdlib -interworking -map closure,unused -msgstyle gcc -m Entry @build/yw2e/objects.txt build/yw2e/arm9.lcf -o build/yw2e/arm9.o
+[121/125] /mnt/data/dsd-linux-x86_64 rom config --elf build/yw2e/arm9.o --config config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[122/125] /mnt/data/dsd-linux-x86_64 check modules --config-path config/yw2e/arm9/config.yaml --fail && "/opt/pyvenv/bin/python" tools/same.py --touch build/yw2e/check.ok
+[INFO ] Check ARM9 main: OK
+[INFO ] Check ITCM: OK
+[INFO ] Check DTCM: OK
+[INFO ] Check overlay 0: OK
+[INFO ] Check overlay 1: OK
+[INFO ] Check overlay 2: OK
+[INFO ] Check overlay 3: OK
+[INFO ] Check overlay 4: OK
+[INFO ] Check overlay 5: OK
+[INFO ] Check overlay 6: OK
+[INFO ] Check overlay 7: OK
+[INFO ] Check overlay 8: OK
+[INFO ] Check overlay 9: OK
+[INFO ] Check overlay 10: OK
+[INFO ] Check overlay 11: OK
+[123/125] /mnt/data/dsd-linux-x86_64 check symbols --config-path config/yw2e/arm9/config.yaml --elf-path build/yw2e/arm9.o --fail && "/opt/pyvenv/bin/python" tools/same.py --touch build/yw2e/symbols.ok
+[124/125] /mnt/data/dsd-linux-x86_64 rom build --config build/yw2e/build/rom_config.yaml --rom build/yw2e/yw2e.nds && "/opt/pyvenv/bin/python" tools/same.py --header build/yw2e/yw2e.nds extract/baserom.nds
+[INFO ] Loading ROM from build/yw2e/build/rom_config.yaml
+[INFO ] Loading ROM assets
+[125/125] "/opt/pyvenv/bin/python" tools/same.py --strict build/yw2e/yw2e.nds extract/baserom.nds build/yw2e/rom.ok
+Strict ROM match: 67108864 bytes; SHA-256 aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db

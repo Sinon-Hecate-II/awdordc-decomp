@@ -61,7 +61,7 @@ typedef struct Ov003HelpPanel {
 
 /* The option counters of the unit-list menu object: three OptionCounters whose
  * values are packed into the game settings word.  Ov003_StepOptionCounter0 steps the
- * first, Ov003_StepOptionCounter1 the second and func_ov003_0220ba70 the third. */
+ * first, Ov003_StepOptionCounter1 the second and ScrollA9SliderBy the third. */
 #define MENU_OPTION_COUNTERS 0x40 /* OptionCounter[3] in the menu object */
 #define MENU_OPTION_STRIDE   0x18 /* sizeof(OptionCounter) */
 

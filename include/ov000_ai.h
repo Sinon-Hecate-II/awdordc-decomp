@@ -144,7 +144,10 @@ enum AiCargoDropDirection {
 /* The army value is scaled by 3/2 and never goes below this floor. */
 #define AI_ARMY_VALUE_MIN      1000
 
-/* Layout of one unit-kind record in gUnitKindStats. */
+/* Legacy offset macros: some callers use interior aliases, not the physical
+ * gUnitKindStats base. See battle_rule_data.h and docs/BATTLE_RULE_DATA_18.md
+ * for the verified physical record. Do not globally change these values
+ * until each caller has been audited. */
 #define UNIT_KIND_STATS_SIZE   112 /* bytes per unit kind */
 #define UNIT_KIND_STATS_COST   0x00 /* u16 the kind's build cost (GetUnitKindBuildCost; 0 = the kind cannot be built) */
 #define UNIT_KIND_STATS_STATUS_TILE 0x02 /* u8 index of the kind's status-panel tile block (0x100 bytes each) in the name graphics file */

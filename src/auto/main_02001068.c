@@ -2,6 +2,8 @@
 #include "common.h"
 #include "hw_div.h"
 
+void Vec3Normalize(s32 *a, s32 *b);
+
 typedef struct UnkVec3 { s32 x,y,z; } UnkVec3;
 typedef struct Matrix01148 { s32 m[12]; } Matrix01148;
 typedef struct Matrix016 { s32 m[16]; } Matrix016;
@@ -17,7 +19,8 @@ dst[MTX43_TRANS+1]=src[MTX43_TRANS+1]+(s32)(((long long)x*src[MTX43_ROT+1]+(long
 dst[MTX43_TRANS+2]=src[MTX43_TRANS+2]+(s32)(((long long)x*src[MTX43_ROT+2]+(long long)y*src[MTX43_ROT+5]+(long long)z*src[MTX43_ROT+8])>>MTX_FX_SHIFT);
 }
 
-s32 func_02001114(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
+#pragma thumb on
+void MTX_Scale43(void *arg0, s32 arg1, s32 arg2, s32 arg3) {
     s32 *p = arg0;
     *p++ = arg1;
     p[7] = arg3;
@@ -32,11 +35,9 @@ s32 func_02001114(s32 *arg0, s32 arg1, s32 arg2, s32 arg3) {
     *p++ = 0;
     *p++ = 0;
     *p++ = 0;
-    return (s32)p;
 }
 
-#pragma thumb on
-void func_0200112c(s32 *arg0, s32 arg1, s32 arg2) {
+void MTX_RotZ43(s32 *arg0, s32 arg1, s32 arg2) {
     s32 *p = arg0;
     *p++ = arg2;
     *p++ = arg1;
@@ -52,7 +53,7 @@ void func_0200112c(s32 *arg0, s32 arg1, s32 arg2) {
     *p++ = 0;
 }
 #pragma thumb off
-void func_02001148(void *arg0,void *arg1,void *arg2){Matrix01148 tmp;s32 *a=arg0,*b=arg1,*out;s32 u,v,w;out=arg2==arg1?tmp.m:arg2;
+void MTX_Concat43(void *arg0,void *arg1,void *arg2){Matrix01148 tmp;s32 *a=arg0,*b=arg1,*out;s32 u,v,w;out=arg2==arg1?tmp.m:arg2;
 { s32 x,y,z;
 x=a[0];y=a[1];z=a[2];
 u=b[0];v=b[3];w=b[6];
@@ -105,9 +106,9 @@ void MTX_LookAt(s32 *camPos, s32 *camUp, s32 *target, s32 *mtx) {
     sp18[0] = pos[0] - target[0];
     sp18[1] = pos[1] - target[1];
     sp18[2] = pos[2] - target[2];
-    func_020021c0(sp18, sp18);
+    Vec3Normalize(sp18, sp18);
     Vec3CrossProduct(up, sp18, sp0c);
-    func_020021c0(sp0c, sp0c);
+    Vec3Normalize(sp0c, sp0c);
     Vec3CrossProduct(sp18, sp0c, sp00);
     out[0] = sp0c[0];
     out[1] = sp00[0];

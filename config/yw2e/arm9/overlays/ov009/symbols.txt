@@ -219,10 +219,10 @@ RefreshLinkPlayerAnnounce kind:function(arm,size=0x54) addr:0x02226214
 SpawnLinkPlayerAnnounceRefresher kind:function(arm,size=0x28) addr:0x02226268
 DeleteLinkAnnounceRefreshers kind:function(arm,size=0x14) addr:0x02226290
 DeleteLinkAnnounceRefresher kind:function(arm,size=0x14) addr:0x022262a4
-LinkAnnounceRefresherDestructor kind:function(arm,size=0x4) addr:0x022262b8
+LinkAnnounceRefresher_Destructor kind:function(arm,size=0x4) addr:0x022262b8
 LinkResultSprite_Delete kind:function(arm,size=0x14) addr:0x022262bc
 LinkResultSprite_Destructor kind:function(arm,size=0x4) addr:0x022262d0
-LinkStatusLabel_Destroy kind:function(arm,size=0x4) addr:0x022262d4
+LinkStatusLabel_Destructor kind:function(arm,size=0x4) addr:0x022262d4
 LinkStatusLabel_Delete kind:function(arm,size=0x14) addr:0x022262d8
 data_ov009_022262f4 kind:data(any) addr:0x022262f4
 data_ov009_02226304 kind:data(any) addr:0x02226304
@@ -248,8 +248,8 @@ gLinkConnectRequestVtbl kind:data(any) addr:0x022266d8
 gLinkPlayerAnnounceVtbl kind:data(any) addr:0x022266ec
 gLinkStartRequestVtbl kind:data(any) addr:0x02226700
 data_ov009_02226714 kind:data(any) addr:0x02226714
-gLinkAnnounceRefresherVtable kind:data(any) addr:0x02226728
-gLinkStatusLabelVTable kind:data(any) addr:0x0222673c
+gLinkAnnounceRefresherVtbl kind:data(any) addr:0x02226728
+gLinkStatusLabelVtbl kind:data(any) addr:0x0222673c
 gLinkResultSpriteVtbl kind:data(any) addr:0x02226750
 gLinkAnnounceRefresherClass kind:data(any) addr:0x0222675c
 gLinkNameLabelClass kind:data(any) addr:0x02226784

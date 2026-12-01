@@ -16,28 +16,28 @@ extern u8 sWfcMatchPath[], sWfcProfilePath[], sWfcParamRegion[], sWfcParamEncodi
 s32 OpenWfcHttpConnection(s32 timeout){
 M2C_UNK HeapAlloc();void MI_CpuFill8(void *,s32,s32);s32 SocketCreate(s32,s32,s32);s32 SocketFcntl(s32,s32,s32);s32 SocketConnectAddress(s32,void *);s32 SocketShutdownVeneer(s32,s32);s32 SocketCloseVeneer(s32);M2C_UNK HeapFree();u64 GetSystemTick(void);extern M2C_UNK gWfcNet;
 s32 r;u32 ip;
-if(M2C_FIELD(&gWfcNet,void **,16)||!M2C_FIELD(&gWfcNet,u32 *,8))return 0;
-M2C_FIELD(&gWfcNet,void **,16)=HeapAlloc(0,72);
-if(!M2C_FIELD(&gWfcNet,void **,16))return 0;
-MI_CpuFill8(M2C_FIELD(&gWfcNet,void **,16),0,72);
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket=-1;
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket=SocketCreate(2,1,0);
-if(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket<0){HeapFree(0,M2C_FIELD(&gWfcNet,void **,16),0);M2C_FIELD(&gWfcNet,void **,16)=0;return 0;}
-r=SocketFcntl(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket,3,0);
-SocketFcntl(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket,4,r|4);
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->addrLen=8;
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->addrFamily=2;
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->port=0x5000;
-ip=M2C_FIELD(&gWfcNet,u32 *,8);
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->addr=((ip>>24)&255)|((ip>>8)&0xff00)|((ip<<8)&0xff0000)|((ip<<24)&0xff000000);
-r=SocketConnectAddress(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket,M2C_FIELD(&gWfcNet,void **,16)+4);
+if(M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION)||!M2C_FIELD(&gWfcNet,u32 *,WFC_NET_SERVER_ADDRESS))return 0;
+M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION)=HeapAlloc(0,72);
+if(!M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))return 0;
+MI_CpuFill8(M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION),0,72);
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket=-1;
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket=SocketCreate(2,1,0);
+if(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket<0){HeapFree(0,M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION),0);M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION)=0;return 0;}
+r=SocketFcntl(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket,3,0);
+SocketFcntl(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket,4,r|4);
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->addrLen=8;
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->addrFamily=2;
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->port=0x5000;
+ip=M2C_FIELD(&gWfcNet,u32 *,WFC_NET_SERVER_ADDRESS);
+((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->addr=((ip>>24)&255)|((ip>>8)&0xff00)|((ip<<8)&0xff0000)|((ip<<24)&0xff000000);
+r=SocketConnectAddress(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket,M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION)+4);
 if(r<0&&r!=-26){
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->result=3;
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->state=3;
-SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket,2);SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->socket);return 1;}
-((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->state=1;
-if(timeout>0)((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->deadline=GetSystemTick()+((u64)((s64)timeout*0x82ea)>>6);
-else ((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,16))->deadline=GetSystemTick()+0x17f898;
+  ((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->result=WFC_HTTP_RESULT_CONNECT;
+  ((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->state=WFC_HTTP_DONE;
+  SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket,2);SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->socket);return 1;}
+  ((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->state=WFC_HTTP_CONNECTING;
+if(timeout>0)((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->deadline=GetSystemTick()+((u64)((s64)timeout*0x82ea)>>6);
+else ((WfcHttpConnection *)M2C_FIELD(&gWfcNet,void **,WFC_NET_HTTP_CONNECTION))->deadline=GetSystemTick()+0x17f898;
 return 1;}
 
 /* Advance the WFC HTTP connection test: time out a stalled attempt, poll the
@@ -64,22 +64,22 @@ s32 UpdateWfcHttpConnection(void) {
 
     if (p->result == 0) {
         if (p->deadline != 0 && p->deadline < GetSystemTick()) {
-            p->result = 2;
-            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->state = WFC_HTTP_DONE;
-            SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket, 2);
-            SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket);
+            p->result = WFC_HTTP_RESULT_ERROR;
+            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->state = WFC_HTTP_DONE;
+            SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket, 2);
+            SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket);
         }
     }
 
-    switch (((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->state) {
+    switch (((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->state) {
     case WFC_HTTP_CONNECTING:
-        r = SocketConnectAddress(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket,
-                          (char *)M2C_FIELD(&gWfcNet, void **, 0x10) + 4);
+        r = SocketConnectAddress(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket,
+                          (char *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION) + 4);
         if (r < 0 && r != -26) {
-            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->result = 3;
-            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->state = WFC_HTTP_DONE;
-            SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket, 2);
-            SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket);
+            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->result = WFC_HTTP_RESULT_CONNECT;
+            ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->state = WFC_HTTP_DONE;
+            SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket, 2);
+            SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket);
             return 0;
         }
         SendWfcHttpRequest();
@@ -88,15 +88,15 @@ s32 UpdateWfcHttpConnection(void) {
         ReceiveWfcHttpResponse();
         return 0;
     case WFC_HTTP_DONE:
-        r = ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->result;
-        HeapFree(0, M2C_FIELD(&gWfcNet, void **, 0x10), 0);
-        M2C_FIELD(&gWfcNet, void **, 0x10) = 0;
+        r = ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->result;
+        HeapFree(0, M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION), 0);
+        M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION) = 0;
         return r;
     default:
-        ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->result = 3;
-        ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->state = WFC_HTTP_DONE;
-        SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket, 2);
-        SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, 0x10))->socket);
+        ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->result = WFC_HTTP_RESULT_CONNECT;
+        ((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->state = WFC_HTTP_DONE;
+        SocketShutdownVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket, 2);
+        SocketCloseVeneer(((WfcHttpConnection *)M2C_FIELD(&gWfcNet, void **, WFC_NET_HTTP_CONNECTION))->socket);
         return 0;
     }
 }
@@ -115,17 +115,17 @@ void SendWfcHttpRequest(void) {
     s32 sent;
 
     sent = StringLength(&sWfcConnTestRequest);
-    sent = SocketSend(M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0), &sWfcConnTestRequest, sent);
+    sent = SocketSend(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket, &sWfcConnTestRequest, sent);
     if (sent == SOCK_ABORTED) return;
     if (sent <= 0) {
-        M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0x3C) = WFC_HTTP_RESULT_ERROR;
-        M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0x38) = WFC_HTTP_DONE;
-        SocketShutdownVeneer(M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0), 2);
-        SocketCloseVeneer(M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0));
+        M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->result = WFC_HTTP_RESULT_ERROR;
+        M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->state = WFC_HTTP_DONE;
+        SocketShutdownVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket, 2);
+        SocketCloseVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket);
         return;
     }
-    M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0x38) = WFC_HTTP_RECEIVING;
-    M2C_FIELD(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10), s32 *, 0x34) = 0;
+    M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->state = WFC_HTTP_RECEIVING;
+    M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->received = 0;
 }
 
 /* Poll the WFC HTTP connection's response: receive the next chunk of the status
@@ -143,13 +143,13 @@ void ReceiveWfcHttpResponse(void) {
     s32 got, index;
     s8 *scan;
 
-    conn = M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10);
+    conn = M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION);
     got = SocketReceive(conn->socket, conn->response + conn->received, WFC_HTTP_RESPONSE_SIZE - conn->received);
     if (got == -6) return;
     if (got >= 0) {
-        M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->received += got;
-        if (got == 0 || M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->received >= WFC_HTTP_RESPONSE_SIZE) {
-            conn = M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10);
+        M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->received += got;
+        if (got == 0 || M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->received >= WFC_HTTP_RESPONSE_SIZE) {
+            conn = M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION);
             for (index = 0, scan = (s8 *)conn; scan[20] != 32 && index < WFC_HTTP_RESPONSE_SIZE; scan++, index++) {
                 ;
             }
@@ -157,15 +157,15 @@ void ReceiveWfcHttpResponse(void) {
             if (index >= WFC_HTTP_RESPONSE_SIZE) conn->result = WFC_HTTP_RESULT_ERROR;
             else if (StringCompareN(conn->response + index, &sWfcHttpOkStatus, 3) != 0) conn->result = WFC_HTTP_RESULT_ERROR;
             else conn->result = WFC_HTTP_RESULT_OK;
-            M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->state = WFC_HTTP_DONE;
-            SocketShutdownVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->socket, 2);
-            SocketCloseVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->socket);
+            M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->state = WFC_HTTP_DONE;
+            SocketShutdownVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket, 2);
+            SocketCloseVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket);
         }
     } else {
-        M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->result = WFC_HTTP_RESULT_ERROR;
-        M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->state = WFC_HTTP_DONE;
-        SocketShutdownVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->socket, 2);
-        SocketCloseVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, 0x10)->socket);
+        M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->result = WFC_HTTP_RESULT_ERROR;
+        M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->state = WFC_HTTP_DONE;
+        SocketShutdownVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket, 2);
+        SocketCloseVeneer(M2C_FIELD(&gWfcNet, WfcHttpConnection **, WFC_NET_HTTP_CONNECTION)->socket);
     }
 }
 

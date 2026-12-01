@@ -1,0 +1,20 @@
+{
+  "RuntimeIntDivMod": "_s32_div_f",
+  "func_02071494": "_fls",
+  "func_020713ac": "_dneq",
+  "func_02071284": "_dls",
+  "func_02071320": "_deq",
+  "func_020077c4": "CountLeadingZeroBits",
+  "func_020073c0": "TimerInterruptPreserveR0",
+  "func_020af7ac": "ResetSlotSoundDelays",
+  "func_0202d960": "Sound_StartHandleFade",
+  "func_ov000_021a4944": "AiGroupDirectCountWithinLimit",
+  "func_0206a294": "StringToDouble",
+  "func_ov003_02200dc8": "Ov003_SelectSetupMenuEntry",
+  "func_020bc610": "MoveMapCursorWithSound",
+  "func_ov007_0221e568": "MapEditorKeyboard_HandleGridInput",
+  "func_ov010_022224b4": "VoiceChat_InitState",
+  "func_ov001_02175f60": "Ov001_WriteIndexedHalfword",
+  "func_02088774": "CopySpritePaletteBlock",
+  "func_0205bea4": "Gti2_CloseUnlessClosed"
+}

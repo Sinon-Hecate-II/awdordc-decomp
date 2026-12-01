@@ -1,0 +1,39 @@
+/* Inactive reference from checkpoint 25. Do not link; signed packed-field shifts
+ * have undefined behavior in ISO C. Kept for compiler matching research. */
+/* Split from ov000_02178E84.c; original range 0x02178E84–0x02179CE4. */
+#include "common.h"
+#include "battle_map.h"
+#include "ov000_ai.h"
+#include "ov000_unit_entry.h"
+#pragma opt_propagation off
+s32 func_ov000_02179b08(void *arg0) {
+s32 GetAiUnitMoveRange(void *);s32 IsFootUnitKind(u32);
+extern u8 gUnitKindFlags[];extern void *gAiSettings;extern void *gAiCommandState;
+s32 value;u8 scale;u32 id;
+if(!(((u32)(M2C_FIELD(gAiCommandState,u16 *,10)<<26)>>29)&4))return 110;
+id=(u32)(M2C_FIELD(arg0,u8 *,0)<<26)>>26;if(!(gUnitKindFlags[id*0x70]&7))return 110;
+if((u32)(M2C_FIELD(arg0,u8 *,11)<<24)>>31)return 110;
+if(IsFootUnitKind(id)&&M2C_FIELD(gAiCommandState,u8 *,5)<4U)value=4;else value=GetAiUnitMoveRange(arg0);
+if(((u32)(M2C_FIELD(arg0,u8 *,11)<<27)>>31)!=0)scale=M2C_FIELD(gAiSettings,u8 *,15);else scale=M2C_FIELD(gAiSettings,u8 *,14);
+value*=scale; if(value>110) { value=110; } else { value=value; } return value;
+}
+#pragma optimization_level 3
+s32 GetAiUnitRange(u8 *arg0,void *arg1,u32 arg2) {
+s32 IsFootUnitKind(u32);
+extern void **gCurrentMap;
+extern u8 gUnitKindFlags[];
+extern void *gAiSettings;
+extern void *gAiCommandState;
+s32 value,scale;u32 id;void *p;
+if(!(((u32)(M2C_FIELD(gAiCommandState,u16 *,10)<<26)>>29)&4))return 110;
+p=M2C_FIELD(*gCurrentMap,void **,0x52d0);
+id=(u32)(M2C_FIELD(p,u8 *,0)<<26)>>26;
+if(!(gUnitKindFlags[id*0x70]&7))return 110;
+if((u32)(M2C_FIELD(p,u8 *,11)<<24)>>31)return 110;
+if(IsFootUnitKind(id)&&M2C_FIELD(gAiCommandState,u8 *,5)<4U)value=4;
+else value=M2C_FIELD(gAiCommandState,u8 *,5);
+if(((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap,void **,0x52d0),u8 *,11)<<27)>>31)!=0)scale=M2C_FIELD(gAiSettings,u8 *,15);
+else scale=M2C_FIELD(gAiSettings,u8 *,14);
+value*=scale;if(value>110)value=110;return value;
+}
+#pragma optimization_level reset

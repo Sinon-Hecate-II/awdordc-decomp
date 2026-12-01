@@ -26,6 +26,7 @@ Apply3DSpriteBankMain kind:function(arm,size=0x4b8) addr:0x01ff91d8
 Apply3DSpriteBankSub kind:function(arm,size=0x424) addr:0x01ff9690
 Apply3DSpriteBankIrqConfig kind:function(arm,size=0x84) addr:0x01ff9ab4
 Apply3DSpriteBanks kind:function(arm,size=0x18) addr:0x01ff9b38
+gItcmSpriteBankConstants kind:data(any) addr:0x01ff9b50
 Is3DSpriteWholeLayer kind:function(arm,size=0x5c) addr:0x01ff9b70
 Is3DSpriteSplitLayer kind:function(arm,size=0x68) addr:0x01ff9bcc
 Get3DSpriteLayerSize kind:function(arm,size=0xb4) addr:0x01ff9c34
@@ -38,6 +39,7 @@ CopyToObjPaletteShadow kind:function(arm,size=0x34) addr:0x01ff9e44
 CopyBytesToObjPaletteShadow kind:function(arm,size=0x34) addr:0x01ff9e78
 CopyToSpritePaletteVram kind:function(arm,size=0x24) addr:0x01ff9eac
 Update3DSpriteVram kind:function(arm,size=0x198) addr:0x01ff9ed0
+g3DSpriteStateHandlers kind:data(any) addr:0x01ffa068
 GetSpriteLayerHead kind:function(arm,size=0x10) addr:0x01ffa13c
 IsLayerParent kind:function(arm,size=0x14) addr:0x01ffa14c
 Update3DSpriteState kind:function(arm,size=0x8c) addr:0x01ffa160

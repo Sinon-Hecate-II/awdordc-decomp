@@ -1,0 +1,46 @@
+Final incremental build: ninja -j 12 verify_link objdiff.json all_source
+Exit status: 0
+[1/1] "/opt/pyvenv/bin/python" tools/configure.py yw2e --dsd /mnt/data/dsd-linux-x86_64 --compilers /mnt/data/dor_tools/mwccarm --wibo /mnt/data/wibo-x86_64
+[1/10] /mnt/data/dsd-linux-x86_64 lcf -c config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[2/10] /mnt/data/dsd-linux-x86_64 objdiff --config-path config/yw2e/arm9/config.yaml --custom-make ninja
+[3/10] /mnt/data/dsd-linux-x86_64 delink --config-path config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[INFO ] Function at 0x0200cfc8 was adjusted to include pre-code constant pool at 0x0200cfb4
+[4/10] "/mnt/data/wibo-x86_64" "/mnt/data/dor_tools/mwccarm/2.0/sp1p5/mwldarm.exe" -proc arm946e -nodead -nostdlib -interworking -map closure,unused -msgstyle gcc -m Entry @build/yw2e/objects.txt build/yw2e/arm9.lcf -o build/yw2e/arm9.o
+mwldarm.exe: warning: The name "TextState" has been used for different structs/
+mwldarm.exe: warning: classes/unions.
+mwldarm.exe: warning: The name "TextState" has been used for different structs/
+mwldarm.exe: warning: classes/unions.
+mwldarm.exe: warning: The name "TextState" has been used for different structs/
+mwldarm.exe: warning: classes/unions.
+mwldarm.exe: warning: The name "TextState0209" has been used for different 
+mwldarm.exe: warning: structs/classes/unions.
+[5/10] /mnt/data/dsd-linux-x86_64 rom config --elf build/yw2e/arm9.o --config config/yw2e/arm9/config.yaml
+[INFO ] Loading ROM from config/yw2e/arm9/../../../extract/yw2e/config.yaml
+[6/10] /mnt/data/dsd-linux-x86_64 check modules --config-path config/yw2e/arm9/config.yaml --fail && "/opt/pyvenv/bin/python" tools/same.py --touch build/yw2e/check.ok
+[INFO ] Check ARM9 main: OK
+[INFO ] Check ITCM: OK
+[INFO ] Check DTCM: OK
+[INFO ] Check overlay 0: OK
+[INFO ] Check overlay 1: OK
+[INFO ] Check overlay 2: OK
+[INFO ] Check overlay 3: OK
+[INFO ] Check overlay 4: OK
+[INFO ] Check overlay 5: OK
+[INFO ] Check overlay 6: OK
+[INFO ] Check overlay 7: OK
+[INFO ] Check overlay 8: OK
+[INFO ] Check overlay 9: OK
+[INFO ] Check overlay 10: OK
+[INFO ] Check overlay 11: OK
+[7/10] /mnt/data/dsd-linux-x86_64 check symbols --config-path config/yw2e/arm9/config.yaml --elf-path build/yw2e/arm9.o --fail && "/opt/pyvenv/bin/python" tools/same.py --touch build/yw2e/symbols.ok
+[8/10] /mnt/data/dsd-linux-x86_64 rom build --config build/yw2e/build/rom_config.yaml --rom build/yw2e/yw2e.nds && "/opt/pyvenv/bin/python" tools/same.py --header build/yw2e/yw2e.nds extract/baserom.nds
+[INFO ] Loading ROM from build/yw2e/build/rom_config.yaml
+[INFO ] Loading ROM assets
+[9/10] "/opt/pyvenv/bin/python" tools/same.py --strict build/yw2e/yw2e.nds extract/baserom.nds build/yw2e/rom.ok
+Strict ROM match: 67108864 bytes; SHA-256 aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+
+Independent cmp: identical
+SHA-256 for both 67108864-byte ROMs: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+All 1935 complete objdiff units report 100% matching.

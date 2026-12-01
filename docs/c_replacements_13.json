@@ -1,0 +1,264 @@
+{
+  "optimization_matches": [
+    {
+      "assembly": "src/asm/code/asm_main_020BDA88_part_020BE1DC.s",
+      "c_draft": "src/auto/main_020BDA88_part_020BE1DC.c",
+      "function_count": 1,
+      "code_bytes": 260,
+      "audit_status": "bytes",
+      "functions": [
+        {
+          "name": "func_020be1dc",
+          "section_offset": 0,
+          "size": 260,
+          "category": "c_candidate",
+          "c_draft_status": "body located",
+          "reason": "Not excluded: existing assembly may be convertible to C/C++; exact matching or semantic reconstruction still needed.",
+          "description": "func_020be1dc",
+          "exclude_from_c_target": false
+        }
+      ],
+      "trial": "O2p",
+      "object": "/tmp/sweep13/O2p/2.0/sp1p5/c/150/main_020BDA88_part_020BE1DC.o",
+      "comment": "For record types 2\u20134, prune to one record. For other types, find and delete the newest record of the requested type.",
+      "options": [
+        "-O2,p"
+      ],
+      "reference_assembly": "docs/reference_assembly_13/asm_main_020BDA88_part_020BE1DC.s.txt"
+    },
+    {
+      "assembly": "src/asm/code/asm_main_020C4D28_part_020C4DE4.s",
+      "c_draft": "src/auto/main_020C4D28_part_020C4DE4.c",
+      "function_count": 1,
+      "code_bytes": 528,
+      "audit_status": "bytes",
+      "functions": [
+        {
+          "name": "func_020c4de4",
+          "section_offset": 0,
+          "size": 528,
+          "category": "c_candidate",
+          "c_draft_status": "body located",
+          "reason": "Not excluded: existing assembly may be convertible to C/C++; exact matching or semantic reconstruction still needed.",
+          "description": "func_020c4de4",
+          "exclude_from_c_target": false
+        }
+      ],
+      "trial": "O2p",
+      "object": "/tmp/sweep13/O2p/2.0/sp1p5/c/180/main_020C4D28_part_020C4DE4.o",
+      "comment": "Select the newest type-2 save record using the stored timestamp comparison, then load and initialize its date/time fields.",
+      "options": [
+        "-O2,p"
+      ],
+      "reference_assembly": "docs/reference_assembly_13/asm_main_020C4D28_part_020C4DE4.s.txt"
+    },
+    {
+      "assembly": "src/asm/code/asm_ov002_021E7C84_part_021E8738.s",
+      "c_draft": "src/auto/ov002_021E7C84_part_021E8738.c",
+      "function_count": 1,
+      "code_bytes": 352,
+      "audit_status": "section sizes",
+      "functions": [
+        {
+          "name": "func_ov002_021e8738",
+          "section_offset": 0,
+          "size": 352,
+          "category": "c_candidate",
+          "c_draft_status": "body located",
+          "reason": "Not excluded: existing assembly may be convertible to C/C++; exact matching or semantic reconstruction still needed.",
+          "description": "func_ov002_021e8738",
+          "exclude_from_c_target": false
+        }
+      ],
+      "trial": "O2p",
+      "object": "/tmp/sweep13/O2p/2.0/sp1p2/c/0/ov002_021E7C84_part_021E8738.o",
+      "comment": "Allocate and initialize unit-model objects for the battle animation, using the selected effect variants and formation positions.",
+      "options": [
+        "-O2,p"
+      ],
+      "reference_assembly": "docs/reference_assembly_13/asm_ov002_021E7C84_part_021E8738.s.txt"
+    },
+    {
+      "assembly": "src/asm/code/asm_ov003_021EAED0_part_021EBCA4.s",
+      "c_draft": "src/auto/ov003_021EAED0_part_021EBCA4.c",
+      "function_count": 1,
+      "code_bytes": 192,
+      "audit_status": "section sizes",
+      "functions": [
+        {
+          "name": "func_ov003_021ebca4",
+          "section_offset": 0,
+          "size": 192,
+          "category": "c_candidate",
+          "c_draft_status": "body located",
+          "reason": "Not excluded: existing assembly may be convertible to C/C++; exact matching or semantic reconstruction still needed.",
+          "description": "func_ov003_021ebca4",
+          "exclude_from_c_target": false
+        }
+      ],
+      "trial": "nocse",
+      "object": "/tmp/sweep13/nocse/2.0/sp1p5/c/330/ov003_021EAED0_part_021EBCA4.o",
+      "comment": "Set an indexed 24-byte record value; wrap it into the stored inclusive bounds if wrapping is enabled, otherwise clamp it.",
+      "options": [
+        "-O4,p",
+        "-pragma",
+        "opt_common_subs off"
+      ],
+      "reference_assembly": "docs/reference_assembly_13/asm_ov003_021EAED0_part_021EBCA4.s.txt"
+    },
+    {
+      "assembly": "src/asm/code/asm_ov010_02224F94_part_02225640.s",
+      "c_draft": "src/auto/ov010_02224F94_part_02225640.c",
+      "function_count": 1,
+      "code_bytes": 312,
+      "audit_status": "section sizes",
+      "functions": [
+        {
+          "name": "func_ov010_02225640",
+          "section_offset": 0,
+          "size": 312,
+          "category": "c_candidate",
+          "c_draft_status": "body located",
+          "reason": "Not excluded: existing assembly may be convertible to C/C++; exact matching or semantic reconstruction still needed.",
+          "description": "func_ov010_02225640",
+          "exclude_from_c_target": false
+        }
+      ],
+      "trial": "O4s",
+      "object": "/tmp/sweep13/O4s/2.0/sp2p2/c/30/ov010_02224F94_part_02225640.o",
+      "comment": "Validate the voice session configuration and buffer alignment, then initialize link/voice state and its packet pool.",
+      "options": [
+        "-O4,s"
+      ],
+      "reference_assembly": "docs/reference_assembly_13/asm_ov010_02224F94_part_02225640.s.txt"
+    }
+  ],
+  "split_itcm": [
+    {
+      "name": "func_01ff8f90",
+      "source": "src/asm/code/asm_itcm_01FF8F90_part_01FF8F90.s",
+      "c": false,
+      "start": 33525648,
+      "end": 33525988,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "DS3D_AddSpriteQuad",
+      "source": "src/auto/itcm_01FF8F90_part_01FF90E4.c",
+      "c": true,
+      "start": 33525988,
+      "end": 33526232,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Apply3DSpriteBankMain",
+      "source": "src/asm/code/asm_itcm_01FF8F90_part_01FF91D8.s",
+      "c": false,
+      "start": 33526232,
+      "end": 33527440,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Apply3DSpriteBankSub",
+      "source": "src/asm/code/asm_itcm_01FF8F90_part_01FF9690.s",
+      "c": false,
+      "start": 33527440,
+      "end": 33528500,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Apply3DSpriteBankIrqConfig",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9AB4.c",
+      "c": true,
+      "start": 33528500,
+      "end": 33528632,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Apply3DSpriteBanks",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9B38.c",
+      "c": true,
+      "start": 33528632,
+      "end": 33528656,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Is3DSpriteWholeLayer",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9B70.c",
+      "c": true,
+      "start": 33528688,
+      "end": 33528780,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Is3DSpriteSplitLayer",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9BCC.c",
+      "c": true,
+      "start": 33528780,
+      "end": 33528884,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Get3DSpriteLayerSize",
+      "source": "src/asm/code/asm_itcm_01FF8F90_part_01FF9C34.s",
+      "c": false,
+      "start": 33528884,
+      "end": 33529064,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Clear3DSpriteLayer",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9CE8.c",
+      "c": true,
+      "start": 33529064,
+      "end": 33529144,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Clear3DSpriteLayerMain",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9D38.c",
+      "c": true,
+      "start": 33529144,
+      "end": 33529224,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Clear3DSpriteLayerSub",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9D88.c",
+      "c": true,
+      "start": 33529224,
+      "end": 33529304,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "Clear3DSpriteLayerVram",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9DD8.c",
+      "c": true,
+      "start": 33529304,
+      "end": 33529344,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    },
+    {
+      "name": "ClearAll3DSpriteLayers",
+      "source": "src/auto/itcm_01FF8F90_part_01FF9E00.c",
+      "c": true,
+      "start": 33529344,
+      "end": 33529412,
+      "original": "src/asm/code/asm_itcm_01FF8F90.s",
+      "draft": "src/auto/itcm_01FF8F90.c"
+    }
+  ]
+}

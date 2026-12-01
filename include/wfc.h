@@ -728,8 +728,12 @@ enum {
 #define NAS_CONN_ABORT       0x13F0 /* s32 set to 1 to drop the attempt at the task's next step */
 
 /* The WFC network-check state (gWfcNet): the worker context at +0 and the HTTP
- * client the check runs on at +0x14. */
+ * client the check runs on at +0x14.  The match server's address and the small
+ * connection object the simple connection test (main_020362D4) uses sit at +8
+ * and +0x10. */
 #define WFC_NET_CONTEXT              0x00   /* void *worker context (the fields below) */
+#define WFC_NET_SERVER_ADDRESS       0x08   /* s32 IPv4 address of the WFC match server */
+#define WFC_NET_HTTP_CONNECTION      0x10   /* WfcHttpConnection * the simple HTTP connection test, 0 when none */
 #define WFC_NET_HTTP_CLIENT          0x14   /* void *HTTP client, 0 when none is open */
 
 /* The WFC network-check context's worker thread and stack. */

@@ -1,0 +1,263 @@
+/* Split from main_02092DF4.c; original range 0x02093B48–0x02093C2C. */
+#include "common.h"
+#include "battle_map.h"
+#include "ds3dsprite.h"
+
+/* Map-script opcode: when the command's condition callback at +4 is absent or
+ * reports true, enter the script block named by the command's wide operand,
+ * pointing both the interpreter's block and its instruction pointer at it;
+ * otherwise run the next command.  Returns 1 so the interpreter keeps running. */
+s32 MapScriptEnterBlockIf(void *state);
+
+/* Map-script opcode: give the player named by the command's first operand the
+ * team in its second operand (SetPlayerTeam), record that value as the player's
+ * control kind in the map's player record, then advance the script and keep running. */
+s32 MapScriptSetPlayerTeam(void *state);
+
+/* Map-script opcode: copy the command's first operand into the map's battle-rule
+ * flags, advance the script one command and keep running. */
+s32 MapScriptSetBattleRules(void *state);
+
+/* Map-script command: set the map's battle-rule flags from the command's first
+ * operand, with the sub screen's 3D sprite engine selected while it runs, then
+ * advance the script one command and keep running. */
+s32 MapScriptSetBattleRulesSub(void *state);
+
+/* Map-script opcode: give the player named by the command's first operand the
+ * army id in its second operand (the low byte of the player record's sprite
+ * state), then advance the script and keep running. */
+s32 MapScriptSetPlayerArmy(void *state);
+
+/* Map-script opcode: set the map cursor to the command's two signed operands,
+ * then record the new position as the current player's cursor.  Advances the
+ * script and keeps running. */
+s32 MapScriptSetCursor(void *state);
+
+/* Map-script opcode: move the map cursor by adding the command's two signed
+ * operands to MAP_CURSOR_TARGET_X/Y, then record the new target as the current
+ * player's cursor.  Advances the script and keeps running. */
+s32 MapScriptMoveCursor(void *state);
+
+/* Map-script command: stay on this command while a battle preview (the full
+ * battle animation or the quick map battle) is on screen, and advance to the next
+ * command once it has finished. */
+s32 MapScriptWaitForBattlePreview(void *state);
+
+/* Map-script command: end the current player's turn, advance to the next command
+ * and stop the script this frame while the turn change runs. */
+s32 MapScriptEndPlayerTurn(void *state);
+
+/* Map-script opcode: award the battle to the player named by the command's first
+ * operand, drawing the defeat effects on the main screen (by pointing
+ * gCur3DSpriteEngine at the main engine for the call), then advance the script
+ * and keep running. */
+s32 MapScriptAwardVictoryToPlayerMain(void *state);
+
+/* Map-script opcode: award the battle to the player named by the command's first
+ * operand, drawing the victory effects on the sub screen (by pointing
+ * gCur3DSpriteEngine at the sub engine for the call), then advance the script and
+ * keep running. */
+s32 MapScriptAwardVictoryToPlayerSub(void *state);
+
+/* Map-script opcode: redraw the team records of the player named by the command's
+ * first operand, with gCur3DSpriteEngine pointed at the main screen's engine so the
+ * records are laid out there, then advance the script and keep running. */
+s32 MapScriptUpdateTeamRecordsMain(void *state);
+
+/* Map-script opcode: redraw the team records of the player named by the command's
+ * first operand, with gCur3DSpriteEngine pointed at the sub screen's engine so the
+ * records are laid out there, then advance the script and keep running. */
+s32 MapScriptUpdateTeamRecordsSub(void *state);
+
+/* Map-script command: play the plain sound effect named by the command's wide
+ * operand, unless a message box is up.  Advances the script and keeps running. */
+s32 MapScriptPlaySoundEffect(void *state);
+
+/* Map-script command: play the slot-pending sound named by the command's wide
+ * operand, unless a message box is up.  Advances the script and keeps running. */
+s32 MapScriptPlaySlotSound(void *state);
+
+/* Map-script command: stop the slot sound named by the command's wide operand on
+ * sound slot 0 (any slot-0 sound while a message box is up).  Advances the script
+ * and keeps running. */
+s32 MapScriptStopSlotSound(void *state);
+
+/* Map-script command: start the music track named by the command's wide
+ * operand, unless a message box is up (the command is skipped then).  Advances
+ * the script and keeps it running either way. */
+s32 MapScriptPlayMusic(void *state);
+
+/* Map-script command: fade the music out over the number of frames the command's
+ * wide operand names, then advance to the next command. */
+s32 MapScriptFadeOutMusic(void *state);
+
+/* Map-script wait callback used while the music fades out: once the fadeout has
+ * finished, clear MAP_SCRIPT_STATE_WAIT so the script runs its next command. */
+void WaitForMusicFadeoutDone(void *state);
+
+/* Map-script command: hold the script until the music fadeout started by the
+ * previous command has finished (WaitForMusicFadeoutDone clears the wait
+ * callback), then advance to the next command. */
+s32 MapScriptWaitForMusicFadeout(void *state);
+
+/* Map-script command: fade the music to the volume the command's first operand
+ * names, over the number of frames in its wide operand, then advance to the next
+ * command. */
+s32 MapScriptFadeMusicToVolume(void *script);
+
+/* Map-script command: duck the music to half volume, then advance to the next command. */
+s32 MapScriptFadeMusicToHalfVolume(void *state);
+
+/* Map-script command: fade the music back to full volume, advance to the next
+ * command, and stop the script this frame. */
+s32 MapScriptFadeMusicToFullVolume(void *state);
+
+/* Map-script command: fade the current music out and start the current player's
+ * track, then advance the script and keep running. */
+s32 MapScriptPlayPlayerMusic(void *state);
+
+/* Map-script command: while no message box is up, duck the music to half volume
+ * when the track now playing is the current player's theme.  Advances the script
+ * one command and keeps running. */
+s32 MapScriptDuckPlayerMusic(void *state);
+
+/* Map-script command: bring the music back to full volume when the track now
+ * playing is the current player's theme.  Advances the script one command and
+ * keeps running. */
+s32 MapScriptRestorePlayerMusic(void *state);
+
+/* Map-script command: skip the next OPERAND2 commands when the army id of the
+ * player named by operand 0 differs from operand 1.  The resolved player index is
+ * left in r0 for GetPlayerRecordArmyId (the map player record's army id) to consume.
+ * Always advances one command and keeps running. */
+s32 MapScriptSkipIfArmyDiffers(void *script);
+
+/* Map-script opcode: set the event flag the command names in MAP_SCRIPT_OPERAND0,
+ * then advance to the next command. */
+s32 MapScriptSetEventFlag(void *script);
+
+/* Map-script opcode: clear the event flag the command names in
+ * MAP_SCRIPT_OPERAND0, then advance to the next command. */
+s32 MapScriptClearEventFlag(void *script);
+
+/* Map-script command: load the deployment (CO) file named by the command's +4
+ * word, letting its units displace the ones already placed when the low byte at
+ * +0xC is set, then advance the script and keep running. */
+s32 MapScriptLoadDeployment(void *script);
+
+/* Start moving the unit record `unit` along the movement command stream `path`,
+ * then set the record to the path's last step so it already stands on the
+ * destination tile while the unit walks there. */
+void StartUnitMoveAlongPath(M2C_UNK unit, M2C_UNK path);
+
+/* Send a unit along the path to tile (x, y): build the unit's movement range
+   over the whole map, build the path back from the target into the map's cursor
+   path, end that path with the -1 sentinel, start the unit's move along it and
+   move the unit record to the target. */
+void MoveUnitToTile(void *unit, u8 x, u8 y);
+
+/* Map-script command: find the unit standing on the command's tile (operand 0
+ * is its x, operand 1 its y) and start moving it along the path the command
+ * points at in its +4 word, then advance the script to the next command. */
+s32 StartUnitMoveAtCell(void *script);
+
+s32 func_0209375c(void *arg0);
+
+#pragma opt_propagation off
+s32 func_0209380c(void *arg0);
+#pragma opt_propagation reset
+s32 func_02093888(void *arg0);
+
+/* Map-script wait callback used while a unit move plays: once the unit-move
+ * controller is no longer active, clear MAP_SCRIPT_STATE_WAIT so the script runs
+ * its next command. */
+void WaitForUnitMoveDone(void *state);
+
+/* Map-script command: install WaitForUnitMoveDone as the sequence's wait
+ * callback and advance to the next command, stopping the script this frame until
+ * the unit-move controller finishes. */
+s32 MapScriptWaitForUnitMove(void *state);
+
+/* Map-script command: silently remove the unit standing on the command's tile
+ * (no removal effect) and refresh the map view, then advance the script. */
+s32 MapScriptRemoveUnitAtCellNoEffect(void *script);
+
+/* Battle event command: remove units from the current player's group, optionally
+ * only those of one kind (kind 0 matches any unit).  A non-zero argument word
+ * removes just the first match; the map view is refreshed afterwards. */
+s32 RemovePlayerUnitsOfKind(void *ctx);
+
+/* Map-script command: play the unit-removal effect for the unit standing on the
+ * command's tile (operand 0 is its x, operand 1 its y), then advance the script. */
+s32 MapScriptRemoveUnitAtCell(void *script);
+
+/* Map-script wait callback: once no battle effect is playing, clear the
+ * command's wait callback (MAP_SCRIPT_STATE_WAIT) to let the script run on; until
+ * then the script stays on the command. */
+void MapScriptWaitForBattleEffectDone(void *state);
+
+/* Map-script command: wait for the current battle effect to finish before advancing. */
+s32 MapScriptWaitForBattleEffect(void *state);
+
+s32 func_02093b48(void *arg0) {
+    extern u16 gPlayerUnitIdBase[];
+    extern void **gCurrentMap;
+    s32 *MapScriptFindLabel(s32 **, s32);
+    void *p = M2C_FIELD(arg0, void **, 4);
+    s32 i;
+    u32 found = 0;
+    u8 (*units)[MAP_UNIT_STRIDE];
+    u32 kind;
+
+    for (i = gPlayerUnitIdBase[M2C_FIELD(p, s16 *, 8)] + 1; i < gPlayerUnitIdBase[M2C_FIELD(p, s16 *, 8)] + MAP_UNIT_GROUP_SCAN; i++) {
+        units = (void *)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS);
+        kind = (u32)(units[i][MAP_UNIT_KIND] << 26) >> 26;
+        if (kind && (M2C_FIELD(p, s16 *, 10) == 0 || kind == M2C_FIELD(p, s16 *, 10))) {
+            found = 1;
+            break;
+        }
+    }
+    if (0 == M2C_FIELD(p, s32 *, 4)) {
+        found = found ? 0 : 1;
+    }
+    if (found) {
+        s32 *label = MapScriptFindLabel((s32 **)arg0, M2C_FIELD(p, s32 *, 12));
+        if (label)
+            M2C_FIELD(arg0, void **, 4) = label;
+        else
+            M2C_FIELD(arg0, s32 *, 4) += 0x10;
+    } else {
+        M2C_FIELD(arg0, s32 *, 4) += 0x10;
+    }
+    return 1;
+}
+
+/* Map-script command: set the turn-skip flag (PLAYER_REC_SKIP_TURN) of the
+ * player named by operand 0 to the command's wide operand, then advance the
+ * script and keep running. */
+s32 MapScriptSetPlayerSkipTurn(void *state);
+
+/* Map-script command: start a screen transition (operand 0 = 0) or a fade
+ * (operand 0 = 1) in the mode of operand 1, lasting the command's wide operand
+ * at +0xC frames, then advance the script and keep running. */
+s32 MapScriptStartScreenTransition(void *script);
+
+/* Map-script wait callback: once the screen-transition wait sprite has gone, clear
+ * the command's wait callback (MAP_SCRIPT_STATE_WAIT) to let the script run on;
+ * until then the script stays on the command. */
+void WaitForScreenTransitionSpriteGone(void *state);
+
+/* Map-script command: put up the sprite that waits for the screen transition to
+ * finish and keep the script waiting on it (WaitForScreenTransitionSpriteGone
+ * clears the wait once the sprite has gone), then step to the next command. */
+s32 MapScriptWaitForScreenTransition(void *state);
+
+/* Map-script command: set the 3D sprite manager's target mode (DS3D_TARGET_*) to
+ * the command's wide operand, then advance to the next command. */
+s32 MapScriptSet3DSpriteTarget(void *state);
+
+/* Map-script command: rebuild the scene's 3D sprites (the battle view and/or the
+ * sub-screen UI) on the engine the scene is drawn into; DS3D_TARGET_ACTIVE means
+ * whichever engine gCur3DSpriteEngine already holds.  Advances the script. */
+s32 ScriptCmd_RebuildScene(void *script);
+

@@ -1,0 +1,32 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global DestroyArray
+
+    .arm
+    .type DestroyArray, %function
+DestroyArray:
+    push {r4, r5, r6, r7, r11, lr}
+    sub sp, sp, #0x18
+    mov r11, sp
+    mov r7, r1
+    movs r5, r3
+    mov r6, r2
+    mlane r4, r7, r6, r0
+    strne sp, [r11, #0x14]
+    cmpne r7, #0x0
+    addeq sp, r11, #0x18
+    popeq {r4, r5, r6, r7, r11, pc}
+.L_020741f0:
+    sub r4, r4, r6
+    mov r0, r4
+    blx r5
+    subs r7, r7, #0x1
+    bne .L_020741f0
+    add sp, r11, #0x18
+    pop {r4, r5, r6, r7, r11, pc}
+
+.size DestroyArray, 72

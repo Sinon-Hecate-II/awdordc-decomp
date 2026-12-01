@@ -616,7 +616,7 @@ void Ov001_OptionPage2ConfirmStep(void) {
 void Ov001_OptionPage2FadeOutStep(void) {
     extern u8 gOv001OptionPage2ExitToConnection;
     extern M2C_UNK Ov001_CloseOptionScreen2;
-    const s32 fadeFrames = 8;
+    enum { fadeFrames = 8 };
 
     if (Ov001_IsFadeActive(OV001_FADE_SUB) != 0) {
         return;

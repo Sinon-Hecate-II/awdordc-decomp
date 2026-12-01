@@ -100,7 +100,7 @@ s32 gpiHasPendingBlockingOperation(void **connectionRef) {
 s32 gpiProcessOperation(void **connection, GPIOperation *operation, char *message) {
     s32 gpiProcessConnect(void **, void *, char *);
     s32 gpiProcessNewPlayer(void **, void *, char *);
-    s32 func_02052600(void **, void *, char *);
+    s32 gpiProcessGetInfoReply(void **, void *, char *);
     s32 gpiProcessLoginReply(void **, void *, char *);
     M2C_UNK gpiLogMessage(void **, M2C_UNK *,...);
     extern M2C_UNK gGpiMsgInvalidOperationType, sGpiAssertZero, sGpiOperationSourceFile, sGpiProcessOperation;
@@ -108,7 +108,7 @@ s32 gpiProcessOperation(void **connection, GPIOperation *operation, char *messag
     switch (operation->type) {
     case GPI_OP_CONNECT: result = gpiProcessConnect(connection, operation, message); break;
     case GPI_OP_NEW_PLAYER: result = gpiProcessNewPlayer(connection, operation, message); break;
-    case GPI_OP_GET_INFO: result = func_02052600(connection, operation, message); break;
+    case GPI_OP_GET_INFO: result = gpiProcessGetInfoReply(connection, operation, message); break;
     case GPI_OP_LOGIN: result = gpiProcessLoginReply(connection, operation, message); break;
     default:
         gpiLogMessage(connection, &gGpiMsgInvalidOperationType, operation->type);
@@ -136,7 +136,7 @@ s32 gpiPeerProcessConnecting(M2C_UNK a,void *peer) {
  s32 StringCompareN(M2C_UNK,M2C_UNK,s32);
  s32 gpiStartPeerChallenge(M2C_UNK,void *);
  s32 gpiPeerConnectionDone(void *);void gpiFreeBuddyList(M2C_UNK,void *);
- extern M2C_UNK gGpiErrorConnectPeer,gGsKeyAuth,gGsKeyPid,gGsKeyNickAuth,gGsKeySig,gGsKeyFinalAuth,data_020febb0,gGsKeyAuthNack,data_020febbc,gGsKeyAuthAck,data_020febe8,data_020fec08,sGpiPeerSourceFile,data_020feb48;
+ extern M2C_UNK gGpiErrorConnectPeer,gGsKeyAuth,gGsKeyPid,gGsKeyNickAuth,gGsKeySig,gGsKeyFinalAuth,data_020febb0,gGsKeyAuthNack,sGpiErrorBuddyAuthorization,gGsKeyAuthAck,sGpiErrorBuddyMessage,sGpiAssertZeroPeer,sGpiPeerSourceFile,sGpiProcessPeerInitiatingName;
  void *session=*(void **)a;
  s32 status,bytes,io,rc,clear;
  void *buddy,*p,*end,*text;
@@ -176,15 +176,15 @@ s32 gpiPeerProcessConnecting(M2C_UNK a,void *peer) {
  *(u8 *)end=0;text=M2C_FIELD(peer,void **,0x18);
  if(StringCompareN((M2C_UNK)text,(M2C_UNK)&gGsKeyAuthNack,7)==0) {
  M2C_FIELD(peer,s32 *,0x14)++;
- if(M2C_FIELD(peer,s32 *,0x14)>1){gpiSetErrorString((void **)a,&data_020febbc);return 3;}
+ if(M2C_FIELD(peer,s32 *,0x14)>1){gpiSetErrorString((void **)a,&sGpiErrorBuddyAuthorization);return 3;}
  rc=gpiStartPeerChallenge(a,peer);if(rc)return rc;
  } else if(StringCompareN((M2C_UNK)text,(M2C_UNK)&gGsKeyAuthAck,6)!=0) {
- gpiSetErrorString((void **)a,&data_020febe8);return 3;
+ gpiSetErrorString((void **)a,&sGpiErrorBuddyMessage);return 3;
  }
  M2C_FIELD(peer,s32 *,0)=GPI_PEER_STATE_CONNECTED;M2C_FIELD(peer,s32 *,0x20)=0;
  break;
  default:
- AssertFailed(&data_020fec08,&sGpiPeerSourceFile,&data_020feb48,0x9f);
+ AssertFailed(&sGpiAssertZeroPeer,&sGpiPeerSourceFile,&sGpiProcessPeerInitiatingName,0x9f);
  break;
  }
  if(M2C_FIELD(peer,s32 *,0x30)>0) {
@@ -200,10 +200,7 @@ s32 gpiPeerProcessConnecting(M2C_UNK a,void *peer) {
  * the peer, checks its \sig\ signature against the MD5 of the session text, sends
  * \aack\ or \anack\, then marks the peer connected with the reply's player id. */
 s32 gpiProcessPeerAcceptingConnection(M2C_UNK a, void *b) {
-    void *gpiMalloc(M2C_UNK);
     s32 Md5Hex(M2C_UNK, s32, M2C_UNK);
-    s32 gpiStringDup(s32);
-    s32 gpiGetTime(M2C_UNK);
     M2C_UNK gpiAppendStringField(M2C_UNK, M2C_UNK, M2C_UNK);
     s32 gpiReceiveData(void **, s32, void *, s32 *, s32 *, M2C_UNK *);
     s32 gpiValueForKey(M2C_UNK, M2C_UNK, M2C_UNK, s32);
@@ -215,7 +212,7 @@ s32 gpiProcessPeerAcceptingConnection(M2C_UNK a, void *b) {
     M2C_UNK ParseInt(M2C_UNK);
     M2C_UNK StringFind(M2C_UNK, M2C_UNK);
 
-    extern M2C_UNK data_020fec18, sGpiPeerSourceFile, data_020feb24, data_020febb0, gGsKeyFinalAuth;
+    extern M2C_UNK sGpiAssertPeerWaiting, sGpiPeerSourceFile, sGpiProcessPeerAcceptingName, data_020febb0, gGsKeyFinalAuth;
     extern M2C_UNK gGsKeyAuth, gGsKeyPid, gGsKeyNickAuth, gGsKeySig, gGsAuthSigFormat;
     extern M2C_UNK gGsKeyAuthNack, gGsKeyAuthAck;
 
@@ -235,7 +232,7 @@ s32 gpiProcessPeerAcceptingConnection(M2C_UNK a, void *b) {
     s32 ioResult;
 
     if (M2C_FIELD(b, s32 *, 0) != GPI_PEER_STATE_WAITING) {
-        AssertFailed(&data_020fec18, &sGpiPeerSourceFile, &data_020feb24, 0xc1);
+        AssertFailed(&sGpiAssertPeerWaiting, &sGpiPeerSourceFile, &sGpiProcessPeerAcceptingName, 0xc1);
     }
 
     ioResult = gpiReceiveData(gpi, M2C_FIELD(b, s32 *, 8), (void *)((char *)b + 0x18), &bytesRead, &ioStatus, &data_020febb0);
@@ -481,11 +478,11 @@ void gpiRemovePeer(void **manager, void *entry) {
     M2C_UNK gpiSendMessageToServer(void **, s32, s32, s32);
     M2C_UNK gpiFreePeer(void **, void *);
     M2C_UNK gpiLogMessage(void **, M2C_UNK *, ...);
-    extern M2C_UNK data_020feab4;
-    extern M2C_UNK data_020fec08;
+    extern M2C_UNK sGpiRemovePeerName;
+    extern M2C_UNK sGpiAssertZeroPeer;
     extern M2C_UNK sGpiPeerSourceFile;
-    extern M2C_UNK data_020fec7c;
-    extern M2C_UNK data_020fec8c;
+    extern M2C_UNK sGpiAssertPeerNotNull;
+    extern M2C_UNK sGpiMsgPeerNotInList;
     s32 count;
     void *item;
     void *base;
@@ -494,7 +491,7 @@ void gpiRemovePeer(void **manager, void *entry) {
 
     base = *manager;
     if (entry == NULL) {
-        AssertFailed(&data_020fec7c, &sGpiPeerSourceFile, &data_020feab4, 0x213);
+        AssertFailed(&sGpiAssertPeerNotNull, &sGpiPeerSourceFile, &sGpiRemovePeerName, 0x213);
     }
     previous = M2C_FIELD(base, void **, 0x434);
     if (previous == entry) {
@@ -505,8 +502,8 @@ void gpiRemovePeer(void **manager, void *entry) {
     if (cursor != entry) {
 loop_5:
         if (cursor == NULL) {
-            AssertFailed(&data_020fec08, &sGpiPeerSourceFile, &data_020feab4, 0x225);
-            gpiLogMessage(manager, &data_020fec8c);
+            AssertFailed(&sGpiAssertZeroPeer, &sGpiPeerSourceFile, &sGpiRemovePeerName, 0x225);
+            gpiLogMessage(manager, &sGpiMsgPeerNotInList);
             return;
         }
         previous = cursor;

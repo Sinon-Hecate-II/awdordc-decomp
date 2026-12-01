@@ -1,0 +1,222 @@
+/* Split from main_0205E95C.c; original range 0x0205F364–0x0205F6B0. */
+#include "common.h"
+#include "qr2.h"
+
+typedef struct { u8 v[4]; } ByteQuad;
+typedef struct { u8 v[2]; } BytePair;
+typedef struct { u8 bytes[256]; s32 count; } NetworkFieldList;
+extern s32 gLocalIpCount;
+extern u8 gLocalIps[5][4];
+extern u8 gBroadcastAddressText[16];
+extern u8 sQr2ConnectTargetMagic[8];
+
+void Qr2_CheckTimeouts(void *arg0);
+
+/* Report to the master that a QR2 connection's state changed: when a state query
+ * went out less than ten seconds ago, only mark the state dirty so the next poll
+ * sends it, otherwise send the state change now and clear the dirty flag.  A NULL
+ * argument means the current global connection. */
+void Qr2_StateChanged(void *qr2);
+
+/* Tear down a QR2 connection: report the final state to the master, close its
+ * socket and release its receive buffer, then free the record itself - unless
+ * it is the static default record, which is never freed.  A NULL record means
+ * the current global connection. */
+void Qr2_DestroyConnection(void *qr2);
+
+#pragma optimization_level 2
+#pragma opt_cond_exec off
+/* Append the key id `keyId` to a collected key-id list: a list takes at most
+ * QR2_KEY_LIST_MAX_IDS ids and only ids 1..QR2_KEY_LIST_MAX_IDS are kept, so a
+ * list that is full or an id out of range leaves the list unchanged. */
+void Qr2AppendKeyId(u8 *keyList, s32 keyId);
+#pragma opt_cond_exec reset
+#pragma optimization_level reset
+/* Format `value` as decimal text and append it to the QR2 query string `query`. */
+void Qr2AppendInt(void *query, M2C_UNK value);
+
+/* Appends the NUL-terminated `text` to a QR2 query string (its used length kept
+   at QR2_QUERY_COUNT): the string is truncated so the query never exceeds
+   QR2_QUERY_SIZE bytes, and the buffer stays NUL-terminated. */
+void Qr2AppendString(void *query, M2C_UNK *text);
+
+#pragma opt_common_subs off
+void RefreshLocalIps(void);
+#pragma opt_common_subs reset
+/* Fills a socket address (family AF_INET, `port` byte-swapped to network order,
+ * IPv4 address) for `hostname`: a NULL name means address 0 (INADDR_ANY), dotted
+ * numeric text is parsed by ghiInetAddr, anything else goes through the blocking
+ * resolver ghiResolveHostname - except the broadcast address "255.255.255.255",
+ * which is kept as-is instead of being resolved.  Optionally hands back the
+ * resolver's host record.  Returns 0 when the name does not resolve. */
+s32 ResolveHostAddress(s32 hostname,s32 port,void *addr,void **hostEntryOut);
+
+/* Swap the two bytes that `first` and `second` point to. */
+void SwapBytes(u8 *first, u8 *second);
+
+/* The standard base64 character for the six-bit value `value`: A-Z for 0..25,
+ * a-z for 26..51, 0-9 for 52..61, then '+' and '/'; anything else maps to 0. */
+u8 Base64EncodeChar(u32 value);
+
+/* Base64-encode `count` bytes from `src_void` into `dst_void`, QR2 style:
+   every 3-byte group (zero padded when the input runs out) becomes 4 six-bit
+   values, each mapped through the standard alphabet by Base64EncodeChar.
+   No '=' padding is emitted; the result is NUL-terminated. */
+void Base64EncodeRaw(void *src_void, s32 count, void *dst_void);
+
+/* The GameSpy QR2 stream cipher: build a 256-byte permutation from `keySeed`,
+ * then XOR `dataBuffer` with the keystream it generates (the same step encrypts
+ * and decrypts).  Used on the state string of a state reply, keyed by the
+ * connection's secret key. */
+void Qr2CryptStateString(void *keySeed, s32 keyLength, void *dataBuffer, s32 dataLength);
+
+/* Start a QR2 query in `query`: its packet type, then the 4-byte request id it
+ * answers, with the query length left at those five bytes. */
+void Qr2InitQuery(u8 *query, s8 type, ByteQuad *requestId);
+
+/* Appends another player's state string to a state reply: the string must be 1 to
+   65 bytes with a terminating NUL, so it is copied out and ciphered with the QR2
+   state-string cipher keyed by the connection's secret key, then base64-encoded
+   into the reply buffer and the reply length moved past it. */
+void Qr2_AppendStateString(void *qr2, void *reply, s8 *state, s32 length);
+
+/* GameSpy QR2: parse the master's public-address reply, which packs the address
+   in network byte order and the port as hex ("%08X%04X"), convert the address
+   to host order and, when it differs from the cached one, store it and tell the
+   application through its public-address callback. */
+void Qr2_ParsePublicAddress(void *qr2, M2C_UNK text);
+
+#pragma push
+#pragma opt_common_subs off
+void Qr2AppendPlayerFieldGroup(M2C_UNK a0,M2C_UNK a1,M2C_UNK a2,s32 count,s32 listPtr);
+#pragma pop
+/* Append a player record's three field groups to a QR2 query string: the plain
+ * "key\value" pairs, then the two indexed key groups (see Qr2AppendPlayerRecord). */
+void Qr2AppendPlayerFields(M2C_UNK qr2Record, M2C_UNK query, s32 plainLength, s32 plainFields, s32 indexedLength, s32 indexedFields, s32 indexed2Length, s32 indexed2Fields) {
+    void Qr2AppendPlayerFieldGroup(M2C_UNK, M2C_UNK, M2C_UNK, s32, s32);
+    Qr2AppendPlayerFieldGroup(qr2Record, query, QR2_KEY_MODE_PLAIN, plainLength, plainFields);
+    Qr2AppendPlayerFieldGroup(qr2Record, query, QR2_KEY_MODE_INDEXED1, indexedLength, indexedFields);
+    Qr2AppendPlayerFieldGroup(qr2Record, query, QR2_KEY_MODE_INDEXED2, indexed2Length, indexed2Fields);
+}
+
+/* Appends one player record to a QR2 query string.  A record is three
+ * length-prefixed field lists: the plain "key\value" fields, then the two
+ * indexed field groups.  A length of 0 means the group is empty and
+ * QR2_FIELDS_ALL means "every key of the group", in which case no list
+ * follows in the record. */
+void Qr2AppendPlayerRecord(M2C_UNK qr2Record, void *query, u8 *record, s32 length) {
+    s32 plainLength, indexedLength, indexed2Length;
+    s32 plainFields = 0, indexedFields = 0, indexed2Fields = 0;
+
+    if (length < 3) return;
+    plainLength = *record++;
+    length--;
+    if (plainLength != 0 && plainLength != QR2_FIELDS_ALL) {
+        plainFields = (s32)record;
+        length -= plainLength;
+        record += plainLength;
+    }
+    if (length < 2) return;
+    indexedLength = *record++;
+    length--;
+    if (indexedLength != 0 && indexedLength != QR2_FIELDS_ALL) {
+        indexedFields = (s32)record;
+        length -= indexedLength;
+        record += indexedLength;
+    }
+    if (length < 1) return;
+    indexed2Length = *record;
+    length--;
+    if (indexed2Length != 0 && indexed2Length != QR2_FIELDS_ALL) {
+        length -= indexed2Length;
+        indexed2Fields = (s32)(record + 1);
+    }
+    if (length < 0) return;
+    Qr2AppendPlayerFields(qr2Record, query, plainLength, plainFields, indexedLength, indexedFields, indexed2Length, indexed2Fields);
+}
+
+/* Appends every key of one mode to a QR2 query string. mode 0 writes plain
+ * "key\value" pairs, modes 1 and 2 write each indexed key "name%d" repeated by
+ * the record's repeat count; the record's callbacks do the actual formatting. */
+void Qr2AppendKeys(M2C_UNK qr2Record, void *query, M2C_UNK mode) {
+    void StringFormat(void *, void *, M2C_UNK, ...);
+    extern M2C_UNK *gQr2KeyNames[];
+    extern M2C_UNK sQr2UnknownKey, sQr2EmptyValue, sQr2IndexedKeyFormat;
+    u8 valueText[128];
+    NetworkFieldList keyList;
+    s32 i;
+    s32 j, lengthBefore;
+    u8 *keyId;
+    M2C_UNK *keyName;
+    s32 repeatCount;
+    void *record = (void *)qr2Record;
+    u8 *queryBuf = query;
+
+    keyList.count = 0;
+    if ((u32)(mode - 1) <= 1) {
+        repeatCount = M2C_FIELD(record, s32 (**)(s32, s32), QR2_CB_REPEAT_COUNT)(mode, M2C_FIELD(record, s32 *, QR2_CTX));
+    } else {
+        repeatCount = 1;
+    }
+    M2C_FIELD(record, void (**)(s32, void *, s32), QR2_CB_COLLECT_KEYS)(mode, keyList.bytes, M2C_FIELD(record, s32 *, QR2_CTX));
+    i = 0;
+    if (keyList.count <= 0) return;
+    do {
+        keyId = keyList.bytes + i;
+        keyName = gQr2KeyNames[*keyId];
+        if (!keyName) keyName = &sQr2UnknownKey;
+        if (!mode) {
+            Qr2AppendString(queryBuf, keyName);
+            queryBuf[M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT) - 1] = '\\';
+            lengthBefore = M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT);
+            M2C_FIELD(record, void (**)(s32, void *, s32), QR2_CB_APPEND_KEY)(*keyId, queryBuf, M2C_FIELD(record, s32 *, QR2_CTX));
+            if (lengthBefore == M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT)) Qr2AppendString(queryBuf, &sQr2EmptyValue);
+            queryBuf[M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT) - 1] = '\\';
+        } else {
+            for (j = 0; j < repeatCount; j++) {
+                StringFormat(valueText, &sQr2IndexedKeyFormat, (s32)keyName, j);
+                Qr2AppendString(queryBuf, (M2C_UNK *)valueText);
+                queryBuf[M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT) - 1] = '\\';
+                lengthBefore = M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT);
+                if (mode == 1) {
+                    M2C_FIELD(record, void (**)(s32, s32, void *, s32), QR2_CB_APPEND_IDX1)(*keyId, j, queryBuf, M2C_FIELD(record, s32 *, QR2_CTX));
+                } else if (mode == 2) {
+                    M2C_FIELD(record, void (**)(s32, s32, void *, s32), QR2_CB_APPEND_IDX2)(*keyId, j, queryBuf, M2C_FIELD(record, s32 *, QR2_CTX));
+                }
+                if (lengthBefore == M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT)) Qr2AppendString(queryBuf, &sQr2EmptyValue);
+                queryBuf[M2C_FIELD(queryBuf, s32 *, QR2_QUERY_COUNT) - 1] = '\\';
+            }
+        }
+        i++;
+    } while (i < keyList.count);
+}
+
+/* Build the final query for the master: start the buffer at a bare '\', append the
+ * three key groups, then the sQr2FinalQueryTrailer marker.  The stored length at
+ * QR2_QUERY_COUNT is left excluding the terminating NUL. */
+void Qr2_AppendFinalQuery(M2C_UNK qr2, void *query) {
+    void Qr2AppendString(void *, M2C_UNK *);
+    void Qr2AppendKeys(M2C_UNK, void *, M2C_UNK);
+    extern M2C_UNK sQr2FinalQueryTrailer;
+    M2C_FIELD(query, s32 *, QR2_QUERY_COUNT) = 1;
+    M2C_FIELD(query, s8 *, 0) = '\\';
+    Qr2AppendKeys(qr2, query, QR2_KEY_MODE_PLAIN);
+    Qr2AppendKeys(qr2, query, QR2_KEY_MODE_INDEXED1);
+    Qr2AppendKeys(qr2, query, QR2_KEY_MODE_INDEXED2);
+    Qr2AppendString(query, &sQr2FinalQueryTrailer);
+    M2C_FIELD(query, s32 *, QR2_QUERY_COUNT) = (s32) (M2C_FIELD(query, s32 *, QR2_QUERY_COUNT) - 1);
+}
+
+#pragma opt_strength_reduction off
+/* Handle the body of a peer-relayed QR2 message (a QR2_TYPE_PEER packet after
+ * its 4-byte id): when it starts with the 6-byte connect-target magic followed by
+ * a network-order IPv4 address, deliver that address (converted to host order)
+ * to the state-changed callback; any other body goes to the receive-state
+ * callback. */
+void Qr2_HandlePeerPacket(void *qr2, void *packet, s32 bytes);
+#pragma opt_strength_reduction reset
+/* Remembers the request id of a just-received QR2 message: 1 when one of the
+ * last QR2_RECENT_ID_COUNT ids is already `id` (a duplicate the caller drops),
+ * 0 when the id was added to the ring at the next slot instead. */
+s32 Qr2_RememberRequest(void *qr2,s32 id);
+

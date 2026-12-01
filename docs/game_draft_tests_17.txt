@@ -1,0 +1,10 @@
+In file included from /tmp/tmpxn46u4y0/draft_checks.c:2:
+/tmp/dor17/include/ov000_ai.h:174:9: warning: "UNIT_KIND_STATS_FUEL_COST" redefined
+  174 | #define UNIT_KIND_STATS_FUEL_COST    0x58 /* s8 *per-terrain: fuel the kind spends per turn standing there (negative = cannot stand) */
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+In file included from /tmp/tmpxn46u4y0/draft_checks.c:1:
+/tmp/dor17/include/common.h:936:9: note: this is the location of the previous definition
+  936 | #define UNIT_KIND_STATS_FUEL_COST 0x56 /* s8 *: per-terrain fuel cost table, 0x20 terrain entries */
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~~
+PASS: actual draft bodies; movement steps, hold payloads, attack/copy distinction, AI composition and group stride.
+Host checks only. These three drafts are not promoted into the matching ROM build.

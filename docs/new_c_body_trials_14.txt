@@ -1,0 +1,23 @@
+Ov001_SetRoomError exact
+func_ov001_0216b924 exact
+func_ov001_0216e24c exact
+func_ov001_02171168 exact
+Ov001_CopyLinkMatchSetup exact
+func_ov001_021713a8 exact
+func_ov001_02171144 exact
+func_ov001_0216cb74 exact
+Ov001_SetRoomRequestType exact
+func_ov001_0216e258 exact
+Ov001_BuildCrc32Table no match
+WhPopEvent exact
+func_ov001_0217135c no match
+func_ov001_0216f78c exact
+func_ov001_0216c054 no match
+func_ov001_0216c098 exact
+func_020267cc no match
+func_020267e0 no match
+GX_SendMatrix4x4 no match
+func_02003104 exact
+CountLeadingZeroBits no match
+func_020282a8 no match
+total 14

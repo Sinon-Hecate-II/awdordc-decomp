@@ -27058,14 +27058,6 @@ from:0x020e5b20 kind:load to:0x021643fc module:main
 from:0x020e5b24 kind:load to:0x02164d5c module:main
 from:0x020e5b28 kind:load to:0x0216412c module:main
 from:0x020e5b2c kind:load to:0x02164128 module:main
-from:0x020e6998 kind:load to:0x027e0fce module:dtcm
-from:0x020e69d4 kind:load to:0x02210fdc module:overlay(3)
-from:0x020e69d8 kind:load to:0x021b0fdc module:overlay(0)
-from:0x020e69dc kind:load to:0x02150fdd module:main
-from:0x020e8c80 kind:load to:0x020ef022 module:main
-from:0x020e8c84 kind:load to:0x0215f023 module:main
-from:0x020e8c88 kind:load to:0x021bf024 module:overlay(0)
-from:0x020e8c8c kind:load to:0x0221f024 module:overlay(4)
 from:0x020ea674 kind:load to:0x0200a380 module:main
 from:0x020ea678 kind:load to:0x0200a3ac module:main
 from:0x020ea67c kind:load to:0x0200a3d8 module:main

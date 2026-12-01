@@ -872,12 +872,12 @@ void StartLinkSplitTransitions(void *sprite) {
  * display engine at the given text value.  Does nothing for status 0. */
 M2C_UNK CreateLinkStatusLabel(s8 engine, u16 textValue, s32 status, void *owner) {
     void *CreateSpriteForOwner(void *, void *);
-    extern M2C_UNK gLinkStatusLabelClass, gLinkStatusLabelVTable;
+    extern M2C_UNK gLinkStatusLabelClass, gLinkStatusLabelVtbl;
     void *label;
     if (status == 0) return;
     label = CreateSpriteForOwner(&gLinkStatusLabelClass, owner);
     if (label == NULL) return;
-    M2C_FIELD(label, void **, 0) = &gLinkStatusLabelVTable;
+    M2C_FIELD(label, void **, 0) = &gLinkStatusLabelVtbl;
     M2C_FIELD(label, u8 *, TEXT_LAYER_FLAGS) = 0;
     M2C_FIELD(label, s8 *, TEXT_LAYER_ENGINE) = engine;
     M2C_FIELD(label, u16 *, TEXT_LAYER_VALUE) = textValue;

@@ -1,0 +1,24 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global func_ov001_02184ff8
+
+    .arm
+    .type func_ov001_02184ff8, %function
+func_ov001_02184ff8:
+    push {r3, lr}
+    ldr r1, .L_0218501c
+    mov r0, #0x0
+    ldr r1, [r1, #0x0]
+    ldr r1, [r1, #0x98]
+    bl Ov001_PostTaskMessage
+    ldr r0, .L_02185020
+    bl Ov001_FreeAlloc
+    pop {r3, pc}
+.L_0218501c: .word gOv001SoundState
+.L_02185020: .word gOv001SoundState
+
+.size func_ov001_02184ff8, 44

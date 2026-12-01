@@ -46,6 +46,8 @@ gAiUnitAction = &RunAiRole3Action;
 *gAiCommandState = 2;
 }
 
+/* Collect unused role-6 unit IDs for the current player, append a zero
+ * terminator, rewind the list cursor, and install the shared role-4/6 action. */
 void SelectAiRole6Unit(void) {
     /* Collect the indices of AI-role-6 units into a list, then install the
        RunAiRole4Or6Action callback. */
@@ -92,6 +94,8 @@ void SelectAiRole6Unit(void) {
     *gAiCommandState = 2;
 }
 
+/* Collect the same role-6 candidates but use the dedicated role-6 action
+ * callback. The command-state byte becomes 2 after the list is ready. */
 void SelectAiRole6UnitRunAction(void) {
     /* Variant of SelectAiRole6Unit installing RunAiRole6Action. */
     extern void **gCurrentMap;
@@ -137,6 +141,8 @@ void SelectAiRole6UnitRunAction(void) {
     *gAiCommandState = 2;
 }
 
+/* Build a zero-terminated role-6 list for the stepwise role-4/6 handler.
+ * The per-unit acted flag excludes units already processed this turn. */
 void SelectAiRole6UnitByStep(void) {
     /* Collect the indices of AI-role-6 units into a list, then install the
        RunAiRole4Or6ActionByStep callback. */
@@ -502,7 +508,7 @@ void SelectAiRole2CaptureUnit(void) {
     extern M2C_UNK *gAiUnitAction;
     extern s8 *gAiUnitListCursor;
     extern s8 gAiUnitList;
-    extern M2C_UNK func_ov000_02181838;
+    extern M2C_UNK RunAiRole2CargoCaptureAction;
     s32 slotIndex;
     s32 stride;
     s8 *outputPtr;
@@ -541,7 +547,7 @@ void SelectAiRole2CaptureUnit(void) {
     *gAiUnitListCursor = 0;
     gAiUnitListCursor = &gAiUnitList;
     ScoreAiUnitsByMoveRange(0);
-    gAiUnitAction = &func_ov000_02181838;
+    gAiUnitAction = &RunAiRole2CargoCaptureAction;
     *gAiCommandState = 2;
 }
 

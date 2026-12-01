@@ -1,0 +1,45 @@
+/* Retained verified symbolic assembly range. */
+.syntax unified
+.text
+.balign 4
+    .global Ov010Online_GetQueuedPacketSize
+
+    .arm
+    .type Ov010Online_GetQueuedPacketSize, %function
+Ov010Online_GetQueuedPacketSize:
+    push {r4, lr}
+    sub sp, sp, #0x8
+    mov r1, #0xc
+    ldr lr, .L_02229918
+    mul r3, r0, r1
+    ldrh r4, [lr, #0x0]
+    mov r0, #0x0
+    ldr ip, .L_0222991c
+    strh r0, [lr, #0x0]
+    ldr r1, [ip, r3]
+    cmp r1, #0x0
+    ldrheq r1, [lr, #0x0]
+    addeq sp, sp, #0x8
+    strheq r4, [lr, #0x0]
+    popeq {r4, pc}
+    ldrh r2, [lr, #0x0]
+    strh r0, [lr, #0x0]
+    ldr r1, [ip, r3]
+    cmp r1, #0x0
+    ldrheq r1, [lr, #0x0]
+    strheq r2, [lr, #0x0]
+    ldrhne r0, [lr, #0x0]
+    ldrne r0, [r1, #0xc]
+    strhne r2, [lr, #0x0]
+    ldr r2, .L_02229918
+    add r0, r0, #0xc
+    ldrh r1, [r2, #0x0]
+    strh r4, [r2, #0x0]
+    add sp, sp, #0x8
+    pop {r4, pc}
+.L_02229918: .word 0x4000208
+.L_0222991c: .word data_ov010_0222ef88
+
+
+.size Ov010Online_GetQueuedPacketSize, 128
+

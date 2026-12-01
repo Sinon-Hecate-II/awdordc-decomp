@@ -13,13 +13,12 @@ s32 Sound_StartPlayer(void **handle, void *sample, s32 slotIndex, s32 priority, 
     void *Sound_AcquirePlayer(void **, s32, s32);
     M2C_UNK Sound_SetPlayerCallbacks(void *, s32);
     void Sound_ReleasePlayer(void *);
-    u64 U64Divide(u64, u64);
+    u64 _ll_udiv(u64, u64);
     void Sound_ResetFade(void *);
     void Sound_StartFade(void *, s32, s32);
     s32 Sound_AcquireChannel(void *, s32, s32);
-    u32 U32DivideRem(u32, u32);
+    u32 _u32_div_f(u32, u32);
     s32 Sound_StartVoice(void *, s32, s32, s32, s32, s32, s32, s32);
-    void Sound_ReleaseChannel(void *);
     void Sound_SetChannelVolume(void *, s32, M2C_UNK);
     void Sound_QueueSegment();
 
@@ -35,60 +34,60 @@ s32 Sound_StartPlayer(void **handle, void *sample, s32 slotIndex, s32 priority, 
         return 0;
     }
     Sound_SetPlayerCallbacks(player, *(s32 *)pb);
-    if (M2C_FIELD(player, s32 (**)(void *, s32), 0x164)(player, *(s32 *)pb) == 0) {
+    if (M2C_FIELD(player, s32 (**)(void *, s32), SOUND_HANDLE_START_CB)(player, *(s32 *)pb) == 0) {
         Sound_ReleasePlayer(player);
         return 0;
     }
 
-    M2C_FIELD(player, s32 *, 0x160) = (s32)U64Divide((u64)(u32)M2C_FIELD(player, u16 *, 0xC4) * (u32)lengthMs, 0x3E8ULL);
-    if (M2C_FIELD(player, s32 *, 0x160) != 0 && M2C_FIELD(player, u8 *, 0xC0) == 2) {
-        M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) | 0x10;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLES_LEFT) = (s32)_ll_udiv((u64)(u32)M2C_FIELD(player, u16 *, SOUND_HANDLE_RATE) * (u32)lengthMs, 0x3E8ULL);
+    if (M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLES_LEFT) != 0 && M2C_FIELD(player, u8 *, SOUND_HANDLE_TYPE) == 2) {
+        M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) | 0x10;
     } else {
-        M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) & ~0x10;
+        M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) & ~0x10;
     }
 
     M2C_FIELD(player, s32 *, 0x114) = 4;
-    M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) & ~0x20;
-    M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) & ~0x2;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) & ~0x20;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) & ~0x2;
     M2C_FIELD(player, s32 *, 0x118) = 0;
-    M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) & ~0x4;
-    M2C_FIELD(player, s32 *, 0x110) = M2C_FIELD(player, s32 *, 0x110) & ~0x8;
-    M2C_FIELD(player, s32 *, 0x11C) = 0;
-    M2C_FIELD(player, s32 *, 0x134) = loopStart;
-    M2C_FIELD(player, s32 *, 0x138) = loopEnd;
-    M2C_FIELD(player, s32 *, 0x13C) = streamCallback;
-    M2C_FIELD(player, s32 *, 0x140) = streamArg;
-    M2C_FIELD(player, s32 *, 0x144) = startPos;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) & ~0x4;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) & ~0x8;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_REQUEST_COUNT) = 0;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_LOOP_START) = loopStart;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_LOOP_END) = loopEnd;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_SEGMENT_CB) = streamCallback;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_SEGMENT_ARG) = streamArg;
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_SOUND_ID) = startPos;
     M2C_FIELD(player, s32 *, 0x15C) = 0;
     M2C_FIELD(player, s32 *, 0x154) = *(u8 *)((u8 *)pb + 4);
-    M2C_FIELD(player, s32 *, 0x158) = 0x7F;
-    Sound_ResetFade((u8 *)player + 0xE8);
-    Sound_StartFade((u8 *)player + 0xE8, 0x7F00, 1);
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_VOLUME) = 0x7F;
+    Sound_ResetFade((u8 *)player + SOUND_HANDLE_FADE);
+    Sound_StartFade((u8 *)player + SOUND_HANDLE_FADE, 0x7F00, 1);
 
-    playType = M2C_FIELD(player, u8 *, 0xC0);
+    playType = M2C_FIELD(player, u8 *, SOUND_HANDLE_TYPE);
     switch (playType) { case 0: playMode = 0; break; case 1: case 2: playMode = 1; break; }
 
-    channels = M2C_FIELD(player, u8 *, 0xC2);
+    channels = M2C_FIELD(player, u8 *, SOUND_HANDLE_CHANNELS);
     if (*(u8 *)((u8 *)pb + 7) & 0x1) {
         channels = 2;
     }
-    if (channels > M2C_FIELD(player, u8 *, 0x124)) {
-        channels = M2C_FIELD(player, u8 *, 0x124);
+    if (channels > M2C_FIELD(player, u8 *, SOUND_HANDLE_MAX_CHANNELS)) {
+        channels = M2C_FIELD(player, u8 *, SOUND_HANDLE_MAX_CHANNELS);
     }
-    M2C_FIELD(player, u32 *, 0x110) = (M2C_FIELD(player, u32 *, 0x110) & ~0x40) | ((u32)((channels == 1) << 31) >> 25);
+    M2C_FIELD(player, u32 *, SOUND_HANDLE_FLAGS) = (M2C_FIELD(player, u32 *, SOUND_HANDLE_FLAGS) & ~0x40) | ((u32)((channels == 1) << 31) >> 25);
 
     if (Sound_AcquireChannel(player, channels, (s32)((u8 *)player + 0x126)) == 0) {
-        M2C_FIELD(player, void (**)(void *), 0x168)(player);
+        M2C_FIELD(player, void (**)(void *), SOUND_HANDLE_RELEASE_CB)(player);
         Sound_ReleasePlayer(player);
         return 0;
     }
 
     {
-        s32 scaledSize = M2C_FIELD(player, s32 *, 0x130) * channels;
-        s32 channelBytes = (s32)U32DivideRem((u32)scaledSize, (u32)M2C_FIELD(player, u8 *, 0x124));
-        if (Sound_StartVoice(player, playMode, M2C_FIELD(player, s32 *, 0x12C), channelBytes, M2C_FIELD(player, u16 *, 0xC6), 4, (M2C_UNK)Sound_QueueSegment, (M2C_UNK)player) == 0) {
+        s32 scaledSize = M2C_FIELD(player, s32 *, SOUND_HANDLE_CHANNEL_BYTES) * channels;
+        s32 channelBytes = (s32)_u32_div_f((u32)scaledSize, (u32)M2C_FIELD(player, u8 *, SOUND_HANDLE_MAX_CHANNELS));
+        if (Sound_StartVoice(player, playMode, M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLE_DATA), channelBytes, M2C_FIELD(player, u16 *, SOUND_HANDLE_TIMER_PERIOD), 4, (M2C_UNK)Sound_QueueSegment, (M2C_UNK)player) == 0) {
             Sound_ReleaseChannel(player);
-            M2C_FIELD(player, void (**)(void *), 0x168)(player);
+            M2C_FIELD(player, void (**)(void *), SOUND_HANDLE_RELEASE_CB)(player);
             Sound_ReleasePlayer(player);
             return 0;
         }
@@ -106,7 +105,6 @@ s32 Sound_StartPlayer(void **handle, void *sample, s32 slotIndex, s32 priority, 
  * dropping its priority so a new sound may replace it; stops it at once when it is
  * not playing or no fade length was given. */
 void Sound_FadeOutPlayer(void *player, s32 length) {
- void Sound_StopPlayer(void *);
  void Sound_StartFade(void *, s32, s32);
  s32 flags = M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS);
  if (SOUND_HANDLE_FLAG_IS_SET(flags, SOUND_HANDLE_BIT_PLAYING) == 0) {
@@ -155,7 +153,7 @@ void Sound_StopPlayer(void *player) {
  * request queue and from the worker task's queue, and detach the player.  Does
  * nothing unless the slot is active. */
 M2C_UNK Sound_ReleasePlayerResources(void *player) {
-void Sound_RemoveRequestsForPlayer(M2C_UNK,void *); void Sound_ReleasePlayer(void *);
+void Sound_ReleasePlayer(void *);
 extern M2C_UNK gSoundRequestQueue; extern M2C_UNK gSoundWorkerState;
 if(SOUND_HANDLE_FLAG_IS_SET(M2C_FIELD(player,s32 *,SOUND_HANDLE_FLAGS),SOUND_HANDLE_BIT_ACTIVE)==0) return;
 Sound_ReleaseChannel(player);
@@ -316,7 +314,6 @@ UnlockMutex(M2C_FIELD(&gSoundWorkerState,s32 *,SOUND_TASK_STATE_TASK)+SOUND_TASK
 void Sound_QueueSegment(s32 mode, s32 noteCount, u8 **buffers, s32 size, s32 playMode, s32 callbackArg) {
     M2C_UNK ListNext(M2C_UNK, M2C_UNK);
     M2C_UNK ListRemove(M2C_UNK, void *);
-    void Sound_FreeRequest(M2C_UNK);
     M2C_UNK Sound_AllocRequest(void);
     M2C_UNK ListAppend(M2C_UNK *, M2C_UNK);
     void OS_WakeupThread(void *);
@@ -378,7 +375,7 @@ void Sound_QueueSegment(s32 mode, s32 noteCount, u8 **buffers, s32 size, s32 pla
 void Sound_RequestNextSegment(void *player) {
     s32 *GetSoundRecord(s32);
     M2C_UNK Sound_SetPlayerCallbacks(void *, s32);
-    u64 U64Divide(u64, u64);
+    u64 _ll_udiv(u64, u64);
     s32 *sample;
     u8 oldType;
     u16 oldRate;
@@ -412,7 +409,7 @@ void Sound_RequestNextSegment(void *player) {
         return;
     }
     M2C_FIELD(player, s32 *, SOUND_HANDLE_SOUND_ID) = segment[0];
-    M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLES_LEFT) = (s32)U64Divide((u64)(u32)M2C_FIELD(player, u16 *, SOUND_HANDLE_RATE) * (u32)segment[1], 0x3E8ULL);
+    M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLES_LEFT) = (s32)_ll_udiv((u64)(u32)M2C_FIELD(player, u16 *, SOUND_HANDLE_RATE) * (u32)segment[1], 0x3E8ULL);
     if (M2C_FIELD(player, s32 *, SOUND_HANDLE_SAMPLES_LEFT) != 0 && M2C_FIELD(player, u8 *, SOUND_HANDLE_TYPE) == 2) {
         M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) = (M2C_FIELD(player, s32 *, SOUND_HANDLE_FLAGS) | 0x10);
     } else {

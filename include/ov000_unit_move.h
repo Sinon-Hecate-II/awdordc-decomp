@@ -1,5 +1,5 @@
 /* The ov000 unit-move controller: it walks a map unit along a byte-stream path,
- * one command per step (0..3 = walk left/right/down/up, 9 = set speed, 10 =
+ * one command per step (0..3 = walk left/right/down/up, 5..8 = face without moving, 9 = hold with duration byte, 10 =
  * attack, 4/-1 = end).  Only the fields the start/update code touches are named. */
 #ifndef OV000_UNIT_MOVE_H
 #define OV000_UNIT_MOVE_H

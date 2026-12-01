@@ -1,0 +1,122 @@
+table_signed: false
+overlays:
+  - id: 0
+    base_address: 35033120
+    code_size: 484768
+    bss_size: 8000
+    ctor_start: 35318092
+    ctor_end: 35318100
+    file_id: 0
+    compressed: false
+    signed: false
+    file_name: arm9_ov000.bin
+  - id: 1
+    base_address: 35033120
+    code_size: 165856
+    bss_size: 9920
+    ctor_start: 35192108
+    ctor_end: 35192112
+    file_id: 1
+    compressed: false
+    signed: false
+    file_name: arm9_ov001.bin
+  - id: 2
+    base_address: 35525888
+    code_size: 72256
+    bss_size: 576
+    ctor_start: 35563124
+    ctor_end: 35563128
+    file_id: 2
+    compressed: false
+    signed: false
+    file_name: arm9_ov002.bin
+  - id: 3
+    base_address: 35525888
+    code_size: 195776
+    bss_size: 64
+    ctor_start: 35713832
+    ctor_end: 35713836
+    file_id: 3
+    compressed: false
+    signed: false
+    file_name: arm9_ov003.bin
+  - id: 4
+    base_address: 35721728
+    code_size: 177728
+    bss_size: 0
+    ctor_start: 35752924
+    ctor_end: 35752928
+    file_id: 4
+    compressed: false
+    signed: false
+    file_name: arm9_ov004.bin
+  - id: 5
+    base_address: 35721728
+    code_size: 65792
+    bss_size: 32
+    ctor_start: 35782788
+    ctor_end: 35782792
+    file_id: 5
+    compressed: false
+    signed: false
+    file_name: arm9_ov005.bin
+  - id: 6
+    base_address: 35721728
+    code_size: 31744
+    bss_size: 64
+    ctor_start: 35750820
+    ctor_end: 35750824
+    file_id: 6
+    compressed: false
+    signed: false
+    file_name: arm9_ov006.bin
+  - id: 7
+    base_address: 35721728
+    code_size: 67584
+    bss_size: 1120
+    ctor_start: 35780020
+    ctor_end: 35780024
+    file_id: 7
+    compressed: false
+    signed: false
+    file_name: arm9_ov007.bin
+  - id: 8
+    base_address: 35721728
+    code_size: 32
+    bss_size: 0
+    ctor_start: 35721728
+    ctor_end: 35721732
+    file_id: 8
+    compressed: false
+    signed: false
+    file_name: arm9_ov008.bin
+  - id: 9
+    base_address: 35787552
+    code_size: 21952
+    bss_size: 7616
+    ctor_start: 35808200
+    ctor_end: 35808208
+    file_id: 9
+    compressed: false
+    signed: false
+    file_name: arm9_ov009.bin
+  - id: 10
+    base_address: 35787552
+    code_size: 46656
+    bss_size: 13984
+    ctor_start: 35831796
+    ctor_end: 35831804
+    file_id: 10
+    compressed: false
+    signed: false
+    file_name: arm9_ov010.bin
+  - id: 11
+    base_address: 35787552
+    code_size: 31168
+    bss_size: 32
+    ctor_start: 35815296
+    ctor_end: 35815300
+    file_id: 11
+    compressed: false
+    signed: false
+    file_name: arm9_ov011.bin

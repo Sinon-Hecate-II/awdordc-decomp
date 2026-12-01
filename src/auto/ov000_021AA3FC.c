@@ -1,6 +1,7 @@
 /* 9 functions from 0x021AA3FC to 0x021AAB78 (ov000), found by ds-decomp. */
 #include "common.h"
 #include "battle_map.h"
+#include "ov000_ai.h"
 #include "ov000_unit_entry.h"
 
 /* Area-effect target scoring: a score of AREA_EFFECT_SCORE_NONE means "no
@@ -19,7 +20,7 @@ s32 damage;u32 hp;u16 hits;u32 kind;
 if(unit->unk6<=10)return 2;
 if(GetKindAttackClass(unit->unk0)==UNIT_ATTACK_NONE && isEnemy==1)return 2;
 kind=unit->unk0;
-damage=M2C_FIELD(&gUnitKindBuildCosts,u16 *,kind*0x70);
+damage=M2C_FIELD(&gUnitKindBuildCosts,u16 *,kind*UNIT_KIND_STATS_SIZE);
 hp=unit->unk6;
 if(power<(s32)hp)hits=power;else hits=hp-1;
 damage*=hits;
@@ -68,11 +69,15 @@ s32 CombineAreaEffectPenalty(s32 ownValue, s32 enemyValue) {
 
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
+/* Scan the Manhattan-radius area around a prospective effect centre. Use
+ * the cursor unit at its hypothetical old tile, optionally reject hidden
+ * units, and accumulate friendly/enemy scores via the active effect callbacks.
+ * The final callback combines both scores after the occupied-centre adjustment. */
 s32 ScoreAreaEffectCell(void *playerIdx, s32 tileX, s32 tileY, s32 range, s32 count, s32 flag, s32 oldTileX, s32 oldTileY) {
     extern void **gCurrentMap;
-    extern void *gAreaEffectFuncs[];
-    s32 Unit_IsTargetable(s32,s32);
-    u8 Units_ShareOwner(s32,s32);
+    extern void *gAreaEffectCallbacks[];
+    s32 IsCellVisibleToCurrentTeam(s32,s32);
+    u8 IsSameTeam(s32,s32);
     typedef s32 (*UnitValueFunc)(void *,s32,s32);
     typedef s32 (*AreaCombineFunc)(s32,s32);
     s32 xmin,ymin,right,bottom,dist,dx,zero,id;
@@ -84,9 +89,9 @@ s32 ScoreAreaEffectCell(void *playerIdx, s32 tileX, s32 tileY, s32 range, s32 co
     xmin=tileX-range;if(xmin<0)xmin=0;
     ymin=tileY-range;if(ymin<0)ymin=0;
     base=*gCurrentMap;
-    right=M2C_FIELD(base,u16 *,0x5144)-1;
-    if(tileX+range<right)right=tileX+range;
-    bottom=M2C_FIELD(base,u16 *,0x5146)-1;
+    right=M2C_FIELD(base,u16 *,MAP_WIDTH)-1;
+if(tileX+range<right)right=tileX+range;
+bottom=M2C_FIELD(base,u16 *,MAP_HEIGHT)-1;
     if(tileY+range<bottom)bottom=tileY+range;
     for(yy=ymin;yy<=bottom;yy++){
     xx=xmin;
@@ -99,25 +104,25 @@ s32 ScoreAreaEffectCell(void *playerIdx, s32 tileX, s32 tileY, s32 range, s32 co
     dist+=dx;
     if(dy>0)dist+=dy;else dist+=yy-tileY;
     if(dist<0||dist>range)continue;
-    if(xx==oldTileX && yy==oldTileY)unit=M2C_FIELD(*gCurrentMap,UnkStruct_ov000_021A860C **,0x52d0);
-    else{
-    base=*gCurrentMap;
-    id=M2C_FIELD((u8 *)base+xx+M2C_FIELD((u8 *)base+yy*2,u16 *,0x3758),u8 *,0x508);
-    unit=(UnkStruct_ov000_021A860C *)((u8 *)base+0x59a4)+id;
-    }
-    if(unit->unk0==0)continue;
-    if(flag==1 && Unit_IsTargetable(((u8 *)unit)[1],((u8 *)unit)[2])==0)continue;
-    if(unit==0)id=0;
-    else id=unit-(UnkStruct_ov000_021A860C *)((u8 *)*gCurrentMap+0x59a4);
-    if(Units_ShareOwner((s32)playerIdx,(id>>6)+1)==1)own+=((UnitValueFunc)gAreaEffectFuncs[1])(unit,count,0);
-    else enemy+=((UnitValueFunc)gAreaEffectFuncs[1])(unit,count,1);
+    if(xx==oldTileX && yy==oldTileY)unit=M2C_FIELD(*gCurrentMap,UnkStruct_ov000_021A860C **,MAP_CURSOR_UNIT);
+      else{
+      base=*gCurrentMap;
+      id=M2C_FIELD((u8 *)base+xx+M2C_FIELD((u8 *)base+yy*2,u16 *,MAP_ROW_OFFSETS),u8 *,MAP_CELL_UNIT_ID);
+      unit=(UnkStruct_ov000_021A860C *)((u8 *)base+MAP_UNIT_RECORDS)+id;
+      }
+      if(unit->unk0==0)continue;
+      if(flag==1 && IsCellVisibleToCurrentTeam(((u8 *)unit)[1],((u8 *)unit)[2])==0)continue;
+      if(unit==0)id=0;
+      else id=unit-(UnkStruct_ov000_021A860C *)((u8 *)*gCurrentMap+MAP_UNIT_RECORDS);
+    if(IsSameTeam((s32)playerIdx,(id>>6)+1)==1)own+=((UnitValueFunc)gAreaEffectCallbacks[1])(unit,count,0);
+    else enemy+=((UnitValueFunc)gAreaEffectCallbacks[1])(unit,count,1);
     }while(++xx<=right);
     }
     }
     base=*gCurrentMap;
-    id=M2C_FIELD((u8 *)base+(tileX+M2C_FIELD((u8 *)base+tileY*2,u16 *,0x3758)),u8 *,0x508);
-    if(id!=0 && Units_ShareOwner((s32)playerIdx,(id>>6)+1)==0)enemy++;
-    return ((AreaCombineFunc)gAreaEffectFuncs[0])(own,enemy);
+    id=M2C_FIELD((u8 *)base+(tileX+M2C_FIELD((u8 *)base+tileY*2,u16 *,MAP_ROW_OFFSETS)),u8 *,MAP_CELL_UNIT_ID);
+    if(id!=0 && IsSameTeam((s32)playerIdx,(id>>6)+1)==0)enemy++;
+    return ((AreaCombineFunc)gAreaEffectCallbacks[0])(own,enemy);
 }
 #pragma opt_strength_reduction reset
 #pragma opt_loop_invariants reset
@@ -161,7 +166,7 @@ gAreaEffectCallbacks[1]=(void *)CalcAreaEffectDamage;
 gAreaEffectCallbacks[0]=(void *)CombineAreaEffectDamage;
 break;
 case 1:
-oldY=-1;oldX=oldY;bestScore=0x80000001;
+oldY=-1;oldX=oldY;bestScore=AREA_EFFECT_SCORE_NONE;
 switch(RandomIntRange(0,1)){
 case 0:gAreaEffectCallbacks[1]=(void *)CalcAreaEffectDamage;break;
 case 1:gAreaEffectCallbacks[1]=(void *)CalcAreaEffectUnitCount;break;
@@ -172,7 +177,7 @@ case 6:
 oldY=-1;oldX=oldY;
 gAreaEffectCallbacks[1]=(void *)CalcAreaEffectDamage;
 gAreaEffectCallbacks[0]=(void *)CombineAreaEffectDamage;
-bestScore=0x80000001;
+bestScore=AREA_EFFECT_SCORE_NONE;
 break;
 default:return 0;
 }
@@ -193,7 +198,7 @@ if(score>bestScore){bestScore=score;outPos[0]=cellX;outPos[1]=(s16)cellY;}
 }
 }
 }
-if(mode!=0){if(bestScore!=(s32)0x80000001)return 1;}
+if(mode!=0){if(bestScore!=(s32)AREA_EFFECT_SCORE_NONE)return 1;}
 else if(bestScore!=0)return 1;
 return 0;
 }

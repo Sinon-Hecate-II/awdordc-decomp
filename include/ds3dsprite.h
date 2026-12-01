@@ -610,7 +610,7 @@ typedef struct UiModeState {
  * A "wait" handler advances the cursor before calling its callback and rewinds it
  * (stays on the entry) while the callback says to wait. */
 #define DS3D_STATE_SIZE  0x08 /* bytes per state entry */
-#define DS3D_STATE_ID    0x00 /* s16 index into g3DSpriteStateHandlers (data_01ffa068) */
+#define DS3D_STATE_ID    0x00 /* s16 index into g3DSpriteStateHandlers (0x01ffa068) */
 #define DS3D_STATE_PARAM 0x02 /* s16 parameter of the state's handler */
 #define DS3D_STATE_DATA  0x04 /* s32 handler data (a class, callback or script) */
 #define DS3D_STATE_LABEL 20 /* entry id of a named jump target: its parameter is the name the jump-to-label helper looks up */

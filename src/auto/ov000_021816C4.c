@@ -12,19 +12,19 @@ void RunAiRole2EmptyAction(void) {
         RunAiMap175MoveOverride();
         return;
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0xB) << 28) >> 28) == 6) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_ATTACK) {
         return;
     }
     BuildAiInfluenceMaps();
     SelectAiActionTarget();
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0) << 26) >> 26) == 25) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_KIND) << 26) >> 26) == 25) {
         RunAiAttackAction();
     }
     state = *gCurrentMap;
-    if (M2C_FIELD(state + M2C_FIELD(state, u16 *, 0x52A4) * 0x8C, u8 *, 0x67CE)) {
+    if (M2C_FIELD(state + M2C_FIELD(state, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE, u8 *, MAP_PLAYER_STATES + PLAYER_REC_AI_MODE)) {
         func_ov000_02186a18();
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0xB) << 28) >> 28) == 8) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_CAPTURE) {
         PlanCaptureMoveDestination();
         FinishAiUnitAction();
         return;
@@ -47,25 +47,26 @@ void RunAiRole2CargoAction(void) {
     if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_CAPTURE) PlanCaptureMoveDestination(); else func_ov000_0219234c();
 }
 
-void func_ov000_02181838(void) {
+/* For a role-2 cargo/capture unit, skip the map-175 override and already attacking units. Refresh influence, optionally attack with kind 25, apply the player AI mode, then plan capture or the fallback action. */
+void RunAiRole2CargoCaptureAction(void) {
     extern void **gCurrentMap;
     void *p;
 
     if (IsAiMap175Player2Override() != 0) {
         return;
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0xB) << 28) >> 28) == 6) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_ATTACK) {
         return;
     }
     BuildAiInfluenceMaps();
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0) << 26) >> 26) == 25) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_KIND) << 26) >> 26) == 25) {
         RunAiAttackAction();
     }
     p = *gCurrentMap;
-    if (M2C_FIELD(p + M2C_FIELD(p, u16 *, 0x52A4) * 0x8C, u8 *, 0x67CE)) {
+    if (M2C_FIELD(p + M2C_FIELD(p, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE, u8 *, MAP_PLAYER_STATES + PLAYER_REC_AI_MODE)) {
         func_ov000_02186a18();
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, 0x52D0), u8 *, 0xB) << 28) >> 28) == 8) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_CAPTURE) {
         PlanCaptureMoveDestination();
     } else {
         func_ov000_02192d88();
@@ -82,12 +83,12 @@ void RunAiRole2LoadedAction(void) {
         RunAiMap175MoveOverride();
         return;
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == 6) return;
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_ATTACK) return;
     BuildAiInfluenceMaps();
     if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_KIND) << 26) >> 26) == 25) RunAiAttackAction();
     map = *gCurrentMap;
     if (M2C_FIELD(map + M2C_FIELD(map, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE, u8 *, MAP_PLAYER_STATES + PLAYER_REC_AI_MODE)) func_ov000_02186a18();
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == 8) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_CAPTURE) {
         PlanCaptureMoveDestination();
         FinishAiUnitAction();
         return;
@@ -111,13 +112,13 @@ void RunAiRole5Action(void) {
         RunAiMap175MoveOverride();
         return;
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) != 1) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) != AI_STEP_FIRST) {
         BuildAiInfluenceMaps();
     } else {
         ClearAiInfluenceMaps();
     }
     unit = M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT);
-    if (((u32)(M2C_FIELD(unit, u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == 6) {
+    if (((u32)(M2C_FIELD(unit, u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_ATTACK) {
         if (((u32)(M2C_FIELD(unit, u8 *, MAP_UNIT_KIND) << 26) >> 26) == 25) {
             SelectUnitAttackTarget();
         }
@@ -131,7 +132,7 @@ void RunAiRole5Action(void) {
     if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_KIND) << 26) >> 26) == 25) {
         RunAiAttackAction();
     }
-    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == 8) {
+    if (((u32)(M2C_FIELD(M2C_FIELD(*gCurrentMap, void **, MAP_CURSOR_UNIT), u8 *, MAP_UNIT_AI_STATE) << 28) >> 28) == AI_STEP_CAPTURE) {
         PlanCaptureMoveDestination();
         FinishAiUnitAction();
         return;
@@ -186,7 +187,7 @@ M2C_UNK SetMapCursor(u8,u8,s32,s32,s32);
 void *p;
 if(IsAiMap175Player2Override()!=0)return;
 p=*gCurrentMap;
-if(GetMapPlayerFlags(M2C_FIELD(p,u16 *,MAP_ID),M2C_FIELD(p,u16 *,MAP_CURRENT_PLAYER)) & 0x40)return;
+if(GetMapPlayerFlags(M2C_FIELD(p,u16 *,MAP_ID),M2C_FIELD(p,u16 *,MAP_CURRENT_PLAYER)) & MAP_PLAYER_FLAG_NO_SELECT)return;
 p=M2C_FIELD(*gCurrentMap,void **,MAP_CURSOR_UNIT);
 SetMapCursor(M2C_FIELD(p,u8 *,MAP_UNIT_X),M2C_FIELD(p,u8 *,MAP_UNIT_Y),0x16,0,0);
 }

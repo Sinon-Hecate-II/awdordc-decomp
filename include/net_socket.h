@@ -2,12 +2,12 @@
  * object holds a raw connection at +0x64; the raw connection keeps the records
  * that have arrived but not been read yet in a singly linked queue.  The
  * data-arrival callback SocketQueueReceivedData appends a record and wakes the reader;
- * SocketRecv (was func_02020220) removes one. */
+ * SocketRecv (was SocketRecv) removes one. */
 #ifndef NET_SOCKET_H
 #define NET_SOCKET_H
 
 /* A socket operation is a small request record the caller fills in and hands to
- * the socket's task (func_0201f1d0 allocates one, SocketSubmitRecvTask/SocketSubmitSendTask/
+ * the socket's task (SocketAllocTask allocates one, SocketSubmitRecvTask/SocketSubmitSendTask/
  * SocketSubmitTaskAndWait post it, the task calls the callback with the record).  Its
  * fixed part is: +0x00 callback the task runs, +0x04 the socket, +0x08 the
  * task's message queue, +0x0C the socket's state and +0x0D nonzero when the

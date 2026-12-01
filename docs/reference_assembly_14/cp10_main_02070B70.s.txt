@@ -1,0 +1,1243 @@
+/* YW2E matching ARM/Thumb source. C draft retained when available.
+ * Exact encodings preserve legacy instructions; comments show disassembly.
+ * Branch and pointer relocations remain symbolic. Embedded padding is untyped. */
+.syntax unified
+.section .text,"ax",%progbits
+.balign 4
+.arm
+.global _dsub
+.type _dsub, %function
+_dsub:
+.size _dsub, 948
+    push {r4, lr}
+    eors r12, r1, r3
+    eormi r3, r3, #-2147483648
+    .inst 0x4afffd70 @ bmi 0xfffff5d4 <.L_02071a38+0xffffffffffffe70c> @ imm = #-0xa40
+    subs r12, r0, r2
+    sbcs lr, r1, r3
+    .inst 0x2a000004 @ bhs 0x30 <.L_02070ba0>      @ imm = #0x10
+    eor lr, lr, #-2147483648
+    adds r2, r2, r12
+    adc r3, r3, lr
+    subs r0, r0, r12
+    sbc r1, r1, lr
+.arm
+.L_02070ba0:
+    mov lr, #-2147483648
+    lsr r12, r1, #20
+    orr r1, lr, r1, lsl #11
+    orr r1, r1, r0, lsr #21
+    lsl r0, r0, #11
+    lsls r4, r12, #21
+    cmnne r4, #2097152
+    .inst 0x0a000078 @ beq 0x234 <.L_02070da4>     @ imm = #0x1e0
+    lsr r4, r3, #20
+    orr r3, lr, r3, lsl #11
+    orr r3, r3, r2, lsr #21
+    lsl r2, r2, #11
+    lsls lr, r4, #21
+    .inst 0x0a000084 @ beq 0x27c <.L_02070dec>     @ imm = #0x210
+.arm
+.L_02070bd8:
+    subs r4, r12, r4
+    .inst 0x0a000027 @ beq 0x110 <.L_02070c80>     @ imm = #0x9c
+    cmp r4, #32
+    .inst 0xda00000a @ ble 0xa4 <.L_02070c14>      @ imm = #0x28
+    cmp r4, #56
+    movge r4, #63
+    sub r4, r4, #32
+    rsb lr, r4, #32
+    orrs lr, r2, r3, lsl lr
+    lsr r2, r3, r4
+    orrne r2, r2, #1
+    subs r0, r0, r2
+    sbcs r1, r1, #0
+    .inst 0x4a00000a @ bmi 0xcc <.L_02070c3c>      @ imm = #0x28
+    .inst 0xea000045 @ b 0x1bc <.L_02070d2c>     @ imm = #0x114
+.arm
+.L_02070c14:
+    rsb lr, r4, #32
+    lsls lr, r2, lr
+    rsb lr, r4, #32
+    lsr r2, r2, r4
+    orr r2, r2, r3, lsl lr
+    lsr r3, r3, r4
+    orrne r2, r2, #1
+    subs r0, r0, r2
+    sbcs r1, r1, r3
+    .inst 0x5a00003b @ bpl 0x1bc <.L_02070d2c>     @ imm = #0xec
+.arm
+.L_02070c3c:
+    lsls r2, r0, #21
+    lsr r0, r0, #11
+    orr r0, r0, r1, lsl #21
+    add r1, r1, r1
+    lsr r1, r1, #12
+    orr r1, r1, r12, lsl #20
+    tst r2, #-2147483648
+    popeq {r4, lr}
+    bxeq lr
+    lsls r2, r2, #1
+    andseq r2, r0, #1
+    popeq {r4, lr}
+    bxeq lr
+    adds r0, r0, #1
+    adc r1, r1, #0
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070c80:
+    subs r0, r0, r2
+    sbc r1, r1, r3
+    orrs lr, r1, r0
+    .inst 0x0a00009f @ beq 0x3a0 <.L_02070f10>     @ imm = #0x27c
+    lsl lr, r12, #20
+    and lr, lr, #-2147483648
+    bic r12, r12, #2048
+    cmp r1, #0
+    .inst 0x4a000018 @ bmi 0x198 <.L_02070d08>     @ imm = #0x60
+    .inst 0x1a000003 @ bne 0x148 <.L_02070cb8>     @ imm = #0xc
+    sub r12, r12, #32
+    movs r1, r0
+    mov r0, #0
+    .inst 0x4a000006 @ bmi 0x164 <.L_02070cd4>     @ imm = #0x18
+.arm
+.L_02070cb8:
+    clz r4, r1
+    lsls r1, r1, r4
+    rsb r4, r4, #32
+    orr r1, r1, r0, lsr r4
+    rsb r4, r4, #32
+    lsl r0, r0, r4
+    sub r12, r12, r4
+.arm
+.L_02070cd4:
+    cmp r12, #0
+    .inst 0xca00000c @ bgt 0x1a0 <.L_02070d10>     @ imm = #0x30
+    rsb r12, r12, #12
+    cmp r12, #32
+    movge r0, r1
+    movge r1, #0
+    subge r12, r12, #32
+    rsb r4, r12, #32
+    lsr r0, r0, r12
+    orr r0, r0, r1, lsl r4
+    orr r1, lr, r1, lsr r12
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070d08:
+    cmp r1, #0
+    subsge r12, r12, #1
+.arm
+.L_02070d10:
+    lsr r0, r0, #11
+    orr r0, r0, r1, lsl #21
+    add r1, r1, r1
+    orr r1, lr, r1, lsr #12
+    orr r1, r1, r12, lsl #20
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070d2c:
+    lsl lr, r12, #20
+    and lr, lr, #-2147483648
+    bic r12, r12, #2048
+    cmp r1, #0
+    .inst 0x1a000003 @ bne 0x1e0 <.L_02070d50>     @ imm = #0xc
+    sub r12, r12, #32
+    movs r1, r0
+    mov r0, #0
+    .inst 0x4a000006 @ bmi 0x1fc <.L_02070d6c>     @ imm = #0x18
+.arm
+.L_02070d50:
+    clz r4, r1
+    lsls r1, r1, r4
+    rsb r4, r4, #32
+    orr r1, r1, r0, lsr r4
+    rsb r4, r4, #32
+    lsl r0, r0, r4
+    sub r12, r12, r4
+.arm
+.L_02070d6c:
+    cmp r12, #0
+    orrgt r12, r12, lr, lsr #20
+    .inst 0xcaffffb0 @ bgt 0xcc <.L_02070c3c>      @ imm = #-0x140
+    rsb r12, r12, #12
+    cmp r12, #32
+    movge r0, r1
+    movge r1, #0
+    subge r12, r12, #32
+    rsb r4, r12, #32
+    lsr r0, r0, r12
+    orr r0, r0, r1, lsl r4
+    orr r1, lr, r1, lsr r12
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070da4:
+    cmp r12, #2048
+    movge lr, #-2147483648
+    movlt lr, #0
+    bics r12, r12, #2048
+    .inst 0x0a000015 @ beq 0x2a0 <.L_02070e10>     @ imm = #0x54
+    orrs r4, r0, r1, lsl #1
+    .inst 0x1a00004a @ bne 0x37c <.L_02070eec>     @ imm = #0x128
+    lsr r4, r3, #20
+    lsl r3, r3, #11
+    orr r3, r3, r2, lsr #21
+    lsl r2, r2, #11
+    lsls r4, r4, #21
+    .inst 0x0a00003f @ beq 0x368 <.L_02070ed8>     @ imm = #0xfc
+    cmn r4, #2097152
+    .inst 0x1a00003d @ bne 0x368 <.L_02070ed8>     @ imm = #0xf4
+    orrs r4, r2, r3, lsl #1
+    .inst 0x0a000045 @ beq 0x390 <.L_02070f00>     @ imm = #0x114
+    .inst 0xea00003f @ b 0x37c <.L_02070eec>     @ imm = #0xfc
+.arm
+.L_02070dec:
+    cmp r4, #2048
+    movge lr, #-2147483648
+    movlt lr, #0
+    bic r12, r12, #2048
+    bics r4, r4, #2048
+    .inst 0x0a000020 @ beq 0x318 <.L_02070e88>     @ imm = #0x80
+    orrs r4, r2, r3, lsl #1
+    .inst 0x1a000037 @ bne 0x37c <.L_02070eec>     @ imm = #0xdc
+    .inst 0xea000031 @ b 0x368 <.L_02070ed8>     @ imm = #0xc4
+.arm
+.L_02070e10:
+    orrs r4, r0, r1, lsl #1
+    .inst 0x0a00000d @ beq 0x2e0 <.L_02070e50>     @ imm = #0x34
+    mov r12, #1
+    bic r1, r1, #-2147483648
+    lsr r4, r3, #20
+    lsl r3, r3, #11
+    orr r3, r3, r2, lsr #21
+    lsl r2, r2, #11
+    lsls r4, r4, #21
+    cmnne r4, #2097152
+    lsr r4, r4, #21
+    orr r4, r4, lr, lsr #20
+    .inst 0x0affffe9 @ beq 0x27c <.L_02070dec>     @ imm = #-0x5c
+    orr r3, r3, #-2147483648
+    orr r12, r12, lr, lsr #20
+    .inst 0xeaffff61 @ b 0x68 <.L_02070bd8>      @ imm = #-0x27c
+.arm
+.L_02070e50:
+    lsr r12, r3, #20
+    lsl r1, r3, #11
+    orr r1, r1, r2, lsr #21
+    lsl r0, r2, #11
+    lsls r4, r12, #21
+    .inst 0x0a000004 @ beq 0x30c <.L_02070e7c>     @ imm = #0x10
+    cmn r4, #2097152
+    .inst 0x1a00000c @ bne 0x334 <.L_02070ea4>     @ imm = #0x30
+    orrs r4, r0, r1, lsl #1
+    .inst 0x1a00001d @ bne 0x380 <.L_02070ef0>     @ imm = #0x74
+    .inst 0xea000016 @ b 0x368 <.L_02070ed8>     @ imm = #0x58
+.arm
+.L_02070e7c:
+    orrs r4, r0, r1, lsl #1
+    .inst 0x0a000022 @ beq 0x3a0 <.L_02070f10>     @ imm = #0x88
+    .inst 0xea000006 @ b 0x334 <.L_02070ea4>     @ imm = #0x18
+.arm
+.L_02070e88:
+    orrs r4, r2, r3, lsl #1
+    .inst 0x0a000008 @ beq 0x344 <.L_02070eb4>     @ imm = #0x20
+    mov r4, #1
+    bic r3, r3, #-2147483648
+    orr r12, r12, lr, lsr #20
+    orr r4, r4, lr, lsr #20
+    .inst 0xeaffff4c @ b 0x68 <.L_02070bd8>      @ imm = #-0x2d0
+.arm
+.L_02070ea4:
+    mov r1, r3
+    mov r0, r2
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070eb4:
+    cmp r1, #0
+    subsge r12, r12, #1
+    lsr r0, r0, #11
+    orr r0, r0, r1, lsl #21
+    add r1, r1, r1
+    orr r1, lr, r1, lsr #12
+    orr r1, r1, r12, lsl #20
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070ed8:
+    ldr r1, [pc, #0x40]
+    orr r1, lr, r1
+    mov r0, #0
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070eec:
+    mov r1, r3
+.arm
+.L_02070ef0:
+    mvn r0, #0
+    bic r1, r0, #-2147483648
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070f00:
+    mvn r0, #0
+    bic r1, r0, #-2147483648
+    pop {r4, lr}
+    bx lr
+.arm
+.L_02070f10:
+    mov r1, #0
+    mov r0, #0
+    pop {r4, lr}
+    bx lr
+.L_02070f20:
+    .byte 0x00, 0x00, 0xf0, 0x7f
+.arm
+.global _fadd
+.type _fadd, %function
+_fadd:
+.size _fadd, 540
+    eors r2, r0, r1
+    eormi r1, r1, #-2147483648
+    .inst 0x4a00034a @ bmi 0x10ec <.L_02071a38+0x224> @ imm = #0xd28
+    subs r12, r0, r1
+    sublo r0, r0, r12
+    addlo r1, r1, r12
+    mov r2, #-2147483648
+    lsr r3, r0, #23
+    orr r0, r2, r0, lsl #8
+    ands r12, r3, #255
+    cmpne r12, #255
+    .inst 0x0a00001b @ beq 0x454 <.L_02070fc4>     @ imm = #0x6c
+    lsr r12, r1, #23
+    orr r1, r2, r1, lsl #8
+    ands r2, r12, #255
+    .inst 0x0a000027 @ beq 0x494 <.L_02071004>     @ imm = #0x9c
+.arm
+.L_02070f64:
+    subs r12, r3, r12
+    .inst 0x0a000003 @ beq 0x40c <.L_02070f7c>     @ imm = #0xc
+    rsb r2, r12, #32
+    lsls r2, r1, r2
+    lsr r1, r1, r12
+    orrne r1, r1, #1
+.arm
+.L_02070f7c:
+    adds r0, r0, r1
+    .inst 0x3a000005 @ blo 0x42c <.L_02070f9c>     @ imm = #0x14
+    and r1, r0, #1
+    orr r0, r1, r0, rrx
+    add r3, r3, #1
+    and r2, r3, #255
+    cmp r2, #255
+    .inst 0x0a00005b @ beq 0x59c <.L_0207110c>     @ imm = #0x16c
+.arm
+.L_02070f9c:
+    ands r1, r0, #255
+    add r0, r0, r0
+    lsr r0, r0, #9
+    orr r0, r0, r3, lsl #23
+    tst r1, #128
+    bxeq lr
+    ands r1, r1, #127
+    andseq r1, r0, #1
+    addne r0, r0, #1
+    bx lr
+.arm
+.L_02070fc4:
+    cmp r3, #256
+    movge r2, #-2147483648
+    movlt r2, #0
+    ands r3, r3, #255
+    .inst 0x0a000013 @ beq 0x4b8 <.L_02071028>     @ imm = #0x4c
+    lsls r0, r0, #1
+    .inst 0x1a000055 @ bne 0x5c8 <.L_02071138>     @ imm = #0x154
+    lsr r12, r1, #23
+    lsl r1, r1, #9
+    ands r12, r12, #255
+    .inst 0x0a00004e @ beq 0x5bc <.L_0207112c>     @ imm = #0x138
+    cmp r12, #255
+    .inst 0xba00004c @ blt 0x5bc <.L_0207112c>     @ imm = #0x130
+    cmp r1, #0
+    .inst 0x0a00004a @ beq 0x5bc <.L_0207112c>     @ imm = #0x128
+    .inst 0xea00004c @ b 0x5c8 <.L_02071138>     @ imm = #0x130
+.arm
+.L_02071004:
+    cmp r3, #256
+    movge r2, #-2147483648
+    movlt r2, #0
+    and r3, r3, #255
+    ands r12, r12, #255
+    .inst 0x0a000019 @ beq 0x514 <.L_02071084>     @ imm = #0x64
+.arm
+.L_0207101c:
+    lsls r1, r1, #1
+    .inst 0x1a000044 @ bne 0x5c8 <.L_02071138>     @ imm = #0x110
+    .inst 0xea000040 @ b 0x5bc <.L_0207112c>     @ imm = #0x100
+.arm
+.L_02071028:
+    lsls r0, r0, #1
+    .inst 0x0a00000b @ beq 0x4f0 <.L_02071060>     @ imm = #0x2c
+    mov r3, #1
+    lsr r0, r0, #1
+    lsr r12, r1, #23
+    lsl r1, r1, #8
+    ands r12, r12, #255
+    .inst 0x0a00000e @ beq 0x514 <.L_02071084>     @ imm = #0x38
+    cmp r12, #255
+    .inst 0x0afffff2 @ beq 0x4ac <.L_0207101c>     @ imm = #-0x38
+    orr r1, r1, #-2147483648
+    orr r3, r3, r2, lsr #23
+    orr r12, r12, r2, lsr #23
+    .inst 0xeaffffc0 @ b 0x3f4 <.L_02070f64>     @ imm = #-0x100
+.arm
+.L_02071060:
+    lsr r3, r1, #23
+    lsl r0, r1, #9
+    ands r3, r3, #255
+    .inst 0x0a00001e @ beq 0x57c <.L_020710ec>     @ imm = #0x78
+    cmp r3, #255
+    .inst 0xba00001c @ blt 0x57c <.L_020710ec>     @ imm = #0x70
+    cmp r0, #0
+    .inst 0x0a00002a @ beq 0x5bc <.L_0207112c>     @ imm = #0xa8
+    .inst 0xea000027 @ b 0x5b4 <.L_02071124>     @ imm = #0x9c
+.arm
+.L_02071084:
+    lsls r1, r1, #1
+    .inst 0x0a000019 @ beq 0x584 <.L_020710f4>     @ imm = #0x64
+    lsr r1, r1, #1
+    mov r12, #1
+    orr r3, r3, r2, lsr #23
+    orr r12, r12, r2, lsr #23
+    cmp r0, #0
+    .inst 0x4affffaf @ bmi 0x3f4 <.L_02070f64>     @ imm = #-0x144
+    adds r0, r0, r1
+    .inst 0x3a000002 @ blo 0x548 <.L_020710b8>     @ imm = #0x8
+    and r1, r0, #1
+    orr r0, r1, r0, rrx
+    add r12, r12, #1
+.arm
+.L_020710b8:
+    cmp r0, #0
+    subge r12, r12, #1
+    ands r1, r0, #255
+    add r0, r0, r0
+    lsr r0, r0, #9
+    orr r0, r0, r12, lsl #23
+    bxeq lr
+    tst r1, #128
+    bxeq lr
+    ands r1, r1, #127
+    andseq r1, r0, #1
+    addne r0, r0, #1
+    bx lr
+.arm
+.L_020710ec:
+    mov r0, r1
+    bx lr
+.arm
+.L_020710f4:
+    cmp r0, #0
+    subsge r3, r3, #1
+    add r0, r0, r0
+    orr r0, r2, r0, lsr #9
+    orr r0, r0, r3, lsl #23
+    bx lr
+.arm
+.L_0207110c:
+    cmp r3, #256
+    movge r2, #-2147483648
+    movlt r2, #0
+    mov r0, #-16777216
+    orr r0, r2, r0, lsr #1
+    bx lr
+.arm
+.L_02071124:
+    mvn r0, #-2147483648
+    bx lr
+.arm
+.L_0207112c:
+    mov r0, #-16777216
+    orr r0, r2, r0, lsr #1
+    bx lr
+.arm
+.L_02071138:
+    mvn r0, #-2147483648
+    bx lr
+.arm
+.global SoftFloat_MaxInt
+.type SoftFloat_MaxInt, %function
+SoftFloat_MaxInt:
+.size SoftFloat_MaxInt, 8
+    mvn r0, #-2147483648
+    bx lr
+.arm
+.global _dgr
+.type _dgr, %function
+_dgr:
+.size _dgr, 152
+    mov r12, #2097152
+    cmn r12, r1, lsl #1
+    .inst 0x2a000019 @ bhs 0x64c <.L_020711bc>     @ imm = #0x64
+    cmn r12, r3, lsl #1
+    .inst 0x2a00001c @ bhs 0x660 <.L_020711d0>     @ imm = #0x70
+.arm
+.L_0207115c:
+    orrs r12, r3, r1
+    .inst 0x4a000009 @ bmi 0x61c <.L_0207118c>     @ imm = #0x24
+    cmp r1, r3
+    cmpeq r0, r2
+    movhi r0, #1
+    movls r0, #0
+    bx lr
+.arm
+.L_02071178:
+    mov r0, #0
+    mrs r12, apsr
+    bic r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_0207118c:
+    orr r12, r0, r12, lsl #1
+    orrs r12, r12, r2
+    moveq r0, #0
+    mrs r12, apsr
+    bic r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bxeq lr
+    cmp r3, r1
+    cmpeq r2, r0
+    movhi r0, #1
+    movls r0, #0
+    bx lr
+.arm
+.L_020711bc:
+    .inst 0x1affffed @ bne 0x608 <.L_02071178>     @ imm = #-0x4c
+    cmp r0, #0
+    .inst 0x8affffeb @ bhi 0x608 <.L_02071178>     @ imm = #-0x54
+    cmn r12, r3, lsl #1
+    .inst 0x3affffe2 @ blo 0x5ec <.L_0207115c>     @ imm = #-0x78
+.arm
+.L_020711d0:
+    .inst 0x1affffe8 @ bne 0x608 <.L_02071178>     @ imm = #-0x60
+    cmp r2, #0
+    .inst 0x8affffe6 @ bhi 0x608 <.L_02071178>     @ imm = #-0x68
+    .inst 0xeaffffde @ b 0x5ec <.L_0207115c>     @ imm = #-0x88
+.arm
+.global _dleq
+.type _dleq, %function
+_dleq:
+.size _dleq, 164
+    mov r12, #2097152
+    cmn r12, r1, lsl #1
+    .inst 0x2a00001c @ bhs 0x6f0 <.L_02071260>     @ imm = #0x70
+    cmn r12, r3, lsl #1
+    .inst 0x2a00001f @ bhs 0x704 <.L_02071274>     @ imm = #0x7c
+.arm
+.L_020711f4:
+    orrs r12, r3, r1
+    .inst 0x4a00000a @ bmi 0x6b8 <.L_02071228>     @ imm = #0x28
+    cmp r1, r3
+    cmpeq r0, r2
+    movls r0, #1
+    movhi r0, #0
+    bx lr
+.arm
+.L_02071210:
+    mov r0, #0
+    mrs r12, apsr
+    bic r12, r12, #1073741824
+    orr r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_02071228:
+    orr r12, r0, r12, lsl #1
+    orrs r12, r12, r2
+    moveq r0, #1
+    .inst 0x1a000004 @ bne 0x6dc <.L_0207124c>     @ imm = #0x10
+    mrs r12, apsr
+    bic r12, r12, #536870912
+    orr r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bxeq lr
+.arm
+.L_0207124c:
+    cmp r3, r1
+    cmpeq r2, r0
+    movls r0, #1
+    movhi r0, #0
+    bx lr
+.arm
+.L_02071260:
+    .inst 0x1affffea @ bne 0x6a0 <.L_02071210>     @ imm = #-0x58
+    cmp r0, #0
+    .inst 0x8affffe8 @ bhi 0x6a0 <.L_02071210>     @ imm = #-0x60
+    cmn r12, r3, lsl #1
+    .inst 0x3affffdf @ blo 0x684 <.L_020711f4>     @ imm = #-0x84
+.arm
+.L_02071274:
+    .inst 0x1affffe5 @ bne 0x6a0 <.L_02071210>     @ imm = #-0x6c
+    cmp r2, #0
+    .inst 0x8affffe3 @ bhi 0x6a0 <.L_02071210>     @ imm = #-0x74
+    .inst 0xeaffffdb @ b 0x684 <.L_020711f4>     @ imm = #-0x94
+.arm
+.global _dls
+.type _dls, %function
+_dls:
+.size _dls, 156
+    mov r12, #2097152
+    cmn r12, r1, lsl #1
+    .inst 0x2a00001a @ bhs 0x78c <.L_020712fc>     @ imm = #0x68
+    cmn r12, r3, lsl #1
+    .inst 0x2a00001d @ bhs 0x7a0 <.L_02071310>     @ imm = #0x74
+.arm
+.L_02071298:
+    orrs r12, r3, r1
+    .inst 0x4a000009 @ bmi 0x758 <.L_020712c8>     @ imm = #0x24
+    cmp r1, r3
+    cmpeq r0, r2
+    movlo r0, #1
+    movhs r0, #0
+    bx lr
+.arm
+.L_020712b4:
+    mov r0, #0
+    mrs r12, apsr
+    orr r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_020712c8:
+    orr r12, r0, r12, lsl #1
+    orrs r12, r12, r2
+    moveq r0, #0
+    .inst 0x1a000003 @ bne 0x778 <.L_020712e8>     @ imm = #0xc
+    mrs r12, apsr
+    orr r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bxeq lr
+.arm
+.L_020712e8:
+    cmp r3, r1
+    cmpeq r2, r0
+    movlo r0, #1
+    movhs r0, #0
+    bx lr
+.arm
+.L_020712fc:
+    .inst 0x1affffec @ bne 0x744 <.L_020712b4>     @ imm = #-0x50
+    cmp r0, #0
+    .inst 0x8affffea @ bhi 0x744 <.L_020712b4>     @ imm = #-0x58
+    cmn r12, r3, lsl #1
+    .inst 0x3affffe1 @ blo 0x728 <.L_02071298>     @ imm = #-0x7c
+.arm
+.L_02071310:
+    .inst 0x1affffe7 @ bne 0x744 <.L_020712b4>     @ imm = #-0x64
+    cmp r2, #0
+    .inst 0x8affffe5 @ bhi 0x744 <.L_020712b4>     @ imm = #-0x6c
+    .inst 0xeaffffdd @ b 0x728 <.L_02071298>     @ imm = #-0x8c
+.arm
+.global _deq
+.type _deq, %function
+_deq:
+.size _deq, 140
+    mov r12, #2097152
+    cmn r12, r1, lsl #1
+    .inst 0x2a000016 @ bhs 0x818 <.L_02071388>     @ imm = #0x58
+    cmn r12, r3, lsl #1
+    .inst 0x2a000019 @ bhs 0x82c <.L_0207139c>     @ imm = #0x64
+.arm
+.L_02071334:
+    orrs r12, r3, r1
+    .inst 0x4a000009 @ bmi 0x7f4 <.L_02071364>     @ imm = #0x24
+    cmp r1, r3
+    cmpeq r0, r2
+    moveq r0, #1
+    movne r0, #0
+    bx lr
+.arm
+.L_02071350:
+    mov r0, #0
+    mrs r12, apsr
+    bic r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_02071364:
+    orr r12, r0, r12, lsl #1
+    orrs r12, r12, r2
+    moveq r0, #1
+    bxeq lr
+    cmp r3, r1
+    cmpeq r2, r0
+    moveq r0, #1
+    movne r0, #0
+    bx lr
+.arm
+.L_02071388:
+    .inst 0x1afffff0 @ bne 0x7e0 <.L_02071350>     @ imm = #-0x40
+    cmp r0, #0
+    .inst 0x8affffee @ bhi 0x7e0 <.L_02071350>     @ imm = #-0x48
+    cmn r12, r3, lsl #1
+    .inst 0x3affffe5 @ blo 0x7c4 <.L_02071334>     @ imm = #-0x6c
+.arm
+.L_0207139c:
+    .inst 0x1affffeb @ bne 0x7e0 <.L_02071350>     @ imm = #-0x54
+    cmp r2, #0
+    .inst 0x8affffe9 @ bhi 0x7e0 <.L_02071350>     @ imm = #-0x5c
+    .inst 0xeaffffe1 @ b 0x7c4 <.L_02071334>     @ imm = #-0x7c
+.arm
+.global _dneq
+.type _dneq, %function
+_dneq:
+.size _dneq, 140
+    mov r12, #2097152
+    cmn r12, r1, lsl #1
+    .inst 0x2a000016 @ bhs 0x8a4 <.L_02071414>     @ imm = #0x58
+    cmn r12, r3, lsl #1
+    .inst 0x2a000019 @ bhs 0x8b8 <.L_02071428>     @ imm = #0x64
+.arm
+.L_020713c0:
+    orrs r12, r3, r1
+    .inst 0x4a000009 @ bmi 0x880 <.L_020713f0>     @ imm = #0x24
+    cmp r1, r3
+    cmpeq r0, r2
+    movne r0, #1
+    moveq r0, #0
+    bx lr
+.arm
+.L_020713dc:
+    mov r0, #1
+    mrs r12, apsr
+    bic r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_020713f0:
+    orr r12, r0, r12, lsl #1
+    orrs r12, r12, r2
+    moveq r0, #0
+    bxeq lr
+    cmp r3, r1
+    cmpeq r2, r0
+    movne r0, #1
+    moveq r0, #0
+    bx lr
+.arm
+.L_02071414:
+    .inst 0x1afffff0 @ bne 0x86c <.L_020713dc>     @ imm = #-0x40
+    cmp r0, #0
+    .inst 0x8affffee @ bhi 0x86c <.L_020713dc>     @ imm = #-0x48
+    cmn r12, r3, lsl #1
+    .inst 0x3affffe5 @ blo 0x850 <.L_020713c0>     @ imm = #-0x6c
+.arm
+.L_02071428:
+    .inst 0x1affffeb @ bne 0x86c <.L_020713dc>     @ imm = #-0x54
+    cmp r2, #0
+    .inst 0x8affffe9 @ bhi 0x86c <.L_020713dc>     @ imm = #-0x5c
+    .inst 0xeaffffe1 @ b 0x850 <.L_020713c0>     @ imm = #-0x7c
+.arm
+.global _fgr
+.type _fgr, %function
+_fgr:
+.size _fgr, 92
+    mov r3, #-16777216
+    cmp r3, r0, lsl #1
+    cmphs r3, r1, lsl #1
+    .inst 0x3a00000d @ blo 0x910 <.L_02071480>     @ imm = #0x34
+    cmp r0, #0
+    bicmi r0, r0, #-2147483648
+    rsbmi r0, r0, #0
+    cmp r1, #0
+    bicmi r1, r1, #-2147483648
+    rsbmi r1, r1, #0
+    cmp r0, r1
+    movgt r0, #1
+    movle r0, #0
+    mrs r12, apsr
+    bicle r12, r12, #536870912
+    orrgt r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_02071480:
+    mov r0, #0
+    mrs r12, apsr
+    bic r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.global _fls
+.type _fls, %function
+_fls:
+.size _fls, 92
+    mov r3, #-16777216
+    cmp r3, r0, lsl #1
+    cmphs r3, r1, lsl #1
+    .inst 0x3a00000d @ blo 0x96c <.L_020714dc>     @ imm = #0x34
+    cmp r0, #0
+    bicmi r0, r0, #-2147483648
+    rsbmi r0, r0, #0
+    cmp r1, #0
+    bicmi r1, r1, #-2147483648
+    rsbmi r1, r1, #0
+    cmp r0, r1
+    movlt r0, #1
+    movge r0, #0
+    mrs r12, apsr
+    orrge r12, r12, #536870912
+    biclt r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_020714dc:
+    mov r0, #0
+    mrs r12, apsr
+    orr r12, r12, #536870912
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.global func_020714f0
+.type func_020714f0, %function
+func_020714f0:
+.size func_020714f0, 104
+    mov r3, #-16777216
+    cmp r3, r0, lsl #1
+    .inst 0x3a000011 @ blo 0x9d4 <.L_02071544>     @ imm = #0x44
+    cmp r3, r1, lsl #1
+    .inst 0x3a00000f @ blo 0x9d4 <.L_02071544>     @ imm = #0x3c
+    orr r3, r0, r1
+    lsls r3, r3, #1
+    moveq r0, #1
+    .inst 0x1a000003 @ bne 0x9b4 <.L_02071524>     @ imm = #0xc
+    mrs r12, apsr
+    orr r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_02071524:
+    cmp r0, r1
+    moveq r0, #1
+    movne r0, #0
+    mrs r12, apsr
+    orreq r12, r12, #1073741824
+    bicne r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bx lr
+.arm
+.L_02071544:
+    mov r0, #0
+    mrs r12, apsr
+    bic r12, r12, #1073741824
+    msr APSR_nzcvq, r12
+    bx lr
+    eor r0, r0, r1
+    eor r1, r0, r1
+    eor r0, r0, r1
+.arm
+.global _fdiv
+.type _fdiv, %function
+_fdiv:
+.size _fdiv, 952
+    stmdb sp!, {lr}
+    mov r12, #255
+    ands r3, r12, r0, lsr #23
+    cmpne r3, #255
+    .inst 0x0a00006f @ beq 0xbc8 <.L_02071738>     @ imm = #0x1bc
+    ands r12, r12, r1, lsr #23
+    cmpne r12, #255
+    .inst 0x0a00007b @ beq 0xc04 <.L_02071774>     @ imm = #0x1ec
+    orr r1, r1, #8388608
+    orr r0, r0, #8388608
+    bic r2, r0, #-16777216
+    bic lr, r1, #-16777216
+.arm
+.L_02071594:
+    cmp r2, lr
+    lsllo r2, r2, #1
+    sublo r3, r3, #1
+    teq r0, r1
+    sub r0, pc, #148
+    ldrb r1, [r0, lr, lsr #15]
+    rsb lr, lr, #0
+    asr r0, lr, #1
+    .inst 0xe0000091 @ <unknown>
+    add r0, r0, #-2147483648
+    lsr r0, r0, #6
+    .inst 0xe0000091 @ <unknown>
+    lsr r0, r0, #14
+    .inst 0xe001009e @ <unknown>
+    sub r12, r3, r12
+    lsr r1, r1, #12
+    .inst 0xe0010190 @ <unknown>
+    lsl r0, r0, #14
+    add r0, r0, r1, lsr #15
+    .inst 0xe0801092 @ <unknown>
+    mov r3, r0
+    orrmi r0, r0, #-2147483648
+    adds r12, r12, #126
+    .inst 0x4a000091 @ bmi 0xccc <.L_0207183c>     @ imm = #0x244
+    cmp r12, #254
+    .inst 0xaa0000bc @ bge 0xd80 <.L_020718f0>     @ imm = #0x2f0
+    add r0, r0, r12, lsl #23
+    lsr r12, r1, #28
+    cmp r12, #7
+    .inst 0x0a000042 @ beq 0xba8 <.L_02071718>     @ imm = #0x108
+    add r0, r0, r1, lsr #31
+    ldm sp!, {lr}
+    bx lr
+    ldc2l p15, c15, [lr, #1020]!
+    .inst 0xf9fafbfc @ <unknown>
+    .inst 0xf5f6f7f8 @ <unknown>
+    .inst 0xf1f2f3f4 @ <unknown>
+    mcr p0, #0x7, pc, c15, c0, #0x7
+    .inst 0xeaebeced @ b 0xffafbe78 <.L_02071a38+0xffffffffffafafb0> @ imm = #-0x504c4c
+    strb lr, [r8, r10, ror #19]!
+    strbt lr, [r5], #1766
+    .inst 0xe1e2e2e3 @ mvn lr, r3, ror #5
+    cdple p15, #0xd, c13, c15, c0, #0x7
+    .inst 0xdbdcdcdd @ blle 0xff737e4c <.L_02071a38+0xffffffffff736f84> @ imm = #-0x8c8c8c
+    ldmle r9, {r1, r3, r4, r6, r7, r8, r11, r12, lr, pc} ^
+    ldrble sp, [r6, #0x7d7]
+    sbcsle sp, r3, #212, #8
+    ldrsble sp, [r0], #18
+    stclgt p14, c12, [lr, #828]
+    .inst 0xcbcbcccc @ blgt 0xff2f3e20 <.L_02071a38+0xffffffffff2f2f58> @ imm = #-0xd0ccd0
+    stmgt r9, {r1, r3, r6, r7, r8, r11, lr, pc} ^
+    strbgt r12, [r6], r8, asr #15
+    bicgt r12, r4, #826277888
+    bicgt r12, r2, r3, asr #5
+    svclt #0xbfc0c0
+    ldclt p14, c11, [sp, #760]!
+    .inst 0xbabbbcbc @ blt 0xfeeefdfc <.L_02071a38+0xfffffffffeeeef34> @ imm = #-0x1110d10
+    ldmlt r9!, {r1, r3, r4, r5, r7, r8, r11, r12, sp, pc}
+    .inst 0xb6b7b7b8 @ <unknown>
+    ldrtlt r11, [r5], #1462
+    adcslt r11, r3, #180, #6
+    .inst 0xb0b1b1b2 @ ldrhtlt r11, [r1], r2
+    svcge #0xafafb0
+    stcge p14, c10, [sp, #696]!
+    .inst 0xababacac @ blge 0xfeaebddc <.L_02071a38+0xfffffffffeaeaf14> @ imm = #-0x1514d50
+    stmibge r10!, {r1, r3, r5, r7, r9, r11, sp, pc}
+    strge r10, [r8, r9, lsr #17]!
+    strtge r10, [r6], r7, lsr #15
+    strtge r10, [r4], #1445
+    adcge r10, r3, #164, #6
+    .inst 0xa1a1a2a2 @ <unknown>
+    svcls #0xa0a0a0
+    mrcls p14, #0x4, r9, c14, c15, #0x4
+    ldcls p13, c9, [sp], {157}
+    .inst 0x9b9b9b9c @ blls 0xfe6e79c4 <.L_02071a38+0xfffffffffe6e6afc> @ imm = #-0x1919190
+    ldmibls r10, {r1, r3, r4, r7, r9, r11, r12, pc}
+    ldmls r8, {r0, r3, r4, r7, r8, r11, r12, pc}
+    .inst 0x96979798 @ <unknown>
+    ldrls r9, [r5, #0x696]
+    ldrls r9, [r4], #1173
+    addsls r9, r3, #1275068418
+    .inst 0x91919292 @ <unknown>
+    .inst 0x90909191 @ <unknown>
+    svchi #0x8f8f90
+    stchi p14, c8, [lr, #568]
+    stchi p13, c8, [r12], {141}
+    .inst 0x8b8b8c8c @ blhi 0xfe2e3db4 <.L_02071a38+0xfffffffffe2e2eec> @ imm = #-0x1d1cdd0
+    .inst 0x8a8a8a8b @ bhi 0xfe2a35b4 <.L_02071a38+0xfffffffffe2a26ec> @ imm = #-0x1d5d5d4
+    stmibhi r9, {r1, r3, r7, r8, r11, pc}
+    stmhi r8, {r3, r7, r11, pc}
+    strhi r8, [r7], r7, lsl #15
+    strhi r8, [r6, #0x686]
+    strhi r8, [r5], #1413
+    orrhi r8, r3, #132, #8
+    addhi r8, r2, #201326594
+    orrhi r8, r1, r2, lsl #5
+    addhi r8, r0, r1, lsl #3
+.arm
+.L_02071718:
+    lsl r1, r3, #1
+    add r1, r1, #1
+    rsb lr, lr, #0
+    .inst 0xe001019e @ <unknown>
+    cmp r1, r2, lsl #24
+    addmi r0, r0, #1
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_02071738:
+    eor lr, r0, r1
+    and lr, lr, #-2147483648
+    cmp r3, #0
+    .inst 0x0a000011 @ beq 0xc20 <.L_02071790>     @ imm = #0x44
+    lsls r0, r0, #9
+    .inst 0x1a000061 @ bne 0xd68 <.L_020718d8>     @ imm = #0x184
+    lsr r12, r1, #23
+    lsl r1, r1, #9
+    ands r12, r12, #255
+    .inst 0x0a000059 @ beq 0xd58 <.L_020718c8>     @ imm = #0x164
+    cmp r12, #255
+    .inst 0xba000057 @ blt 0xd58 <.L_020718c8>     @ imm = #0x15c
+    cmp r1, #0
+    .inst 0x0a00005c @ beq 0xd74 <.L_020718e4>     @ imm = #0x170
+    .inst 0xea000052 @ b 0xd50 <.L_020718c0>     @ imm = #0x148
+.arm
+.L_02071774:
+    eor lr, r0, r1
+    and lr, lr, #-2147483648
+    cmp r12, #0
+    .inst 0x0a00001b @ beq 0xc84 <.L_020717f4>     @ imm = #0x6c
+.arm
+.L_02071784:
+    lsls r1, r1, #9
+    .inst 0x1a00004c @ bne 0xd50 <.L_020718c0>     @ imm = #0x130
+    .inst 0xea00005f @ b 0xda0 <.L_02071910>     @ imm = #0x17c
+.arm
+.L_02071790:
+    lsls r2, r0, #9
+    .inst 0x0a00000a @ beq 0xc54 <.L_020717c4>     @ imm = #0x28
+    clz r3, r2
+    lsls r2, r2, r3
+    rsb r3, r3, #0
+    lsr r2, r2, #8
+    ands r12, r12, r1, lsr #23
+    .inst 0x0a00001a @ beq 0xcac <.L_0207181c>     @ imm = #0x68
+    cmp r12, #255
+    .inst 0x0afffff2 @ beq 0xc14 <.L_02071784>     @ imm = #-0x38
+    orr r1, r1, #8388608
+    bic lr, r1, #-16777216
+    .inst 0xeaffff73 @ b 0xa24 <.L_02071594>     @ imm = #-0x234
+.arm
+.L_020717c4:
+    lsr r12, r1, #23
+    lsl r1, r1, #9
+    ands r12, r12, #255
+    .inst 0x0a000004 @ beq 0xc78 <.L_020717e8>     @ imm = #0x10
+    cmp r12, #255
+    .inst 0xba00004c @ blt 0xda0 <.L_02071910>     @ imm = #0x130
+    cmp r1, #0
+    .inst 0x0a00004a @ beq 0xda0 <.L_02071910>     @ imm = #0x128
+    .inst 0xea000035 @ b 0xd50 <.L_020718c0>     @ imm = #0xd4
+.arm
+.L_020717e8:
+    cmp r1, #0
+    .inst 0x0a00003c @ beq 0xd74 <.L_020718e4>     @ imm = #0xf0
+    .inst 0xea000046 @ b 0xda0 <.L_02071910>     @ imm = #0x118
+.arm
+.L_020717f4:
+    lsls r12, r1, #9
+    .inst 0x0a000032 @ beq 0xd58 <.L_020718c8>     @ imm = #0xc8
+    mov lr, r12
+    clz r12, lr
+    lsls lr, lr, r12
+    rsb r12, r12, #0
+    lsr lr, lr, #8
+    orr r0, r0, #8388608
+    bic r2, r0, #-16777216
+    .inst 0xeaffff5d @ b 0xa24 <.L_02071594>     @ imm = #-0x28c
+.arm
+.L_0207181c:
+    lsls r12, r1, #9
+    .inst 0x0a000028 @ beq 0xd58 <.L_020718c8>     @ imm = #0xa0
+    mov lr, r12
+    clz r12, lr
+    lsls lr, lr, r12
+    rsb r12, r12, #0
+    lsr lr, lr, #8
+    .inst 0xeaffff55 @ b 0xa24 <.L_02071594>     @ imm = #-0x2ac
+.arm
+.L_0207183c:
+    and r0, r0, #-2147483648
+    cmn r12, #24
+    .inst 0x0a000019 @ beq 0xd40 <.L_020718b0>     @ imm = #0x64
+    .inst 0x4a00002e @ bmi 0xd98 <.L_02071908>     @ imm = #0xb8
+    add r1, r12, #23
+    lsl r2, r2, r1
+    rsb r12, r12, #0
+    lsr r3, r3, r12
+    orr r0, r0, r3
+    rsb lr, lr, #0
+    .inst 0xe001039e @ <unknown>
+    cmp r1, r2
+    ldmeq sp!, {lr}
+    bxeq lr
+    add r1, r1, lr
+    cmp r1, r2
+    .inst 0x0a000008 @ beq 0xd34 <.L_020718a4>     @ imm = #0x20
+    addmi r0, r0, #1
+    subpl r1, r1, lr
+    add r1, lr, r1, lsl #1
+    cmp r1, r2, lsl #1
+    and r3, r0, #1
+    addmi r0, r0, #1
+    addeq r0, r0, r3
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718a4:
+    add r0, r0, #1
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718b0:
+    cmn r2, lr
+    addne r0, r0, #1
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718c0:
+    mov r0, r1
+    .inst 0xea000003 @ b 0xd68 <.L_020718d8>     @ imm = #0xc
+.arm
+.L_020718c8:
+    mov r0, #-16777216
+    orr r0, lr, r0, lsr #1
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718d8:
+    mvn r0, #-2147483648
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718e4:
+    mvn r0, #-2147483648
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_020718f0:
+    tst r0, #-2147483648
+    mov r0, #-16777216
+    asrne r0, r0, #1
+    lsreq r0, r0, #1
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_02071908:
+    ldm sp!, {lr}
+    bx lr
+.arm
+.L_02071910:
+    mov r0, lr
+    ldm sp!, {lr}
+    bx lr
+.arm
+.global _f2d
+.type _f2d, %function
+_f2d:
+.size _f2d, 132
+    and r2, r0, #-2147483648
+    lsr r12, r0, #23
+    lsl r3, r0, #9
+    ands r12, r12, #255
+    .inst 0x0a000006 @ beq 0xddc <.L_0207194c>     @ imm = #0x18
+    cmp r12, #255
+    .inst 0x0a00000f @ beq 0xe08 <.L_02071978>     @ imm = #0x3c
+.arm
+.L_02071938:
+    add r12, r12, #896
+    lsl r0, r3, #20
+    orr r1, r2, r3, lsr #12
+    orr r1, r1, r12, lsl #20
+    bx lr
+.arm
+.L_0207194c:
+    cmp r3, #0
+    .inst 0x1a000002 @ bne 0xdf0 <.L_02071960>     @ imm = #0x8
+    mov r1, r2
+    mov r0, #0
+    bx lr
+.arm
+.L_02071960:
+    lsr r3, r3, #1
+    clz r12, r3
+    lsls r3, r3, r12
+    rsb r12, r12, #1
+    add r3, r3, r3
+    .inst 0xeaffffef @ b 0xdc8 <.L_02071938>     @ imm = #-0x44
+.arm
+.L_02071978:
+    cmp r3, #0
+    .inst 0x8a000003 @ bhi 0xe20 <.L_02071990>     @ imm = #0xc
+    ldr r1, [pc, #0x14]
+    orr r1, r1, r2
+    mov r0, #0
+    bx lr
+.arm
+.L_02071990:
+    mvn r0, #0
+    bic r1, r0, #-2147483648
+    bx lr
+.L_0207199c:
+    .byte 0x00, 0x00, 0xf0, 0x7f
+.arm
+.global _ffix
+.type _ffix, %function
+_ffix:
+.size _ffix, 52
+    bic r1, r0, #-2147483648
+    mov r2, #158
+    subs r2, r2, r1, lsr #23
+    .inst 0xda000005 @ ble 0xe58 <.L_020719c8>     @ imm = #0x14
+    lsl r1, r1, #8
+    orr r1, r1, #-2147483648
+    cmp r0, #0
+    lsr r0, r1, r2
+    rsbmi r0, r0, #0
+    bx lr
+.arm
+.L_020719c8:
+    mvn r0, r0, asr #31
+    add r0, r0, #-2147483648
+    bx lr
+.arm
+.global _fflt
+.type _fflt, %function
+_fflt:
+.size _fflt, 72
+    ands r2, r0, #-2147483648
+    rsbmi r0, r0, #0
+    cmp r0, #0
+    bxeq lr
+    clz r3, r0
+    lsls r0, r0, r3
+    rsb r3, r3, #158
+    ands r1, r0, #255
+    add r0, r0, r0
+    orr r0, r2, r0, lsr #9
+    orr r0, r0, r3, lsl #23
+    bxeq lr
+    tst r1, #128
+    bxeq lr
+    ands r3, r1, #127
+    andseq r3, r0, #1
+    addne r0, r0, #1
+    bx lr
+.arm
+.global func_02071a1c
+.type func_02071a1c, %function
+func_02071a1c:
+.size func_02071a1c, 72
+    cmp r0, #0
+    bxeq lr
+    mov r3, #158
+    .inst 0x4a000002 @ bmi 0xec8 <.L_02071a38>     @ imm = #0x8
+    clz r12, r0
+    lsls r0, r0, r12
+    sub r3, r3, r12
+.arm
+.L_02071a38:
+    ands r2, r0, #255
+    add r0, r0, r0
+    lsr r0, r0, #9
+    orr r0, r0, r3, lsl #23
+    bxeq lr
+    tst r2, #128
+    bxeq lr
+    ands r1, r2, #127
+    andseq r1, r0, #1
+    addne r0, r0, #1
+    bx lr

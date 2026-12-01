@@ -1,0 +1,33 @@
+{
+  "file_size": 159160,
+  "sha256": "cfd03a2c613c1e6a9d07a7024516541730eb0ef7e324a63812b623112ffa79a3",
+  "entry_address": "0x2380000",
+  "module_parameters_offset": "0x1d0",
+  "autoload_table_offset": "0x26da0",
+  "autoload_table_bytes": 24,
+  "regions": [
+    {
+      "name": "static/startup",
+      "address": "0x2380000",
+      "file_offset": 0,
+      "initialized_size": 488,
+      "bss_size": 0
+    },
+    {
+      "name": "autoload",
+      "address": "0x37f8000",
+      "file_offset": 488,
+      "initialized_size": 62340,
+      "bss_size": 15984
+    },
+    {
+      "name": "autoload",
+      "address": "0x27e0000",
+      "file_offset": 62828,
+      "initialized_size": 96308,
+      "bss_size": 6504
+    }
+  ],
+  "function_count": null,
+  "note": "Autoload regions contain code and data; function boundaries not yet recovered. This is not an ARM7 function count."
+}

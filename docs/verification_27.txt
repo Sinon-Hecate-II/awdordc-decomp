@@ -1,0 +1,10 @@
+Checkpoint 27 verification
+Function: func_0209b084, 268 bytes; CodeWarrior 2.0/sp1p5; non-relocation bytes and 14 relocation records exact.
+Incremental compilation, frozen-layout link, DSD ROM packaging: passed.
+ROM cmp: identical, 67,108,864 bytes.
+Original and rebuilt SHA-256: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+DSD module checks: 15/15 OK. DSD symbol check: exit 0.
+Host AI range regression/UBSan: passed; inactive C only.
+Windows Ninja target graph: parsed; Windows execution not tested.
+Fresh objdiff report: not generated. Full fresh Ninja rebuild: interrupted by timeout; incremental link verified instead.
+Emulator: melonDS 1.1, YW2E, ADWARSDS2, rebuilt ROM reached Days of Ruin Touch to Start. Audio unavailable; gameplay not tested.

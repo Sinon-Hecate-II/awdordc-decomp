@@ -1,0 +1,2424 @@
+/* YW2E matching ARM/Thumb source. C draft retained when available.
+ * Exact encodings preserve legacy instructions; comments show disassembly.
+ * Branch and pointer relocations remain symbolic. Embedded padding is untyped. */
+.syntax unified
+.section .text,"ax",%progbits
+.balign 4
+.thumb
+.global WhPacket_Wrap
+.thumb_func
+.type WhPacket_Wrap, %function
+WhPacket_Wrap:
+.size WhPacket_Wrap, 194
+    push {r3, r4, r5, r6, r7, lr}
+    sub sp, #0x8
+    adds r7, r3, #0x0
+    adds r6, r0, #0x0
+    adds r0, r7, #0x0
+    subs r0, #0x8
+    str r1, [sp, #0x4]
+    lsls r0, r0, #0x10
+    adds r1, r2, #0x0
+    movs r5, #0x0
+    strb r5, [r1]
+    lsrs r0, r0, #0x10
+    strb r5, [r1, #0x1]
+    asrs r2, r0, #0x8
+    strb r5, [r1, #0x2]
+    lsls r2, r2, #0x18
+    strb r5, [r1, #0x3]
+    lsrs r3, r2, #0x18
+    lsls r2, r0, #0x8
+    movs r0, #0xff
+    strb r5, [r1, #0x4]
+    lsls r0, r0, #0x8
+    strb r5, [r1, #0x5]
+    ands r0, r2
+    strb r5, [r1, #0x6]
+    orrs r0, r3
+    strb r5, [r1, #0x7]
+    ldr r3, [sp, #0x20]
+    adds r4, r6, #0x0
+    strh r0, [r1]
+    cmp r3, #0x0
+    .inst.n 0xd007 @ beq 0x50 <.L_0216ebd4>      @ imm = #0xe
+    movs r0, #0x10
+    str r0, [sp]
+    adds r0, r6, #0x6
+    adds r2, r7, #0x0
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216f7c4
+    .inst.w 0xf7fffffe @ call func_ov001_0216f7c4
+    adds r7, #0x8
+    .inst.n 0xe003 @ b 0x58 <.L_0216ebdc>      @ imm = #0x6
+.thumb
+.L_0216ebd4:
+    adds r0, r6, #0x6
+    adds r2, r7, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+.thumb
+.L_0216ebdc:
+    movs r0, #0x0
+    strb r0, [r6]
+    strb r0, [r6, #0x1]
+    strb r0, [r6, #0x2]
+    strb r0, [r6, #0x3]
+    strb r0, [r6, #0x4]
+    strb r0, [r6, #0x5]
+    ldr r0, [sp, #0x4]
+    lsls r0, r0, #0x10
+    lsrs r1, r0, #0x10
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r1, r0
+    orrs r1, r2
+    strh r1, [r6]
+    lsls r1, r7, #0x10
+    lsrs r2, r1, #0x10
+    asrs r1, r2, #0x8
+    lsls r1, r1, #0x18
+    lsls r2, r2, #0x8
+    lsrs r1, r1, #0x18
+    ands r0, r2
+    orrs r0, r1
+    strh r0, [r6, #0x2]
+    adds r0, r4, #0x6
+    adds r4, r0, r7
+    adds r1, r6, #0x0
+    cmp r6, r4
+    .inst.n 0xd204 @ bhs 0xa4 <.L_0216ec28>      @ imm = #0x8
+.thumb
+.L_0216ec1e:
+    ldrb r0, [r1]
+    adds r1, r1, #0x1
+    adds r5, r5, r0
+    cmp r1, r4
+    .inst.n 0xd3fa @ blo 0x9a <.L_0216ec1e>      @ imm = #-0xc
+.thumb
+.L_0216ec28:
+    lsls r0, r5, #0x10
+    lsrs r1, r0, #0x10
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    strh r0, [r4]
+    adds r0, r4, #0x2
+    subs r0, r0, r6
+    add sp, #0x8
+    pop {r3, r4, r5, r6, r7, pc}
+    movs r0, r0
+.thumb
+.global WhPacket_AddField
+.thumb_func
+.type WhPacket_AddField, %function
+WhPacket_AddField:
+.size WhPacket_AddField, 94
+    push {r3, r4, r5, r6, r7, lr}
+    adds r5, r0, #0x0
+    lsls r0, r1, #0x10
+    adds r4, r3, #0x0
+    movs r3, #0x0
+    lsrs r0, r0, #0x10
+    adds r7, r2, #0x0
+    strb r3, [r5]
+    asrs r1, r0, #0x8
+    lsls r2, r0, #0x8
+    movs r0, #0xff
+    strb r3, [r5, #0x1]
+    lsls r1, r1, #0x18
+    lsls r0, r0, #0x8
+    strb r3, [r5, #0x2]
+    lsrs r1, r1, #0x18
+    ands r2, r0
+    orrs r1, r2
+    strb r3, [r5, #0x3]
+    adds r2, r4, #0x0
+    strh r1, [r5]
+    adds r2, #0xb
+    movs r1, #0x7
+    bics r2, r1
+    lsls r1, r4, #0x10
+    subs r6, r2, #0x4
+    lsrs r2, r1, #0x10
+    asrs r1, r2, #0x8
+    lsls r1, r1, #0x18
+    lsls r2, r2, #0x8
+    ands r0, r2
+    lsrs r1, r1, #0x18
+    orrs r0, r1
+    strh r0, [r5, #0x2]
+    adds r5, r5, #0x4
+    adds r0, r5, #0x0
+    adds r1, r3, #0x0
+    adds r2, r6, #0x0
+    .reloc ., R_ARM_THM_CALL, MemSet
+    .inst.w 0xf7fffffe @ call MemSet
+    adds r0, r5, #0x0
+    adds r1, r7, #0x0
+    adds r2, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    adds r0, r5, r6
+    pop {r3, r4, r5, r6, r7, pc}
+    movs r0, r0
+.thumb
+.global WhPacket_BuildSingleField
+.thumb_func
+.type WhPacket_BuildSingleField, %function
+WhPacket_BuildSingleField:
+.size WhPacket_BuildSingleField, 40
+    push {r4, lr}
+    adds r4, r0, #0x0
+    movs r0, #0x0
+    strb r0, [r4]
+    strb r0, [r4, #0x1]
+    strb r0, [r4, #0x2]
+    strb r0, [r4, #0x3]
+    strb r0, [r4, #0x4]
+    strb r0, [r4, #0x5]
+    strb r0, [r4, #0x6]
+    strb r0, [r4, #0x7]
+    adds r0, r4, #0x0
+    adds r0, #0x8
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+    subs r0, r0, r4
+    adds r1, r0, #0x0
+    subs r1, #0x8
+    strh r1, [r4]
+    pop {r4, pc}
+.thumb
+.global func_ov001_0216ecd0
+.thumb_func
+.type func_ov001_0216ecd0, %function
+func_ov001_0216ecd0:
+.size func_ov001_0216ecd0, 212
+    push {r4, r5, r6, r7, lr}
+    sub sp, #0x1c
+    str r1, [sp]
+    add r1, sp, #0x18
+    add r2, sp, #0x14
+    .reloc ., R_ARM_THM_CALL, WhPacket_Unwrap
+    .inst.w 0xf7fffffe @ call WhPacket_Unwrap
+    movs r6, #0x0
+    adds r5, r0, #0x0
+    adds r7, r6, #0x0
+    str r5, [sp, #0x8]
+    str r6, [sp, #0x4]
+    cmp r5, #0x0
+    .inst.n 0xd102 @ bne 0x16e <.L_0216ecf2>     @ imm = #0x4
+    add sp, #0x1c
+    adds r0, r6, #0x0
+    pop {r4, r5, r6, r7, pc}
+.thumb
+.L_0216ecf2:
+    ldr r0, [sp, #0x18]
+    cmp r0, #0x1
+    .inst.n 0xd002 @ beq 0x17a <.L_0216ecfe>     @ imm = #0x4
+    add sp, #0x1c
+    adds r0, r6, #0x0
+    pop {r4, r5, r6, r7, pc}
+.thumb
+.L_0216ecfe:
+    ldr r4, [sp, #0x14]
+    adds r0, r5, #0x0
+    adds r0, #0x8
+    str r0, [sp, #0x8]
+    add r0, sp, #0x8
+    adds r1, r5, r4
+    add r2, sp, #0x10
+    add r3, sp, #0xc
+    .reloc ., R_ARM_THM_CALL, WhPacket_ReadEntry
+    .inst.w 0xf7fffffe @ call WhPacket_ReadEntry
+    cmp r0, #0x0
+    .inst.n 0xd033 @ beq 0x1fa <.L_0216ed7e>     @ imm = #0x66
+.thumb
+.L_0216ed16:
+    ldr r1, [sp, #0x10]
+    cmp r1, #0x1
+    .inst.n 0xd004 @ beq 0x1a2 <.L_0216ed26>     @ imm = #0x8
+    cmp r1, #0x2
+    .inst.n 0xd00e @ beq 0x1ba <.L_0216ed3e>     @ imm = #0x1c
+    cmp r1, #0x5
+    .inst.n 0xd019 @ beq 0x1d4 <.L_0216ed58>     @ imm = #0x32
+    .inst.n 0xe023 @ b 0x1ea <.L_0216ed6e>     @ imm = #0x46
+.thumb
+.L_0216ed26:
+    ldrh r1, [r0]
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    lsls r0, r0, #0x10
+    lsrs r6, r0, #0x10
+    .inst.n 0xe017 @ b 0x1ea <.L_0216ed6e>     @ imm = #0x2e
+.thumb
+.L_0216ed3e:
+    ldrh r1, [r0]
+    asrs r0, r1, #0x8
+    lsls r2, r1, #0x8
+    movs r1, #0xff
+    lsls r0, r0, #0x18
+    lsls r1, r1, #0x8
+    lsrs r0, r0, #0x18
+    ands r1, r2
+    orrs r0, r1
+    lsls r0, r0, #0x10
+    lsrs r0, r0, #0x10
+    str r0, [sp, #0x4]
+    .inst.n 0xe00a @ b 0x1ea <.L_0216ed6e>     @ imm = #0x14
+.thumb
+.L_0216ed58:
+    ldrh r1, [r0]
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    lsls r0, r0, #0x10
+    lsrs r7, r0, #0x10
+.thumb
+.L_0216ed6e:
+    add r0, sp, #0x8
+    adds r1, r5, r4
+    add r2, sp, #0x10
+    add r3, sp, #0xc
+    .reloc ., R_ARM_THM_CALL, WhPacket_ReadEntry
+    .inst.w 0xf7fffffe @ call WhPacket_ReadEntry
+    cmp r0, #0x0
+    .inst.n 0xd1cb @ bne 0x192 <.L_0216ed16>     @ imm = #-0x6a
+.thumb
+.L_0216ed7e:
+    cmp r6, #0x1
+    .inst.n 0xd102 @ bne 0x204 <.L_0216ed88>     @ imm = #0x4
+    ldr r0, [sp, #0x4]
+    cmp r0, #0x1
+    .inst.n 0xd002 @ beq 0x20a <.L_0216ed8e>     @ imm = #0x4
+.thumb
+.L_0216ed88:
+    add sp, #0x1c
+    movs r0, #0x0
+    pop {r4, r5, r6, r7, pc}
+.thumb
+.L_0216ed8e:
+    cmp r7, #0x1
+    .inst.n 0xdb02 @ blt 0x214 <.L_0216ed98>     @ imm = #0x4
+    movs r1, #0x1
+    ldr r0, [sp]
+    .inst.n 0xe001 @ b 0x218 <.L_0216ed9c>     @ imm = #0x2
+.thumb
+.L_0216ed98:
+    ldr r0, [sp]
+    movs r1, #0x0
+.thumb
+.L_0216ed9c:
+    str r1, [r0]
+    movs r0, #0x1
+    add sp, #0x1c
+    pop {r4, r5, r6, r7, pc}
+.thumb
+.global WhPacket_ExtractPayload
+.thumb_func
+.type WhPacket_ExtractPayload, %function
+WhPacket_ExtractPayload:
+.size WhPacket_ExtractPayload, 80
+    push {r3, r4, r5, r6, lr}
+    sub sp, #0xc
+    adds r5, r1, #0x0
+    adds r6, r2, #0x0
+    add r1, sp, #0x8
+    add r2, sp, #0x4
+    adds r4, r3, #0x0
+    .reloc ., R_ARM_THM_CALL, WhPacket_Unwrap
+    .inst.w 0xf7fffffe @ call WhPacket_Unwrap
+    adds r1, r0, #0x0
+    .inst.n 0xd102 @ bne 0x23c <.L_0216edc0>     @ imm = #0x4
+    add sp, #0xc
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, pc}
+.thumb
+.L_0216edc0:
+    ldr r0, [sp, #0x8]
+    cmp r0, r5
+    .inst.n 0xd002 @ beq 0x248 <.L_0216edcc>     @ imm = #0x4
+    add sp, #0xc
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, pc}
+.thumb
+.L_0216edcc:
+    cmp r4, #0x0
+    .inst.n 0xd00a @ beq 0x262 <.L_0216ede6>     @ imm = #0x14
+    movs r0, #0x10
+    str r0, [sp]
+    ldr r2, [sp, #0x4]
+    adds r0, r6, #0x0
+    adds r3, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, WhDecryptPayload
+    .inst.w 0xf7fffffe @ call WhDecryptPayload
+    ldr r0, [sp, #0x4]
+    subs r0, #0x8
+    str r0, [sp, #0x4]
+    .inst.n 0xe003 @ b 0x26a <.L_0216edee>     @ imm = #0x6
+.thumb
+.L_0216ede6:
+    ldr r2, [sp, #0x4]
+    adds r0, r6, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+.thumb
+.L_0216edee:
+    ldr r0, [sp, #0x4]
+    add sp, #0xc
+    pop {r3, r4, r5, r6, pc}
+.thumb
+.global WhBuildUserPacket
+.thumb_func
+.type WhBuildUserPacket, %function
+WhBuildUserPacket:
+.size WhBuildUserPacket, 156
+    push {r4, lr}
+    sub sp, #0x10
+    movs r1, #0x1
+    adds r4, r0, #0x0
+    add r2, sp, #0x4
+    lsls r1, r1, #0x8
+    add r0, sp, #0x4
+    strh r1, [r0]
+    ldr r3, [pc, #0x74]
+    adds r2, #0x2
+    movs r1, #0x7
+.thumb
+.L_0216ee0a:
+    ldrb r0, [r3]
+    adds r3, r3, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0x286 <.L_0216ee0a>     @ imm = #-0xe
+    ldr r0, [pc, #0x68]
+    movs r1, #0x1
+    ldr r0, [r0]
+    add r2, sp, #0x4
+    movs r3, #0x2
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+    movs r1, #0x2
+    add r2, sp, #0x4
+    adds r3, r1, #0x0
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+    ldr r1, [pc, #0x54]
+    ldr r1, [r1, #0x50]
+    cmp r1, #0x0
+    .inst.n 0xd004 @ beq 0x2bc <.L_0216ee40>     @ imm = #0x8
+    movs r1, #0x5
+    add r2, sp, #0x4
+    movs r3, #0x2
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+.thumb
+.L_0216ee40:
+    add r2, sp, #0x4
+    movs r1, #0x3
+    adds r2, #0x2
+    movs r3, #0x7
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+    ldr r1, [pc, #0x34]
+    adds r3, r0, #0x0
+    ldr r1, [r1, #0x50]
+    cmp r1, #0x0
+    .inst.n 0xd005 @ beq 0x2de <.L_0216ee62>     @ imm = #0xa
+    ldr r2, [pc, #0x30]
+    movs r1, #0x4
+    movs r3, #0x6
+    .reloc ., R_ARM_THM_CALL, WhPacket_AddField
+    .inst.w 0xf7fffffe @ call WhPacket_AddField
+    adds r3, r0, #0x0
+.thumb
+.L_0216ee62:
+    movs r0, #0x0
+    str r0, [sp]
+    adds r0, r4, #0x0
+    ldr r4, [pc, #0x14]
+    ldr r2, [pc, #0x20]
+    ldr r4, [r4]
+    movs r1, #0x2
+    subs r3, r3, r4
+    adds r3, #0x8
+    .reloc ., R_ARM_THM_CALL, WhPacket_Wrap
+    .inst.w 0xf7fffffe @ call WhPacket_Wrap
+    add sp, #0x10
+    pop {r4, pc}
+.L_0216ee7c:
+    .word data_ov001_0218ca48
+.L_0216ee80:
+    .word gWhPacketInfo
+.L_0216ee84:
+    .word gWhState
+.L_0216ee88:
+    .word gWhMacAddress
+.L_0216ee8c:
+    .word gWhPacket
+.thumb
+.global WhReadMacAddress
+.thumb_func
+.type WhReadMacAddress, %function
+WhReadMacAddress:
+.size WhReadMacAddress, 10
+    push {r3, lr}
+    .reloc ., R_ARM_THM_CALL, GetMacAddress
+    .inst.w 0xf7fffffe @ call GetMacAddress
+    movs r0, #0x1
+    pop {r3, pc}
+    movs r0, r0
+.thumb
+.global func_ov001_0216ee9c
+.thumb_func
+.type func_ov001_0216ee9c, %function
+func_ov001_0216ee9c:
+.size func_ov001_0216ee9c, 252
+    push {r3, r4, lr}
+    sub sp, #0x4c
+    ldr r1, [pc, #0xe4]
+    adds r4, r0, #0x0
+    ldrb r0, [r1]
+    adds r2, r4, #0x0
+    adds r2, #0xc
+    strb r0, [r4, #0xc]
+    ldrb r0, [r1, #0x1]
+    strb r0, [r2, #0x1]
+    ldrb r0, [r1, #0x2]
+    strb r0, [r2, #0x2]
+    ldrb r0, [r1, #0x3]
+    add r1, sp, #0x4
+    adds r1, #0x2
+    strb r0, [r2, #0x3]
+    ldr r0, [pc, #0xcc]
+    ldrb r2, [r0]
+    strb r2, [r1]
+    ldrb r2, [r0, #0x1]
+    strb r2, [r1, #0x1]
+    ldrb r2, [r0, #0x2]
+    strb r2, [r1, #0x2]
+    ldrb r2, [r0, #0x3]
+    strb r2, [r1, #0x3]
+    ldrb r2, [r0, #0x4]
+    ldrb r0, [r0, #0x5]
+    strb r2, [r1, #0x4]
+    strb r0, [r1, #0x5]
+    add r1, sp, #0x0
+    ldrb r2, [r1, #0x6]
+    movs r0, #0xfd
+    ands r0, r2
+    strb r0, [r1, #0x6]
+    add r0, sp, #0x0
+    .reloc ., R_ARM_THM_CALL, WhReadMacAddress
+    .inst.w 0xf7fffffe @ call WhReadMacAddress
+    add r1, sp, #0x0
+    ldrb r2, [r1]
+    ldr r0, [pc, #0xa4]
+    strb r2, [r0]
+    ldrb r2, [r1, #0x1]
+    strb r2, [r0, #0x1]
+    ldrb r2, [r1, #0x2]
+    strb r2, [r0, #0x2]
+    ldrb r2, [r1, #0x3]
+    strb r2, [r0, #0x3]
+    ldrb r2, [r1, #0x4]
+    strb r2, [r0, #0x4]
+    ldrb r2, [r1, #0x5]
+    strb r2, [r0, #0x5]
+    add r0, sp, #0x4
+    adds r0, #0x2
+    movs r2, #0x6
+    .reloc ., R_ARM_THM_CALL, ByteCompareN
+    .inst.w 0xf7fffffe @ call ByteCompareN
+    cmp r0, #0x0
+    .inst.n 0xdc0f @ bgt 0x3ac <.L_0216ef30>     @ imm = #0x1e
+    add r1, sp, #0x0
+    ldrb r0, [r1]
+    strb r0, [r4]
+    ldrb r0, [r1, #0x1]
+    strb r0, [r4, #0x1]
+    ldrb r0, [r1, #0x2]
+    strb r0, [r4, #0x2]
+    ldrb r0, [r1, #0x3]
+    strb r0, [r4, #0x3]
+    ldrb r0, [r1, #0x4]
+    strb r0, [r4, #0x4]
+    ldrb r0, [r1, #0x5]
+    add r1, sp, #0x4
+    adds r1, #0x2
+    strb r0, [r4, #0x5]
+    .inst.n 0xe00e @ b 0x3ca <.L_0216ef4e>     @ imm = #0x1c
+.thumb
+.L_0216ef30:
+    add r1, sp, #0x4
+    adds r1, #0x2
+    ldrb r0, [r1]
+    strb r0, [r4]
+    ldrb r0, [r1, #0x1]
+    strb r0, [r4, #0x1]
+    ldrb r0, [r1, #0x2]
+    strb r0, [r4, #0x2]
+    ldrb r0, [r1, #0x3]
+    strb r0, [r4, #0x3]
+    ldrb r0, [r1, #0x4]
+    strb r0, [r4, #0x4]
+    ldrb r0, [r1, #0x5]
+    add r1, sp, #0x0
+    strb r0, [r4, #0x5]
+.thumb
+.L_0216ef4e:
+    ldrb r0, [r1]
+    strb r0, [r4, #0x6]
+    ldrb r0, [r1, #0x1]
+    strb r0, [r4, #0x7]
+    ldrb r0, [r1, #0x2]
+    strb r0, [r4, #0x8]
+    ldrb r0, [r1, #0x3]
+    strb r0, [r4, #0x9]
+    ldrb r0, [r1, #0x4]
+    strb r0, [r4, #0xa]
+    ldrb r0, [r1, #0x5]
+    strb r0, [r4, #0xb]
+    ldr r0, [pc, #0x2c]
+    ldr r0, [r0, #0x4]
+    cmp r0, #0x0
+    .inst.n 0xd008 @ beq 0x3fc <.L_0216ef80>     @ imm = #0x10
+    add r0, sp, #0x2c
+    add r1, sp, #0x0
+    .reloc ., R_ARM_THM_CALL, Ov001_FormatMacAddress
+    .inst.w 0xf7fffffe @ call Ov001_FormatMacAddress
+    add r1, sp, #0x4
+    add r0, sp, #0xc
+    adds r1, #0x2
+    .reloc ., R_ARM_THM_CALL, Ov001_FormatMacAddress
+    .inst.w 0xf7fffffe @ call Ov001_FormatMacAddress
+.thumb
+.L_0216ef80:
+    movs r0, #0x1
+    add sp, #0x4c
+    pop {r3, r4, pc}
+    mov r8, r8
+.L_0216ef88:
+    .word data_ov001_0218fea8
+.L_0216ef8c:
+    .word data_ov001_02192c40
+.L_0216ef90:
+    .word gWhMacAddress
+.L_0216ef94:
+    .word gWhPacketInfo
+.thumb
+.global func_ov001_0216ef98
+.thumb_func
+.type func_ov001_0216ef98, %function
+func_ov001_0216ef98:
+.size func_ov001_0216ef98, 468
+    push {r3, r4, r5, r6, r7, lr}
+    sub sp, #0x18
+    adds r1, r0, #0x0
+    str r1, [sp, #0x4]
+    adds r1, #0x8
+    str r1, [sp, #0x4]
+    str r1, [sp, #0x14]
+    movs r1, #0x0
+    str r1, [sp]
+    ldrh r1, [r0]
+    add r3, sp, #0xc
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    lsls r0, r0, #0x10
+    lsrs r0, r0, #0x10
+    str r0, [sp, #0x8]
+    ldr r2, [sp, #0x4]
+    ldr r1, [sp, #0x8]
+    add r0, sp, #0x14
+    adds r1, r2, r1
+    add r2, sp, #0x10
+    .reloc ., R_ARM_THM_CALL, WhPacket_ReadEntry
+    .inst.w 0xf7fffffe @ call WhPacket_ReadEntry
+    adds r5, r0, #0x0
+    .inst.n 0xd100 @ bne 0x454 <.L_0216efd8>     @ imm = #0x0
+    .inst.n 0xe0b7 @ b 0x5c4 <.L_0216f148>     @ imm = #0x16e
+.thumb
+.L_0216efd8:
+    ldr r2, [sp, #0x10]
+    ldr r0, [pc, #0x174]
+    subs r1, r2, r0
+    cmp r1, #0x9
+    .inst.n 0xd841 @ bhi 0x4e2 <.L_0216f066>     @ imm = #0x82
+    adds r1, r1, r1
+    add r1, pc
+    ldrh r1, [r1, #0x6]
+    lsls r1, r1, #0x10
+    asrs r1, r1, #0x10
+    add pc, r1
+.L_0216efee:
+    movs r2, r2
+    movs r2, r6
+    lsls r6, r1, #0x1
+    lsls r0, r7, #0x1
+    lsls r2, r4, #0x2
+    lsls r6, r7, #0x2
+    lsls r6, r7, #0x2
+    lsls r6, r7, #0x2
+    lsls r6, r7, #0x2
+    lsls r6, r3, #0x4
+.thumb
+.L_0216f002:
+    ldr r3, [pc, #0x150]
+    movs r0, #0x0
+    adds r2, r3, #0x0
+    adds r1, r0, #0x0
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    ldr r2, [sp, #0xc]
+    adds r0, r3, #0x0
+    adds r1, r5, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    movs r0, #0x1
+    str r0, [sp]
+    .inst.n 0xe087 @ b 0x5ae <.L_0216f132>     @ imm = #0x10e
+.thumb
+.L_0216f022:
+    ldrh r1, [r5]
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    lsls r0, r0, #0x10
+    lsrs r1, r0, #0x10
+    ldr r0, [pc, #0x11c]
+    str r1, [r0]
+    .inst.n 0xe079 @ b 0x5ae <.L_0216f132>     @ imm = #0xf2
+.thumb
+.L_0216f03e:
+    ldrh r3, [r5]
+    ldr r1, [pc, #0x118]
+    movs r0, #0x0
+    asrs r2, r3, #0x8
+    lsls r2, r2, #0x18
+    lsrs r4, r2, #0x18
+    movs r2, #0xff
+    lsls r3, r3, #0x8
+    lsls r2, r2, #0x8
+    ands r2, r3
+    orrs r2, r4
+    lsls r2, r2, #0x10
+    lsrs r3, r2, #0x10
+    movs r2, #0x57
+    lsls r2, r2, #0x2
+.thumb
+.L_0216f05c:
+    adds r0, r0, #0x1
+    str r3, [r1, r2]
+    adds r1, #0x28
+    cmp r0, #0x4
+    .inst.n 0xdbfa @ blt 0x4d8 <.L_0216f05c>     @ imm = #-0xc
+.thumb
+.L_0216f066:
+    .inst.n 0xe064 @ b 0x5ae <.L_0216f132>     @ imm = #0xc8
+.thumb
+.L_0216f068:
+    ldrh r3, [r5]
+    ldr r0, [pc, #0xf0]
+    movs r1, #0x0
+    asrs r2, r3, #0x8
+    lsls r2, r2, #0x18
+    lsrs r4, r2, #0x18
+    movs r2, #0xff
+    lsls r3, r3, #0x8
+    lsls r2, r2, #0x8
+    ands r2, r3
+    orrs r2, r4
+    lsls r2, r2, #0x10
+    lsrs r3, r2, #0x10
+    movs r2, #0x16
+    lsls r2, r2, #0x4
+.thumb
+.L_0216f086:
+    adds r1, r1, #0x1
+    str r3, [r0, r2]
+    adds r0, #0x28
+    cmp r1, #0x4
+    .inst.n 0xdbfa @ blt 0x502 <.L_0216f086>     @ imm = #-0xc
+    .inst.n 0xe04f @ b 0x5ae <.L_0216f132>     @ imm = #0x9e
+.thumb
+.L_0216f092:
+    ldrh r1, [r5]
+    asrs r0, r1, #0x8
+    lsls r0, r0, #0x18
+    lsrs r2, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x8
+    lsls r0, r0, #0x8
+    ands r0, r1
+    orrs r0, r2
+    lsls r0, r0, #0x10
+    lsrs r1, r0, #0x10
+    ldr r0, [pc, #0xac]
+    str r1, [r0, #0x4]
+    .inst.n 0xe041 @ b 0x5ae <.L_0216f132>     @ imm = #0x82
+.thumb
+.L_0216f0ae:
+    adds r0, r0, #0x5
+    subs r2, r2, r0
+    movs r0, #0x28
+    muls r0, r2, r0
+    ldr r1, [pc, #0xa8]
+    movs r2, #0x20
+    adds r0, r1, r0
+    movs r1, #0x0
+    .reloc ., R_ARM_THM_CALL, MemSet
+    .inst.w 0xf7fffffe @ call MemSet
+    ldr r0, [pc, #0x94]
+    ldr r1, [pc, #0x9c]
+    ldr r0, [r0, #0x30]
+    cmp r0, #0x1
+    .inst.n 0xd115 @ bne 0x574 <.L_0216f0f8>     @ imm = #0x2a
+    ldr r2, [sp, #0x10]
+    ldr r0, [pc, #0x90]
+    subs r2, r2, r1
+    movs r1, #0x28
+    muls r1, r2, r1
+    adds r4, r0, r1
+    ldr r0, [sp, #0xc]
+    movs r6, #0x0
+    cmp r0, #0x0
+    .inst.n 0xdd28 @ ble 0x5ae <.L_0216f132>     @ imm = #0x50
+    adds r7, r6, #0x0
+.thumb
+.L_0216f0e2:
+    ldrsb r1, [r5, r7]
+    adds r0, r4, #0x0
+    adds r5, r5, #0x1
+    .reloc ., R_ARM_THM_CALL, Ov001_FormatHexByte
+    .inst.w 0xf7fffffe @ call Ov001_FormatHexByte
+    adds r4, r4, r0
+    ldr r0, [sp, #0xc]
+    adds r6, r6, #0x1
+    cmp r6, r0
+    .inst.n 0xdbf5 @ blt 0x55e <.L_0216f0e2>     @ imm = #-0x16
+    .inst.n 0xe01c @ b 0x5ae <.L_0216f132>     @ imm = #0x38
+.thumb
+.L_0216f0f8:
+    ldr r2, [sp, #0x10]
+    ldr r0, [pc, #0x64]
+    subs r2, r2, r1
+    movs r1, #0x28
+    muls r1, r2, r1
+    adds r0, r0, r1
+    ldr r2, [sp, #0xc]
+    adds r1, r5, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    .inst.n 0xe011 @ b 0x5ae <.L_0216f132>     @ imm = #0x22
+.thumb
+.L_0216f10e:
+    ldr r3, [pc, #0x58]
+    movs r0, #0x0
+    adds r2, r3, #0x0
+    adds r1, r0, #0x0
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    stm r2!, {r0, r1}
+    ldr r2, [sp, #0xc]
+    adds r0, r3, #0x0
+    adds r1, r5, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+.thumb
+.L_0216f132:
+    ldr r2, [sp, #0x4]
+    ldr r1, [sp, #0x8]
+    add r0, sp, #0x14
+    adds r1, r2, r1
+    add r2, sp, #0x10
+    add r3, sp, #0xc
+    .reloc ., R_ARM_THM_CALL, WhPacket_ReadEntry
+    .inst.w 0xf7fffffe @ call WhPacket_ReadEntry
+    adds r5, r0, #0x0
+    .inst.n 0xd000 @ beq 0x5c4 <.L_0216f148>     @ imm = #0x0
+    .inst.n 0xe747 @ b 0x454 <.L_0216efd8>     @ imm = #-0x172
+.thumb
+.L_0216f148:
+    ldr r0, [sp]
+    add sp, #0x18
+    pop {r3, r4, r5, r6, r7, pc}
+    mov r8, r8
+.L_0216f150:
+    .byte 0x01, 0x02, 0x00, 0x00
+.L_0216f154:
+    .word data_ov001_02192ae4
+.L_0216f158:
+    .word data_ov001_02192b10
+.L_0216f15c:
+    .word data_ov001_021929e4
+.L_0216f160:
+    .word data_ov001_02192b48
+.L_0216f164:
+    .byte 0x06, 0x02, 0x00, 0x00
+.L_0216f168:
+    .word data_ov001_02192be0
+.thumb
+.global HexToBytes
+.thumb_func
+.type HexToBytes, %function
+HexToBytes:
+.size HexToBytes, 180
+    push {r4, r5, r6, r7}
+    adds r4, r2, #0x0
+    movs r2, #0x0
+    adds r5, r1, #0x0
+    adds r3, r2, #0x0
+    cmp r4, #0x0
+    .inst.n 0xdd4f @ ble 0x696 <.L_0216f21a>     @ imm = #0x9e
+    movs r7, #0x1f
+.thumb
+.L_0216f17c:
+    ldrsb r1, [r5, r3]
+    cmp r1, #0x63
+    .inst.n 0xdc27 @ bgt 0x64e <.L_0216f1d2>     @ imm = #0x4e
+    .inst.n 0xda32 @ bge 0x666 <.L_0216f1ea>     @ imm = #0x64
+    cmp r1, #0x61
+    .inst.n 0xdc21 @ bgt 0x648 <.L_0216f1cc>     @ imm = #0x42
+    .inst.n 0xda2f @ bge 0x666 <.L_0216f1ea>     @ imm = #0x5e
+    adds r6, r1, #0x0
+    subs r6, #0x30
+    cmp r6, #0x16
+    .inst.n 0xd831 @ bhi 0x672 <.L_0216f1f6>     @ imm = #0x62
+    adds r6, r6, r6
+    add r6, pc
+    ldrh r6, [r6, #0x6]
+    lsls r6, r6, #0x10
+    asrs r6, r6, #0x10
+    add pc, r6
+.L_0216f19e:
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r4, r0, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r6, r2, #0x1
+    lsls r0, r2, #0x1
+    lsls r0, r2, #0x1
+    lsls r0, r2, #0x1
+    lsls r0, r2, #0x1
+    lsls r0, r2, #0x1
+    lsls r0, r2, #0x1
+.thumb
+.L_0216f1cc:
+    cmp r1, #0x62
+    .inst.n 0xd00c @ beq 0x666 <.L_0216f1ea>     @ imm = #0x18
+    .inst.n 0xe011 @ b 0x672 <.L_0216f1f6>     @ imm = #0x22
+.thumb
+.L_0216f1d2:
+    cmp r1, #0x65
+    .inst.n 0xdc03 @ bgt 0x65a <.L_0216f1de>     @ imm = #0x6
+    .inst.n 0xda08 @ bge 0x666 <.L_0216f1ea>     @ imm = #0x10
+    cmp r1, #0x64
+    .inst.n 0xd006 @ beq 0x666 <.L_0216f1ea>     @ imm = #0xc
+    .inst.n 0xe00b @ b 0x672 <.L_0216f1f6>     @ imm = #0x16
+.thumb
+.L_0216f1de:
+    cmp r1, #0x66
+    .inst.n 0xd003 @ beq 0x666 <.L_0216f1ea>     @ imm = #0x6
+    .inst.n 0xe008 @ b 0x672 <.L_0216f1f6>     @ imm = #0x10
+.thumb
+.L_0216f1e4:
+    subs r1, #0x30
+    adds r2, r2, r1
+    .inst.n 0xe008 @ b 0x678 <.L_0216f1fc>     @ imm = #0x10
+.thumb
+.L_0216f1ea:
+    subs r1, #0x57
+    adds r2, r2, r1
+    .inst.n 0xe005 @ b 0x678 <.L_0216f1fc>     @ imm = #0xa
+.thumb
+.L_0216f1f0:
+    subs r1, #0x37
+    adds r2, r2, r1
+    .inst.n 0xe002 @ b 0x678 <.L_0216f1fc>     @ imm = #0x4
+.thumb
+.L_0216f1f6:
+    movs r0, #0x0
+    pop {r4, r5, r6, r7}
+    bx lr
+.thumb
+.L_0216f1fc:
+    lsrs r6, r3, #0x1f
+    lsls r1, r3, #0x1f
+    subs r1, r1, r6
+    rors r1, r7
+    adds r1, r6, r1
+    .inst.n 0xd101 @ bne 0x688 <.L_0216f20c>     @ imm = #0x2
+    lsls r2, r2, #0x4
+    .inst.n 0xe003 @ b 0x690 <.L_0216f214>     @ imm = #0x6
+.thumb
+.L_0216f20c:
+    adds r6, r3, r6
+    asrs r1, r6, #0x1
+    strb r2, [r0, r1]
+    movs r2, #0x0
+.thumb
+.L_0216f214:
+    adds r3, r3, #0x1
+    cmp r3, r4
+    .inst.n 0xdbb0 @ blt 0x5f8 <.L_0216f17c>     @ imm = #-0xa0
+.thumb
+.L_0216f21a:
+    movs r0, #0x1
+    pop {r4, r5, r6, r7}
+    bx lr
+.thumb
+.global func_ov001_0216f220
+.thumb_func
+.type func_ov001_0216f220, %function
+func_ov001_0216f220:
+.size func_ov001_0216f220, 392
+    push {r3, r4, r5, r6, r7, lr}
+    sub sp, #0x28
+    movs r0, #0x1
+    str r0, [sp]
+    ldr r0, [pc, #0x15c]
+    ldr r1, [pc, #0x160]
+    .reloc ., R_ARM_THM_CALL, StringCopy
+    .inst.w 0xf7fffffe @ call StringCopy
+    ldr r1, [pc, #0x15c]
+    ldr r0, [r1]
+    cmp r0, #0x3
+    .inst.n 0xd900 @ bls 0x6b6 <.L_0216f23a>     @ imm = #0x0
+    .inst.n 0xe09f @ b 0x7f6 <.L_0216f37a>     @ imm = #0x13e
+.thumb
+.L_0216f23a:
+    adds r0, r0, r0
+    add r0, pc
+    ldrh r0, [r0, #0x6]
+    lsls r0, r0, #0x10
+    asrs r0, r0, #0x10
+    add pc, r0
+.L_0216f246:
+    movs r6, r0
+    movs r6, r1
+    lsls r6, r0, #0x4
+    lsls r4, r3, #0x4
+.thumb
+.L_0216f24e:
+    ldr r0, [pc, #0x144]
+    movs r1, #0x0
+    str r1, [r0, #0xc]
+    .inst.n 0xe094 @ b 0x7fc <.L_0216f380>     @ imm = #0x128
+.thumb
+.L_0216f256:
+    ldr r1, [r1, #0x4]
+    cmp r1, #0x0
+    .inst.n 0xd103 @ bne 0x6e0 <.L_0216f264>     @ imm = #0x6
+    movs r0, #0x6
+    mvns r0, r0
+    str r0, [sp]
+    .inst.n 0xe08d @ b 0x7fc <.L_0216f380>     @ imm = #0x11a
+.thumb
+.L_0216f264:
+    ldr r0, [pc, #0x12c]
+    ldr r6, [pc, #0x130]
+    ldr r5, [pc, #0x130]
+    str r1, [r0, #0x10]
+    movs r7, #0x0
+    add r4, sp, #0x4
+.thumb
+.L_0216f270:
+    add r0, sp, #0x4
+    adds r1, r6, #0x0
+    movs r2, #0x20
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    movs r1, #0x0
+    add r0, sp, #0x24
+    strb r1, [r0]
+    add r0, sp, #0x4
+    .reloc ., R_ARM_THM_CALL, StringLength
+    .inst.w 0xf7fffffe @ call StringLength
+    cmp r0, #0x10
+    .inst.n 0xd80e @ bhi 0x724 <.L_0216f2a8>     @ imm = #0x1c
+    cmp r0, #0xa
+    .inst.n 0xd305 @ blo 0x716 <.L_0216f29a>     @ imm = #0xa
+    .inst.n 0xd020 @ beq 0x74e <.L_0216f2d2>     @ imm = #0x40
+    cmp r0, #0xd
+    .inst.n 0xd027 @ beq 0x760 <.L_0216f2e4>     @ imm = #0x4e
+    cmp r0, #0x10
+    .inst.n 0xd03b @ beq 0x78c <.L_0216f310>     @ imm = #0x76
+    .inst.n 0xe050 @ b 0x7b8 <.L_0216f33c>     @ imm = #0xa0
+.thumb
+.L_0216f29a:
+    cmp r0, #0x0
+    .inst.n 0xd801 @ bhi 0x71e <.L_0216f2a2>     @ imm = #0x2
+    .inst.n 0xd050 @ beq 0x7be <.L_0216f342>     @ imm = #0xa0
+    .inst.n 0xe04c @ b 0x7b8 <.L_0216f33c>     @ imm = #0x98
+.thumb
+.L_0216f2a2:
+    cmp r0, #0x5
+    .inst.n 0xd007 @ beq 0x732 <.L_0216f2b6>     @ imm = #0xe
+    .inst.n 0xe049 @ b 0x7b8 <.L_0216f33c>     @ imm = #0x92
+.thumb
+.L_0216f2a8:
+    cmp r0, #0x1a
+    .inst.n 0xd801 @ bhi 0x72c <.L_0216f2b0>     @ imm = #0x2
+    .inst.n 0xd027 @ beq 0x77a <.L_0216f2fe>     @ imm = #0x4e
+    .inst.n 0xe045 @ b 0x7b8 <.L_0216f33c>     @ imm = #0x8a
+.thumb
+.L_0216f2b0:
+    cmp r0, #0x20
+    .inst.n 0xd03a @ beq 0x7a6 <.L_0216f32a>     @ imm = #0x74
+    .inst.n 0xe042 @ b 0x7b8 <.L_0216f33c>     @ imm = #0x84
+.thumb
+.L_0216f2b6:
+    ldr r0, [pc, #0xdc]
+    movs r1, #0x1
+    str r1, [r0, #0xc]
+    ldrb r0, [r4]
+    strb r0, [r5]
+    ldrb r0, [r4, #0x1]
+    strb r0, [r5, #0x1]
+    ldrb r0, [r4, #0x2]
+    strb r0, [r5, #0x2]
+    ldrb r0, [r4, #0x3]
+    strb r0, [r5, #0x3]
+    ldrb r0, [r4, #0x4]
+    strb r0, [r5, #0x4]
+    .inst.n 0xe037 @ b 0x7be <.L_0216f342>     @ imm = #0x6e
+.thumb
+.L_0216f2d2:
+    ldr r0, [pc, #0xc0]
+    movs r1, #0x1
+    str r1, [r0, #0xc]
+    adds r0, r5, #0x0
+    adds r1, r4, #0x0
+    movs r2, #0xa
+    .reloc ., R_ARM_THM_CALL, HexToBytes
+    .inst.w 0xf7fffffe @ call HexToBytes
+    .inst.n 0xe02e @ b 0x7be <.L_0216f342>     @ imm = #0x5c
+.thumb
+.L_0216f2e4:
+    ldr r0, [pc, #0xac]
+    movs r1, #0x2
+    str r1, [r0, #0xc]
+    adds r3, r4, #0x0
+    adds r2, r5, #0x0
+    movs r1, #0xd
+.thumb
+.L_0216f2f0:
+    ldrb r0, [r3]
+    adds r3, r3, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0x76c <.L_0216f2f0>     @ imm = #-0xe
+    .inst.n 0xe021 @ b 0x7be <.L_0216f342>     @ imm = #0x42
+.thumb
+.L_0216f2fe:
+    ldr r0, [pc, #0x94]
+    movs r1, #0x2
+    str r1, [r0, #0xc]
+    adds r0, r5, #0x0
+    adds r1, r4, #0x0
+    movs r2, #0x1a
+    .reloc ., R_ARM_THM_CALL, HexToBytes
+    .inst.w 0xf7fffffe @ call HexToBytes
+    .inst.n 0xe018 @ b 0x7be <.L_0216f342>     @ imm = #0x30
+.thumb
+.L_0216f310:
+    ldr r0, [pc, #0x80]
+    movs r1, #0x3
+    str r1, [r0, #0xc]
+    adds r3, r4, #0x0
+    adds r2, r5, #0x0
+    movs r1, #0x10
+.thumb
+.L_0216f31c:
+    ldrb r0, [r3]
+    adds r3, r3, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0x798 <.L_0216f31c>     @ imm = #-0xe
+    .inst.n 0xe00b @ b 0x7be <.L_0216f342>     @ imm = #0x16
+.thumb
+.L_0216f32a:
+    ldr r0, [pc, #0x68]
+    movs r1, #0x3
+    str r1, [r0, #0xc]
+    adds r0, r5, #0x0
+    adds r1, r4, #0x0
+    movs r2, #0x20
+    .reloc ., R_ARM_THM_CALL, HexToBytes
+    .inst.w 0xf7fffffe @ call HexToBytes
+    .inst.n 0xe002 @ b 0x7be <.L_0216f342>     @ imm = #0x4
+.thumb
+.L_0216f33c:
+    movs r0, #0x6
+    mvns r0, r0
+    str r0, [sp]
+.thumb
+.L_0216f342:
+    adds r7, r7, #0x1
+    adds r6, #0x28
+    adds r5, #0x20
+    cmp r7, #0x4
+    .inst.n 0xdb91 @ blt 0x6ec <.L_0216f270>     @ imm = #-0xde
+    .inst.n 0xe018 @ b 0x7fc <.L_0216f380>     @ imm = #0x30
+.thumb
+.L_0216f34e:
+    ldr r0, [pc, #0x44]
+    movs r1, #0x4
+    ldr r4, [pc, #0x4c]
+    ldr r3, [pc, #0x4c]
+    str r1, [r0, #0xc]
+    movs r2, #0x8
+.thumb
+.L_0216f35a:
+    ldm r3!, {r0, r1}
+    stm r4!, {r0, r1}
+    subs r2, r2, #0x1
+    .inst.n 0xd1fb @ bne 0x7d6 <.L_0216f35a>     @ imm = #-0xa
+    .inst.n 0xe00d @ b 0x7fc <.L_0216f380>     @ imm = #0x1a
+.thumb
+.L_0216f364:
+    ldr r0, [pc, #0x2c]
+    movs r1, #0x5
+    ldr r4, [pc, #0x34]
+    ldr r3, [pc, #0x38]
+    str r1, [r0, #0xc]
+    movs r2, #0x8
+.thumb
+.L_0216f370:
+    ldm r3!, {r0, r1}
+    stm r4!, {r0, r1}
+    subs r2, r2, #0x1
+    .inst.n 0xd1fb @ bne 0x7ec <.L_0216f370>     @ imm = #-0xa
+    .inst.n 0xe002 @ b 0x7fc <.L_0216f380>     @ imm = #0x4
+.thumb
+.L_0216f37a:
+    movs r0, #0x6
+    mvns r0, r0
+    str r0, [sp]
+.thumb
+.L_0216f380:
+    ldr r0, [sp]
+    add sp, #0x28
+    pop {r3, r4, r5, r6, r7, pc}
+    mov r8, r8
+.L_0216f388:
+    .word gOv001LinkMatchSetup
+.L_0216f38c:
+    .word data_ov001_02192ae4
+.L_0216f390:
+    .word data_ov001_02192b10
+.L_0216f394:
+    .word data_ov001_02192910
+.L_0216f398:
+    .word data_ov001_02192b48
+.L_0216f39c:
+    .word data_ov001_02192924
+.L_0216f3a0:
+    .word data_ov001_021929a4
+.L_0216f3a4:
+    .word data_ov001_02192be0
+.thumb
+.global func_ov001_0216f3a8
+.thumb_func
+.type func_ov001_0216f3a8, %function
+func_ov001_0216f3a8:
+.size func_ov001_0216f3a8, 996
+    push {r4, r5, r6, r7, lr}
+    sub sp, #0x2c
+    movs r4, #0x0
+    subs r0, r4, #0x5
+    str r0, [sp, #0x8]
+    ldr r0, [pc, #0x33c]
+    movs r1, #0x1
+    str r4, [sp, #0xc]
+    str r4, [sp, #0x4]
+    adds r6, r4, #0x0
+    str r1, [r0, #0x1c]
+    .inst.n 0xe1cc @ b 0xbd6 <.L_0216f75a>     @ imm = #0x398
+.thumb
+.L_0216f3c0:
+    movs r0, #0x7d
+    lsls r0, r0, #0x2
+    .reloc ., R_ARM_THM_CALL, SleepMilliseconds
+    .inst.w 0xf7fffffe @ call SleepMilliseconds
+    ldr r0, [pc, #0x324]
+    ldr r0, [r0, #0x1c]
+    cmp r0, #0xa
+    .inst.n 0xd900 @ bls 0x84e <.L_0216f3d2>     @ imm = #0x0
+    .inst.n 0xe1c3 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x386
+.thumb
+.L_0216f3d2:
+    adds r0, r0, r0
+    add r0, pc
+    ldrh r0, [r0, #0x6]
+    lsls r0, r0, #0x10
+    asrs r0, r0, #0x10
+    add pc, r0
+.L_0216f3de:
+    lsls r2, r7, #0xd
+    movs r4, r2
+    movs r4, r6
+    lsls r2, r1, #0x1
+    lsls r0, r3, #0x2
+    lsls r0, r0, #0x4
+    lsls r4, r4, #0x4
+    lsls r6, r1, #0x7
+    lsls r2, r5, #0x8
+    lsls r2, r6, #0xa
+    lsls r0, r2, #0xd
+.thumb
+.L_0216f3f4:
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216e79c
+    .inst.w 0xf7fffffe @ call func_ov001_0216e79c
+    str r0, [sp, #0x8]
+    cmp r0, #0x1
+    .inst.n 0xd001 @ beq 0x87e <.L_0216f402>     @ imm = #0x2
+    movs r6, #0x1
+    .inst.n 0xe1ab @ b 0xbd6 <.L_0216f75a>     @ imm = #0x356
+.thumb
+.L_0216f402:
+    ldr r0, [pc, #0x2ec]
+    movs r1, #0x3
+    str r1, [r0, #0x38]
+    .reloc ., R_ARM_THM_CALL, func_ov001_021713a8
+    .inst.w 0xf7fffffe @ call func_ov001_021713a8
+    ldr r0, [pc, #0x2e0]
+    movs r1, #0x2
+    str r1, [r0, #0x1c]
+    .inst.n 0xe1a2 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x344
+.thumb
+.L_0216f414:
+    .reloc ., R_ARM_THM_CALL, WhJoinSelectedHost
+    .inst.w 0xf7fffffe @ call WhJoinSelectedHost
+    str r0, [sp, #0x8]
+    cmp r0, #0x1
+    .inst.n 0xd001 @ beq 0x89e <.L_0216f422>     @ imm = #0x2
+    movs r6, #0x1
+    .inst.n 0xe19b @ b 0xbd6 <.L_0216f75a>     @ imm = #0x336
+.thumb
+.L_0216f422:
+    ldr r0, [pc, #0x2cc]
+    movs r1, #0x3
+    str r1, [r0, #0x1c]
+    .inst.n 0xe197 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x32e
+.thumb
+.L_0216f42a:
+    movs r0, #0x2
+    adds r1, r0, #0x0
+    movs r2, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketCreate
+    .inst.w 0xf7fffffe @ call SocketCreate
+    adds r4, r0, #0x0
+    .inst.n 0xd504 @ bpl 0x8be <.L_0216f442>     @ imm = #0x8
+    movs r0, #0x1
+    mvns r0, r0
+    str r0, [sp, #0x8]
+    movs r6, #0x1
+    .inst.n 0xe18b @ b 0xbd6 <.L_0216f75a>     @ imm = #0x316
+.thumb
+.L_0216f442:
+    add r5, sp, #0x24
+    movs r1, #0x0
+    str r1, [r5]
+    str r1, [r5, #0x4]
+    movs r3, #0x8
+    add r2, sp, #0x10
+    strb r3, [r2, #0x14]
+    movs r3, #0x2
+    strb r3, [r2, #0x15]
+    ldr r3, [pc, #0x29c]
+    strh r3, [r2, #0x16]
+    str r1, [sp, #0x28]
+    adds r1, r5, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketBindAddress
+    .inst.w 0xf7fffffe @ call SocketBindAddress
+    str r0, [sp, #0x8]
+    cmp r0, #0x0
+    .inst.n 0xda04 @ bge 0x8ec <.L_0216f470>     @ imm = #0x8
+    movs r0, #0x1
+    mvns r0, r0
+    str r0, [sp, #0x8]
+    movs r6, #0x1
+    .inst.n 0xe174 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x2e8
+.thumb
+.L_0216f470:
+    ldr r0, [pc, #0x27c]
+    movs r1, #0x4
+    str r1, [r0, #0x1c]
+    .inst.n 0xe170 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x2e0
+.thumb
+.L_0216f478:
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    ldr r1, [pc, #0x278]
+    ldr r1, [r1, #0xc]
+    cmp r0, r1
+    .inst.n 0xd307 @ blo 0x910 <.L_0216f494>     @ imm = #0xe
+    adds r0, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketCloseVeneer
+    .inst.w 0xf7fffffe @ call SocketCloseVeneer
+    movs r0, #0x2
+    mvns r0, r0
+    str r0, [sp, #0x8]
+    movs r6, #0x1
+    .inst.n 0xe162 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x2c4
+.thumb
+.L_0216f494:
+    movs r1, #0x8
+    add r0, sp, #0x10
+    strb r1, [r0, #0xc]
+    ldr r0, [pc, #0x260]
+    add r1, sp, #0x1c
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216ee9c
+    .inst.w 0xf7fffffe @ call func_ov001_0216ee9c
+    add r0, sp, #0x1c
+    movs r2, #0x2
+    str r0, [sp]
+    ldr r1, [pc, #0x254]
+    adds r0, r4, #0x0
+    lsls r2, r2, #0xa
+    movs r3, #0x4
+    .reloc ., R_ARM_THM_CALL, SocketRecvFromAddress
+    .inst.w 0xf7fffffe @ call SocketRecvFromAddress
+    cmp r0, #0x0
+    .inst.n 0xdd6c @ ble 0xa0e <.L_0216f592>     @ imm = #0xd8
+    ldr r0, [pc, #0x244]
+    ldr r1, [pc, #0x248]
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216ecd0
+    .inst.w 0xf7fffffe @ call func_ov001_0216ecd0
+    cmp r0, #0x0
+    .inst.n 0xd066 @ beq 0xa0e <.L_0216f592>     @ imm = #0xcc
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    ldr r1, [pc, #0x23c]
+    adds r1, r0, r1
+    ldr r0, [pc, #0x228]
+    str r1, [r0, #0xc]
+    ldr r0, [pc, #0x21c]
+    movs r1, #0x5
+    str r1, [r0, #0x1c]
+    movs r1, #0x4
+    str r1, [r0, #0x38]
+    .reloc ., R_ARM_THM_CALL, func_ov001_021713a8
+    .inst.w 0xf7fffffe @ call func_ov001_021713a8
+    .inst.n 0xe13c @ b 0xbd6 <.L_0216f75a>     @ imm = #0x278
+.thumb
+.L_0216f4e0:
+    ldr r0, [pc, #0x21c]
+    .reloc ., R_ARM_THM_CALL, WhBuildUserPacket
+    .inst.w 0xf7fffffe @ call WhBuildUserPacket
+    adds r3, r0, #0x0
+    ldr r0, [pc, #0x204]
+    ldr r2, [pc, #0x214]
+    str r3, [r0, #0x14]
+    adds r0, r4, #0x0
+    add r1, sp, #0x1c
+    .reloc ., R_ARM_THM_CALL, WhBroadcastLocalIpThunk
+    .inst.w 0xf7fffffe @ call WhBroadcastLocalIpThunk
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    str r0, [sp, #0xc]
+    ldr r0, [pc, #0x1f0]
+    movs r1, #0x6
+    str r1, [r0, #0x1c]
+    .inst.n 0xe12a @ b 0xbd6 <.L_0216f75a>     @ imm = #0x254
+.thumb
+.L_0216f504:
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    ldr r1, [pc, #0x1ec]
+    ldr r1, [r1, #0xc]
+    cmp r0, r1
+    .inst.n 0xd307 @ blo 0x99c <.L_0216f520>     @ imm = #0xe
+    adds r0, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketCloseVeneer
+    .inst.w 0xf7fffffe @ call SocketCloseVeneer
+    movs r0, #0x3
+    mvns r0, r0
+    str r0, [sp, #0x8]
+    movs r6, #0x1
+    .inst.n 0xe11c @ b 0xbd6 <.L_0216f75a>     @ imm = #0x238
+.thumb
+.L_0216f520:
+    add r0, sp, #0x1c
+    movs r2, #0x2
+    str r0, [sp]
+    ldr r1, [pc, #0x1d8]
+    adds r0, r4, #0x0
+    lsls r2, r2, #0xa
+    movs r3, #0x4
+    .reloc ., R_ARM_THM_CALL, SocketRecvFromAddress
+    .inst.w 0xf7fffffe @ call SocketRecvFromAddress
+    cmp r0, #0x0
+    .inst.n 0xdd2e @ ble 0xa10 <.L_0216f594>     @ imm = #0x5c
+    ldr r0, [pc, #0x1c8]
+    ldr r2, [pc, #0x1d0]
+    ldr r3, [pc, #0x1c0]
+    movs r1, #0x3
+    .reloc ., R_ARM_THM_CALL, WhPacket_ExtractPayload
+    .inst.w 0xf7fffffe @ call WhPacket_ExtractPayload
+    cmp r0, #0x0
+    .inst.n 0xd026 @ beq 0xa10 <.L_0216f594>     @ imm = #0x4c
+    ldr r0, [pc, #0x1c4]
+    add r1, sp, #0x18
+    add r2, sp, #0x14
+    .reloc ., R_ARM_THM_CALL, WhPacket_ReadFirstField
+    .inst.w 0xf7fffffe @ call WhPacket_ReadFirstField
+    adds r5, r0, #0x0
+    ldr r1, [sp, #0x18]
+    ldr r0, [pc, #0x1b8]
+    cmp r1, r0
+    .inst.n 0xd11b @ bne 0xa0e <.L_0216f592>     @ imm = #0x36
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    ldr r2, [pc, #0x1b4]
+    str r0, [sp, #0x10]
+    movs r1, #0x8
+.thumb
+.L_0216f564:
+    ldrb r0, [r5]
+    adds r5, r5, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0x9e0 <.L_0216f564>     @ imm = #-0xe
+    ldr r0, [pc, #0x1a4]
+    add r1, sp, #0x10
+    movs r2, #0x4
+    .reloc ., R_ARM_THM_CALL, Ov001_MD5Digest
+    .inst.w 0xf7fffffe @ call Ov001_MD5Digest
+    movs r0, #0x0
+    str r0, [sp, #0x4]
+    ldr r0, [pc, #0x170]
+    movs r1, #0x7
+    str r1, [r0, #0x1c]
+    movs r1, #0x5
+    str r1, [r0, #0x38]
+    ldr r0, [pc, #0x16c]
+    subs r1, r1, #0x6
+    str r1, [r0, #0xc]
+    .reloc ., R_ARM_THM_CALL, func_ov001_021713a8
+    .inst.w 0xf7fffffe @ call func_ov001_021713a8
+.thumb
+.L_0216f592:
+    .inst.n 0xe0e2 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x1c4
+.thumb
+.L_0216f594:
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    movs r2, #0xfa
+    ldr r1, [sp, #0xc]
+    lsls r2, r2, #0x2
+    adds r1, r1, r2
+    cmp r0, r1
+    .inst.n 0xd200 @ bhs 0xa22 <.L_0216f5a6>     @ imm = #0x0
+    .inst.n 0xe0d9 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x1b2
+.thumb
+.L_0216f5a6:
+    ldr r0, [pc, #0x148]
+    movs r1, #0x5
+    str r1, [r0, #0x1c]
+    .inst.n 0xe0d5 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x1aa
+.thumb
+.L_0216f5ae:
+    ldr r0, [pc, #0x15c]
+    ldr r1, [pc, #0x168]
+    ldr r2, [pc, #0x164]
+    movs r3, #0x8
+    .reloc ., R_ARM_THM_CALL, WhPacket_BuildSingleField
+    .inst.w 0xf7fffffe @ call WhPacket_BuildSingleField
+    ldr r3, [pc, #0x134]
+    ldr r2, [pc, #0x14c]
+    str r0, [r3, #0x34]
+    ldr r0, [pc, #0x138]
+    movs r1, #0x4
+    str r0, [sp]
+    ldr r0, [pc, #0x138]
+    ldr r3, [r3, #0x34]
+    .reloc ., R_ARM_THM_CALL, WhPacket_Wrap
+    .inst.w 0xf7fffffe @ call WhPacket_Wrap
+    adds r3, r0, #0x0
+    ldr r0, [pc, #0x11c]
+    ldr r2, [pc, #0x12c]
+    str r3, [r0, #0x14]
+    adds r0, r4, #0x0
+    add r1, sp, #0x1c
+    .reloc ., R_ARM_THM_CALL, WhBroadcastLocalIpThunk
+    .inst.w 0xf7fffffe @ call WhBroadcastLocalIpThunk
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    str r0, [sp, #0xc]
+    movs r0, #0x0
+    movs r5, #0x12
+    ldr r7, [pc, #0x134]
+    adds r1, r0, #0x0
+    adds r2, r0, #0x0
+    adds r3, r0, #0x0
+    mov r12, r5
+.thumb
+.L_0216f5f2:
+    stm r7!, {r0, r1, r2, r3}
+    mov r5, r12
+    subs r5, r5, #0x1
+    stm r7!, {r0, r1, r2, r3}
+    mov r12, r5
+    .inst.n 0xd1f9 @ bne 0xa6e <.L_0216f5f2>     @ imm = #-0xe
+    stm r7!, {r0, r1, r2, r3}
+    str r0, [r7]
+    ldr r0, [pc, #0xec]
+    movs r1, #0x8
+    str r1, [r0, #0x1c]
+    .inst.n 0xe0a7 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x14e
+.thumb
+.L_0216f60a:
+    add r0, sp, #0x1c
+    movs r2, #0x2
+    str r0, [sp]
+    ldr r1, [pc, #0xec]
+    adds r0, r4, #0x0
+    lsls r2, r2, #0xa
+    movs r3, #0x4
+    .reloc ., R_ARM_THM_CALL, SocketRecvFromAddress
+    .inst.w 0xf7fffffe @ call SocketRecvFromAddress
+    cmp r0, #0x0
+    .inst.n 0xdd1f @ ble 0xadc <.L_0216f660>     @ imm = #0x3e
+    ldr r0, [pc, #0xdc]
+    ldr r2, [pc, #0xe8]
+    ldr r3, [pc, #0xec]
+    movs r1, #0x5
+    .reloc ., R_ARM_THM_CALL, WhPacket_ExtractPayload
+    .inst.w 0xf7fffffe @ call WhPacket_ExtractPayload
+    ldr r1, [pc, #0xc0]
+    cmp r0, #0x0
+    str r0, [r1, #0x34]
+    .inst.n 0xd015 @ beq 0xadc <.L_0216f660>     @ imm = #0x2a
+    ldr r0, [pc, #0xd4]
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216ef98
+    .inst.w 0xf7fffffe @ call func_ov001_0216ef98
+    cmp r0, #0x0
+    .inst.n 0xd010 @ beq 0xadc <.L_0216f660>     @ imm = #0x20
+    ldr r1, [pc, #0xe4]
+    movs r0, #0x14
+    ldrsb r0, [r1, r0]
+    cmp r0, #0x0
+    .inst.n 0xd002 @ beq 0xaca <.L_0216f64e>     @ imm = #0x4
+    movs r1, #0x1
+    ldr r0, [pc, #0xa4]
+    .inst.n 0xe001 @ b 0xace <.L_0216f652>     @ imm = #0x2
+.thumb
+.L_0216f64e:
+    ldr r0, [pc, #0xa0]
+    movs r1, #0x0
+.thumb
+.L_0216f652:
+    strb r1, [r0]
+    movs r0, #0x0
+    str r0, [sp, #0x4]
+    ldr r0, [pc, #0x94]
+    movs r1, #0x9
+    str r1, [r0, #0x1c]
+    .inst.n 0xe07c @ b 0xbd6 <.L_0216f75a>     @ imm = #0xf8
+.thumb
+.L_0216f660:
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    movs r2, #0xfa
+    ldr r1, [sp, #0xc]
+    lsls r2, r2, #0x2
+    adds r1, r1, r2
+    cmp r0, r1
+    .inst.n 0xd374 @ blo 0xbd6 <.L_0216f75a>     @ imm = #0xe8
+    ldr r0, [sp, #0x4]
+    adds r0, r0, #0x1
+    str r0, [sp, #0x4]
+    cmp r0, #0xa
+    .inst.n 0xdb07 @ blt 0xb06 <.L_0216f68a>     @ imm = #0xe
+    adds r0, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketCloseVeneer
+    .inst.w 0xf7fffffe @ call SocketCloseVeneer
+    movs r0, #0x1
+    mvns r0, r0
+    str r0, [sp, #0x8]
+    movs r6, #0x1
+    .inst.n 0xe067 @ b 0xbd6 <.L_0216f75a>     @ imm = #0xce
+.thumb
+.L_0216f68a:
+    ldr r0, [pc, #0x64]
+    movs r1, #0x7
+    str r1, [r0, #0x1c]
+    .inst.n 0xe063 @ b 0xbd6 <.L_0216f75a>     @ imm = #0xc6
+.thumb
+.L_0216f692:
+    ldr r0, [pc, #0x78]
+    ldr r1, [pc, #0x90]
+    ldr r2, [pc, #0x94]
+    movs r3, #0x1
+    .reloc ., R_ARM_THM_CALL, WhPacket_BuildSingleField
+    .inst.w 0xf7fffffe @ call WhPacket_BuildSingleField
+    ldr r3, [pc, #0x50]
+    ldr r2, [pc, #0x68]
+    str r0, [r3, #0x34]
+    ldr r0, [pc, #0x6c]
+    movs r1, #0x6
+    str r0, [sp]
+    ldr r0, [pc, #0x54]
+    ldr r3, [r3, #0x34]
+    .reloc ., R_ARM_THM_CALL, WhPacket_Wrap
+    .inst.w 0xf7fffffe @ call WhPacket_Wrap
+    ldr r1, [pc, #0x3c]
+    str r0, [r1, #0x14]
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216e24c
+    .inst.w 0xf7fffffe @ call func_ov001_0216e24c
+    cmp r0, #0x7
+    .inst.n 0xd00a @ beq 0xb50 <.L_0216f6d4>     @ imm = #0x14
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    movs r1, #0xfa
+    lsls r1, r1, #0x2
+    adds r0, r0, r1
+    str r0, [sp, #0xc]
+    movs r0, #0xa
+    ldr r1, [pc, #0x20]
+    str r0, [sp, #0x4]
+    str r0, [r1, #0x1c]
+    .inst.n 0xe042 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x84
+.thumb
+.L_0216f6d4:
+    ldr r3, [pc, #0x18]
+    ldr r2, [pc, #0x28]
+    ldr r3, [r3, #0x14]
+    adds r0, r4, #0x0
+    add r1, sp, #0x1c
+    .reloc ., R_ARM_THM_CALL, WhBroadcastLocalIpThunk
+    .inst.w 0xf7fffffe @ call WhBroadcastLocalIpThunk
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    str r0, [sp, #0xc]
+    ldr r0, [pc, #0x4]
+    movs r1, #0xa
+    str r1, [r0, #0x1c]
+    .inst.n 0xe034 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x68
+.L_0216f6f0:
+    .word gWhState
+.L_0216f6f4:
+    .byte 0xe6, 0x01, 0x00, 0x00
+.L_0216f6f8:
+    .word gWhPacketInfo
+.L_0216f6fc:
+    .word data_ov001_02192c50
+.L_0216f700:
+    .word data_ov001_021934c4
+.L_0216f704:
+    .word data_ov001_021927e0
+.L_0216f708:
+    .byte 0x30, 0x75, 0x00, 0x00
+.L_0216f70c:
+    .word gWhPacket
+.L_0216f710:
+    .byte 0x01, 0x01, 0x00, 0x00
+.L_0216f714:
+    .word data_ov001_02192c60
+.L_0216f718:
+    .word data_ov001_02192c68
+.L_0216f71c:
+    .byte 0x02, 0x01, 0x00, 0x00
+.L_0216f720:
+    .word data_ov001_021929e4
+.L_0216f724:
+    .word data_ov001_02192ad0
+.L_0216f728:
+    .byte 0x01, 0x03, 0x00, 0x00
+.L_0216f72c:
+    .word gWhState
+.thumb
+.L_0216f730:
+    .reloc ., R_ARM_THM_CALL, WhGetTime
+    .inst.w 0xf7fffffe @ call WhGetTime
+    movs r2, #0xfa
+    ldr r1, [sp, #0xc]
+    lsls r2, r2, #0x2
+    adds r1, r1, r2
+    cmp r0, r1
+    .inst.n 0xd30c @ blo 0xbd6 <.L_0216f75a>     @ imm = #0x18
+    ldr r0, [sp, #0x4]
+    adds r0, r0, #0x1
+    str r0, [sp, #0x4]
+    cmp r0, #0xa
+    .inst.n 0xdb04 @ blt 0xbd0 <.L_0216f754>     @ imm = #0x8
+    movs r6, #0x1
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216f220
+    .inst.w 0xf7fffffe @ call func_ov001_0216f220
+    str r0, [sp, #0x8]
+    .inst.n 0xe002 @ b 0xbd6 <.L_0216f75a>     @ imm = #0x4
+.thumb
+.L_0216f754:
+    ldr r0, [pc, #0x30]
+    movs r1, #0x9
+    str r1, [r0, #0x1c]
+.thumb
+.L_0216f75a:
+    cmp r6, #0x0
+    .inst.n 0xd104 @ bne 0xbe4 <.L_0216f768>     @ imm = #0x8
+    ldr r0, [pc, #0x28]
+    ldr r0, [r0, #0x10]
+    cmp r0, #0x0
+    .inst.n 0xd100 @ bne 0xbe4 <.L_0216f768>     @ imm = #0x0
+    .inst.n 0xe62b @ b 0x83c <.L_0216f3c0>     @ imm = #-0x3aa
+.thumb
+.L_0216f768:
+    cmp r4, #0x0
+    .inst.n 0xd002 @ beq 0xbee <.L_0216f772>     @ imm = #0x4
+    adds r0, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, SocketCloseVeneer
+    .inst.w 0xf7fffffe @ call SocketCloseVeneer
+.thumb
+.L_0216f772:
+    ldr r0, [pc, #0x14]
+    ldr r0, [r0, #0x10]
+    cmp r0, #0x0
+    .inst.n 0xd002 @ beq 0xbfc <.L_0216f780>     @ imm = #0x4
+    movs r0, #0x7
+    mvns r0, r0
+    str r0, [sp, #0x8]
+.thumb
+.L_0216f780:
+    ldr r0, [sp, #0x8]
+    add sp, #0x2c
+    pop {r4, r5, r6, r7, pc}
+    mov r8, r8
+.L_0216f788:
+    .word gWhState
+.thumb
+.global func_ov001_0216f78c
+.thumb_func
+.type func_ov001_0216f78c, %function
+func_ov001_0216f78c:
+.size func_ov001_0216f78c, 56
+    push {r4, lr}
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216f3a8
+    .inst.w 0xf7fffffe @ call func_ov001_0216f3a8
+    adds r4, r0, #0x0
+    ldr r0, [pc, #0x24]
+    str r4, [r0, #0x78]
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216e56c
+    .inst.w 0xf7fffffe @ call func_ov001_0216e56c
+    cmp r4, #0x1
+    .inst.n 0xd102 @ bne 0xc22 <.L_0216f7a6>     @ imm = #0x4
+    movs r1, #0x6
+    ldr r0, [pc, #0x18]
+    .inst.n 0xe001 @ b 0xc26 <.L_0216f7aa>     @ imm = #0x2
+.thumb
+.L_0216f7a6:
+    ldr r0, [pc, #0x14]
+    movs r1, #0x7
+.thumb
+.L_0216f7aa:
+    str r1, [r0, #0x38]
+    movs r1, #0x0
+    ldr r0, [pc, #0x10]
+    mvns r1, r1
+    str r1, [r0, #0xc]
+    .reloc ., R_ARM_THM_CALL, func_ov001_021713a8
+    .inst.w 0xf7fffffe @ call func_ov001_021713a8
+    pop {r4, pc}
+    mov r8, r8
+.L_0216f7bc:
+    .word gWhState
+.L_0216f7c0:
+    .word gWhPacketInfo
+.thumb
+.global func_ov001_0216f7c4
+.thumb_func
+.type func_ov001_0216f7c4, %function
+func_ov001_0216f7c4:
+.size func_ov001_0216f7c4, 440
+    push {r3, r4, r5, r6, r7, lr}
+    sub sp, #0x1a8
+    str r0, [sp]
+    ldr r0, [pc, #0x1ac]
+    adds r4, r2, #0x0
+    adds r5, r1, #0x0
+    str r0, [sp, #0x48]
+    str r0, [sp, #0x4c]
+    movs r0, #0x7
+    adds r1, r4, #0x0
+    tst r1, r0
+    .inst.n 0xd102 @ bne 0xc5e <.L_0216f7e2>     @ imm = #0x4
+    ldr r2, [sp, #0x1c0]
+    tst r0, r2
+    .inst.n 0xd002 @ beq 0xc64 <.L_0216f7e8>     @ imm = #0x4
+.thumb
+.L_0216f7e2:
+    add sp, #0x1a8
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, r7, pc}
+.thumb
+.L_0216f7e8:
+    lsrs r0, r4, #0x3
+    str r0, [sp, #0x14]
+    cmp r0, #0x2
+    .inst.n 0xda02 @ bge 0xc72 <.L_0216f7f6>     @ imm = #0x4
+    add sp, #0x1a8
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, r7, pc}
+.thumb
+.L_0216f7f6:
+    add r0, sp, #0x68
+    adds r1, r3, #0x0
+    lsls r2, r2, #0x3
+    .reloc ., R_ARM_THM_CALL, AES_KeyExpansion
+    .inst.w 0xf7fffffe @ call AES_KeyExpansion
+    str r0, [sp, #0x1c]
+    ldr r0, [sp]
+    adds r1, r5, #0x0
+    adds r0, #0x8
+    adds r2, r4, #0x0
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    add r3, sp, #0x58
+    add r2, sp, #0x48
+    movs r1, #0x8
+.thumb
+.L_0216f814:
+    ldrb r0, [r2]
+    adds r2, r2, #0x1
+    strb r0, [r3]
+    adds r3, r3, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xc90 <.L_0216f814>     @ imm = #-0xe
+    movs r0, #0x0
+    str r0, [sp, #0x20]
+    ldr r0, [sp, #0x14]
+    asrs r0, r0, #0x1f
+    str r0, [sp, #0x18]
+.thumb
+.L_0216f82a:
+    ldr r0, [sp, #0x14]
+    movs r4, #0x1
+    cmp r0, #0x1
+    .inst.n 0xda00 @ bge 0xcb0 <.L_0216f834>     @ imm = #0x0
+    .inst.n 0xe08d @ b 0xdcc <.L_0216f950>     @ imm = #0x11a
+.thumb
+.L_0216f834:
+    ldr r2, [sp, #0x20]
+    ldr r1, [sp, #0x18]
+    asrs r3, r2, #0x1f
+    .reloc ., R_ARM_THM_CALL, RuntimeMultiply64
+    .inst.w 0xf7fffffe @ call RuntimeMultiply64
+    str r0, [sp, #0xc]
+    movs r0, #0x0
+    str r1, [sp, #0x8]
+    str r0, [sp, #0x28]
+    movs r0, #0x0
+    movs r1, #0x0
+    str r0, [sp, #0x30]
+    adds r0, r1, #0x0
+    orrs r0, r1
+    str r0, [sp, #0x40]
+.thumb
+.L_0216f852:
+    ldr r0, [sp]
+    lsls r1, r4, #0x3
+    adds r5, r0, r1
+    adds r3, r5, #0x0
+    add r2, sp, #0x60
+    movs r1, #0x8
+.thumb
+.L_0216f85e:
+    ldrb r0, [r3]
+    adds r3, r3, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xcda <.L_0216f85e>     @ imm = #-0xe
+    add r2, sp, #0x58
+    ldr r1, [sp, #0x1c]
+    add r0, sp, #0x68
+    adds r3, r2, #0x0
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216ffc4
+    .inst.w 0xf7fffffe @ call func_ov001_0216ffc4
+    ldr r0, [sp, #0xc]
+    asrs r1, r4, #0x1f
+    adds r3, r4, r0
+    ldr r0, [sp, #0x8]
+    adcs r1, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x18
+    ands r0, r1
+    lsrs r0, r0, #0x18
+    str r0, [sp, #0x24]
+    movs r0, #0xff
+    lsls r0, r0, #0x10
+    ands r0, r1
+    lsrs r0, r0, #0x8
+    str r0, [sp, #0x2c]
+    movs r0, #0xff
+    lsls r0, r0, #0x8
+    movs r2, #0x0
+    ands r0, r1
+    ands r2, r3
+    lsls r6, r0, #0x8
+    lsrs r2, r2, #0x18
+    str r2, [sp, #0x34]
+    orrs r2, r6
+    lsrs r0, r0, #0x18
+    str r2, [sp, #0x34]
+    str r0, [sp, #0x38]
+    movs r0, #0xff
+    movs r2, #0x0
+    ands r0, r1
+    ands r2, r3
+    lsls r6, r0, #0x18
+    lsrs r2, r2, #0x8
+    str r2, [sp, #0x44]
+    orrs r2, r6
+    lsrs r0, r0, #0x8
+    str r2, [sp, #0x44]
+    str r0, [sp, #0x3c]
+    movs r0, #0x0
+    adds r2, r1, #0x0
+    ands r2, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x18
+    ands r0, r3
+    lsrs r6, r0, #0x18
+    lsls r0, r0, #0x8
+    mov r12, r0
+    movs r0, #0x0
+    ands r1, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x10
+    lsls r2, r2, #0x8
+    ands r0, r3
+    orrs r2, r6
+    lsrs r6, r0, #0x8
+    lsls r7, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x18
+    ands r0, r3
+    orrs r1, r6
+    lsls r6, r0, #0x18
+    movs r0, #0xff
+    lsls r0, r0, #0x8
+    ands r0, r3
+    lsls r0, r0, #0x8
+    orrs r0, r6
+    orrs r1, r0
+    ldr r0, [sp, #0x40]
+    adds r3, r7, #0x0
+    orrs r3, r0
+    mov r0, r12
+    orrs r1, r2
+    adds r2, r0, #0x0
+    ldr r0, [sp, #0x3c]
+    orrs r2, r3
+    orrs r1, r0
+    ldr r0, [sp, #0x44]
+    orrs r2, r0
+    ldr r0, [sp, #0x38]
+    orrs r1, r0
+    ldr r0, [sp, #0x34]
+    orrs r2, r0
+    ldr r0, [sp, #0x30]
+    orrs r1, r0
+    ldr r0, [sp, #0x2c]
+    orrs r2, r0
+    ldr r0, [sp, #0x28]
+    orrs r1, r0
+    ldr r0, [sp, #0x24]
+    str r1, [sp, #0x54]
+    orrs r0, r2
+    str r0, [sp, #0x50]
+    add r0, sp, #0x58
+    add r1, sp, #0x50
+    adds r2, r0, #0x0
+    .reloc ., R_ARM_THM_CALL, WhXor8Bytes
+    .inst.w 0xf7fffffe @ call WhXor8Bytes
+    add r2, sp, #0x60
+    movs r1, #0x8
+.thumb
+.L_0216f93c:
+    ldrb r0, [r2]
+    adds r2, r2, #0x1
+    strb r0, [r5]
+    adds r5, r5, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xdb8 <.L_0216f93c>     @ imm = #-0xe
+    ldr r0, [sp, #0x14]
+    adds r4, r4, #0x1
+    cmp r4, r0
+    .inst.n 0xdd80 @ ble 0xcce <.L_0216f852>     @ imm = #-0x100
+.thumb
+.L_0216f950:
+    ldr r0, [sp, #0x20]
+    adds r0, r0, #0x1
+    str r0, [sp, #0x20]
+    cmp r0, #0x6
+    .inst.n 0xda00 @ bge 0xdd8 <.L_0216f95c>     @ imm = #0x0
+    .inst.n 0xe766 @ b 0xca6 <.L_0216f82a>     @ imm = #-0x134
+.thumb
+.L_0216f95c:
+    add r3, sp, #0x58
+    movs r2, #0x8
+.thumb
+.L_0216f960:
+    ldrb r1, [r3]
+    ldr r0, [sp]
+    adds r3, r3, #0x1
+    strb r1, [r0]
+    adds r0, r0, #0x1
+    str r0, [sp]
+    subs r2, r2, #0x1
+    .inst.n 0xd1f7 @ bne 0xddc <.L_0216f960>     @ imm = #-0x12
+    movs r0, #0x1
+    add sp, #0x1a8
+    pop {r3, r4, r5, r6, r7, pc}
+    mov r8, r8
+.L_0216f978:
+    .byte 0xa6, 0xa6, 0xa6, 0xa6
+.thumb
+.global WhDecryptPayload
+.thumb_func
+.type WhDecryptPayload, %function
+WhDecryptPayload:
+.size WhDecryptPayload, 440
+    push {r3, r4, r5, r6, r7, lr}
+    sub sp, #0x1a8
+    str r0, [sp]
+    movs r0, #0x1
+    str r0, [sp, #0x1c]
+    ldr r0, [pc, #0x1a8]
+    adds r4, r2, #0x0
+    adds r5, r1, #0x0
+    str r0, [sp, #0x48]
+    str r0, [sp, #0x4c]
+    movs r0, #0x7
+    adds r1, r4, #0x0
+    tst r1, r0
+    .inst.n 0xd102 @ bne 0xe1a <.L_0216f99e>     @ imm = #0x4
+    ldr r2, [sp, #0x1c0]
+    tst r0, r2
+    .inst.n 0xd002 @ beq 0xe20 <.L_0216f9a4>     @ imm = #0x4
+.thumb
+.L_0216f99e:
+    add sp, #0x1a8
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, r7, pc}
+.thumb
+.L_0216f9a4:
+    subs r0, r4, #0x1
+    lsrs r0, r0, #0x3
+    str r0, [sp, #0x14]
+    cmp r0, #0x2
+    .inst.n 0xda02 @ bge 0xe30 <.L_0216f9b4>     @ imm = #0x4
+    add sp, #0x1a8
+    movs r0, #0x0
+    pop {r3, r4, r5, r6, r7, pc}
+.thumb
+.L_0216f9b4:
+    add r0, sp, #0x68
+    adds r1, r3, #0x0
+    lsls r2, r2, #0x3
+    .reloc ., R_ARM_THM_CALL, func_ov001_0216fe34
+    .inst.w 0xf7fffffe @ call func_ov001_0216fe34
+    str r0, [sp, #0x20]
+    add r3, sp, #0x58
+    adds r2, r5, #0x0
+    movs r1, #0x8
+.thumb
+.L_0216f9c6:
+    ldrb r0, [r2]
+    adds r2, r2, #0x1
+    strb r0, [r3]
+    adds r3, r3, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xe42 <.L_0216f9c6>     @ imm = #-0xe
+    adds r5, #0x8
+    ldr r0, [sp]
+    adds r1, r5, #0x0
+    subs r2, r4, #0x1
+    .reloc ., R_ARM_THM_CALL, MemCopy
+    .inst.w 0xf7fffffe @ call MemCopy
+    movs r0, #0x5
+    str r0, [sp, #0x24]
+    ldr r0, [sp, #0x14]
+    asrs r0, r0, #0x1f
+    str r0, [sp, #0x18]
+.thumb
+.L_0216f9e8:
+    ldr r4, [sp, #0x14]
+    adds r0, r4, #0x0
+    cmp r0, #0x0
+    .inst.n 0xdc00 @ bgt 0xe6e <.L_0216f9f2>     @ imm = #0x0
+    .inst.n 0xe08c @ b 0xf88 <.L_0216fb0c>     @ imm = #0x118
+.thumb
+.L_0216f9f2:
+    ldr r2, [sp, #0x24]
+    ldr r1, [sp, #0x18]
+    asrs r3, r2, #0x1f
+    .reloc ., R_ARM_THM_CALL, RuntimeMultiply64
+    .inst.w 0xf7fffffe @ call RuntimeMultiply64
+    str r0, [sp, #0xc]
+    movs r0, #0x0
+    str r1, [sp, #0x8]
+    str r0, [sp, #0x2c]
+    movs r0, #0x0
+    movs r1, #0x0
+    str r0, [sp, #0x34]
+    adds r0, r1, #0x0
+    orrs r0, r1
+    str r0, [sp, #0x40]
+.thumb
+.L_0216fa10:
+    ldr r0, [sp, #0xc]
+    asrs r1, r4, #0x1f
+    adds r5, r4, r0
+    ldr r0, [sp, #0x8]
+    adcs r1, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x18
+    ands r0, r1
+    lsrs r0, r0, #0x18
+    str r0, [sp, #0x28]
+    movs r0, #0xff
+    lsls r0, r0, #0x10
+    ands r0, r1
+    lsrs r0, r0, #0x8
+    str r0, [sp, #0x30]
+    movs r0, #0xff
+    lsls r0, r0, #0x8
+    adds r2, r1, #0x0
+    ands r2, r0
+    movs r0, #0x0
+    adds r3, r5, #0x0
+    ands r3, r0
+    lsls r0, r2, #0x8
+    lsrs r3, r3, #0x18
+    orrs r3, r0
+    lsrs r0, r2, #0x18
+    str r0, [sp, #0x38]
+    movs r0, #0xff
+    movs r2, #0x0
+    ands r0, r1
+    ands r2, r5
+    lsls r6, r0, #0x18
+    lsrs r2, r2, #0x8
+    str r2, [sp, #0x44]
+    orrs r2, r6
+    lsrs r0, r0, #0x8
+    str r2, [sp, #0x44]
+    str r0, [sp, #0x3c]
+    movs r0, #0x0
+    adds r2, r1, #0x0
+    ands r2, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x18
+    ands r0, r5
+    lsrs r6, r0, #0x18
+    lsls r0, r0, #0x8
+    mov r12, r0
+    movs r0, #0x0
+    ands r1, r0
+    movs r0, #0xff
+    lsls r0, r0, #0x10
+    lsls r2, r2, #0x8
+    ands r0, r5
+    orrs r2, r6
+    lsrs r6, r0, #0x8
+    lsls r7, r0, #0x18
+    movs r0, #0xff
+    lsls r1, r1, #0x18
+    ands r0, r5
+    orrs r1, r6
+    lsls r6, r0, #0x18
+    movs r0, #0xff
+    lsls r0, r0, #0x8
+    ands r0, r5
+    lsls r0, r0, #0x8
+    orrs r0, r6
+    orrs r1, r0
+    ldr r0, [sp, #0x40]
+    adds r5, r7, #0x0
+    orrs r5, r0
+    mov r0, r12
+    orrs r1, r2
+    adds r2, r0, #0x0
+    ldr r0, [sp, #0x3c]
+    orrs r2, r5
+    orrs r1, r0
+    ldr r0, [sp, #0x44]
+    orrs r2, r0
+    ldr r0, [sp, #0x38]
+    orrs r2, r3
+    orrs r1, r0
+    ldr r0, [sp, #0x34]
+    orrs r1, r0
+    ldr r0, [sp, #0x30]
+    orrs r2, r0
+    ldr r0, [sp, #0x2c]
+    orrs r1, r0
+    ldr r0, [sp, #0x28]
+    str r1, [sp, #0x54]
+    orrs r0, r2
+    str r0, [sp, #0x50]
+    add r0, sp, #0x58
+    add r1, sp, #0x50
+    adds r2, r0, #0x0
+    .reloc ., R_ARM_THM_CALL, WhXor8Bytes
+    .inst.w 0xf7fffffe @ call WhXor8Bytes
+    subs r0, r4, #0x1
+    lsls r1, r0, #0x3
+    ldr r0, [sp]
+    add r2, sp, #0x60
+    adds r5, r0, r1
+    adds r3, r5, #0x0
+    movs r1, #0x8
+.thumb
+.L_0216fade:
+    ldrb r0, [r3]
+    adds r3, r3, #0x1
+    strb r0, [r2]
+    adds r2, r2, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xf5a <.L_0216fade>     @ imm = #-0xe
+    add r2, sp, #0x58
+    ldr r1, [sp, #0x20]
+    add r0, sp, #0x68
+    adds r3, r2, #0x0
+    .reloc ., R_ARM_THM_CALL, func_ov001_02170380
+    .inst.w 0xf7fffffe @ call func_ov001_02170380
+    add r2, sp, #0x60
+    movs r1, #0x8
+.thumb
+.L_0216fafa:
+    ldrb r0, [r2]
+    adds r2, r2, #0x1
+    strb r0, [r5]
+    adds r5, r5, #0x1
+    subs r1, r1, #0x1
+    .inst.n 0xd1f9 @ bne 0xf76 <.L_0216fafa>     @ imm = #-0xe
+    subs r4, r4, #0x1
+    cmp r4, #0x0
+    .inst.n 0xdc81 @ bgt 0xe8c <.L_0216fa10>     @ imm = #-0xfe
+.thumb
+.L_0216fb0c:
+    ldr r0, [sp, #0x24]
+    subs r0, r0, #0x1
+    str r0, [sp, #0x24]
+    .inst.n 0xd400 @ bmi 0xf92 <.L_0216fb16>     @ imm = #0x0
+    .inst.n 0xe768 @ b 0xe64 <.L_0216f9e8>     @ imm = #-0x130
+.thumb
+.L_0216fb16:
+    add r0, sp, #0x48
+    add r1, sp, #0x58
+    movs r2, #0x8
+    .reloc ., R_ARM_THM_CALL, ByteCompareN
+    .inst.w 0xf7fffffe @ call ByteCompareN
+    cmp r0, #0x0
+    .inst.n 0xd001 @ beq 0xfa4 <.L_0216fb28>     @ imm = #0x2
+    movs r0, #0x0
+    str r0, [sp, #0x1c]
+.thumb
+.L_0216fb28:
+    ldr r0, [sp, #0x1c]
+    add sp, #0x1a8
+    pop {r3, r4, r5, r6, r7, pc}
+    mov r8, r8
+.L_0216fb30:
+    .byte 0xa6, 0xa6, 0xa6, 0xa6
+.thumb
+.global WhXor8Bytes
+.thumb_func
+.type WhXor8Bytes, %function
+WhXor8Bytes:
+.size WhXor8Bytes, 70
+    push {r3, r4}
+    ldrb r4, [r0]
+    ldrb r3, [r1]
+    eors r3, r4
+    strb r3, [r2]
+    ldrb r4, [r0, #0x1]
+    ldrb r3, [r1, #0x1]
+    eors r3, r4
+    strb r3, [r2, #0x1]
+    ldrb r4, [r0, #0x2]
+    ldrb r3, [r1, #0x2]
+    eors r3, r4
+    strb r3, [r2, #0x2]
+    ldrb r4, [r0, #0x3]
+    ldrb r3, [r1, #0x3]
+    eors r3, r4
+    strb r3, [r2, #0x3]
+    ldrb r4, [r0, #0x4]
+    ldrb r3, [r1, #0x4]
+    eors r3, r4
+    strb r3, [r2, #0x4]
+    ldrb r4, [r0, #0x5]
+    ldrb r3, [r1, #0x5]
+    eors r3, r4
+    strb r3, [r2, #0x5]
+    ldrb r4, [r0, #0x6]
+    ldrb r3, [r1, #0x6]
+    eors r3, r4
+    strb r3, [r2, #0x6]
+    ldrb r3, [r0, #0x7]
+    ldrb r0, [r1, #0x7]
+    eors r0, r3
+    strb r0, [r2, #0x7]
+    pop {r3, r4}
+    bx lr
+    movs r0, r0

@@ -1,0 +1,20 @@
+[
+  {
+    "assembly": "src/asm/code/asm_main_020251B8_part_020258F0.s",
+    "c_draft": "src/auto/main_020251B8_part_020258F0.c",
+    "function_count": 1,
+    "code_bytes": 72,
+    "audit_status": "bytes",
+    "functions": [
+      {
+        "name": "LoadWordsBigEndian",
+        "section_offset": 0,
+        "size": 72,
+        "commented_this_checkpoint": false
+      }
+    ],
+    "reference_assembly": "docs/reference_assembly_12/asm_main_020251B8_part_020258F0.s.txt",
+    "compiler": "2.0/base",
+    "status": "verified exact object and full ROM"
+  }
+]

@@ -1,0 +1,1564 @@
+{
+  "new_names": {
+    "func_02000954": {
+      "name": "Boot_FillWords",
+      "evidence": "Boot code fills memory with a word value until byte-size end."
+    },
+    "func_02000970": {
+      "name": "Boot_DecompressBackward",
+      "evidence": "Boot code decodes reverse literals/backreferences and flushes caches."
+    },
+    "func_02000a1c": {
+      "name": "Boot_LoadAutoloadSections",
+      "evidence": "Copies initialized sections, clears BSS, flushes caches, then branches to AutoloadCallback."
+    },
+    "func_02000ab0": {
+      "name": "Boot_ConfigureMemoryProtection",
+      "evidence": "CP15 setup of MPU regions, caches and TCM."
+    },
+    "func_02000b98": {
+      "name": "Boot_NoopHook",
+      "evidence": "Called during Entry; original body is bx lr."
+    },
+    "func_0200100c": {
+      "name": "MTX_Identity43",
+      "evidence": "Original writes Q12 4x3 identity matrix."
+    },
+    "func_02001114": {
+      "name": "MTX_Scale43",
+      "evidence": "Original writes diagonal scale and zero translation."
+    },
+    "func_0200112c": {
+      "name": "MTX_RotZ43",
+      "evidence": "Original writes sine/cosine Z rotation and Q12 identity Z axis."
+    },
+    "func_02001148": {
+      "name": "MTX_Concat43",
+      "evidence": "Original multiplies 4x3 matrices, with temporary if output aliases rhs."
+    },
+    "data_020e6b30": {
+      "name": "gSinCosTable90Deg",
+      "evidence": "Original Q12 sine/cosine pairs begin (4096,0); quarter-turn slice of gSinCosTable."
+    },
+    "data_020e7b30": {
+      "name": "gSinCosTable180Deg",
+      "evidence": "Original Q12 pairs begin (0,-4096); half-turn slice."
+    },
+    "data_020e8b30": {
+      "name": "gSinCosTable270Deg",
+      "evidence": "Original Q12 pairs begin (-4096,0); three-quarter-turn slice."
+    },
+    "data_020e9b30": {
+      "name": "gTexPaletteBankBasePages",
+      "evidence": "GX_BeginLoadTexPltt indexes 16-bit values and shifts left 12."
+    },
+    "data_020e9b40": {
+      "name": "gTexBankFirstBasePages",
+      "evidence": "GX_BeginLoadTex indexes first u16 of six-byte VRAM mapping entries."
+    },
+    "data_020e9b42": {
+      "name": "gTexBankSplitOffsetPages",
+      "evidence": "GX_BeginLoadTex indexes second u16; original load shifts left 12."
+    },
+    "data_020e9b44": {
+      "name": "gTexBankSecondBasePages",
+      "evidence": "GX_BeginLoadTex indexes third u16; second physical bank base."
+    },
+    "func_020021c0": {
+      "name": "Vec3Normalize",
+      "evidence": "Original sums three squared Q12 components, uses hardware square root and division, and scales all three components; MTX_LookAt calls it twice."
+    }
+  },
+  "source_edits": [
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_02007958",
+      "new": "SystemHalt",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_02008048",
+      "new": "MI_CpuCopy8",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_02046654",
+      "new": "FifoWriteBlock",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_020466d0",
+      "new": "FifoVerifyBlock",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_0204671c",
+      "new": "FifoFinishTransfer",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_020467b8",
+      "new": "EncodeWfcProfileBlob",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02045D94.c",
+      "old": "func_02076838",
+      "new": "Crc16Block",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02088FF4.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0203F45C.c",
+      "old": "func_02040e1c",
+      "new": "AdvancePeerConnection",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02001068.c",
+      "old": "func_02001114",
+      "new": "MTX_Scale43",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02001068.c",
+      "old": "func_0200112c",
+      "new": "MTX_RotZ43",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02001068.c",
+      "old": "func_02001148",
+      "new": "MTX_Concat43",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov006_022162F4.c",
+      "old": "data_ov006_0221890c",
+      "new": "gMapTransferPanelVtable",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov006_022162F4.c",
+      "old": "data_ov006_02218918",
+      "new": "gMapTransferPanelStateClass",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A947C.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 6
+    },
+    {
+      "file": "src/auto/ov000_021A947C.c",
+      "old": "func_ov000_021a96f4",
+      "new": "GetSubmergedAttackDamage",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02004FF8.c",
+      "old": "data_027e0000",
+      "new": "gOsArea",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02004FF8.c",
+      "old": "func_02005ac0",
+      "new": "TaskCreate",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020D5430.c",
+      "old": "func_01ffb3d0",
+      "new": "FillMapLayer",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov000_0218B0D8.c",
+      "old": "func_ov000_02177f24",
+      "new": "FindBestAdjacentTile",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020C8CBC.c",
+      "old": "func_020cc6a4",
+      "new": "DeleteTargetCursor",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02081400.c",
+      "old": "data_02101e84",
+      "new": "gKeyState",
+      "occurrences": 8
+    },
+    {
+      "file": "src/auto/ov000_0216ABA8.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02005538",
+      "new": "OSi_UnlockCard",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02005da4",
+      "new": "OS_SleepThread",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_0200751c",
+      "new": "OS_DisableInterrupts",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02007530",
+      "new": "OS_RestoreInterrupts",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02007ca4",
+      "new": "DmaStopChannel",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02010628",
+      "new": "CARD_SetCommand",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_0200FC58.c",
+      "old": "func_02010a84",
+      "new": "SaveDevice_FinishTransfer",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov000_02173468.c",
+      "old": "func_ov000_021724dc",
+      "new": "Ov000_InfoPanel_Create",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_02173468.c",
+      "old": "func_ov000_02175088",
+      "new": "Ov000_StatsWindow_Create",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02063704.c",
+      "old": "func_02049810",
+      "new": "ghiSend",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02063704.c",
+      "old": "func_02062324",
+      "new": "SBServerListSendToMaster",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02063704.c",
+      "old": "func_020623bc",
+      "new": "SBServerListConnectAndQuery",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02063704.c",
+      "old": "func_020640e4",
+      "new": "StreamWriteTransformNoop",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_02097ce4",
+      "new": "GetFaceTileRow",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_020985b0",
+      "new": "LoadFaceTexture",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_02098e2c",
+      "new": "SetFaceSpriteFace",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_02099204",
+      "new": "RefreshFaceSprite",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_02099320",
+      "new": "FaceSpriteIsLoaded",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02098BD4.c",
+      "old": "func_020996d0",
+      "new": "DrawGlyphTiles",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_020CC9C8.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02000000.c",
+      "old": "func_02000954",
+      "new": "Boot_FillWords",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02000000.c",
+      "old": "func_02000b98",
+      "new": "Boot_NoopHook",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02000000.c",
+      "old": "func_0200100c",
+      "new": "MTX_Identity43",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov000_021A686C.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov000_021A686C.c",
+      "old": "data_ov000_021df578",
+      "new": "gAiState",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov000_021A686C.c",
+      "old": "data_ov000_021df57c",
+      "new": "gAiSettings",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A686C.c",
+      "old": "func_ov000_021a581c",
+      "new": "BuildInfluenceMap",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov000_02197814.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 6
+    },
+    {
+      "file": "src/auto/main_0205F83C.c",
+      "old": "func_020496a4",
+      "new": "ghiSocket",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0201E944.c",
+      "old": "data_020faf98",
+      "new": "gNetAllocator",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0201E944.c",
+      "old": "data_020fafb8",
+      "new": "gTcpSocketConfig",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0201E944.c",
+      "old": "func_02007f8c",
+      "new": "MI_CpuFill8",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205ABB4.c",
+      "old": "func_02049260",
+      "new": "gpiSleep",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205ABB4.c",
+      "old": "func_0205a890",
+      "new": "gti2StartConnectionAttempt",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205ABB4.c",
+      "old": "func_0205d164",
+      "new": "gti2RemoveConnection",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205ABB4.c",
+      "old": "func_0205d588",
+      "new": "gt2StringToAddress",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov004_02217480.c",
+      "old": "func_01ffa8c4",
+      "new": "GotoSpriteAnimationLabel",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02003058.c",
+      "old": "func_02003f34",
+      "new": "G3X_ClearFifoWords",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02088044.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02088044.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_02088044.c",
+      "old": "func_01ffaacc",
+      "new": "AddSprite",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020C0254.c",
+      "old": "data_0211e538",
+      "new": "gPreviewTileGfx",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020C0254.c",
+      "old": "data_021296e8",
+      "new": "gTileGfxRowOffset",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020C0254.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021893E4.c",
+      "old": "func_020055f4",
+      "new": "OS_ReleaseLockID",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021893E4.c",
+      "old": "func_0200b238",
+      "new": "ReleaseArchiveName",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021893E4.c",
+      "old": "func_0200b510",
+      "new": "UnloadArchiveIndex",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021893E4.c",
+      "old": "func_0200bc5c",
+      "new": "SetFileDirectory",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021893E4.c",
+      "old": "func_ov001_0218b71c",
+      "new": "Ov001_FreeAlloc",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov001_02169020.c",
+      "old": "func_02007e98",
+      "new": "MI_CpuFill32",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_02169020.c",
+      "old": "func_ov001_0216aab0",
+      "new": "Ov001_InitFontResource",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218008.c",
+      "old": "data_ov005_02221024",
+      "new": "gCoMapFaces",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_02178E84.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov009_022222D0.c",
+      "old": "func_02011d58",
+      "new": "WFC_GetPlayerMask",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov009_022222D0.c",
+      "old": "func_02011e98",
+      "new": "GetConsoleLocalId",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov009_022222D0.c",
+      "old": "func_ov009_022227d4",
+      "new": "SignalLinkError",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov009_022222D0.c",
+      "old": "func_ov009_02222910",
+      "new": "SignalLinkResult",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov003_02207A54.c",
+      "old": "func_020a8ce4",
+      "new": "ScaleFixed8",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_0217E798.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov001_02184960.c",
+      "old": "func_02007f8c",
+      "new": "MI_CpuFill8",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov001_02184960.c",
+      "old": "func_02008048",
+      "new": "MI_CpuCopy8",
+      "occurrences": 11
+    },
+    {
+      "file": "src/auto/ov001_02184960.c",
+      "old": "func_ov001_02184960",
+      "new": "CommitSaveSlot",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_020AF760.c",
+      "old": "func_020900a4",
+      "new": "SetSlotSoundPending",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "data_020e9ca0",
+      "new": "gSoundVoiceVolumeTable",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "func_0202b77c",
+      "new": "Sound_SetPlayerVolume",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "func_0202de74",
+      "new": "Sound_StopPlayer",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "func_0202ef00",
+      "new": "GetFadeValue",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "func_0202ef34",
+      "new": "AdvanceFade",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0202CD78.c",
+      "old": "func_0202ef4c",
+      "new": "IsFadeDone",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020BDA88.c",
+      "old": "func_02076010",
+      "new": "PruneSaveRecords",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020BDA88.c",
+      "old": "func_02076180",
+      "new": "DeleteSaveRecord",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020BDA88.c",
+      "old": "func_02076228",
+      "new": "GetSaveRecordList",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020BDA88.c",
+      "old": "func_02076234",
+      "new": "GetSaveRecordCount",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020BBBBC.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_020E19E8.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_020E19E8.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_020E19E8.c",
+      "old": "func_02082028",
+      "new": "MemAlloc",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov002_021E3210.c",
+      "old": "data_027e008c",
+      "new": "gSpriteDesc64x64",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov002_021E3210.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov002_021E3210.c",
+      "old": "func_01ffaacc",
+      "new": "AddSprite",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov000_021A58C8.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_02201E88.c",
+      "old": "func_01ffa6fc",
+      "new": "Sprite_ResumeAnimation",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_02201E88.c",
+      "old": "func_02088da8",
+      "new": "Hide3DSprite",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_02201E88.c",
+      "old": "func_0208fe30",
+      "new": "PlaySoundEffect",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_02201E88.c",
+      "old": "func_020d47f0",
+      "new": "DisableMapConfirm",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_02201E88.c",
+      "old": "func_ov003_021f140c",
+      "new": "SetOv003SceneState",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204AA34.c",
+      "old": "data_020fd010",
+      "new": "gGhiRecvChunkSize",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205CB68.c",
+      "old": "func_02048688",
+      "new": "Vector_GetCount",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0205CB68.c",
+      "old": "func_02048690",
+      "new": "Vector_GetItem",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "data_020fd334",
+      "new": "sGhttpPostFile",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_02048558",
+      "new": "Vector_New",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_0204861c",
+      "new": "Vector_Free",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_02048688",
+      "new": "Vector_GetCount",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_02048690",
+      "new": "Vector_GetItem",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_020486f8",
+      "new": "Vector_Append",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_0204b958",
+      "new": "ghiPostGetContentLength",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_0204b9b8",
+      "new": "ghiPostStateInit",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_0204ba68",
+      "new": "ghiPostStateCleanup",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0204B9B8.c",
+      "old": "func_020640a8",
+      "new": "AssertFailed",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0200ED40.c",
+      "old": "func_02005e5c",
+      "new": "TaskWake",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021867AC.c",
+      "old": "data_ov001_0218fcfc",
+      "new": "gOv001RegionItemCount",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_021867AC.c",
+      "old": "func_02013f70",
+      "new": "Mb_AckPlayerPhase",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov001_021867AC.c",
+      "old": "func_020180c8",
+      "new": "Mb_RemovePlayer",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_020CBACC.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_020CBACC.c",
+      "old": "func_01ffb3d0",
+      "new": "FillMapLayer",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_020CBACC.c",
+      "old": "func_01ffb554",
+      "new": "SelectMapLayer",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_02000970",
+      "new": "Boot_DecompressBackward",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_02007f8c",
+      "new": "MI_CpuFill8",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_02008048",
+      "new": "MI_CpuCopy8",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200b774",
+      "new": "InitFileRequest",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200b99c",
+      "new": "OpenFileDirect",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200b9e4",
+      "new": "OpenFileRange",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200ba9c",
+      "new": "CloseFileRequest",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200bbe0",
+      "new": "FileRead",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200bf64",
+      "new": "BuildFileRange",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200c494",
+      "new": "MD5Update",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200BDA4.c",
+      "old": "func_0200c614",
+      "new": "MD5Transform",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_020B5258.c",
+      "old": "func_0208c1dc",
+      "new": "TakeSpriteAnimCommand",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020B5258.c",
+      "old": "func_020cfd28",
+      "new": "RefreshMapView",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov011_02222204.c",
+      "old": "func_ov011_02224e04",
+      "new": "G3_SubmitSpriteQuad",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_0201F89C.c",
+      "old": "func_0201f1d0",
+      "new": "SocketAllocTask",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0201F89C.c",
+      "old": "func_020214a8",
+      "new": "SocketIsUnregistered",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02029E98.c",
+      "old": "func_0202a334",
+      "new": "FreeBlockRange",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02093D9C.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02211200.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02211200.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov011_02224B9C.c",
+      "old": "data_ov011_02227fa4",
+      "new": "gIntroSpriteClass",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov011_02224B9C.c",
+      "old": "func_ov011_02224e04",
+      "new": "G3_SubmitSpriteQuad",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov011_02224B9C.c",
+      "old": "func_ov011_02225238",
+      "new": "InitIntroMenuEntry",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02031290.c",
+      "old": "func_02031b28",
+      "new": "Base64DecodeChar",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "data_020e6b30",
+      "new": "gSinCosTable90Deg",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "data_020e7b30",
+      "new": "gSinCosTable180Deg",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "data_020e8b30",
+      "new": "gSinCosTable270Deg",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "func_0200100c",
+      "new": "MTX_Identity43",
+      "occurrences": 32
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "func_02001114",
+      "new": "MTX_Scale43",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "func_0200112c",
+      "new": "MTX_RotZ43",
+      "occurrences": 5
+    },
+    {
+      "file": "src/auto/ov004_02216290.c",
+      "old": "func_02001148",
+      "new": "MTX_Concat43",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/main_020E4490.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020E4490.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020E4490.c",
+      "old": "func_0208232c",
+      "new": "Apply3DSpriteDisplayConfig",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020E4490.c",
+      "old": "func_02082b78",
+      "new": "Reset3DSpriteDisplayState",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020E4490.c",
+      "old": "func_02082cb4",
+      "new": "Set3DSpriteVramBanks",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020A38F4.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 5
+    },
+    {
+      "file": "src/auto/main_020A38F4.c",
+      "old": "func_020a488c",
+      "new": "GetMapOrderEffectPosition",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/itcm_01FFADA0.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "data_ov005_02220d50",
+      "new": "gResultsScreenClass",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "func_01ffa770",
+      "new": "FindObjectByClass",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "func_02087d18",
+      "new": "AddSpriteCell",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "func_02089438",
+      "new": "Sync3DSpriteToTarget",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "func_020896f0",
+      "new": "CreateFrameBorderSprite",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_0221CAA0.c",
+      "old": "func_020ae22c",
+      "new": "GetUiColor",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A860C.c",
+      "old": "data_ov000_021aeef4",
+      "new": "gPlayerUnitIdBase",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A860C.c",
+      "old": "data_ov000_021b5bfc",
+      "new": "gUnitKindStats",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A860C.c",
+      "old": "func_020d1938",
+      "new": "IsPlayerActive",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov000_021A860C.c",
+      "old": "func_020d273c",
+      "new": "IsSameTeam",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov001_0216AD74.c",
+      "old": "func_ov001_0216cf08",
+      "new": "Ov001StringLength",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "data_027e00c4",
+      "new": "g3DSpriteEngineSub",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_01ff85b8",
+      "new": "OffsetTileIndices",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020026d8",
+      "new": "GX_SetBankForBG",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02002968",
+      "new": "GX_SetBankForOBJ",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02002bb8",
+      "new": "GX_SetBankForObjExtPalette",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_0200bc5c",
+      "new": "SetFileDirectory",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02080cfc",
+      "new": "LoadDecompressedFileTo",
+      "occurrences": 9
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_0208116c",
+      "new": "LoadFileToSpriteBuffer",
+      "occurrences": 12
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020814e4",
+      "new": "OpenNarcArchive",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02081528",
+      "new": "CloseNarcArchive",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02081590",
+      "new": "LoadNarcFileDecompressed",
+      "occurrences": 5
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020815fc",
+      "new": "LoadNarcFileToSpriteBuffer",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02091cd0",
+      "new": "LoadScenePanelGraphicsOnBothEngines",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_02091d4c",
+      "new": "LoadScenePanelPalette",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020aab24",
+      "new": "InitUnitSprite",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020aae10",
+      "new": "GetUnitSpriteWidth",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020aae44",
+      "new": "GetUnitSpriteHeight",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_020e3218",
+      "new": "GetLocalizedFileName",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_02218FD0.c",
+      "old": "func_ov005_02218e54",
+      "new": "GetCurrentCoFaceId",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov007_02218AD0.c",
+      "old": "data_027e0064",
+      "new": "gSpriteDesc16x16",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov007_02218AD0.c",
+      "old": "func_01ffaacc",
+      "new": "AddSprite",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov000_021959CC.c",
+      "old": "func_ov000_0217e6bc",
+      "new": "IsMoveDestinationAllowed",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200402C.c",
+      "old": "data_020e9b30",
+      "new": "gTexPaletteBankBasePages",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200402C.c",
+      "old": "data_020e9b40",
+      "new": "gTexBankFirstBasePages",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200402C.c",
+      "old": "data_020e9b42",
+      "new": "gTexBankSplitOffsetPages",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_0200402C.c",
+      "old": "data_020e9b44",
+      "new": "gTexBankSecondBasePages",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02095C90.c",
+      "old": "func_02095ff8",
+      "new": "SetMessageBoxState",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_0209BC58.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_020D8BB4.c",
+      "old": "func_020bee64",
+      "new": "IsUnitAvailable",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_020D8BB4.c",
+      "old": "func_020bf054",
+      "new": "GetSaveType",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/main_020D8BB4.c",
+      "old": "func_020ceec8",
+      "new": "LoadMapTileset",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020CE738.c",
+      "old": "data_ov000_021b56c0",
+      "new": "gTerrainPropertyFlags",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020CE738.c",
+      "old": "func_0207ab84",
+      "new": "SetPropertyOwnerTile",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020CE738.c",
+      "old": "func_020846a4",
+      "new": "IsLinkSessionActive",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020CE738.c",
+      "old": "func_020d1980",
+      "new": "IsPlayerPresent",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "data_027e00c8",
+      "new": "g3DSpriteEngineMain",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "data_ov005_02220572",
+      "new": "gRecordMainBgId",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "func_0200bc5c",
+      "new": "SetFileDirectory",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "func_020814e4",
+      "new": "OpenNarcArchive",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "func_02081528",
+      "new": "CloseNarcArchive",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "func_02081590",
+      "new": "LoadNarcFileDecompressed",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov005_022141CC.c",
+      "old": "func_020ad460",
+      "new": "BuildMapBackgroundNarcName",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_021E8654.c",
+      "old": "func_02088da8",
+      "new": "Hide3DSprite",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/ov003_021E8654.c",
+      "old": "func_020aab24",
+      "new": "InitUnitSprite",
+      "occurrences": 7
+    },
+    {
+      "file": "src/auto/ov003_021E8654.c",
+      "old": "func_020aae10",
+      "new": "GetUnitSpriteWidth",
+      "occurrences": 11
+    },
+    {
+      "file": "src/auto/ov003_021E8654.c",
+      "old": "func_020aae44",
+      "new": "GetUnitSpriteHeight",
+      "occurrences": 11
+    },
+    {
+      "file": "src/auto/ov006_022172B0.c",
+      "old": "data_ov006_0221890c",
+      "new": "gMapTransferPanelVtable",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov006_022172B0.c",
+      "old": "data_ov006_02218918",
+      "new": "gMapTransferPanelStateClass",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_020C2E4C.c",
+      "old": "data_02129890",
+      "new": "gOccupationEffectVTable",
+      "occurrences": 4
+    },
+    {
+      "file": "src/auto/ov002_021E7C84.c",
+      "old": "data_027e0058",
+      "new": "gCurrentMap",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov002_021E7C84.c",
+      "old": "func_020a7d38",
+      "new": "IsUnitSubmerged",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov002_021E7C84.c",
+      "old": "func_ov002_021e7d34",
+      "new": "SetBattleUnitAnimation",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov009_02223290.c",
+      "old": "func_02007724",
+      "new": "GetMacAddress",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov009_02223290.c",
+      "old": "func_ov009_02221320",
+      "new": "SetLinkPhase",
+      "occurrences": 3
+    },
+    {
+      "file": "src/auto/ov009_02223290.c",
+      "old": "func_ov009_022227d4",
+      "new": "SignalLinkError",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov010_02223114.c",
+      "old": "func_020444cc",
+      "new": "SendDataToPlayer",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov010_02223114.c",
+      "old": "func_ov010_02222cac",
+      "new": "Link_BuildNextPacket",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_021E9638.c",
+      "old": "func_02084e24",
+      "new": "GetNetworkPlayerRecord",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/ov003_021E9638.c",
+      "old": "func_0208fe30",
+      "new": "PlaySoundEffect",
+      "occurrences": 3
+    },
+    {
+      "file": "include/ov003_menu.h",
+      "old": "func_ov003_0220ba70",
+      "new": "ScrollA9SliderBy",
+      "occurrences": 1
+    },
+    {
+      "file": "include/net_socket.h",
+      "old": "func_0201f1d0",
+      "new": "SocketAllocTask",
+      "occurrences": 1
+    },
+    {
+      "file": "include/net_socket.h",
+      "old": "func_02020220",
+      "new": "SocketRecv",
+      "occurrences": 1
+    },
+    {
+      "file": "src/auto/main_02001068.c",
+      "old": "func_020021c0",
+      "new": "Vec3Normalize",
+      "occurrences": 2
+    },
+    {
+      "file": "src/auto/main_02002060.c",
+      "old": "func_020021c0",
+      "new": "Vec3Normalize",
+      "occurrences": 1
+    }
+  ],
+  "deferred_aliases": [
+    [
+      "src/auto/main_020D8BB4.c",
+      "func_020df718",
+      "LinkMenuReadyUpdate",
+      "not in archived original object symbol table"
+    ]
+  ]
+}

@@ -1,0 +1,186 @@
+{
+  "trials": {
+    "successful_trials": 432,
+    "best_by_function": {
+      "ApplyMovePath": [
+        4,
+        384,
+        "ApplyMovePath",
+        148,
+        "-O4,p"
+      ],
+      "CountMovePathSteps": [
+        4,
+        96,
+        "CountMovePathSteps",
+        100,
+        "-O4,p"
+      ],
+      "MoveUnitRecordAlongPath": [
+        4,
+        240,
+        "MoveUnitRecordAlongPath",
+        144,
+        "-O4,p"
+      ]
+    }
+  },
+  "extra": {
+    "successful_trials": 720,
+    "best_by_function": {
+      "ApplyMovePath": [
+        4,
+        480,
+        "ApplyMovePath",
+        148,
+        "-O4,p",
+        "2.0/base"
+      ],
+      "CountMovePathSteps": [
+        4,
+        0,
+        "CountMovePathSteps",
+        100,
+        "-O4,p",
+        "2.0/base"
+      ],
+      "MoveUnitRecordAlongPath": [
+        4,
+        240,
+        "MoveUnitRecordAlongPath",
+        144,
+        "-O4,p",
+        "2.0/base"
+      ]
+    }
+  },
+  "path2": {
+    "successful_trials": 360,
+    "best_by_function": {
+      "ApplyMovePath": [
+        4,
+        198,
+        "ApplyMovePath",
+        148,
+        "-O4,p"
+      ],
+      "CopyMovePath": [
+        44,
+        300,
+        "CopyMovePath",
+        76,
+        "-O4,p"
+      ],
+      "CountMovePathSteps": [
+        4,
+        54,
+        "CountMovePathSteps",
+        100,
+        "-O4,p"
+      ],
+      "MoveUnitRecordAlongPath": [
+        4,
+        126,
+        "MoveUnitRecordAlongPath",
+        144,
+        "-O4,p"
+      ]
+    }
+  },
+  "sprite": {
+    "successful_trials": 288,
+    "best_by_function": {
+      "GetSpriteScriptDuration": [
+        12,
+        0,
+        "GetSpriteScriptDuration",
+        60,
+        "-O4,p"
+      ],
+      "GetSpriteScriptFrameCount": [
+        4,
+        144,
+        "GetSpriteScriptFrameCount",
+        56,
+        "-O4,p"
+      ]
+    }
+  },
+  "lang": {
+    "successful_trials": 60,
+    "best_by_function": {
+      "ApplyMovePath": [
+        4,
+        24,
+        "ApplyMovePath",
+        148,
+        "-O4,p"
+      ],
+      "CountMovePathSteps": [
+        4,
+        0,
+        "CountMovePathSteps",
+        100,
+        "-O4,p"
+      ],
+      "GetSpriteScriptDuration": [
+        12,
+        48,
+        "GetSpriteScriptDuration",
+        60,
+        "-O4,p"
+      ],
+      "GetSpriteScriptFrameCount": [
+        4,
+        36,
+        "GetSpriteScriptFrameCount",
+        56,
+        "-O4,p"
+      ],
+      "MoveUnitRecordAlongPath": [
+        4,
+        12,
+        "MoveUnitRecordAlongPath",
+        144,
+        "-O4,p"
+      ]
+    }
+  },
+  "sound": {
+    "successful_trials": 324,
+    "best_by_function": {
+      "ResetSlotSoundDelays": [
+        6,
+        162,
+        "ResetSlotSoundDelays",
+        48,
+        "-O4,p"
+      ]
+    }
+  },
+  "range": {
+    "successful_trials": 96,
+    "best_by_function": {
+      "AiRangeReachesAssignedMoveTarget": [
+        0,
+        32,
+        "AiRangeReachesAssignedMoveTarget",
+        92,
+        "-O4,p",
+        "2.0/sp1p5"
+      ]
+    }
+  },
+  "cargo": {
+    "successful_trials": 48,
+    "best_by_function": {
+      "AiAssignedTargetInMovementRange": [
+        3,
+        16,
+        "AiAssignedTargetInMovementRange",
+        132,
+        "-O4,p"
+      ]
+    }
+  }
+}

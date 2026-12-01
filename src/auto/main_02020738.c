@@ -138,7 +138,7 @@ s32 SocketSendTask(void *request) {
    connection the stack maximum is used.  Returns `size` itself when no unit is
    known or the unit is larger than the request. */
 s32 GetMaxSendChunk(s32 size) {
-    s32 RuntimeIntDivMod(s32, s32);
+    s32 _s32_div_f(s32, s32);
     extern M2C_UNK gSocketManager;
     extern M2C_UNK gNetStackState;
     s32 count;
@@ -165,7 +165,7 @@ s32 GetMaxSendChunk(s32 size) {
     }
     OS_RestoreInterrupts(lock);
     if (chunkUnit > 0) {
-        count = RuntimeIntDivMod(size, chunkUnit);
+        count = _s32_div_f(size, chunkUnit);
         if (count > 0) return chunkUnit * count;
     }
     return size;

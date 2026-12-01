@@ -1,0 +1,13 @@
+Checkpoint 29 verification
+Reference ROM: ADWARSDS2, YW2E (Advance Wars: Days of Ruin), 67,108,864 bytes.
+New matching C: CountMovePathSteps (96-byte symbol + 4-byte adjacent return), GetSpriteScriptFrameCount (52-byte symbol + 4-byte adjacent return). Full compiled regions and relocation records verified; symbol metadata preserves original boundaries, no instruction patching.
+Incremental ARM9 compile/link and DSD ROM packaging: passed.
+Strict ROM comparison and independent cmp: identical, all 67,108,864 bytes.
+SHA-256 original and rebuilt: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+DSD module check: 15/15. Frozen module hashes independently checked: 15/15. DSD symbol check: exit 0.
+Generated arm9.lcf and objects.txt identical to updated frozen copies.
+Host tests: test_gameplay_29.py (both matching C bodies, UBSan); test_game_drafts.py; test_gameplay_21.py; test_gameplay_28.py; test_gameplay_26.py; test_battle_rule_data.py passed.
+Fresh objdiff report: all 2,360 reference and compiled objects present. Fuzzy match 99.992516%; matched code 99.96745%; data match 100%; complete units 2360/2360. Objdiff measures include assembly and are not independent matching C counts.
+Windows Ninja graph parsed: 5,491 target lines. All 2,204 per-source compiler assignments preserved, 13 versions; original PowerShell scripts byte-identical to checkpoint 28.
+Existing warnings include conflicting UNIT_KIND_STATS_FUEL_COST definitions and linker type-name warnings; not resolved here.
+Full clean rebuild, Windows execution and new emulator testing not performed. Last boot smoke test: checkpoint 27 (Days of Ruin, YW2E). ARM7 unchanged.

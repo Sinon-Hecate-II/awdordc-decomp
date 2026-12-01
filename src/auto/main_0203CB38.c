@@ -33,7 +33,7 @@ void ConnectionThink(void *runStateMachine) {
     void *GetConnection(void);
     s32 HasNetError(void);
     u64 GetSystemTick(void);
-    u64 U64Divide(u64, u64);
+    u64 _ll_udiv(u64, u64);
     s32 Qr2_Think(s32);
     s32 gti2SocketThink(s32);
     s32 SendJoinRequest(s32, s32);
@@ -70,7 +70,7 @@ void ConnectionThink(void *runStateMachine) {
             now = GetSystemTick();
             attemptState=GetConnection();
             limitState=GetConnection();
-            if (U64Divide((now - M2C_FIELD(attemptState, u64 *, CONN_SESSION_ATTEMPT_TICK)) << 6, TICKS_TO_MS_DIVISOR) > M2C_FIELD(limitState, u32 *, CONN_SESSION_ATTEMPT_LIMIT)) {
+            if (_ll_udiv((now - M2C_FIELD(attemptState, u64 *, CONN_SESSION_ATTEMPT_TICK)) << 6, TICKS_TO_MS_DIVISOR) > M2C_FIELD(limitState, u32 *, CONN_SESSION_ATTEMPT_LIMIT)) {
                 M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_ATTEMPT_LIMIT) = 0;
                 if (M2C_FIELD(GetConnection(), u8 *, CONN_SESSION_MODE) == CONN_MODE_SERVE_NO_RETRY) {
                     M2C_FIELD(GetConnection(), u8 *, CONN_SESSION_JOIN_RETRIES)++;
@@ -90,7 +90,7 @@ void ConnectionThink(void *runStateMachine) {
         if (M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_JOIN_PENDING) == 0) break;
         timeout = M2C_FIELD(GetConnection(), u8 *, CONN_SESSION_PLAYER_COUNT) * 3000 + 3000;
         now = GetSystemTick();
-        elapsed = U64Divide((now - M2C_FIELD(GetConnection(), u64 *, CONN_SESSION_JOIN_REQUEST_TICK)) << 6, TICKS_TO_MS_DIVISOR);
+        elapsed = _ll_udiv((now - M2C_FIELD(GetConnection(), u64 *, CONN_SESSION_JOIN_REQUEST_TICK)) << 6, TICKS_TO_MS_DIVISOR);
         if (elapsed < timeout) break;
         SendJoinRequest(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_PEER_IDS), 0);
         if (ReportConnectionCommandResult()) return;
@@ -106,7 +106,7 @@ void ConnectionThink(void *runStateMachine) {
         else
             timeout = 3000;
         now = GetSystemTick();
-        elapsed = U64Divide((now - M2C_FIELD(GetConnection(), u64 *, CONN_SESSION_BROWSE_RETRY_TICK)) << 6, TICKS_TO_MS_DIVISOR);
+        elapsed = _ll_udiv((now - M2C_FIELD(GetConnection(), u64 *, CONN_SESSION_BROWSE_RETRY_TICK)) << 6, TICKS_TO_MS_DIVISOR);
         if (elapsed <= timeout) break;
         if (ReportMatchmakingResult(SendMatchmakingParameter(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_JOIN_PEER)))) return;
         M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_BROWSE_RETRY) = 0;
@@ -114,7 +114,7 @@ void ConnectionThink(void *runStateMachine) {
     case 7:
         if (M2C_FIELD(GetConnection(), u64 *, CONN_SESSION_CONNECT_TICK)) {
             now = GetSystemTick();
-            if (U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_CONNECT_TICK))<<6,TICKS_TO_MS_DIVISOR)>25000) {
+            if (_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_CONNECT_TICK))<<6,TICKS_TO_MS_DIVISOR)>25000) {
                 M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_CONNECT_TICK)=0;
                 if (!RestartConnection(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_PEER_IDS))) return;
             }
@@ -122,7 +122,7 @@ void ConnectionThink(void *runStateMachine) {
         }
         if (M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND)!=6) break;
         now=GetSystemTick();
-        if(U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)<=6000) break;
+        if(_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)<=6000) break;
         M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND_TRIES)++;
         if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND_TRIES)>5) {
             ResetLastConnectionCommand();
@@ -135,9 +135,9 @@ void ConnectionThink(void *runStateMachine) {
     case 11:
         if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND)!=2) break;
         if ((M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==0 &&
-            (now=GetSystemTick(),U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)>6000)) ||
+            (now=GetSystemTick(),_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)>6000)) ||
             (M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)!=0 &&
-            (now=GetSystemTick(),U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)>19000))) {
+            (now=GetSystemTick(),_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)>19000))) {
             ResetLastConnectionCommand();
             if(!AdvancePeerConnection(M2C_FIELD((u8 *)GetConnection()+((M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PLAYER_COUNT)+1)<<2),s32 *,CONN_SESSION_PEER_IDS))) return;
         }
@@ -145,7 +145,7 @@ void ConnectionThink(void *runStateMachine) {
     case 13:
         if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND)!=8)break;
         now=GetSystemTick();
-        if(U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)<=30000)break;
+        if(_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_COMMAND_TICK))<<6,TICKS_TO_MS_DIVISOR)<=30000)break;
         M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND_TRIES)++;
         if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_LAST_COMMAND_TRIES)!=0) {
             ResetLastConnectionCommand();
@@ -160,7 +160,7 @@ void ConnectionThink(void *runStateMachine) {
     case 1:
         if(GetNetSessionState()!=5)break;
         now=GetSystemTick();
-        if(U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_SLOT_RETRY_TICK))<<6,TICKS_TO_MS_DIVISOR)<=30000)break;
+        if(_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_SLOT_RETRY_TICK))<<6,TICKS_TO_MS_DIVISOR)<=30000)break;
         if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_SLOT_RETRY)>=5) {
             if(!RestartConnection(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_PEER_IDS)))return;
         } else {
@@ -177,7 +177,7 @@ void ConnectionThink(void *runStateMachine) {
     if(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==11 || M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_CONNECTING) {
         if(M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_JOIN_TICK)) {
             now=GetSystemTick();
-            if(U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_JOIN_TICK))<<6,TICKS_TO_MS_DIVISOR)>10000)
+            if(_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_JOIN_TICK))<<6,TICKS_TO_MS_DIVISOR)>10000)
                 OnPeerConnect(1,0,0,(u8 *)GetConnection()+0x194);
         }
     }
@@ -209,7 +209,7 @@ void ConnectionThink(void *runStateMachine) {
         gti2SocketThink(M2C_FIELD(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_GT2_SOCKET),s32 *,0));
     if(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==18) {
         now=GetSystemTick();
-        if(U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_MATCHMAKING_TICK))<<6,TICKS_TO_MS_DIVISOR)>3000 && StartMatchmaking())return;
+        if(_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_MATCHMAKING_TICK))<<6,TICKS_TO_MS_DIVISOR)>3000 && StartMatchmaking())return;
     }
     if(!UpdateConnectionSyncWait())return;
     if(!UpdateConnectionSyncTimers())return;

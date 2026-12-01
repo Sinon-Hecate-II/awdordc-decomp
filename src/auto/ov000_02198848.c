@@ -24,26 +24,26 @@ void AddPlayerThreatInfluence(u8 player) {
     if (GetUnitAttackClass(((Unit98 *)M2C_FIELD(*gCurrentMap, s32 *, MAP_CURSOR_UNIT))->kind) == 0) {
         bonus = GetDamageBonus((s32)(M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER) & 0xff));
     }
-    if (*(u8 *)((u8 *)*gCurrentMap + M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER) * 140 + 0x67ce) == 1) {
+    if (*(u8 *)((u8 *)*gCurrentMap + M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER) * MAP_PLAYER_STRIDE + MAP_PLAYER_STATES + PLAYER_REC_AI_MODE) == 1) {
         if (GetUnitAttackClass(((Unit98 *)M2C_FIELD(*gCurrentMap, s32 *, MAP_CURSOR_UNIT))->kind) == 0 ||
             GetUnitAttackClass(((Unit98 *)M2C_FIELD(*gCurrentMap, s32 *, MAP_CURSOR_UNIT))->kind) == 2) {
             flag = 1;
         }
     }
     M2C_FIELD(*gCurrentMap, u16 *, MAP_ACTIVE_PLAYER) = player;
-    for (i = gPlayerUnitIdBase[player] + 1; i < gPlayerUnitIdBase[player] + 51; i++) {
-        unit = (Unit98 *)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS + i * 14);
+    for (i = gPlayerUnitIdBase[player] + 1; i < gPlayerUnitIdBase[player] + MAP_UNIT_GROUP_SCAN; i++) {
+        unit = (Unit98 *)((u8 *)*gCurrentMap + MAP_UNIT_RECORDS + i * MAP_UNIT_STRIDE);
         if (unit->kind == 0) {
             continue;
         }
-        if (unit->flags & 8) {
+        if (unit->flags & UNIT_FLAG_LOADED) {
             s32 m = *gCurrentMap;
             s32 yy = unit->y;
             s32 xx = unit->x;
             s32 idx;
             s32 row = *(u16 *)((u8 *)m + yy * 2 + MAP_ROW_OFFSETS);
-            idx = *(u8 *)((u8 *)m + xx + row + 0x508);
-            if (!IsCarrierUnitKind(((Unit98 *)((u8 *)m + idx * 14 + MAP_UNIT_RECORDS))->kind)) {
+            idx = *(u8 *)((u8 *)m + xx + row + MAP_CELL_UNIT_ID);
+            if (!IsCarrierUnitKind(((Unit98 *)((u8 *)m + idx * MAP_UNIT_STRIDE + MAP_UNIT_RECORDS))->kind)) {
                 continue;
             }
         }
@@ -166,10 +166,10 @@ extern u8 gUnitKindStats[];
 s32 i, damage; Unit98 *unit; s32 kind;
 if(!IsCurrentPlayerAiControlled(14))return;
 M2C_FIELD(*gCurrentMap,u16 *,MAP_ACTIVE_PLAYER)=player;
-for(i=gPlayerUnitIdBase[player]+1;i<gPlayerUnitIdBase[player]+51;i++){
+for(i=gPlayerUnitIdBase[player]+1;i<gPlayerUnitIdBase[player]+MAP_UNIT_GROUP_SCAN;i++){
 unit=(Unit98 *)(*gCurrentMap+MAP_UNIT_RECORDS+i*MAP_UNIT_STRIDE);
 if(!(unit->kind))continue;
-if(M2C_FIELD(unit,u16 *,4)&8){
+if(M2C_FIELD(unit,u16 *,MAP_UNIT_FLAGS)&UNIT_FLAG_LOADED){
 s32 map=*gCurrentMap; s32 y=unit->y; s32 x=unit->x; s32 idx; s32 row=M2C_FIELD(map+y*2,u16 *,MAP_ROW_OFFSETS); x=(s32)((u8 *)map+x); row+=x; idx=M2C_FIELD(row,u8 *,MAP_CELL_UNIT_ID);
 if(!IsCarrierUnitKind(((Unit98 *)(map+idx*MAP_UNIT_STRIDE+MAP_UNIT_RECORDS))->kind))continue;
 }
@@ -313,12 +313,12 @@ void AddThreatAgainstKind6(u8 player) {
     }
     bonus = GetDamageBonus((u8)M2C_FIELD(*gCurrentMap, u16 *, MAP_CURRENT_PLAYER));
     M2C_FIELD(*gCurrentMap, u16 *, MAP_ACTIVE_PLAYER) = player;
-    for (i = gPlayerUnitIdBase[player] + 1; i < gPlayerUnitIdBase[player] + 51; i++) {
+    for (i = gPlayerUnitIdBase[player] + 1; i < gPlayerUnitIdBase[player] + MAP_UNIT_GROUP_SCAN; i++) {
         unit = (Unit98 *)(*gCurrentMap + MAP_UNIT_RECORDS + i * MAP_UNIT_STRIDE);
         if (!unit->kind) {
             continue;
         }
-        if (unit->flags & 8) {
+        if (unit->flags & UNIT_FLAG_LOADED) {
             s32 map = *gCurrentMap;
             s32 y = unit->y;
             s32 x = unit->x;

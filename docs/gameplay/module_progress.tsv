@@ -1,0 +1,21 @@
+module	module_role	review_group	total_symbols	matching_c	assembly_candidates	compiler_epilogue_labels	retained_assembly	non_function_markers	named_and_comment_present	c_coverage_percent
+itcm	Fast memory: game and hardware	gameplay_review	1	1	0	0	0	0	1	100.0
+itcm	Fast memory: game and hardware	mixed_review	105	92	13	0	0	0	0	87.619048
+itcm	Fast memory: game and hardware	retained_assembly	2	0	0	0	2	0	0	
+main	Main game and shared libraries	gameplay_review	3461	3268	191	2	0	0	3143	94.423577
+main	Main game and shared libraries	library_review	2837	2490	347	0	0	0	0	87.76877
+main	Main game and shared libraries	retained_assembly	52	0	0	0	52	0	0	
+overlays/ov000	Battle and AI	gameplay_review	782	654	127	1	0	0	635	83.631714
+overlays/ov001	Front end and wireless	library_review	1	1	0	0	0	0	0	100.0
+overlays/ov001	Front end and wireless	mixed_review	1140	1020	120	0	0	0	0	89.473684
+overlays/ov002	Battle animation	gameplay_review	155	136	19	0	0	0	127	87.741935
+overlays/ov003	Battle setup and mode UI	mixed_review	626	516	110	0	0	0	0	82.428115
+overlays/ov004	Campaign events	gameplay_review	118	109	9	0	0	0	105	92.372881
+overlays/ov004	Campaign events	non_function	1	0	0	0	0	1	0	
+overlays/ov005	Records and results	gameplay_review	203	175	28	0	0	0	168	86.206897
+overlays/ov006	Save, keypad and map exchange	mixed_review	117	103	14	0	0	0	0	88.034188
+overlays/ov007	Map editor	gameplay_review	251	234	17	0	0	0	214	93.227092
+overlays/ov009	Link transport and UI	mixed_review	227	206	21	0	0	0	0	90.748899
+overlays/ov010	Online and voice	library_review	2	2	0	0	0	0	0	100.0
+overlays/ov010	Online and voice	mixed_review	344	309	35	0	0	0	0	89.825581
+overlays/ov011	Intro and title UI	gameplay_review	75	65	10	0	0	0	60	86.666667

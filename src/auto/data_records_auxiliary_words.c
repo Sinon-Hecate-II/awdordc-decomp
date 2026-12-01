@@ -1,0 +1,7 @@
+#include "common.h"
+
+/* Halfword data referenced by overlay 005. Field meanings are not yet established.
+ * YW2E overlay 005, original address 0x02220058. */
+const u16 data_ov005_02220058[16] = {
+    0x002B, 0x002C, 0x002D, 0x002E, 0x0000, 0x0011, 0x6201, 0x0821, 0x1034, 0x1846, 0x0000, 0x0011, 0x4201, 0x0A24, 0x1045, 0x1856
+};

@@ -511,8 +511,14 @@ enum {
 #define TLS_APP_CHUNK_MAX       0xB4F
 #define TLS_APP_RECORD_OVERHEAD 0x19
 
-/* TLS handshake message type of the Finished message. */
-#define TLS_HANDSHAKE_FINISHED 20
+/* TLS handshake message types (the first byte of a Handshake record payload). */
+#define TLS_HANDSHAKE_CLIENT_HELLO        1
+#define TLS_HANDSHAKE_SERVER_HELLO        2
+#define TLS_HANDSHAKE_CERTIFICATE         11
+#define TLS_HANDSHAKE_CERTIFICATE_REQUEST 13
+#define TLS_HANDSHAKE_SERVER_HELLO_DONE   14
+#define TLS_HANDSHAKE_CLIENT_KEY_EXCHANGE 16
+#define TLS_HANDSHAKE_FINISHED            20
 
 /* Contexts of the handshake transcript (the running MD5/SHA1 hash of the
  * handshake messages). TLS_MD5_CTX/TLS_SHA1_CTX above are the separate scratch
@@ -921,7 +927,9 @@ typedef struct JsResume {
     s32 opcode;                     /* +0x04 opcode that resumes the handler */
 } JsResume;
 
-/* One entry of the unit kind table (gUnitKindTable, 0x70 = UNIT_KIND_STATS_SIZE
+/* LEGACY offsets (not all measured from the physical record base). See
+ * battle_rule_data.h for the verified physical layout.
+ * One entry of the unit kind table (gUnitKindTable, 0x70 = UNIT_KIND_STATS_SIZE
  * bytes per kind): the kind's build cost (unit kind stats +0x00, see
  * UNIT_KIND_STATS_COST) and its movement and combat numbers.  The not-yet-named
  * fields are kept as raw bytes. */
@@ -1702,6 +1710,8 @@ enum {
 #define CONN_SESSION_READY_MASK   0x1D4 /* u32 bitmask of peers that sent the ready packet (connection packet type 3) */
 #define CONN_SESSION_SYNC_ACKS    0x1D8 /* u32 bitmask of peers that answered */
 #define CONN_SESSION_SYNC_SENT    0x1E8 /* u64 time the last sync notice was sent */
+#define CONN_SESSION_LAST_PACKET_TICK 0x1E0 /* u64 time the last connection notice packet (SendConnectionPacket) was sent */
+#define CONN_SESSION_SYNC_LATENCY 0x1B0 /* u16 measured round-trip latency reported to the peers during the sync */
 #define CONN_SESSION_SYNC_EXCESS  0x1B2 /* u16 worst overrun of the sync deadline */
 #define CONN_SESSION_SYNC_RETRY   0x1AC /* u8 retry counter for the sync-measure notices */
 #define CONN_SESSION_SLOT_RETRY      0x1AD /* u8 times our player slot has been requested from the peer */
@@ -3457,6 +3467,7 @@ enum {
 #define MOVE_DIR_DOWN   2
 #define MOVE_DIR_UP     3
 #define MOVE_DIR_STOP   4
+#define MOVE_DIR_HOLD   9  /* next signed byte is the hold timer (not a tile step) */
 #define MOVE_DIR_ATTACK 10
 #define MOVE_DIR_NONE   (-1)
 /* The compact command path (gCommandPath) packs two 4-bit MOVE_DIR codes per

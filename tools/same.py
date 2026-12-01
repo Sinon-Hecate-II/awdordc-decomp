@@ -3,8 +3,8 @@
 python tools/same.py --touch STAMP: just write STAMP (after a check that passed).
 python tools/same.py --header BUILT ORIGINAL: give BUILT the secure area checksum ORIGINAL has (see secure_checksum).
 
-A copy that was trimmed (the unused end of the cartridge cut off, as many dumps are) or padded further counts as the
-same when everything before the padding matches. When the ROM differs, this says where: which header fields, the ARM9
+The optional --strict flag requires identical lengths and bytes. Without it, a trimmed or padded copy
+counts as the same when everything before the padding matches. When the ROM differs, this says where: which header fields, the ARM9
 or ARM7 program, an overlay, the file tables, which files, or only where the files sit in the ROM.
 """
 import hashlib
@@ -173,12 +173,17 @@ def main(argv: list[str]) -> int:
     if argv[0] == "--touch":
         open(argv[-1], "w", encoding="utf-8").write("ok\n")
         return 0
+    strict = argv[0] == "--strict"
+    if strict:
+        argv = argv[1:]
     built_path, original_path, stamp = argv[:3]
     built, original = open(built_path, "rb").read(), open(original_path, "rb").read()
     if built == original:
+        if strict:
+            print(f"Strict ROM match: {len(built)} bytes; SHA-256 {hashlib.sha256(built).hexdigest()}")
         open(stamp, "w", encoding="utf-8").write("ok\n")
         return 0
-    if padding_only(built, original) or padding_only(original, built):
+    if not strict and (padding_only(built, original) or padding_only(original, built)):
         trimmed = len(original) < len(built)
         open(stamp, "w", encoding="utf-8").write("ok: identical up to the padding at the end\n")
         print(f"note: {built_path} is your copy byte for byte up to its end; your copy "

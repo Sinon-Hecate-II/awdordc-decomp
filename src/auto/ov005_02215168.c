@@ -2,7 +2,9 @@
 #include "common.h"
 #include "sound.h"
 
-#define RECORDS_SCREEN ((RecordsScreen *)M2C_FIELD(&gRecordsMenuState, void **, 8))
+extern M2C_UNK gRecordsMenuState;
+
+#define RECORDS_SCREEN ((RecordsScreen *)M2C_FIELD(&gRecordsMenuState, void **, RECORDS_MENU_SCREEN))
 
 /* Records screen D-pad down.  On tab 0 (the full list) move the highlight one
  * record down, skipping locked records and wrapping at the end of the record
@@ -14,7 +16,6 @@ void RecordsMenu_SelectNext(s16 record) {
  void RecordsMenu_BeginAction(s32,s32);
  void RecordsMenu_SelectNextEnabled(s16);
  void RecordsMenu_SelectNextInList(s16);
- extern M2C_UNK gRecordsMenuState;
  switch (RECORDS_SCREEN->tab) {
  case 0:
  RECORDS_SCREEN->highlighted = record;
@@ -37,7 +38,6 @@ void RecordsMenu_SelectNext(s16 record) {
 void RecordsMenu_SelectPreviousEnabled(s16 record) {
  s32 RecordsMenu_IsRecordAvailable(s32);
  void RecordsMenu_BeginAction(s32,s32);
- extern M2C_UNK gRecordsMenuState;
  s16 i=record;
  do {
  if (--i < 0) i=RECORDS_SCREEN->count-1;
@@ -53,7 +53,6 @@ void RecordsMenu_SelectPreviousEnabled(s16 record) {
 void RecordsMenu_SelectNextEnabled(s16 record) {
  s32 RecordsMenu_IsRecordAvailable(s32);
  void RecordsMenu_BeginAction(s32,s32);
- extern M2C_UNK gRecordsMenuState;
  s16 i = record;
  do {
  if (++i >= RECORDS_SCREEN->count) i = 0;
@@ -69,7 +68,6 @@ void RecordsMenu_SelectNextEnabled(s16 record) {
 void RecordsMenu_SelectPreviousInList(void) {
  void RecordsMenu_ShuffleList(s32);
  void RecordsMenu_BeginAction(s32,s32);
- extern M2C_UNK gRecordsMenuState;
  if (RECORDS_SCREEN->listCount == 0) return;
  RECORDS_SCREEN->listCursor--;
  if (RECORDS_SCREEN->listCursor < 0) {
@@ -85,7 +83,6 @@ void RecordsMenu_SelectPreviousInList(void) {
 void RecordsMenu_SelectNextInList(s16 record) {
  void RecordsMenu_ShuffleList(s32);
  void RecordsMenu_BeginAction(s32,s32);
- extern M2C_UNK gRecordsMenuState;
  if (RECORDS_SCREEN->listCount == 0) return;
  RECORDS_SCREEN->listCursor++;
  if (RECORDS_SCREEN->listCursor >= RECORDS_SCREEN->listCount) {
@@ -100,7 +97,6 @@ void RecordsMenu_SelectNextInList(s16 record) {
  * row). */
 void RecordsMenu_FocusCursorRow(u8 *selected) {
     M2C_UNK FocusSpriteSlotById(s32);
-    extern M2C_UNK gRecordsMenuState;
     s32 cursorRow = RECORDS_SCREEN->cursorRow;
 
     if (cursorRow == *selected) {
@@ -121,7 +117,6 @@ void RecordsMenu_HandleDPad(u8 *selected) {
     s32 RecordsMenu_ScrollDown(void);
     s16 RecordsMenu_PageUp(void);
     s16 RecordsMenu_PageDown(void);
-    extern M2C_UNK gRecordsMenuState;
     extern u16 *gKeyState;
 
     s32 max, pos, delta;
@@ -185,7 +180,6 @@ done:
  * top visible row plus the row index). */
 void RecordsMenu_PickRow(u8 *row) {
     void RecordsMenu_HandlePick(s16);
-    extern M2C_UNK gRecordsMenuState;
 
     RecordsMenu_HandlePick((s16)(RECORDS_SCREEN->scroll + *row));
 }
@@ -194,7 +188,6 @@ void RecordsMenu_PickRow(u8 *row) {
  * play the select sound. */
 void RecordsMenu_SelectRow(u8 *row) {
     M2C_UNK PlaySoundEffect(s32);
-    extern M2C_UNK gRecordsMenuState;
     RECORDS_SCREEN->cursorRow = (s16) *row;
     PlaySoundEffect(SOUND_MENU_SELECT);
 }
@@ -205,7 +198,6 @@ void RecordsMenu_ToggleRecordEnabled(u8 *row) {
  s32 RecordsMenu_IsRecordAvailable(s32);
  void RecordsMenu_DrawList(s32);
  void RecordsMenu_ShuffleList(s32);
- extern M2C_UNK gRecordsMenuState;
  u8 *enabled;
  s32 record=RECORDS_SCREEN->scroll+*row;
  if (!RecordsMenu_IsRecordAvailable(record)) return;

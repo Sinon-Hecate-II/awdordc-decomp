@@ -47,7 +47,7 @@ M2C_FIELD(record,volatile s32*,12)=v;
 #pragma opt_common_subs off
 void func_ov003_02203710(void *arg0,s32 arg1) {
 void *GetUnitSpriteAbove(void*);void *GetUnitSpriteBelow(void*);void *GetUnitSpriteLeft(void*);void *GetUnitSpriteRight(void*);
-void func_ov003_02200dc8(void*,s32);void PlaySoundEffect(s32);
+void Ov003_SelectSetupMenuEntry(void*,s32);void PlaySoundEffect(s32);
 void *ctx=M2C_FIELD(arg0,void**,0x44),*entry,*next;
 s32 old;
 u8 index=M2C_FIELD(ctx,u8*,6);
@@ -59,25 +59,25 @@ switch(arg1){
 case 1:
 next=GetUnitSpriteAbove(M2C_FIELD(ctx,void**,0x10c));ctx=M2C_FIELD(arg0,void**,0x44);
 old=M2C_FIELD(M2C_FIELD(ctx,void**,0x10c),u16*,0x2e)&255;
-func_ov003_02200dc8(ctx,M2C_FIELD(next,u16*,0x2e)&255);
+Ov003_SelectSetupMenuEntry(ctx,M2C_FIELD(next,u16*,0x2e)&255);
 if(old==(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x44),void**,0x10c),u16*,0x2e)&255))return;
 PlaySoundEffect(0x10019);MenuCopyCursor(arg0);if (MenuIsFixed(arg0) == 0) MenuDescribe(arg0); return;
 case 2:
 next=GetUnitSpriteBelow(M2C_FIELD(ctx,void**,0x10c));ctx=M2C_FIELD(arg0,void**,0x44);
 old=M2C_FIELD(M2C_FIELD(ctx,void**,0x10c),u16*,0x2e)&255;
-func_ov003_02200dc8(ctx,M2C_FIELD(next,u16*,0x2e)&255);
+Ov003_SelectSetupMenuEntry(ctx,M2C_FIELD(next,u16*,0x2e)&255);
 if(old==(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x44),void**,0x10c),u16*,0x2e)&255))return;
 PlaySoundEffect(0x10019);MenuCopyCursor(arg0);if (MenuIsFixed(arg0) == 0) MenuDescribe(arg0); return;
 case 4:
 next=GetUnitSpriteLeft(M2C_FIELD(ctx,void**,0x10c));ctx=M2C_FIELD(arg0,void**,0x44);
 old=M2C_FIELD(M2C_FIELD(ctx,void**,0x10c),u16*,0x2e)&255;
-func_ov003_02200dc8(ctx,M2C_FIELD(next,u16*,0x2e)&255);
+Ov003_SelectSetupMenuEntry(ctx,M2C_FIELD(next,u16*,0x2e)&255);
 if(old==(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x44),void**,0x10c),u16*,0x2e)&255))return;
 PlaySoundEffect(0x10019);MenuCopyCursor(arg0);if (MenuIsFixed(arg0) == 0) MenuDescribe(arg0); return;
 case 8:
 next=GetUnitSpriteRight(M2C_FIELD(ctx,void**,0x10c));ctx=M2C_FIELD(arg0,void**,0x44);
 old=M2C_FIELD(M2C_FIELD(ctx,void**,0x10c),u16*,0x2e)&255;
-func_ov003_02200dc8(ctx,M2C_FIELD(next,u16*,0x2e)&255);
+Ov003_SelectSetupMenuEntry(ctx,M2C_FIELD(next,u16*,0x2e)&255);
 if(old==(M2C_FIELD(M2C_FIELD(M2C_FIELD(arg0,void**,0x44),void**,0x10c),u16*,0x2e)&255))return;
 PlaySoundEffect(0x10019);MenuCopyCursor(arg0);if (MenuIsFixed(arg0) == 0) MenuDescribe(arg0); return;
 default:return;

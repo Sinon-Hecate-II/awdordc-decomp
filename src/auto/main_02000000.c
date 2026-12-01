@@ -4,7 +4,7 @@
 typedef struct { s32 a; s32 b; } Pair_100c;
 
 #pragma opt_strength_reduction off
-void func_02000954(s32 value, s32 *dest, s32 size) {
+void Boot_FillWords(s32 value, s32 *dest, s32 size) {
     s32 end = (s32)dest + size;
     while ((s32)dest < end) {
         *dest++ = value;
@@ -20,7 +20,7 @@ void AutoloadCallback(void) {
 
 /* Empty function (a bare `bx lr`); no caller or patch site references it, so its
  * purpose is not recoverable -- kept as a placeholder. */
-void func_02000b98(void) {
+void Boot_NoopHook(void) {
 
 }
 
@@ -96,5 +96,5 @@ t=(s64)y*m[5]; t-=-((s64)x*m[2]); t+=(s64)z*m[8]; o[2]=t>>12;
 
 #pragma push
 #pragma opt_propagation off
-void func_0200100c(Pair_100c *p) { Pair_100c a={4096,0}, b={0,0}; *p++=a; *p++=b; *p++=a; *p++=b; *p++=a; *p++=b; }
+void MTX_Identity43(Pair_100c *p) { Pair_100c a={4096,0}, b={0,0}; *p++=a; *p++=b; *p++=a; *p++=b; *p++=a; *p++=b; }
 #pragma pop

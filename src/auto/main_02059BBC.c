@@ -9,7 +9,7 @@
  * positions - get random printable characters. */
 u8 *gti2ComputeResponse(void *out_, void *in_)
 {
-  u64 RuntimeIntDivMod(s32, s32);
+  u64 _s32_div_f(s32, s32);
   s32 StringLength(s32);
   s32 gti2CheckChallenge(s8 *);
   s32 Rand(void);
@@ -46,8 +46,8 @@ u8 *gti2ComputeResponse(void *out_, void *in_)
         prev = in[i - 1];
       }
       value = *((u8 *) (((u32) in) + ((u32) i)));
-      mix = (s32) (RuntimeIntDivMod(i + value, keyLength) >> 32);
-      keyByte = (s32) (RuntimeIntDivMod(prev * keyStep, keyLength) >> 32);
+      mix = (s32) (_s32_div_f(i + value, keyLength) >> 32);
+      keyByte = (s32) (_s32_div_f(prev * keyStep, keyLength) >> 32);
       mix = gGti2ResponseKey[mix];
       keyByte = gGti2ResponseKey[keyByte];
       mix = ((u8 *)in)[(mix + i * value) % GT2_RESPONSE_SIZE];

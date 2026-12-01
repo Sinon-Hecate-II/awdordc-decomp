@@ -65,33 +65,54 @@ s8 *StringAppend(s8 *dst, s8 *src) {
 /* Compare two NUL-terminated strings: byte by byte until both pointers share an
  * alignment, then a word at a time while no word of the first holds a NUL byte.
  * Returns the difference of the first differing bytes, 0 when equal. */
-s32 StringCompare(u8 *a,u8 *b){
-u32 ca,cb,wb; s32 diff,align;
-ca=*a; diff=ca-*b; if(diff)return diff;
-align=(u32)a&3;
-if(((u32)b&3)==align){
-if(align){
-if(!ca)return 0;
-align=3-align;
-while(align){cb=*++a;diff=cb-*++b;if(diff)return diff;if(!cb)return 0;align--;}
-a++;b++;
-}
-ca=*(u32 *)a;
-wb=*(u32 *)b;
-if(!((ca+STRING_ZERO_BIAS)&~ca&STRING_ZERO_MASK)){
-while(ca==wb){
-a+=4;b+=4;ca=*(u32 *)a;wb=*(u32 *)b;
-if((ca+STRING_ZERO_BIAS)&STRING_ZERO_MASK)goto bytes;
-}
-a--;b--;goto next;
-}
-bytes:
-ca=*a;diff=ca-*b;if(diff)return diff;
-}
+s32 StringCompare(u8 *a, u8 *b) {
+    u32 ca, cb, wb;
+    s32 diff, align;
+    ca = *a;
+    diff = ca - *b;
+    if (diff) return diff;
+    align = (u32)a & 3;
+    if (((u32)b & 3) == align) {
+        if (align) {
+            if (!ca) return 0;
+            align = 3 - align;
+            while (align) {
+                cb = *++a;
+                diff = cb - *++b;
+                if (diff) return diff;
+                if (!cb) return 0;
+                align--;
+            }
+            a++;
+            b++;
+        }
+        ca = *(u32 *)a;
+        wb = *(u32 *)b;
+        if (!((ca + STRING_ZERO_BIAS) & ~ca & STRING_ZERO_MASK)) {
+            while (ca == wb) {
+                a += 4;
+                b += 4;
+                ca = *(u32 *)a;
+                wb = *(u32 *)b;
+                if ((ca + STRING_ZERO_BIAS) & STRING_ZERO_MASK) goto bytes;
+            }
+            a--;
+            b--;
+            goto next;
+        }
+    bytes:
+        ca = *a;
+        diff = ca - *b;
+        if (diff) return diff;
+    }
 next:
-if(!ca)return 0;
-do{ca=*++a;diff=ca-*++b;if(diff)return diff;}while(ca);
-return 0;
+    if (!ca) return 0;
+    do {
+        ca = *++a;
+        diff = ca - *++b;
+        if (diff) return diff;
+    } while (ca);
+    return 0;
 }
 
 /* Compares `a` and `b` byte by byte for at most `n` bytes: returns the
@@ -147,20 +168,24 @@ s32 StringSpanUntil(u8 *string, u8 *accept) {
 
 /* strstr: return a pointer to the first occurrence of `needle` in `text`, or
  * NULL when it does not occur.  An empty needle matches the start of `text`. */
-u8 *StringFind(u8 *text,u8 *needle) {
-u8 first,c,wanted,found;
-u8 *p,*scan,*q;
-if(!needle || !(first=*needle)) return text;
-c=*text;
-p=text+1;
-while(c) {
-if(c==first) {
-scan=p;q=needle+1;
-do {wanted=*q++;found=*scan++;} while(found==wanted && found);
-if(!wanted) return p-1;
-}
-c=*p++;
-}
-return 0;
+u8 *StringFind(u8 *text, u8 *needle) {
+    u8 first, c, wanted, found;
+    u8 *p, *scan, *q;
+    if (!needle || !(first = *needle)) return text;
+    c = *text;
+    p = text + 1;
+    while (c) {
+        if (c == first) {
+            scan = p;
+            q = needle + 1;
+            do {
+                wanted = *q++;
+                found = *scan++;
+            } while (found == wanted && found);
+            if (!wanted) return p - 1;
+        }
+        c = *p++;
+    }
+    return 0;
 }
 

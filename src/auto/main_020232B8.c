@@ -19,7 +19,7 @@ M2C_UNK TlsComputeMasterSecret(void *tls) {
  * through the key-block PRF (SHA1 or MD5 per the negotiated hash) once per block and
  * writes the per-direction MAC secrets and RC4 keys into TLS_KEY_BLOCK, then points
  * the in/out MAC key fields at them and initialises both RC4 states. */
-M2C_UNK TlsInitRecordKeys(void *arg0) {
+M2C_UNK TlsInitRecordKeys(void *tls) {
     M2C_UNK SHA1_Init();
     M2C_UNK SHA1_Update();
     M2C_UNK SHA1_Final();
@@ -38,7 +38,7 @@ M2C_UNK TlsInitRecordKeys(void *arg0) {
     s32 bw;
     s32 bt;
 
-    switch (M2C_FIELD(arg0, u16 *, TLS_HASH_ALGORITHM)) {
+    switch (M2C_FIELD(tls, u16 *, TLS_HASH_ALGORITHM)) {
     case TLS_HASH_MD5:
         w = 0x10;
         h = 0x10;
@@ -52,45 +52,45 @@ M2C_UNK TlsInitRecordKeys(void *arg0) {
     }
     i = 0;
     if ((w + h + t) * 2 > 0) {
-        base = (s32)arg0 + TLS_KEY_BLOCK;
+        base = (s32)tls + TLS_KEY_BLOCK;
         off = i;
         do {
-            SHA1_Init((s32)arg0 + TLS_SHA1_CTX);
+            SHA1_Init((s32)tls + TLS_SHA1_CTX);
             buf[0] = (u8)(i + 0x41);
             for (j = 0; j < i + 1; j++) {
-                SHA1_Update((s32)arg0 + TLS_SHA1_CTX, buf, 1);
+                SHA1_Update((s32)tls + TLS_SHA1_CTX, buf, 1);
             }
-            SHA1_Update((s32)arg0 + TLS_SHA1_CTX, (s32)arg0 + TLS_MASTER_SECRET, 0x30);
-            SHA1_Update((s32)arg0 + TLS_SHA1_CTX, (s32)arg0 + TLS_RANDOM_B, 0x20);
-            SHA1_Update((s32)arg0 + TLS_SHA1_CTX, (s32)arg0 + TLS_RANDOM_A, 0x20);
-            SHA1_Final((s32)arg0 + TLS_SHA1_CTX, buf + 1);
-            MD5_Init((s32)arg0 + TLS_MD5_CTX);
-            MD5_Update((s32)arg0 + TLS_MD5_CTX, (s32)arg0 + TLS_MASTER_SECRET, 0x30);
-            MD5_Update((s32)arg0 + TLS_MD5_CTX, buf + 1, 0x14);
-            MD5_Final((s32)arg0 + TLS_MD5_CTX, base + off);
+            SHA1_Update((s32)tls + TLS_SHA1_CTX, (s32)tls + TLS_MASTER_SECRET, 0x30);
+            SHA1_Update((s32)tls + TLS_SHA1_CTX, (s32)tls + TLS_RANDOM_B, 0x20);
+            SHA1_Update((s32)tls + TLS_SHA1_CTX, (s32)tls + TLS_RANDOM_A, 0x20);
+            SHA1_Final((s32)tls + TLS_SHA1_CTX, buf + 1);
+            MD5_Init((s32)tls + TLS_MD5_CTX);
+            MD5_Update((s32)tls + TLS_MD5_CTX, (s32)tls + TLS_MASTER_SECRET, 0x30);
+            MD5_Update((s32)tls + TLS_MD5_CTX, buf + 1, 0x14);
+            MD5_Final((s32)tls + TLS_MD5_CTX, base + off);
             off += 0x10;
             i++;
         } while (off < (w + h + t) * 2);
     }
-    if (M2C_FIELD(arg0, u8 *, TLS_SERVER_SIDE) != 0) {
-        base = (s32)arg0 + TLS_KEY_BLOCK;
-        M2C_FIELD(arg0, s32 *, TLS_MAC_KEY_IN) = base;
-        M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_IN) = base + 2 * w;
+    if (M2C_FIELD(tls, u8 *, TLS_SERVER_SIDE) != 0) {
+        base = (s32)tls + TLS_KEY_BLOCK;
+        M2C_FIELD(tls, s32 *, TLS_MAC_KEY_IN) = base;
+        M2C_FIELD(tls, s32 *, TLS_RC4_KEY_IN) = base + 2 * w;
         bw = base + w;
-        M2C_FIELD(arg0, s32 *, TLS_MAC_KEY_OUT) = bw;
+        M2C_FIELD(tls, s32 *, TLS_MAC_KEY_OUT) = bw;
         bt = bw + w;
-        M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_OUT) = bt + h;
+        M2C_FIELD(tls, s32 *, TLS_RC4_KEY_OUT) = bt + h;
     } else {
-        base = (s32)arg0 + TLS_KEY_BLOCK;
-        M2C_FIELD(arg0, s32 *, TLS_MAC_KEY_OUT) = base;
-        M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_OUT) = base + 2 * w;
+        base = (s32)tls + TLS_KEY_BLOCK;
+        M2C_FIELD(tls, s32 *, TLS_MAC_KEY_OUT) = base;
+        M2C_FIELD(tls, s32 *, TLS_RC4_KEY_OUT) = base + 2 * w;
         bw = base + w;
-        M2C_FIELD(arg0, s32 *, TLS_MAC_KEY_IN) = bw;
+        M2C_FIELD(tls, s32 *, TLS_MAC_KEY_IN) = bw;
         bt = bw + w;
-        M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_IN) = bt + h;
+        M2C_FIELD(tls, s32 *, TLS_RC4_KEY_IN) = bt + h;
     }
-    RC4_Init((s32)arg0 + TLS_RC4_IN, M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_IN), 0x10);
-    RC4_Init((s32)arg0 + TLS_RC4_OUT, M2C_FIELD(arg0, s32 *, TLS_RC4_KEY_OUT), 0x10);
+    RC4_Init((s32)tls + TLS_RC4_IN, M2C_FIELD(tls, s32 *, TLS_RC4_KEY_IN), 0x10);
+    RC4_Init((s32)tls + TLS_RC4_OUT, M2C_FIELD(tls, s32 *, TLS_RC4_KEY_OUT), 0x10);
 }
 
 /* Server side of the TLS handshake: decrypt the peer's RSA-encrypted premaster
@@ -237,48 +237,48 @@ s32 TlsVerifyRecordMac(void *channel, u8 *msg) {
     u16 temp_r0;
 
     dataLen = TlsDecryptRecord((s32)channel,(s32)(msg+5),(msg[3] << 8) + msg[4]);
-    switch (*(u16 *)((u8 *)channel + 0x32)) {
-    case 4:
+    switch (M2C_FIELD(channel, u16 *, TLS_HASH_ALGORITHM)) {
+    case TLS_HASH_MD5:
         dataLen -= 16;
         msg[3]=dataLen>>8;msg[4]=dataLen;
-        MD5_Init(channel + 0x3FC);
-        MD5_Update(channel + 0x3FC, *(void **)((u8 *)channel + 0x1D4), 0x10);
-        MI_CpuFill8(pad, 0x36, 0x30);
-        MD5_Update(channel + 0x3FC, pad, 0x30);
-        MD5_Update(channel + 0x3FC, channel + 0x2E4, 8);
-        MD5_Update(channel + 0x3FC, msg, 1);
-        MD5_Update(channel + 0x3FC, msg + 3, dataLen + 2);
-        MD5_Final(channel + 0x3FC, digest);
-        MD5_Init(channel + 0x3FC);
-        MD5_Update(channel + 0x3FC, *(void **)((u8 *)channel + 0x1D4), 0x10);
-        MI_CpuFill8(pad, 0x5C, 0x30);
-        MD5_Update(channel + 0x3FC, pad, 0x30);
-        MD5_Update(channel + 0x3FC, digest, 0x10);
-        MD5_Final(channel + 0x3FC, digest);
+        MD5_Init((u8 *)channel + TLS_MD5_CTX);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, M2C_FIELD(channel, void **, TLS_MAC_KEY_IN), 0x10);
+        MI_CpuFill8(pad, TLS_HMAC_IPAD, TLS_MD5_PAD_SIZE);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, pad, TLS_MD5_PAD_SIZE);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, (u8 *)channel + TLS_SEQ_IN, 8);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, msg, 1);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, msg + 3, dataLen + 2);
+        MD5_Final((u8 *)channel + TLS_MD5_CTX, digest);
+        MD5_Init((u8 *)channel + TLS_MD5_CTX);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, M2C_FIELD(channel, void **, TLS_MAC_KEY_IN), 0x10);
+        MI_CpuFill8(pad, TLS_HMAC_OPAD, TLS_MD5_PAD_SIZE);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, pad, TLS_MD5_PAD_SIZE);
+        MD5_Update((u8 *)channel + TLS_MD5_CTX, digest, 0x10);
+        MD5_Final((u8 *)channel + TLS_MD5_CTX, digest);
         digestSize=16;
         break;
-    case 5:
+    case TLS_HASH_SHA1:
         dataLen -= 20;
         msg[3]=dataLen>>8;msg[4]=dataLen;
-        SHA1_Init(channel + 0x348);
-        SHA1_Update(channel + 0x348, *(void **)((u8 *)channel + 0x1D4), 0x14);
-        MI_CpuFill8(pad, 0x36, 0x28);
-        SHA1_Update(channel + 0x348, pad, 0x28);
-        SHA1_Update(channel + 0x348, channel + 0x2E4, 8);
-        SHA1_Update(channel + 0x348, msg, 1);
-        SHA1_Update(channel + 0x348, msg + 3, dataLen + 2);
-        SHA1_Final(channel + 0x348, digest);
-        SHA1_Init(channel + 0x348);
-        SHA1_Update(channel + 0x348, *(void **)((u8 *)channel + 0x1D4), 0x14);
-        MI_CpuFill8(pad, 0x5C, 0x28);
-        SHA1_Update(channel + 0x348, pad, 0x28);
-        SHA1_Update(channel + 0x348, digest, 0x14);
-        SHA1_Final(channel + 0x348, digest);
+        SHA1_Init((u8 *)channel + TLS_SHA1_CTX);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, M2C_FIELD(channel, void **, TLS_MAC_KEY_IN), 0x14);
+        MI_CpuFill8(pad, TLS_HMAC_IPAD, TLS_SHA1_PAD_SIZE);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, pad, TLS_SHA1_PAD_SIZE);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, (u8 *)channel + TLS_SEQ_IN, 8);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, msg, 1);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, msg + 3, dataLen + 2);
+        SHA1_Final((u8 *)channel + TLS_SHA1_CTX, digest);
+        SHA1_Init((u8 *)channel + TLS_SHA1_CTX);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, M2C_FIELD(channel, void **, TLS_MAC_KEY_IN), 0x14);
+        MI_CpuFill8(pad, TLS_HMAC_OPAD, TLS_SHA1_PAD_SIZE);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, pad, TLS_SHA1_PAD_SIZE);
+        SHA1_Update((u8 *)channel + TLS_SHA1_CTX, digest, 0x14);
+        SHA1_Final((u8 *)channel + TLS_SHA1_CTX, digest);
         digestSize=20;
         break;
     }
-    if(ByteCompareN(msg+5+dataLen,digest,digestSize))M2C_FIELD(channel,u8*,0x455)=9;
-    IncrementBe64(channel+0x2EC);
+    if(ByteCompareN(msg+5+dataLen,digest,digestSize))M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;
+    IncrementBe64((u8 *)channel + TLS_SEQ_IN + 8);
     return dataLen+5;
 }
 
@@ -409,37 +409,37 @@ void TlsProcessRecord(void *channel, void *msg) {
  }
  payload=(u8 *)msg+TLS_RECORD_HEADER;remaining-=TLS_RECORD_HEADER;
  switch(contentType){
- case 20:
- if(M2C_FIELD(channel,s32 *,TLS_MAC_KEY_IN)==0) M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;
- else {MI_CpuFill8(channel+TLS_SEQ_IN,0,8);M2C_FIELD(channel,u8 *,TLS_STATE)=7;}
- break;
- case 21: if(payload[0]==2)M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
- case 22:
- do{
- s32 handshakeType=payload[0];
- length=((payload[1]<<16)+(payload[2]<<8))+payload[3];payload+=4;
- switch(handshakeType){
- case 1: if(M2C_FIELD(channel,u8 *,TLS_SERVER_SIDE)!=0 && state==0)TlsProcessClientHello(channel,payload);break;
- case 16:TlsProcessClientKeyExchange(channel,(M2C_UNK)payload);break;
- case 2:TlsProcessServerHello(channel,payload);break;
- case 11:TlsProcessCertificate(channel,payload);M2C_FIELD(channel,u8 *,TLS_CLIENT_CERT_REQUESTED)=0;break;
- case 13:M2C_FIELD(channel,u8 *,TLS_CLIENT_CERT_REQUESTED)=1;break;
- case 14:M2C_FIELD(channel,u8 *,TLS_STATE)=4;break;
- case 20:TlsProcessFinished(channel,(M2C_UNK)payload);break;
- default:M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
- }
- TlsUpdateHandshakeHash(channel,payload-4,length+4);payload+=length;remaining-=length+4;
- if(remaining==0)break;
- state=M2C_FIELD(channel,u8 *,TLS_STATE);
- }while(state!=TLS_STATE_ERROR);
- break;
- case 23:
- M2C_FIELD(channel,void **,TLS_PENDING_RECORD)=msg;
- M2C_FIELD(channel,s32 *,TLS_PENDING_READ)=TLS_RECORD_HEADER;
- M2C_FIELD(channel,u32 *,TLS_PENDING_SIZE)=remaining+TLS_RECORD_HEADER;
- M2C_FIELD(channel,u8 *,TLS_PENDING_KEEP)=1;return;
- default:M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
- }
+  case TLS_CONTENT_CHANGE_CIPHER_SPEC:
+  if(M2C_FIELD(channel,s32 *,TLS_MAC_KEY_IN)==0) M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;
+  else {MI_CpuFill8(channel+TLS_SEQ_IN,0,8);M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_CHANGE_CIPHER_SPEC;}
+  break;
+  case TLS_CONTENT_ALERT: if(payload[0]==2)M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
+  case TLS_CONTENT_HANDSHAKE:
+  do{
+  s32 handshakeType=payload[0];
+  length=((payload[1]<<16)+(payload[2]<<8))+payload[3];payload+=4;
+  switch(handshakeType){
+  case TLS_HANDSHAKE_CLIENT_HELLO: if(M2C_FIELD(channel,u8 *,TLS_SERVER_SIDE)!=0 && state==0)TlsProcessClientHello(channel,payload);break;
+  case TLS_HANDSHAKE_CLIENT_KEY_EXCHANGE:TlsProcessClientKeyExchange(channel,(M2C_UNK)payload);break;
+  case TLS_HANDSHAKE_SERVER_HELLO:TlsProcessServerHello(channel,payload);break;
+  case TLS_HANDSHAKE_CERTIFICATE:TlsProcessCertificate(channel,payload);M2C_FIELD(channel,u8 *,TLS_CLIENT_CERT_REQUESTED)=0;break;
+  case TLS_HANDSHAKE_CERTIFICATE_REQUEST:M2C_FIELD(channel,u8 *,TLS_CLIENT_CERT_REQUESTED)=1;break;
+  case TLS_HANDSHAKE_SERVER_HELLO_DONE:M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_SERVER_HELLO_DONE;break;
+  case TLS_HANDSHAKE_FINISHED:TlsProcessFinished(channel,(M2C_UNK)payload);break;
+  default:M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
+  }
+  TlsUpdateHandshakeHash(channel,payload-4,length+4);payload+=length;remaining-=length+4;
+  if(remaining==0)break;
+  state=M2C_FIELD(channel,u8 *,TLS_STATE);
+  }while(state!=TLS_STATE_ERROR);
+  break;
+  case TLS_CONTENT_APPLICATION_DATA:
+  M2C_FIELD(channel,void **,TLS_PENDING_RECORD)=msg;
+  M2C_FIELD(channel,s32 *,TLS_PENDING_READ)=TLS_RECORD_HEADER;
+  M2C_FIELD(channel,u32 *,TLS_PENDING_SIZE)=remaining+TLS_RECORD_HEADER;
+  M2C_FIELD(channel,u8 *,TLS_PENDING_KEEP)=1;return;
+  default:M2C_FIELD(channel,u8 *,TLS_STATE)=TLS_STATE_ERROR;break;
+  }
  gFree[0](msg);
 }
 

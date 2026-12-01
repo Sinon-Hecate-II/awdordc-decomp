@@ -84,10 +84,10 @@ void Ov001_MD5Digest(u8 *digest, s32 data, u32 length) {
  * counter scaled by the tick-to-millisecond divisor. */
 s32 WhGetTime(void) {
     u64 GetSystemTick(void);
-    u64 U64Divide(u64, u64);
+    u64 _ll_udiv(u64, u64);
     u64 ticks = GetSystemTick();
 
-    return (s32)U64Divide(ticks << 6, TICKS_TO_MS_DIVISOR);
+    return (s32)_ll_udiv(ticks << 6, TICKS_TO_MS_DIVISOR);
 }
 
 #pragma thumb on

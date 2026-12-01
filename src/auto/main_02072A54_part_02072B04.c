@@ -1,0 +1,73 @@
+/* Split from main_02072A54.c; original range 0x02072B04–0x02072B20. */
+#include "common.h"
+#include "cpp_exception.h"
+typedef struct { u8 type:5; } RuntimeType;
+
+/* The exception-lookup context shared by __FindExceptionTable and the landing-pad
+ * lookup.  __FindExceptionTable fills the table range; the lookup then records the
+ * enclosing function, its language-specific data area (LSDA) and the landing pad,
+ * which the unwinder walks from there. */
+#define EXC_LOOKUP_FUNC_START  0x00 /* u32 address of the function containing the PC */
+#define EXC_LOOKUP_LSDA        0x04 /* void *language-specific data area of that function */
+#define EXC_LOOKUP_LANDING_PAD 0x08 /* void *landing pad the PC maps to */
+#define EXC_LOOKUP_TABLE_START 0x0C /* u32 *start of the exception table */
+#define EXC_LOOKUP_TABLE_END   0x10 /* u32 *end of the exception table */
+#define EXC_TABLE_ENTRY_SIZE   12   /* bytes per exception table entry */
+#define EXC_ENTRY_INLINE_LSDA  0x01 /* entry word 1 bit 0: the LSDA follows inline at entry+8 */
+
+s32 SemihostingReadChar(void);
+
+s32 func_02072a68(void);
+
+/* Console input hook of the MSL stdio streams: read up to *count characters into
+ * `buffer`, stopping after a carriage return or line feed, and store the number
+ * of characters consumed back into *count.  `handle` is not used. */
+s32 __read_console(s32 handle, u8 *buffer, u32 *count);
+
+/* Console output hook of the MSL stdio streams: send each of the *count
+ * characters in `buffer` through the per-character hook.  `handle` is not used. */
+s32 __write_console(s32 handle, u8 *buffer, u32 *count);
+
+/* Console close hook of the MSL stdio streams: the semihosting console needs no
+ * teardown, so closing always succeeds.  `handle` is not used. */
+s32 __close_console(s32 handle);
+
+s32 SaveContext(void *buf) {
+    /* save context */
+    /* can't express stmia of registers in C directly */
+    return 0;
+}
+
+#pragma opt_common_subs off
+/* Decode one signed compact value of a CodeWarrior exception table: the same
+ * encoding as DecodeExceptionValue, but the first byte is signed, so the value
+ * is sign-extended and can be negative (it is used for offsets). Returns the
+ * cursor just past the value. */
+void *DecodeExceptionSignedValue(void *cursor, s32 *out);
+#pragma opt_common_subs off
+/* Decode one compact value of a CodeWarrior exception table: bits 0..2 of the
+ * first byte say how many bytes follow (none, one, two or three), the first
+ * byte's other bits are the value's high bits and the following bytes are
+ * little-endian. Returns the cursor just past the value. */
+void *DecodeExceptionValue(u8 *cursor,u32 *out);
+#pragma opt_common_subs reset
+/* Binary-search the sorted C++ exception table of `count` entries for the entry
+ * whose [start, start + (range & ~1)] covers `addr`; returns it, or NULL. */
+void *FindExceptionTableEntry(u32 *table,s32 count,u32 addr);
+
+/* Find the exception table entry that covers the program counter `pc` and resolve
+   its landing pad: record the enclosing function and its language-specific data
+   area in the lookup context, then walk the LSDA's delta-encoded call-site table
+   for the site containing the PC and set the landing pad to that site's offset. */
+void FindExceptionTableHandler(s32 pc, void *ctx);
+
+/* The 5-bit opcode of the exception-handling token's current byte (the byte the
+ * token's cursor at +0x08 points at); 0 when the token has no cursor. */
+u8 GetExceptionOpcode(void *token);
+
+#pragma push
+#pragma opt_common_subs off
+s32 func_02072dc0(void *arg0);
+#pragma pop
+void func_02073148(s32 arg0, void *arg1, s32 arg2);
+

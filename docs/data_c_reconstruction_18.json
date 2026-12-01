@@ -1,0 +1,418 @@
+{
+  "new_units": [
+    [
+      "src/auto/battle_data_data_ov000_021b5480.c",
+      35345536,
+      35345568
+    ],
+    [
+      "src/auto/battle_data_gUnitProductionTerrain.c",
+      35345568,
+      35345600
+    ],
+    [
+      "src/auto/battle_data_gTerrainIsProperty.c",
+      35345600,
+      35345632
+    ],
+    [
+      "src/auto/battle_data_gSpecialMoveTerrain.c",
+      35345632,
+      35345664
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5500.c",
+      35345664,
+      35345696
+    ],
+    [
+      "src/auto/battle_data_gPropertyIncomeKinds.c",
+      35345696,
+      35345728
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5540.c",
+      35345728,
+      35345760
+    ],
+    [
+      "src/auto/battle_data_gTerrainDefenseStars.c",
+      35345760,
+      35345792
+    ],
+    [
+      "src/auto/battle_data_gProductionSiteTerrain.c",
+      35345792,
+      35345824
+    ],
+    [
+      "src/auto/battle_data_gTerrainPropertyType.c",
+      35345824,
+      35345856
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b55c0.c",
+      35345856,
+      35345888
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b55e0.c",
+      35345888,
+      35345920
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5600.c",
+      35345920,
+      35345952
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5620.c",
+      35345952,
+      35345984
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5640.c",
+      35345984,
+      35346016
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5660.c",
+      35346016,
+      35346048
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5680.c",
+      35346048,
+      35346080
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b56a0.c",
+      35346080,
+      35346112
+    ],
+    [
+      "src/auto/battle_data_gTerrainPropertyFlags.c",
+      35346112,
+      35346144
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b56e0.c",
+      35346144,
+      35346464
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5820.c",
+      35346464,
+      35346784
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5960.c",
+      35346784,
+      35347104
+    ],
+    [
+      "src/auto/battle_data_data_ov000_021b5aa0.c",
+      35347104,
+      35347424
+    ],
+    [
+      "src/auto/battle_data_gUnitKindTargetClass.c",
+      35347424,
+      35347452
+    ],
+    [
+      "src/auto/battle_data_unit_kind_records.c",
+      35347452,
+      35350476
+    ]
+  ],
+  "tables": [
+    {
+      "symbol": "data_ov000_021b5480",
+      "address": "0x021B5480",
+      "size": 32,
+      "description": "Terrain-indexed lookup; field meaning not established. Do not infer its purpose from the values alone."
+    },
+    {
+      "symbol": "gUnitProductionTerrain",
+      "address": "0x021B54A0",
+      "size": 32,
+      "description": "Transport-drop terrain mask: CanDropCarriedUnit tests it when the carrier has movement type 7. Legacy name retained; not a production-site mask."
+    },
+    {
+      "symbol": "gTerrainIsProperty",
+      "address": "0x021B54C0",
+      "size": 32,
+      "description": "Nonzero for property-like terrain kinds 15 through 24; this includes the missile silo."
+    },
+    {
+      "symbol": "gSpecialMoveTerrain",
+      "address": "0x021B54E0",
+      "size": 32,
+      "description": "Special movement search: nonzero terrain entries have cost 1, others are blocked."
+    },
+    {
+      "symbol": "data_ov000_021b5500",
+      "address": "0x021B5500",
+      "size": 32,
+      "description": "AI property candidate category; func_ov000_0217de64 rejects zero and copies nonzero category into the candidate record. Category meanings not fully established."
+    },
+    {
+      "symbol": "gPropertyIncomeKinds",
+      "address": "0x021B5520",
+      "size": 32,
+      "description": "Nonzero for terrain kinds counted when awarding property income."
+    },
+    {
+      "symbol": "data_ov000_021b5540",
+      "address": "0x021B5540",
+      "size": 32,
+      "description": "Always-excluded terrain kinds for IsTerrainExcludedForPlayer, independent of property ownership."
+    },
+    {
+      "symbol": "gTerrainDefenseStars",
+      "address": "0x021B5560",
+      "size": 32,
+      "description": "Number of defense stars indexed by terrain kind (low five bits of a map tile)."
+    },
+    {
+      "symbol": "gProductionSiteTerrain",
+      "address": "0x021B5580",
+      "size": 32,
+      "description": "Nonzero for base, airport and port; used by AI production-site search."
+    },
+    {
+      "symbol": "gTerrainPropertyType",
+      "address": "0x021B55A0",
+      "size": 32,
+      "description": "Production category: 0 not a production site, 1 land/base, 2 air/airport, 3 naval/port."
+    },
+    {
+      "symbol": "data_ov000_021b55c0",
+      "address": "0x021B55C0",
+      "size": 32,
+      "description": "Terrain-indexed lookup; field meaning not established. Do not infer its purpose from the values alone."
+    },
+    {
+      "symbol": "data_ov000_021b55e0",
+      "address": "0x021B55E0",
+      "size": 32,
+      "description": "Per-terrain turn fuel cost table used by naval-unit records (+0x5C)."
+    },
+    {
+      "symbol": "data_ov000_021b5600",
+      "address": "0x021B5600",
+      "size": 32,
+      "description": "Property mask selected by naval-unit records (+0x58)."
+    },
+    {
+      "symbol": "data_ov000_021b5620",
+      "address": "0x021B5620",
+      "size": 32,
+      "description": "Per-terrain turn fuel cost table used by unit kinds 18 and 19 (+0x5C)."
+    },
+    {
+      "symbol": "data_ov000_021b5640",
+      "address": "0x021B5640",
+      "size": 32,
+      "description": "Property mask selected by unit kinds 18 and 19 (+0x58)."
+    },
+    {
+      "symbol": "data_ov000_021b5660",
+      "address": "0x021B5660",
+      "size": 32,
+      "description": "Per-terrain turn fuel cost table used by air-unit records (+0x5C)."
+    },
+    {
+      "symbol": "data_ov000_021b5680",
+      "address": "0x021B5680",
+      "size": 32,
+      "description": "Property mask selected by air-unit records (+0x58)."
+    },
+    {
+      "symbol": "data_ov000_021b56a0",
+      "address": "0x021B56A0",
+      "size": 32,
+      "description": "Property mask pointed to by land-unit records at +0x58; exact rule semantics require further caller review."
+    },
+    {
+      "symbol": "gTerrainPropertyFlags",
+      "address": "0x021B56C0",
+      "size": 32,
+      "description": "Property eligibility mask used by capture and AI property-count logic (distinct from gTerrainIsProperty)."
+    },
+    {
+      "symbol": "data_ov000_021b56e0",
+      "address": "0x021B56E0",
+      "size": 320,
+      "description": "Movement-cost matrix: 10 movement rows by 32 terrain kinds. -1 means blocked. The exact weather/variant identity is not yet confirmed."
+    },
+    {
+      "symbol": "data_ov000_021b5820",
+      "address": "0x021B5820",
+      "size": 320,
+      "description": "Movement-cost matrix: 10 movement rows by 32 terrain kinds. -1 means blocked. The exact weather/variant identity is not yet confirmed."
+    },
+    {
+      "symbol": "data_ov000_021b5960",
+      "address": "0x021B5960",
+      "size": 320,
+      "description": "Movement-cost matrix: 10 movement rows by 32 terrain kinds. -1 means blocked. The exact weather/variant identity is not yet confirmed."
+    },
+    {
+      "symbol": "data_ov000_021b5aa0",
+      "address": "0x021B5AA0",
+      "size": 320,
+      "description": "Movement-cost matrix: 10 movement rows by 32 terrain kinds. -1 means blocked. The exact weather/variant identity is not yet confirmed."
+    },
+    {
+      "symbol": "gUnitKindTargetClass",
+      "address": "0x021B5BE0",
+      "size": 28,
+      "description": "Target category used by AI candidate selection; 0 sentinel, 1/2/3 class categories. The final extra entry is retained."
+    }
+  ],
+  "unit_record_aliases": [
+    {
+      "name": "gUnitKindBuildCosts",
+      "offset": 4,
+      "size": 2
+    },
+    {
+      "name": "data_ov000_021b5c02",
+      "offset": 6,
+      "size": 2
+    },
+    {
+      "name": "gUnitKindMoveRange",
+      "offset": 8,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindMaxAmmo",
+      "offset": 9,
+      "size": 1
+    },
+    {
+      "name": "data_ov000_021b5c06",
+      "offset": 10,
+      "size": 2
+    },
+    {
+      "name": "gUnitMinAttackRange",
+      "offset": 12,
+      "size": 1
+    },
+    {
+      "name": "gUnitMaxAttackRange",
+      "offset": 13,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindMaxFuel",
+      "offset": 14,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindInfiniteAmmo",
+      "offset": 15,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindClass",
+      "offset": 16,
+      "size": 1
+    },
+    {
+      "name": "data_ov000_021b5c0d",
+      "offset": 17,
+      "size": 1
+    },
+    {
+      "name": "gMovementTypeTable",
+      "offset": 18,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindFlags",
+      "offset": 19,
+      "size": 2
+    },
+    {
+      "name": "data_ov000_021b5c11",
+      "offset": 21,
+      "size": 1
+    },
+    {
+      "name": "data_ov000_021b5c12",
+      "offset": 22,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindDamageTable",
+      "offset": 23,
+      "size": 65
+    },
+    {
+      "name": "data_ov000_021b5c54",
+      "offset": 88,
+      "size": 4
+    },
+    {
+      "name": "gUnitKindFuelCost",
+      "offset": 92,
+      "size": 4
+    },
+    {
+      "name": "gUnitKindCargoCount",
+      "offset": 96,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindLoadClass",
+      "offset": 97,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindLoadMask",
+      "offset": 98,
+      "size": 7
+    },
+    {
+      "name": "gUnitKindSupplyUnit",
+      "offset": 105,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindSupplyFlag",
+      "offset": 106,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindTable",
+      "offset": 107,
+      "size": 2
+    },
+    {
+      "name": "gUnitKindStatusTile",
+      "offset": 109,
+      "size": 1
+    },
+    {
+      "name": "gUnitKindSpriteVariants",
+      "offset": 110,
+      "size": 2
+    },
+    {
+      "name": "gUnitKindInfo",
+      "offset": 112,
+      "size": 656
+    },
+    {
+      "name": "gAiTargetValueTable",
+      "offset": 768,
+      "size": 2256
+    }
+  ],
+  "total_bytes": 4940
+}

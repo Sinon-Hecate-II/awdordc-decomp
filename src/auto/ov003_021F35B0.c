@@ -3,6 +3,13 @@
 #include "ov003_scene.h"
 #include "battle_map.h"
 
+extern M2C_UNK gMapCategoryListTable;
+extern M2C_UNK gOv003BattleSetupObjectClass;
+extern M2C_UNK gOv003BattleSetupMenuVTable;
+extern M2C_UNK gOv003BattleSetupVTable;
+extern M2C_UNK gMapCategoryListItemIds;
+extern void **gCurrentMap;
+
 static inline s32 PanelHasSelection(void *p) {
     switch (M2C_FIELD(p,u8 *,4)) {
     case 1: case 3: case 5: return 1;
@@ -79,7 +86,7 @@ void Ov003_EnterMatchScene(Ov003BattleSetup *setup) {
  * map-list category, and, once the list has a selectable map, resets the map
  * settings and loads the link (or online) overlay.  The switch values are map
  * categories; the item list/count pairs come from the table at
- * data_ov003_0220fca8+0x18 and the list ids from data_ov003_0220fdb8. */
+ * gMapCategoryListTable+0x18 and the list ids from gMapCategoryListItemIds. */
 void Ov003_InitBattleSetup(M2C_UNK layer) {
     void *CreateSpriteObject(M2C_UNK *, M2C_UNK);
     M2C_UNK **MemAlloc(M2C_UNK);
@@ -90,13 +97,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     M2C_UNK MapSettings_CopyToGameSettings(M2C_UNK);
     u32 GetMapCategory();
     void SetOv003SceneState(s32);
-    M2C_UNK SetMapListCategory(s32);
-    extern M2C_UNK data_ov003_0220fca8;
-    extern M2C_UNK data_ov003_0220fcdc;
-    extern M2C_UNK gOv003BattleSetupMenuVTable;
-    extern M2C_UNK gOv003BattleSetupVTable;
-    extern M2C_UNK data_ov003_0220fdb8;
-    M2C_UNK **menu0;
+          M2C_UNK SetMapListCategory(s32);
+      M2C_UNK **menu0;
     M2C_UNK **menu7;
     M2C_UNK **menu12;
     M2C_UNK **menu1;
@@ -133,7 +135,7 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     u8 unusedMode7;
     void *setup;
 
-    setup = CreateSpriteObject(&data_ov003_0220fcdc, layer);
+    setup = CreateSpriteObject(&gOv003BattleSetupObjectClass, layer);
     if (setup != NULL) {
         M2C_FIELD(setup, M2C_UNK **, 0) = &gOv003BattleSetupVTable;
         M2C_FIELD(setup, s8 *, 0x34) = 5;
@@ -157,8 +159,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     case 28:
         menu7 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu7, u8 *, 4) = 7U;
-        M2C_FIELD(menu7, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x27) - 1);
-        M2C_FIELD(menu7, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x26));
+        M2C_FIELD(menu7, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x27) - 1);
+        M2C_FIELD(menu7, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x26));
         M2C_FIELD(menu7, s8 *, 5) = 0;
         SetMapListCategory(7);
         unusedMode7 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -172,8 +174,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     case 6:
         menu1 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu1, u8 *, 4) = 1U;
-        M2C_FIELD(menu1, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1B) - 1);
-        M2C_FIELD(menu1, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1A));
+        M2C_FIELD(menu1, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1B) - 1);
+        M2C_FIELD(menu1, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1A));
         M2C_FIELD(menu1, s8 *, 5) = 0;
         SetMapListCategory(1);
         unusedMode1 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -188,8 +190,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     case 23:
         menu3 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu3, u8 *, 4) = 3U;
-        M2C_FIELD(menu3, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1F) - 1);
-        M2C_FIELD(menu3, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1E));
+        M2C_FIELD(menu3, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1F) - 1);
+        M2C_FIELD(menu3, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1E));
         M2C_FIELD(menu3, s8 *, 5) = 0;
         SetMapListCategory(3);
         unusedMode3 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -203,8 +205,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     case 12:
         menu5 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu5, u8 *, 4) = 5U;
-        M2C_FIELD(menu5, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x23) - 1);
-        M2C_FIELD(menu5, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x22));
+        M2C_FIELD(menu5, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x23) - 1);
+        M2C_FIELD(menu5, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x22));
         M2C_FIELD(menu5, s8 *, 5) = 0;
         SetMapListCategory(5);
         unusedMode5 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -219,8 +221,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
     case 7:
         menu0 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu0, u8 *, 4) = 0U;
-        M2C_FIELD(menu0, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x19) - 1);
-        M2C_FIELD(menu0, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x18));
+        M2C_FIELD(menu0, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x19) - 1);
+        M2C_FIELD(menu0, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x18));
         M2C_FIELD(menu0, s8 *, 5) = 0;
         SetMapListCategory(0);
         unusedMode0 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -235,8 +237,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadLinkOverlay();
         menu2 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu2, u8 *, 4) = 2U;
-        M2C_FIELD(menu2, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1D) - 1);
-        M2C_FIELD(menu2, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x1C));
+        M2C_FIELD(menu2, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1D) - 1);
+        M2C_FIELD(menu2, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x1C));
         M2C_FIELD(menu2, s8 *, 5) = 0;
         SetMapListCategory(2);
         unusedMode2 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -251,8 +253,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadOnlineOverlay();
         menu6 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu6, u8 *, 4) = 6U;
-        M2C_FIELD(menu6, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x25) - 1);
-        M2C_FIELD(menu6, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x24));
+        M2C_FIELD(menu6, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x25) - 1);
+        M2C_FIELD(menu6, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x24));
         M2C_FIELD(menu6, s8 *, 5) = 0;
         SetMapListCategory(6);
         unusedMode6 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -267,8 +269,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadOnlineOverlay();
         menu9 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu9, u8 *, 4) = 9U;
-        M2C_FIELD(menu9, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2B) - 1);
-        M2C_FIELD(menu9, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2A));
+        M2C_FIELD(menu9, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2B) - 1);
+        M2C_FIELD(menu9, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2A));
         M2C_FIELD(menu9, s8 *, 5) = 0;
         SetMapListCategory(9);
         unusedMode9 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -283,8 +285,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadOnlineOverlay();
         menu10 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu10, u8 *, 4) = 0xAU;
-        M2C_FIELD(menu10, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2D) - 1);
-        M2C_FIELD(menu10, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2C));
+        M2C_FIELD(menu10, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2D) - 1);
+        M2C_FIELD(menu10, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2C));
         M2C_FIELD(menu10, s8 *, 5) = 0;
         SetMapListCategory(10);
         unusedMode10 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -299,8 +301,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadOnlineOverlay();
         menu11 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu11, u8 *, 4) = 0xBU;
-        M2C_FIELD(menu11, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2F) - 1);
-        M2C_FIELD(menu11, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x2E));
+        M2C_FIELD(menu11, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2F) - 1);
+        M2C_FIELD(menu11, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x2E));
         M2C_FIELD(menu11, s8 *, 5) = 0;
         SetMapListCategory(11);
         unusedMode11 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -315,8 +317,8 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
         LoadOnlineOverlay();
         menu12 = M2C_FIELD(setup, M2C_UNK ***, 0x40);
         M2C_FIELD(menu12, u8 *, 4) = 0xCU;
-        M2C_FIELD(menu12, s8 *, 6) = (s8) (M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x31) - 1);
-        M2C_FIELD(menu12, void **, 8) = (void *) ((u8 *)&data_ov003_0220fdb8 + M2C_FIELD(&data_ov003_0220fca8, u8 *, 0x30));
+        M2C_FIELD(menu12, s8 *, 6) = (s8) (M2C_FIELD(&gMapCategoryListTable, u8 *, 0x31) - 1);
+        M2C_FIELD(menu12, void **, 8) = (void *) ((u8 *)&gMapCategoryListItemIds + M2C_FIELD(&gMapCategoryListTable, u8 *, 0x30));
         M2C_FIELD(menu12, s8 *, 5) = 0;
         SetMapListCategory(12);
         unusedMode12 = M2C_FIELD(M2C_FIELD(setup, M2C_UNK ***, 0x40), u8 *, 4);
@@ -333,9 +335,7 @@ void Ov003_InitBattleSetup(M2C_UNK layer) {
 }
 
 /* Tear down the battle setup, restore its scene state, and free its owned buffers and menu. */
-void *DestroyOv003BattleSetup(Ov003BattleSetup *setup) {
-    extern M2C_UNK gOv003BattleSetupVTable;
-    extern void **gCurrentMap;
+void *Ov003BattleSetup_Delete(Ov003BattleSetup *setup) {
     s32 GetMapRecordBuffer(void);
     void DoesMapRecordMatchBuffer(u16, s32);
     void SetOv003SceneState(s32);
@@ -402,8 +402,6 @@ s32 Ov003BattleSetupMenu_Delete(s32 menu) {
 
 /* Tears down / reinitialises an object: swaps its vtable, refreshes display-related state, checks its mode and either re-enters mode 4 or does a soft reset, then releases resources and invokes its destructor. */
 void *Ov003BattleSetup_Destroy(void *obj) {
-    extern M2C_UNK gOv003BattleSetupVTable;
-    extern void **gCurrentMap;
     s32 GetMapRecordBuffer(void);
     void DoesMapRecordMatchBuffer(u16, s32);
     void SetOv003SceneState(s32);

@@ -17,40 +17,40 @@ void MarkUnitAttackRangeCells(u8 *arg0) {
  s16 x,y;
  s32 left,top,right,bottom,xx,yy,d,range;
  u16 *bounds;
- for(y=0;y<M2C_FIELD(*gCurrentMap,u16 *,0x5146);y++) {
-  for(x=0;x<M2C_FIELD(*gCurrentMap,u16 *,0x5144);x++) {
-   s32 v=M2C_FIELD(*gCurrentMap+y*4,s8 **,0x52e8)[x];
-   if(v<0 || v==0x40) continue;
-   if(v!=0 && ((u8 *)*gCurrentMap+x)[M2C_FIELD(*gCurrentMap+y*2,u16 *,0x3758)]!=0) continue;
+ for(y=0;y<M2C_FIELD(*gCurrentMap,u16 *,MAP_HEIGHT);y++) {
+  for(x=0;x<M2C_FIELD(*gCurrentMap,u16 *,MAP_WIDTH);x++) {
+   s32 v=M2C_FIELD(*gCurrentMap+y*4,s8 **,MAP_GRID)[x];
+   if(v<0 || v==MAP_GRID_TAKEN) continue;
+   if(v!=0 && ((u8 *)*gCurrentMap+x)[M2C_FIELD(*gCurrentMap+y*2,u16 *,MAP_ROW_OFFSETS)]!=0) continue;
    left=x-GetUnitAttackRangeMax(arg0)<0?0:x-GetUnitAttackRangeMax(arg0);
    top=y-GetUnitAttackRangeMax(arg0)<0?0:y-GetUnitAttackRangeMax(arg0);
-   bounds=(u16 *)(*gCurrentMap+0x5120); range=GetUnitAttackRangeMax(arg0);
-  if(x+range>=bounds[0x12]-1) right=M2C_FIELD(*gCurrentMap,u16 *,0x5144)-1; else right=x+GetUnitAttackRangeMax(arg0);
-   bounds=(u16 *)(*gCurrentMap+0x5120); range=GetUnitAttackRangeMax(arg0);
-  if(y+range>=bounds[0x13]-1) bottom=M2C_FIELD(*gCurrentMap,u16 *,0x5146)-1; else bottom=y+GetUnitAttackRangeMax(arg0);
+   bounds=(u16 *)(*gCurrentMap+MAP_NAME); range=GetUnitAttackRangeMax(arg0);
+  if(x+range>=bounds[0x12]-1) right=M2C_FIELD(*gCurrentMap,u16 *,MAP_WIDTH)-1; else right=x+GetUnitAttackRangeMax(arg0);
+   bounds=(u16 *)(*gCurrentMap+MAP_NAME); range=GetUnitAttackRangeMax(arg0);
+  if(y+range>=bounds[0x13]-1) bottom=M2C_FIELD(*gCurrentMap,u16 *,MAP_HEIGHT)-1; else bottom=y+GetUnitAttackRangeMax(arg0);
    for(yy=top;yy<=bottom;yy++) for(xx=left;xx<=right;xx++) {
     d=0;
     if(x-xx>0) d+=x-xx; else d+=xx-x;
     if(y-yy>0) d+=y-yy; else d+=yy-y;
-    if(d<gUnitKindStats[((u32)(arg0[0]<<26)>>26)*0x70+0xc] || d>GetUnitAttackRangeMax(arg0)) continue;
-    if(M2C_FIELD(*gCurrentMap+yy*4,s8 **,0x52e8)[xx]>=0 && (M2C_FIELD(*gCurrentMap+yy*4,s8 **,0x52e8)[xx]&0x40)) continue;
-    M2C_FIELD(*gCurrentMap+yy*4,s8 **,0x52e8)[xx]++;
-    M2C_FIELD(*gCurrentMap+yy*4,s8 **,0x52e8)[xx]|=0x40;
+    if(d<gUnitKindStats[((u32)(arg0[MAP_UNIT_KIND]<<26)>>26)*UNIT_KIND_STATS_SIZE+UNIT_KIND_STATS_MIN_RANGE] || d>GetUnitAttackRangeMax(arg0)) continue;
+    if(M2C_FIELD(*gCurrentMap+yy*4,s8 **,MAP_GRID)[xx]>=0 && (M2C_FIELD(*gCurrentMap+yy*4,s8 **,MAP_GRID)[xx]&MAP_GRID_TAKEN)) continue;
+    M2C_FIELD(*gCurrentMap+yy*4,s8 **,MAP_GRID)[xx]++;
+    M2C_FIELD(*gCurrentMap+yy*4,s8 **,MAP_GRID)[xx]|=MAP_GRID_TAKEN;
    }
   }
  }
- for(y=0;y<M2C_FIELD(*gCurrentMap,u16 *,0x5146);y++) for(x=0;x<M2C_FIELD(*gCurrentMap,u16 *,0x5144);x++)
- if(!(M2C_FIELD(*gCurrentMap+y*4,s8 **,0x52e8)[x]&0x40)) M2C_FIELD(*gCurrentMap+y*4,s8 **,0x52e8)[x]=-1;
+ for(y=0;y<M2C_FIELD(*gCurrentMap,u16 *,MAP_HEIGHT);y++) for(x=0;x<M2C_FIELD(*gCurrentMap,u16 *,MAP_WIDTH);x++)
+ if(!(M2C_FIELD(*gCurrentMap+y*4,s8 **,MAP_GRID)[x]&MAP_GRID_TAKEN)) M2C_FIELD(*gCurrentMap+y*4,s8 **,MAP_GRID)[x]=-1;
 }
 #pragma opt_strength_reduction on
 void FillMapGridDiamond(s16 x, s16 y, s16 radius, s32 value) {
     extern void **gCurrentMap;
     s16 dy, row, col;
     for (dy = -radius, row = y - radius; row <= y + radius; row++, dy++) {
-        if (row >= 0 && row < M2C_FIELD(*gCurrentMap, u16 *, 0x5146)) {
+        if (row >= 0 && row < M2C_FIELD(*gCurrentMap, u16 *, MAP_HEIGHT)) {
             for (col = x - radius + (dy < 0 ? -dy : dy); col <= x + radius - (dy < 0 ? -dy : dy); col++) {
-                if (col >= 0 && col < M2C_FIELD(*gCurrentMap, u16 *, 0x5144)) {
-                    ((s8 **)((u8 *)*gCurrentMap + 0x52E8))[row][col] = (s8) value;
+                if (col >= 0 && col < M2C_FIELD(*gCurrentMap, u16 *, MAP_WIDTH)) {
+                    ((s8 **)((u8 *)*gCurrentMap + MAP_GRID))[row][col] = (s8) value;
                 }
             }
         }
@@ -66,7 +66,7 @@ void MarkUnitAttackRing(s32 x, s32 y, u8 *unit) {
     extern u8 gUnitMinAttackRange;
     FillMapGridDiamond((s16)x, (s16)y, (s16)GetUnitAttackRangeMax(unit), MAP_GRID_TAKEN);
     if (GetUnitAttackRangeMax(unit) == 1) return;
-    FillMapGridDiamond((s16)x, (s16)y, (s16)(*(&gUnitMinAttackRange + (((u32)(*unit << 26) >> 26) * 0x70)) - 1), -1);
+    FillMapGridDiamond((s16)x, (s16)y, (s16)(*(&gUnitMinAttackRange + (((u32)(unit[MAP_UNIT_KIND] << 26) >> 26) * UNIT_KIND_STATS_SIZE)) - 1), -1);
 }
 
 /* Build the move range of `player`'s units: point the map's active player at it,
@@ -117,7 +117,7 @@ void MarkUnitAttackRingCells(s32 x, s32 y, u8 *unit) {
     s32 GetUnitAttackRangeMax(u8 *);
     extern u8 gUnitMinAttackRange;
     FillMapGridDiamondByRows((u16)x, (u16)y, (u16)GetUnitAttackRangeMax(unit), 0);
-    FillMapGridDiamondByRows((u16)x, (u16)y, (u16)(*(&gUnitMinAttackRange + (((u32)(*unit << 26) >> 26) * UNIT_KIND_STATS_SIZE)) - 1), -1);
+    FillMapGridDiamondByRows((u16)x, (u16)y, (u16)(*(&gUnitMinAttackRange + (((u32)(unit[MAP_UNIT_KIND] << 26) >> 26) * UNIT_KIND_STATS_SIZE)) - 1), -1);
 }
 
 /* Clears the movement-direction marker of each of the four tiles beside (x, y)
@@ -133,12 +133,12 @@ void ClearAdjacentMoveDirs(s32 x, s32 y) {
 #pragma opt_common_subs off
 #pragma opt_strength_reduction off
 /* Trace a path of movement directions from tile (x,y). At each step it reads the
- * direction stored in the map's per-row direction grids (0x52e8 for the current
- * row, 0x52e4/0x52ec for the row above/below, plus the neighbour cells for
- * left/right), picks the direction with the lowest cost and breaks ties with a
+ * direction stored in the map's per-row direction grids (MAP_GRID for the current
+ * row, MAP_GRID_ROW_PREV/NEXT for the row above/below, plus the neighbour cells
+ * for left/right), picks the direction with the lowest cost and breaks ties with a
  * random pick, records it in dirPath, and advances. Stops when the current cell's
  * direction is 0; then reverses the recorded turn list and caps it with 4
- * (ReverseMovePath). The starting cell's direction is also copied to map+0x52d5. */
+ * (ReverseMovePath). The starting cell's direction is also copied to MAP_CURSOR_DIR. */
 void BuildMovePathForTile(s32 x, s32 y, s8 *dirPath) {
     void ReverseMovePath(s8 *, s8 *);
     extern void **gCurrentMap;
@@ -153,19 +153,19 @@ void BuildMovePathForTile(s32 x, s32 y, s8 *dirPath) {
     s32 map;
     s8 *row;
     start = dirPath;
-    M2C_FIELD(*gCurrentMap, s8 *, 0x52d5) = M2C_FIELD(*gCurrentMap + y * 4, s8 **, 0x52e8)[x];
+    M2C_FIELD(*gCurrentMap, s8 *, MAP_CURSOR_DIR) = M2C_FIELD(*gCurrentMap + y * 4, s8 **, MAP_GRID)[x];
     dir = 0;
     map = (s32)*gCurrentMap;
-    row = M2C_FIELD(map + (y << 2), s8 **, 0x52e8) + x;
+    row = M2C_FIELD(map + (y << 2), s8 **, MAP_GRID) + x;
     while (*row != 0) {
-        if (x + 1 == M2C_FIELD(map, u16 *, 0x5144)) costs[0] = 255;
+        if (x + 1 == M2C_FIELD(map, u16 *, MAP_WIDTH)) costs[0] = 255;
         else costs[0] = (u8)row[1];
         if (x == 0) costs[1] = 255;
         else costs[1] = (u8)row[-1];
-        if (y + 1 == M2C_FIELD(map, u16 *, 0x5146)) costs[3] = 255;
-        else costs[3] = M2C_FIELD(map + y * 4, u8 **, 0x52ec)[x];
+        if (y + 1 == M2C_FIELD(map, u16 *, MAP_HEIGHT)) costs[3] = 255;
+        else costs[3] = M2C_FIELD(map + y * 4, u8 **, MAP_GRID_ROW_NEXT)[x];
         if (y == 0) costs[2] = 255;
-        else costs[2] = M2C_FIELD(map + y * 4, u8 **, 0x52e4)[x];
+        else costs[2] = M2C_FIELD(map + y * 4, u8 **, MAP_GRID_ROW_PREV)[x];
         count = 0;
         min = 256;
         for (i = 0; i < 4; i++) {
@@ -183,7 +183,7 @@ void BuildMovePathForTile(s32 x, s32 y, s8 *dirPath) {
         *dirPath++ = dir;
         switch (dir) { case 0: x++; break; case 1: x--; break; case 3: y++; break; case 2: y--; break; }
         map = (s32)*gCurrentMap;
-        row = M2C_FIELD(map + (y << 2), s8 **, 0x52e8) + x;
+        row = M2C_FIELD(map + (y << 2), s8 **, MAP_GRID) + x;
     }
     ReverseMovePath(start, dirPath);
 }

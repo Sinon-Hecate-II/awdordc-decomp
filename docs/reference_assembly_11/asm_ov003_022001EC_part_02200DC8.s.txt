@@ -1,0 +1,35 @@
+/* YW2E assembly reconstruction. Original C draft is retained separately.
+ * This file preserves instructions and symbolic references; it is not a matched C implementation. */
+    .syntax unified
+
+
+    .text
+    .global Ov003_SelectSetupMenuEntry
+
+    .arm
+    .type Ov003_SelectSetupMenuEntry, %function
+Ov003_SelectSetupMenuEntry:
+    push {r3, r4, r5, lr}
+    mov r4, r1
+    mov r5, r0
+    cmp r4, #0x8
+    strblo r4, [r5, #0x6]
+    blo .L_02200e0c
+    bne .L_02200e0c
+    ldrb r0, [r5, #0x6]
+    mov r1, #0x4
+    bl Modulo
+    add r1, r5, r4, lsl #0x2
+    and r3, r0, #0xff
+    ldr r0, [r1, #0xe8]
+    add r2, r3, #0x4
+    strh r2, [r0, #0x68]
+    ldr r0, [r1, #0xe8]
+    strh r3, [r0, #0x6a]
+.L_02200e0c:
+    mov r0, r4
+    bl FindObjectByZ
+    str r0, [r5, #0x10c]
+    pop {r3, r4, r5, pc}
+
+.size Ov003_SelectSetupMenuEntry, 84

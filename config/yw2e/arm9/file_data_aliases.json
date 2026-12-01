@@ -1,0 +1,335 @@
+{
+  "src/auto/battle_data_unit_kind_records.c": {
+    "base": "gUnitKindStats",
+    "size": 3024,
+    "aliases": [
+      {
+        "name": "gUnitKindBuildCosts",
+        "offset": 4,
+        "size": 2
+      },
+      {
+        "name": "data_ov000_021b5c02",
+        "offset": 6,
+        "size": 2
+      },
+      {
+        "name": "gUnitKindMoveRange",
+        "offset": 8,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindMaxAmmo",
+        "offset": 9,
+        "size": 1
+      },
+      {
+        "name": "data_ov000_021b5c06",
+        "offset": 10,
+        "size": 2
+      },
+      {
+        "name": "gUnitMinAttackRange",
+        "offset": 12,
+        "size": 1
+      },
+      {
+        "name": "gUnitMaxAttackRange",
+        "offset": 13,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindMaxFuel",
+        "offset": 14,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindInfiniteAmmo",
+        "offset": 15,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindClass",
+        "offset": 16,
+        "size": 1
+      },
+      {
+        "name": "data_ov000_021b5c0d",
+        "offset": 17,
+        "size": 1
+      },
+      {
+        "name": "gMovementTypeTable",
+        "offset": 18,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindFlags",
+        "offset": 19,
+        "size": 2
+      },
+      {
+        "name": "data_ov000_021b5c11",
+        "offset": 21,
+        "size": 1
+      },
+      {
+        "name": "data_ov000_021b5c12",
+        "offset": 22,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindDamageTable",
+        "offset": 23,
+        "size": 65
+      },
+      {
+        "name": "data_ov000_021b5c54",
+        "offset": 88,
+        "size": 4
+      },
+      {
+        "name": "gUnitKindFuelCost",
+        "offset": 92,
+        "size": 4
+      },
+      {
+        "name": "gUnitKindCargoCount",
+        "offset": 96,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindLoadClass",
+        "offset": 97,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindLoadMask",
+        "offset": 98,
+        "size": 7
+      },
+      {
+        "name": "gUnitKindSupplyUnit",
+        "offset": 105,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindSupplyFlag",
+        "offset": 106,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindTable",
+        "offset": 107,
+        "size": 2
+      },
+      {
+        "name": "gUnitKindStatusTile",
+        "offset": 109,
+        "size": 1
+      },
+      {
+        "name": "gUnitKindSpriteVariants",
+        "offset": 110,
+        "size": 2
+      },
+      {
+        "name": "gUnitKindInfo",
+        "offset": 112,
+        "size": 656
+      },
+      {
+        "name": "gAiTargetValueTable",
+        "offset": 768,
+        "size": 2256
+      }
+    ],
+    "base_legacy_size": 4
+  },
+  "src/auto/battle_data_commander_rules.c": {
+    "base": "gCommanderBonusTable",
+    "size": 2016,
+    "base_legacy_size": 2,
+    "aliases": [
+      {
+        "name": "gCoZoneMoveBonus",
+        "offset": 2,
+        "size": 4
+      },
+      {
+        "name": "gCoZoneRangePct",
+        "offset": 6,
+        "size": 2
+      },
+      {
+        "name": "gCoZoneAttackPct",
+        "offset": 8,
+        "size": 2
+      },
+      {
+        "name": "gCoZoneDefensePct",
+        "offset": 10,
+        "size": 2
+      },
+      {
+        "name": "gCoZoneBaseMoveRange",
+        "offset": 12,
+        "size": 5
+      },
+      {
+        "name": "gCoZoneKindEnabled",
+        "offset": 17,
+        "size": 27
+      },
+      {
+        "name": "gCoZoneKindSelectable",
+        "offset": 44,
+        "size": 1000
+      },
+      {
+        "name": "data_02120000",
+        "offset": 1044,
+        "size": 1
+      },
+      {
+        "name": "data_02120001",
+        "offset": 1045,
+        "size": 15
+      },
+      {
+        "name": "data_02120010",
+        "offset": 1060,
+        "size": 1
+      },
+      {
+        "name": "data_02120011",
+        "offset": 1061,
+        "size": 16
+      },
+      {
+        "name": "data_02120021",
+        "offset": 1077,
+        "size": 2
+      },
+      {
+        "name": "data_02120023",
+        "offset": 1079,
+        "size": 14
+      },
+      {
+        "name": "data_02120031",
+        "offset": 1093,
+        "size": 207
+      },
+      {
+        "name": "data_02120100",
+        "offset": 1300,
+        "size": 1
+      },
+      {
+        "name": "data_02120101",
+        "offset": 1301,
+        "size": 1
+      },
+      {
+        "name": "data_02120102",
+        "offset": 1302,
+        "size": 15
+      },
+      {
+        "name": "data_02120111",
+        "offset": 1317,
+        "size": 32
+      },
+      {
+        "name": "data_02120131",
+        "offset": 1349,
+        "size": 225
+      },
+      {
+        "name": "data_02120212",
+        "offset": 1574,
+        "size": 1
+      },
+      {
+        "name": "data_02120213",
+        "offset": 1575,
+        "size": 240
+      },
+      {
+        "name": "data_02120303",
+        "offset": 1815,
+        "size": 16
+      },
+      {
+        "name": "data_02120313",
+        "offset": 1831,
+        "size": 185
+      }
+    ]
+  },
+  "src/auto/battle_data_ai_target_groups.c": {
+    "base": "gAiTargetGroups",
+    "size": 792,
+    "base_legacy_size": 4,
+    "aliases": [
+      {
+        "name": "gAiGroupDirectUnits",
+        "offset": 4,
+        "size": 1
+      },
+      {
+        "name": "gAiGroupIndirectUnits",
+        "offset": 5,
+        "size": 1
+      },
+      {
+        "name": "gAiGroupKind26Units",
+        "offset": 6,
+        "size": 786
+      }
+    ]
+  },
+  "src/auto/main_020A7738_part_020A8050.c": {
+    "kind": "function",
+    "base": "MarkUnitMovePath",
+    "size": 172,
+    "base_legacy_size": 168,
+    "aliases": [
+      {
+        "name": "func_020a80f8",
+        "offset": 168,
+        "size": 4,
+        "expected_bytes": "f081bde8"
+      }
+    ]
+  },
+  "src/auto/ov000_02169020_part_021697A0.c": {
+    "kind": "function",
+    "base": "CountMovePathSteps",
+    "size": 100,
+    "base_legacy_size": 96,
+    "aliases": [
+      {
+        "name": "CopyMovePathNoOp",
+        "offset": 96,
+        "size": 4,
+        "expected_bytes": "1eff2fe1"
+      }
+    ]
+  },
+  "src/auto/main_02090E0C_part_02091AC0.c": {
+    "kind": "function",
+    "base": "GetSpriteScriptFrameCount",
+    "size": 56,
+    "base_legacy_size": 52,
+    "aliases": [
+      {
+        "name": "SpriteScriptNoop2",
+        "offset": 52,
+        "size": 4,
+        "expected_bytes": "1eff2fe1"
+      }
+    ]
+  }
+}

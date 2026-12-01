@@ -4,27 +4,27 @@ static inline void *RenderEntry(void *entries,s32 index){if(index<0)return 0;if(
 static inline void *RenderSelection(void *entries){s32 i;for(i=0;i<64;i++){void *p=RenderEntry(entries,i);if((u8)((M2C_FIELD(p,u8 *,4)&2)!=0))return p;}return 0;}
 
 extern const s16 gSinCosTable[2048];
-extern const s16 data_020e7b30[2048];
-extern const s16 data_020e6b30[2048];
-extern const s16 data_020e8b30[2048];
+extern const s16 gSinCosTable180Deg[2048];
+extern const s16 gSinCosTable90Deg[2048];
+extern const s16 gSinCosTable270Deg[2048];
 extern u32 gFrameCounter;
 
 
 #pragma push
 #pragma optimization_level 3
 void func_ov004_02216290(void *arg0){
-void func_0200100c(void *);s32 FX_Div(s32,s32);s32 Divide(s32,s32);
+void MTX_Identity43(void *);s32 FX_Div(s32,s32);s32 Divide(s32,s32);
 void GX_SetOrthoProjection(s32,s32,s32,s32,s32,s32,s32,s32,s32);
-void func_02001114(void *,s32,s32,s32);void MTX_TransApply43(void *,void *,s32,s32,s32);
-void func_02001148(void *,void *,void *);void MTX_Copy43(void *,void *);void GX_LoadMatrix4x3(void *);
+void MTX_Scale43(void *,s32,s32,s32);void MTX_TransApply43(void *,void *,s32,s32,s32);
+void MTX_Concat43(void *,void *,void *);void MTX_Copy43(void *,void *);void GX_LoadMatrix4x3(void *);
 void SetGxPolygonAttr(s32,s32);void func_020870dc(s32,s32,s32,s32,s32,s32,s32,s32);
 void DrawTexturedQuadUV(s32,s32,s32,s32,s32,s32,s32,s32,s32);void ResetGxTextureParams(void);
 void DrawGxLine(s32,s32,s32,s32,s32,s32);void DrawGxRectFrame(s32,s32,s32,s32,s32,s32);
 void DrawTexturedQuadCorners(s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32,s32);
-void func_0200112c(void *,s32,s32);void SetGxTextureParams(s32,s32,s32,s32,s32);void GX_MultMatrix4x3(void *);s32 GetDigitCount(s32);
+void MTX_RotZ43(void *,s32,s32);void SetGxTextureParams(s32,s32,s32,s32,s32);void GX_MultMatrix4x3(void *);s32 GetDigitCount(s32);
 s32 qp[12],qr[12],q2[12],q1[12],qt[12],qs[12],qm[12],q0[12],pivot[12],tr[12],sz[12],rot[12],mat[12],p2[12],p1[12],p0[12],d[12],c[12],b[12],a[12];s32 j,k,n,value,spacing,tex,flags,cx,cy,amount;void *link,*node; s32 scale,i,x,y,h,w,bottom,top;void *entry;
 volatile u32 *gx=(volatile u32 *)0x04000440;
-func_0200100c(a);func_0200100c(b);func_0200100c(c);
+MTX_Identity43(a);MTX_Identity43(b);MTX_Identity43(c);
 scale=FX_Div(4096,M2C_FIELD(arg0,s32 *,64));
 M2C_FIELD(arg0,s16 *,68)=M2C_FIELD(arg0,s16 *,72)-((M2C_FIELD(arg0,s16 *,72)-M2C_FIELD(arg0,s16 *,68))*7)/8;
 M2C_FIELD(arg0,s16 *,70)=M2C_FIELD(arg0,s16 *,74)-((M2C_FIELD(arg0,s16 *,74)-M2C_FIELD(arg0,s16 *,70))*7)/8;
@@ -50,9 +50,9 @@ if(M2C_FIELD(arg0,s16 *,80)>0)M2C_FIELD(arg0,s16 *,80)=0;
 if(M2C_FIELD(arg0,s16 *,82)>0)M2C_FIELD(arg0,s16 *,82)=0;
 }
 gx[0]=0;GX_SetOrthoProjection(0,192,0,256,-1000,0,4096,1,0);
-func_02001114(a,M2C_FIELD(arg0,s32 *,64),M2C_FIELD(arg0,s32 *,64),4096);
-y=M2C_FIELD(arg0,s16 *,82);x=M2C_FIELD(arg0,s16 *,80);func_0200100c(b);MTX_TransApply43(b,b,x,y,0);
-func_0200100c(d);func_02001148(a,b,d);MTX_Copy43(d,c);
+MTX_Scale43(a,M2C_FIELD(arg0,s32 *,64),M2C_FIELD(arg0,s32 *,64),4096);
+y=M2C_FIELD(arg0,s16 *,82);x=M2C_FIELD(arg0,s16 *,80);MTX_Identity43(b);MTX_TransApply43(b,b,x,y,0);
+MTX_Identity43(d);MTX_Concat43(a,b,d);MTX_Copy43(d,c);
 gx[0]=3;gx[5]=0;gx[0]=2;GX_LoadMatrix4x3(c);
 {volatile u32 *cmd=(volatile u32 *)0x04000484;cmd[0]=0x20000000;cmd[-14]=0;cmd[-16]=0;}
 SetGxPolygonAttr(0,31);func_020870dc(4,512,512,0,0,0,0,0);
@@ -82,15 +82,15 @@ for(i_0=0;i_0<64;i_0++){
 node_0=RenderEntry(M2C_FIELD(arg0,void **,92),i_0);
 if((u8)((M2C_FIELD(node_0,u8 *,4)&4)!=0))continue;
 if(!(u8)((M2C_FIELD(node_0,u8 *,4)&1)!=0))continue;
-func_0200100c(pivot);func_0200100c(tr);func_0200100c(sz);func_0200100c(rot);func_0200100c(mat);
+MTX_Identity43(pivot);MTX_Identity43(tr);MTX_Identity43(sz);MTX_Identity43(rot);MTX_Identity43(mat);
 amount_0=M2C_FIELD(node_0,s32 *,12);cx_0=M2C_FIELD(node_0,s16 *,0);cy_0=M2C_FIELD(node_0,s16 *,2);if(!amount_0)continue;
 link_0=0;for(j_0=0;j_0<4;j_0++){void *candidate=M2C_FIELD(node_0,void **,16+j_0*4);if(candidate&&(u8)(!(u8)((M2C_FIELD(candidate,u8 *,4)&4)!=0))){link_0=candidate;break;}}
 if(!link_0||!(u8)((M2C_FIELD(link_0,u8 *,4)&1)!=0))continue;
-if(M2C_FIELD(link_0,s16 *,0)>cx_0){func_0200100c(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);func_02001114(sz,(amount_0*64)/8,4096,4096);func_0200112c(rot,gSinCosTable[0],gSinCosTable[1]);func_0200100c(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
-if(M2C_FIELD(link_0,s16 *,0)<cx_0){func_0200100c(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);func_02001114(sz,(amount_0*64)/8,4096,4096);func_0200112c(rot,data_020e7b30[0],data_020e7b30[1]);func_0200100c(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
-if(M2C_FIELD(link_0,s16 *,2)>cy_0){func_0200100c(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);func_02001114(sz,(amount_0*38)/8,4096,4096);func_0200112c(rot,data_020e6b30[0],data_020e6b30[1]);func_0200100c(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
-if(M2C_FIELD(link_0,s16 *,2)<cy_0){func_0200100c(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);func_02001114(sz,(amount_0*38)/8,4096,4096);func_0200112c(rot,data_020e8b30[0],data_020e8b30[1]);func_0200100c(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
-func_0200100c(p0);func_02001148(pivot,sz,p0);func_0200100c(p1);func_02001148(p0,rot,p1);func_0200100c(p2);func_02001148(p1,tr,p2);MTX_Copy43(p2,mat);
+if(M2C_FIELD(link_0,s16 *,0)>cx_0){MTX_Identity43(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);MTX_Scale43(sz,(amount_0*64)/8,4096,4096);MTX_RotZ43(rot,gSinCosTable[0],gSinCosTable[1]);MTX_Identity43(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
+if(M2C_FIELD(link_0,s16 *,0)<cx_0){MTX_Identity43(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);MTX_Scale43(sz,(amount_0*64)/8,4096,4096);MTX_RotZ43(rot,gSinCosTable180Deg[0],gSinCosTable180Deg[1]);MTX_Identity43(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
+if(M2C_FIELD(link_0,s16 *,2)>cy_0){MTX_Identity43(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);MTX_Scale43(sz,(amount_0*38)/8,4096,4096);MTX_RotZ43(rot,gSinCosTable90Deg[0],gSinCosTable90Deg[1]);MTX_Identity43(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
+if(M2C_FIELD(link_0,s16 *,2)<cy_0){MTX_Identity43(pivot);MTX_TransApply43(pivot,pivot,0,-4,0);MTX_Scale43(sz,(amount_0*38)/8,4096,4096);MTX_RotZ43(rot,gSinCosTable270Deg[0],gSinCosTable270Deg[1]);MTX_Identity43(tr);MTX_TransApply43(tr,tr,cx_0,cy_0,0);}
+MTX_Identity43(p0);MTX_Concat43(pivot,sz,p0);MTX_Identity43(p1);MTX_Concat43(p0,rot,p1);MTX_Identity43(p2);MTX_Concat43(p1,tr,p2);MTX_Copy43(p2,mat);
 SetGxTextureParams(3,8,8,7424,24);*(volatile u32 *)0x04000444=0;gx[0]=2;GX_MultMatrix4x3(mat);
 DrawTexturedQuadUV(0,0,5,8,8,0,0,8,8);*(volatile u32 *)0x04000448=1;
 }
@@ -100,12 +100,12 @@ s32 i_1,j_1,k_1,n_1,value_1,spacing_1,tex_1,flags_1,cx_1,cy_1,amount_1;void *lin
 SetGxPolygonAttr(0,31);
 for(i_1=0;i_1<64;i_1++){
 node_1=RenderEntry(M2C_FIELD(arg0,void **,92),i_1);
-func_0200100c(qt);func_0200100c(qs);func_0200100c(qm);
+MTX_Identity43(qt);MTX_Identity43(qs);MTX_Identity43(qm);
 tex_1=M2C_FIELD(node_1,u8 *,5)*32;if((u8)((M2C_FIELD(node_1,u8 *,4)&2)!=0))tex_1+=16;
 cx_1=M2C_FIELD(node_1,s16 *,0);cy_1=M2C_FIELD(node_1,s16 *,2);
 if(!(u8)((M2C_FIELD(node_1,u8 *,4)&1)!=0))continue;
 amount_1=Divide(scale*M2C_FIELD(node_1,s32 *,8),4096);
-func_02001114(qs,amount_1,amount_1,4096);func_0200100c(qt);MTX_TransApply43(qt,qt,cx_1,cy_1,0);func_0200100c(q0);func_02001148(qs,qt,q0);MTX_Copy43(q0,qm);
+MTX_Scale43(qs,amount_1,amount_1,4096);MTX_Identity43(qt);MTX_TransApply43(qt,qt,cx_1,cy_1,0);MTX_Identity43(q0);MTX_Concat43(qs,qt,q0);MTX_Copy43(q0,qm);
 *(volatile u32 *)0x04000444=0;gx[0]=2;GX_MultMatrix4x3(qm);
 flags_1=0;if(M2C_FIELD(node_1,u8 *,5)!=0)flags_1=2;if((u8)((M2C_FIELD(node_1,u8 *,4)&4)!=0))flags_1++;
 SetGxTextureParams(3,256,32,7168,flags_1+18);DrawTexturedQuadUV(-8,-8,6,16,16,tex_1,0,tex_1+16,16);
@@ -121,11 +121,11 @@ s32 i_2,j_2,k_2,n_2,value_2,spacing_2,tex_2,flags_2,cx_2,cy_2,amount_2;void *lin
 SetGxPolygonAttr(0,31);
 for(i_2=0;i_2<64;i_2++){
 node_2=RenderEntry(M2C_FIELD(arg0,void **,92),i_2);
-func_0200100c(qp);func_0200100c(qr);func_0200100c(q2);
+MTX_Identity43(qp);MTX_Identity43(qr);MTX_Identity43(q2);
 value_2=M2C_FIELD(node_2,u8 *,6);cx_2=M2C_FIELD(node_2,s16 *,0);cy_2=M2C_FIELD(node_2,s16 *,2);tex_2=0;spacing_2=8;n_2=GetDigitCount(value_2);
 if(!(u8)((M2C_FIELD(node_2,u8 *,4)&1)!=0)||scale!=4096)continue;
 if((u8)((M2C_FIELD(node_2,u8 *,4)&2)!=0)){spacing_2=12;tex_2=16;}
-cx_2-=((n_2+1)*spacing_2)/2;func_0200100c(qp);MTX_TransApply43(qp,qp,cx_2,cy_2-20,0);func_0200100c(q1);func_02001148(qr,qp,q1);MTX_Copy43(q1,q2);
+cx_2-=((n_2+1)*spacing_2)/2;MTX_Identity43(qp);MTX_TransApply43(qp,qp,cx_2,cy_2-20,0);MTX_Identity43(q1);MTX_Concat43(qr,qp,q1);MTX_Copy43(q1,q2);
 SetGxTextureParams(3,256,32,7296,23);*(volatile u32 *)0x04000444=0;gx[0]=2;GX_MultMatrix4x3(q2);
 flags_2=(u8)((M2C_FIELD(node_2,u8 *,4)&4)!=0)?192:176;
 DrawTexturedQuadUV(0,0,8,16,16,flags_2,tex_2,flags_2+16,tex_2+16);

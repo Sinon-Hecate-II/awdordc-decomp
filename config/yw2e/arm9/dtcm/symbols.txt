@@ -39,8 +39,8 @@ data_027e0184 kind:bss addr:0x027e0184
 gCur3DSpriteEngine kind:bss addr:0x027e01d8
 data_027e01dc kind:bss addr:0x027e01dc
 data_027e0234 kind:bss addr:0x027e0234
-data_027e028c kind:bss addr:0x027e028c
-data_027e068c kind:bss addr:0x027e068c
+gSubSpriteOamBuffer kind:bss addr:0x027e028c
+gMainSpriteOamBuffer kind:bss addr:0x027e068c
 gMoveSearchBuffer kind:bss addr:0x027e0a8c
 gMoveSearchCurrent kind:bss addr:0x027e0a90
 gMoveSearchCount kind:bss addr:0x027e0a94

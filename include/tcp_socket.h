@@ -135,6 +135,13 @@
 /* TCP header fields (RFC 793), network byte order in the packet. */
 #define TCPH_SRC_PORT 0x00 /* u16 sender port */
 #define TCPH_DST_PORT 0x02 /* u16 receiver port */
+#define TCPH_SEQ      0x04 /* u32 sequence number */
+#define TCPH_ACK      0x08 /* u32 acknowledgement number */
+#define TCPH_DATA_OFFSET 0x0C /* u8 header length in 32-bit words in the high nibble */
+#define TCPH_FLAGS    0x0D /* u8 TCP_FLAG_* */
+#define TCPH_WINDOW   0x0E /* u16 receive window */
+#define TCPH_CHECKSUM 0x10 /* u16 checksum */
+#define TCPH_URGENT   0x12 /* u16 urgent pointer */
 
 /* IPv4 protocol numbers used by the transport senders. */
 #define IP_PROTO_ICMP 1

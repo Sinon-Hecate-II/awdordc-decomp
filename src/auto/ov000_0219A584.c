@@ -238,7 +238,7 @@ setStats=gAiUnitSetStats+arg1*AI_SET_STRIDE;tuning=gAiUnitTuningSets+arg2*AI_TUN
 if(M2C_FIELD(M2C_FIELD(map,u16*,MAP_CURRENT_PLAYER)*MAP_PLAYER_STRIDE+(s32)((u8*)map+MAP_PLAYER_STATES),u8*,PLAYER_REC_AI_MODE)==3)roll=0;else if(M2C_FIELD(M2C_FIELD(map,u16*,MAP_CURRENT_PLAYER)*MAP_PLAYER_STRIDE+(s32)((u8*)map+MAP_PLAYER_STATES),u8*,PLAYER_REC_AI_MODE)==1)roll=100;
 recOut=settings+AI_UNIT_RECORD_STRIDE;*(s32*)settings=*(s32*)tuning;tune=tuning+AI_TUNING_RECORD;*(s32*)(settings+4)=*(s32*)(tuning+4);midRoll=roll>>1;unit=1;
 settings[8]=setStats[0];settings[9]=setStats[1];settings[10]=setStats[2];settings[11]=setStats[3];settings[12]=setStats[4];settings[13]=setStats[5];settings[14]=setStats[6];settings[15]=setStats[7];settings[16]=setStats[8];settings[17]=setStats[9];settings[18]=setStats[10];settings[19]=setStats[11];
-do{s32 a=M2C_FIELD((u16*)setStats+unit,u8*,10);s32 b=tune[1];recOut[8]=Divide(a*b,100);recOut[13]=M2C_FIELD((u16*)setStats+unit,u8*,11);map=*gCurrentMap;if((s32)M2C_FIELD(map,u16*,0x52a2)<10&&((u8*)map+M2C_FIELD(map,u16*,MAP_CURRENT_PLAYER)*MAP_PLAYER_STRIDE)[MAP_PLAYER_STATES+PLAYER_REC_AI_MODE]==2){recOut[9]=ApplyStatSpread(tune[2],tune[3],midRoll);recOut[10]=ApplyStatSpread(tune[4],tune[5],midRoll);}else{recOut[9]=ApplyStatSpread(tune[2],tune[3],roll);recOut[10]=ApplyStatSpread(tune[4],tune[5],roll);}unit++;recOut[11]=tune[6];recOut[12]=tune[7];tune+=AI_TUNING_RECORD;recOut+=AI_UNIT_RECORD_STRIDE;}while(unit<AI_UNIT_RECORDS);
+do{s32 a=M2C_FIELD((u16*)setStats+unit,u8*,10);s32 b=tune[1];recOut[8]=Divide(a*b,100);recOut[13]=M2C_FIELD((u16*)setStats+unit,u8*,11);map=*gCurrentMap;if((s32)M2C_FIELD(map,u16*,MAP_TURN)<10&&((u8*)map+M2C_FIELD(map,u16*,MAP_CURRENT_PLAYER)*MAP_PLAYER_STRIDE)[MAP_PLAYER_STATES+PLAYER_REC_AI_MODE]==2){recOut[9]=ApplyStatSpread(tune[2],tune[3],midRoll);recOut[10]=ApplyStatSpread(tune[4],tune[5],midRoll);}else{recOut[9]=ApplyStatSpread(tune[2],tune[3],roll);recOut[10]=ApplyStatSpread(tune[4],tune[5],roll);}unit++;recOut[11]=tune[6];recOut[12]=tune[7];tune+=AI_TUNING_RECORD;recOut+=AI_UNIT_RECORD_STRIDE;}while(unit<AI_UNIT_RECORDS);
 }
 #pragma opt_common_subs off
 /* Pick and build the AI's per-unit parameter table for this battle: the map's
@@ -247,12 +247,12 @@ do{s32 a=M2C_FIELD((u16*)setStats+unit,u8*,10);s32 b=tune[1];recOut[8]=Divide(a*
 void SetupAiUnitParameters(s32 player) {
 s32 GetMapAiCategory(u16);s32 IsPlayerHuman(u16);extern u16 gMapConfig;extern void **gCurrentMap;extern u8 gAiUnitSetIndex[],gAiUnitSetVariant[],gAiUnitSetTable[],gAiUnitSetTableHuman[];extern void *gAiSettings;
 void *map; s32 setCategory,variantCategory;
-if(GetMapAiCategory(M2C_FIELD(*gCurrentMap,u16*,0x5142))){
-if((u32)(gMapConfig<<18)>>31){map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,0x5142));variantCategory=GetMapAiCategory(M2C_FIELD(map,u16*,0x5142));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],(gAiUnitSetTable+gAiUnitSetVariant[variantCategory*2]*15)[(u32)(M2C_FIELD(player*140+(s32)map,s32*,0x6810)<<24)>>24]);return;}
-if(!(((u32)(gMapConfig<<29)>>29)&255)&&IsPlayerHuman(M2C_FIELD(*gCurrentMap,u16*,0x52a4))==1){map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,0x5142));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],gAiUnitSetTableHuman[(u32)(M2C_FIELD(player*140+(s32)map,s32*,0x6810)<<24)>>24]);return;}
-map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,0x5142));variantCategory=GetMapAiCategory(M2C_FIELD(map,u16*,0x5142));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],gAiUnitSetTable[gAiUnitSetVariant[variantCategory*2]*15]);return;
+if(GetMapAiCategory(M2C_FIELD(*gCurrentMap,u16*,MAP_ID))){
+if((u32)(gMapConfig<<18)>>31){map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,MAP_ID));variantCategory=GetMapAiCategory(M2C_FIELD(map,u16*,MAP_ID));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],(gAiUnitSetTable+gAiUnitSetVariant[variantCategory*2]*15)[(u32)(M2C_FIELD(player*MAP_PLAYER_STRIDE+(s32)map,s32*,MAP_PLAYER_STATES+PLAYER_REC_SPRITE)<<24)>>24]);return;}
+if(!(((u32)(gMapConfig<<29)>>29)&255)&&IsPlayerHuman(M2C_FIELD(*gCurrentMap,u16*,MAP_CURRENT_PLAYER))==1){map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,MAP_ID));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],gAiUnitSetTableHuman[(u32)(M2C_FIELD(player*MAP_PLAYER_STRIDE+(s32)map,s32*,MAP_PLAYER_STATES+PLAYER_REC_SPRITE)<<24)>>24]);return;}
+map=*gCurrentMap;setCategory=GetMapAiCategory(M2C_FIELD(map,u16*,MAP_ID));variantCategory=GetMapAiCategory(M2C_FIELD(map,u16*,MAP_ID));BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[setCategory*2],gAiUnitSetTable[gAiUnitSetVariant[variantCategory*2]*15]);return;
 }
-if((u32)(gMapConfig<<18)>>31){BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[2],(gAiUnitSetTable+gAiUnitSetIndex[3]*15)[(u32)(M2C_FIELD(player*140+(s32)*gCurrentMap,s32*,0x6810)<<24)>>24]);return;}
+if((u32)(gMapConfig<<18)>>31){BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[2],(gAiUnitSetTable+gAiUnitSetIndex[3]*15)[(u32)(M2C_FIELD(player*MAP_PLAYER_STRIDE+(s32)*gCurrentMap,s32*,MAP_PLAYER_STATES+PLAYER_REC_SPRITE)<<24)>>24]);return;}
 BuildAiUnitParameters(gAiSettings,gAiUnitSetIndex[2],gAiUnitSetTable[gAiUnitSetIndex[3]*15]);
 }
 #pragma opt_common_subs reset

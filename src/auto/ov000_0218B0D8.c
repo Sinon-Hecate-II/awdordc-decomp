@@ -99,7 +99,7 @@ int SelectDirectAttackAction(void *arg0) {
  repair:
  damage=Divide(GetUnitMaxWeaponDamagePercent(M2C_FIELD(*gCurrentMap,u8 **,0x52d0),kind)*(M2C_FIELD(*gCurrentMap,UnkStruct_ov000_021A860C **,0x52d0)->unk6),100);
  if(damage<hp && damage<10) continue;
- if(!func_ov000_02177f24(x,y,pos)) continue;
+ if(!FindBestAdjacentTile(x,y,pos)) continue;
  func_020d1690(((u8 *)*gCurrentMap)[0x52d4],kind,pos);
  map=*gCurrentMap;
  if(!M2C_FIELD(map,s16 *,0x6ed6)) continue;
@@ -126,7 +126,7 @@ int SelectDirectAttackAction(void *arg0) {
  if(!((UnkStruct_ov000_021A860C *)p)->unk0) continue;
  if(AreUnitIdsOnSameTeam(map[0x52d4],p ? (p-(map+0x59a4))/14:0)==1) continue;
  if(!IsCellVisibleToCurrentTeam((s16)x,sy)) continue;
- if(!func_ov000_02177f24(x,y,pos)) continue;
+ if(!FindBestAdjacentTile(x,y,pos)) continue;
  extra=zero;
  map=*gCurrentMap; n=((u16 *)(map+0x3758))[pos[1]];
  { u8 *tile=(map+pos[0])+n;

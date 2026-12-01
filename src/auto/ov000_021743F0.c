@@ -407,20 +407,20 @@ s32 Ov000_InfoWindow_Cancel(void) {
 /* Draw the remaining turn time at (x, y) on the sub engine: a colon, a separator
  * and the mm:ss digits, using the low-time palette and separator when time runs short. */
 void Ov000_DrawTurnTimer(s32 x, s32 y) {
-    extern u16 gTurnTimeConfig[];
+    extern u16 gMapConfig[];
     extern void **gCurrentMap;
     extern void *gCur3DSpriteEngine;
     extern void *g3DSpriteEngineSub;
-    extern u32 gTimerColonTiles[];
-    extern u32 gTimerDigitTiles[];
-    s32 HardDiv(s32, s32);
+    extern u32 gSpriteDesc32x8[];
+    extern u32 gSpriteDesc8x8[];
+    s32 Divide(s32, s32);
     void AddSprite(u16, u16, u16, void *, s32);
 
     s32 total, minutes, centis, palette, separator;
     void *map;
     void *savedSpriteEngine;
 
-    total = gTurnTimeConfig[2];
+    total = gMapConfig[2];
     if (total == 0) return;
 
     map = *gCurrentMap;
@@ -433,8 +433,8 @@ void Ov000_DrawTurnTimer(s32 x, s32 y) {
 
     if (total < 0) total = 0;
 
-    minutes = HardDiv(total, 60);
-    centis = HardDiv((total % 60) * 100, 60);
+    minutes = Divide(total, 60);
+    centis = Divide((total % 60) * 100, 60);
 
     palette = 8;
     separator = 180;
@@ -446,17 +446,17 @@ void Ov000_DrawTurnTimer(s32 x, s32 y) {
     savedSpriteEngine = gCur3DSpriteEngine;
     gCur3DSpriteEngine = g3DSpriteEngineSub;
 
-    AddSprite(x, y, ((182 >> ((u32)(M2C_FIELD(*(void **)gCur3DSpriteEngine, u16 *, 0) << 17) >> 30)) & 1023) | 0x6000, gTimerColonTiles, 1);
-    AddSprite(x + 72, y, ((centis % 10 + 140) & 1023) | ((palette & 15) << 12), gTimerDigitTiles, 1);
+    AddSprite(x, y, ((182 >> ((u32)(M2C_FIELD(*(void **)gCur3DSpriteEngine, u16 *, 0) << 17) >> 30)) & 1023) | 0x6000, gSpriteDesc32x8, 1);
+    AddSprite(x + 72, y, ((centis % 10 + 140) & 1023) | ((palette & 15) << 12), gSpriteDesc8x8, 1);
 
-    centis = HardDiv(centis, 10);
-    AddSprite(x + 64, y, ((centis % 10 + 140) & 1023) | ((palette & 15) << 12), gTimerDigitTiles, 1);
-    AddSprite(x + 56, y, ((separator >> ((u32)(M2C_FIELD(*(void **)gCur3DSpriteEngine, u16 *, 0) << 17) >> 30)) & 1023) | 0x6000, gTimerDigitTiles, 1);
+    centis = Divide(centis, 10);
+    AddSprite(x + 64, y, ((centis % 10 + 140) & 1023) | ((palette & 15) << 12), gSpriteDesc8x8, 1);
+    AddSprite(x + 56, y, ((separator >> ((u32)(M2C_FIELD(*(void **)gCur3DSpriteEngine, u16 *, 0) << 17) >> 30)) & 1023) | 0x6000, gSpriteDesc8x8, 1);
 
     x += 48;
     do {
-        AddSprite(x, y, ((minutes % 10 + 140) & 1023) | ((palette & 15) << 12), gTimerDigitTiles, 1);
-        minutes = HardDiv(minutes, 10);
+        AddSprite(x, y, ((minutes % 10 + 140) & 1023) | ((palette & 15) << 12), gSpriteDesc8x8, 1);
+        minutes = Divide(minutes, 10);
         x -= 8;
     } while (minutes != 0);
 

@@ -1,0 +1,18 @@
+{
+  "tracked_symbols": 10500,
+  "counts": {
+    "retain_asm": 54,
+    "c_candidate": 1207,
+    "matched_c": 9183,
+    "review_low_level": 11,
+    "review_compiler_thunk": 44,
+    "nonroutine_marker": 1
+  },
+  "c_target": 10445,
+  "c_remaining": 1262,
+  "assembly_linked_symbols": 1317,
+  "source_linked_objects": 2114,
+  "data_linked_bytes": 1035416,
+  "milestone_target": 9500,
+  "milestone_remaining": 317
+}

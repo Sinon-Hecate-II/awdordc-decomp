@@ -1,7 +1,7 @@
 /* 10 functions from 0x0221EDA8 to 0x0221F500 (ov007), found by ds-decomp. */
 #include "common.h"
 #include "mapedit.h"
-typedef struct { u8 active:1; u8 mode:4; u8 kind:3; } Ov006C24Flags;
+#include "ov006_panel.h"
 static inline void *InitOv007Text(void *child) {
  s32 HeapAllocBlock(M2C_UNK); M2C_UNK MI_CpuFill8(s32,M2C_UNK,M2C_UNK);
     if (child != NULL) {

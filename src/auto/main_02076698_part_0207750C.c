@@ -1,0 +1,136 @@
+/* Split from main_02076698.c; original range 0x0207750C–0x02077624. */
+#include "common.h"
+#include "battle_map.h"
+typedef struct { u8 values[128]; } ColorTable;
+extern const ColorTable data_020eb2e0, data_020eb360, data_020eb3e0, data_020eb460;
+
+/* Build the CRC-8 lookup table (one entry per input byte, bits fed in from the
+ * most significant) that Crc8Update indexes. */
+void BuildCrc8Table(u8 *table, u32 polynomial);
+
+/* Fold `size` bytes at `data` through the CRC-8 lookup table and store the
+ * updated checksum back in *state. */
+s32 Crc8Update(s32 table, u8 *state, s32 data, s32 size);
+
+/* Build the reflected CRC-16 lookup table used for save and map-record checksums. */
+void BuildCrc16Table(u16 *table, u32 polynomial);
+
+/* Fold `size` bytes at `data` through the reflected CRC-16 lookup table and
+ * store the updated checksum back in *state. */
+s32 Crc16Update(s32 table, u16 *state, s32 data, s32 size);
+
+/* Build the reflected CRC-32 lookup table (one entry per input byte) that
+ * Crc32Update indexes with CRC32_POLYNOMIAL. */
+void BuildCrc32Table(u32 *table, u32 polynomial);
+
+/* Fold `size` bytes at `data` through the reflected CRC-32 lookup table and
+ * store the updated checksum back in *state. */
+s32 Crc32Update(s32 table, s32 *state, s32 data, s32 size);
+
+/* CRC-8 of `size` bytes at `data` through the lookup `table`, computed from a
+ * zero initial checksum. */
+u8 Crc8Block(s32 table, s32 data, s32 size);
+
+/* Reflected CRC-16 of `size` bytes at `data` through the lookup `table`,
+ * computed from a zero initial checksum. */
+u16 Crc16Block(s32 table, s32 data, s32 size);
+
+/* CRC-32 of `size` bytes at `data` through `table`, preset to all ones and
+ * complemented at the end, as the ZIP/PNG CRC-32. */
+s32 Crc32Block(s32 table, s32 data, s32 size);
+
+/* Clears the map view's render caches: the per-cell corner colour codes, the
+ * cell display, shade and move-range buffers, and the two cell corner-variant
+ * buffers. */
+void ClearMapRenderBuffers(void);
+
+#pragma opt_propagation off
+/* Reserve the corner colours of the 2x2 cell block whose top-left cell is (x,y)
+ * for a map effect (a beam or an impact): write the reserved corner code there
+ * so the terrain overlay pass leaves those corners alone. */
+void PinMapCellCorners(s32 x,s32 y);
+#pragma opt_strength_reduction off
+#pragma opt_propagation off
+extern void *gCurrentMap;
+
+static inline s32 OverlayTerrainIs(s32 x, s32 y, s32 terrain)
+{
+    u8 *map;
+    u8 *dimensions;
+    s32 index;
+
+    if (x >= 0 && y >= 0) {
+        map = M2C_FIELD(gCurrentMap, u8 **, 0);
+        dimensions = map + 0x5120;
+        if (x < M2C_FIELD(dimensions, u16 *, 0x24) &&
+            y < M2C_FIELD(dimensions, u16 *, 0x26)) {
+            index = x + M2C_FIELD(map + y * 2, u16 *, 0x3758);
+            if (M2C_FIELD(map + index, u8 *, 0x1420) == terrain)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+static inline s32 OverlayTerrainDiffers(s32 x, s32 y, s32 terrain)
+{
+    u8 *map;
+    u8 *dimensions;
+    s32 index;
+
+    if (x >= 0 && y >= 0) {
+        map = M2C_FIELD(gCurrentMap, u8 **, 0);
+        dimensions = map + 0x5120;
+        if (x < M2C_FIELD(dimensions, u16 *, 0x24) &&
+            y < M2C_FIELD(dimensions, u16 *, 0x26)) {
+            index = x + M2C_FIELD(map + y * 2, u16 *, 0x3758);
+            if (M2C_FIELD(map + index, u8 *, 0x1420) != terrain)
+                return 1;
+        }
+    }
+    return 0;
+}
+
+static inline s32 OverlayTopDiffers(u8 *map, s32 x, s32 y, s32 width, s32 height, s32 row, s32 terrain)
+{
+    if (x >= 0 && y >= 0 && x < width && y < height) {
+        if (M2C_FIELD(map + (x + row), u8 *, 0x1420) != terrain)
+            return 1;
+    }
+    return 0;
+}
+
+#pragma opt_lifetimes off
+#pragma opt_common_subs off
+void func_02076980(s32 x0, s32 y, s32 x1, s32 y1);
+#pragma opt_common_subs reset
+#pragma opt_lifetimes reset
+/* Start the map view's cell-raise animation: set the raise timer to 1 unless it
+ * is already running. */
+void StartMapViewRaiseTimer(void);
+
+/* Stop the map view's cell-raise animation by clearing its raise timer. */
+void ResetMapViewRaiseTimer(void);
+
+/* Advance the map view's cell-raise animation by one frame, capping the timer at 8. */
+void AdvanceMapViewRaiseTimer(void);
+
+/* True while the map view shows a map order's effect highlight: the view has the
+ * highlight enabled and the cells' raise timer has started. */
+s32 IsOrderEffectHighlightActive(void);
+
+void func_0207750c(void) {
+ extern s32 data_027e15bc;
+ extern M2C_UNK data_02140f70;
+ ColorTable a=data_020eb2e0;
+ ColorTable b=data_020eb360;
+ ColorTable c=data_020eb3e0;
+ ColorTable d=data_020eb460;
+ s32 i=data_027e15bc & 127;
+ s32 x=((volatile u8 *)a.values)[i>>1], y=((volatile u8 *)b.values)[i>>1], z=((volatile u8 *)c.values)[i>>1];
+ M2C_FIELD(&data_02140f70,u16 *,16)=x;
+ M2C_FIELD(&data_02140f70,u16 *,18)=y;
+ M2C_FIELD(&data_02140f70,u16 *,20)=c.values[i>>1];
+ M2C_FIELD(&data_02140f70,u16 *,22)=d.values[i>>1];
+}
+

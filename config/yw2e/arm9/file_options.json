@@ -1,0 +1,589 @@
+{
+  "src/auto/main_020BDA88_part_020BE1DC.c": [
+    "-O2,p"
+  ],
+  "src/auto/main_020C4D28_part_020C4DE4.c": [
+    "-O2,p"
+  ],
+  "src/auto/ov002_021E7C84_part_021E8738.c": [
+    "-O2,p"
+  ],
+  "src/auto/ov003_021EAED0_part_021EBCA4.c": [
+    "-O4,p",
+    "-pragma",
+    "opt_common_subs off"
+  ],
+  "src/auto/ov010_02224F94_part_02225640.c": [
+    "-O4,s"
+  ],
+  "src/auto/main_0200CD68_cp14_0200CD68.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D544.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D5BC.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D650.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D80C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D95C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200D9F4.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200DBF0.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200DD14.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200CD68_cp14_0200DD2C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_0206FFC4.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_0207000C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_02070030.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_02070048.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_02070068.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_02070080.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_020700A0.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_020700B8.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0206FC18_cp14_02070108.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02070B70_cp14_02071140.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216B87C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216B894.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216B918.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216B924.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216B930.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216BB28.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216BBC8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216BC0C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216BC3C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216AD74_cp14_0216BC68.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216BDE4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216BEBC.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C098.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C1C4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C318.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C3D0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C510.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216BD08_cp14_0216C520.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216C88C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216C8E0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216C938.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216C9A0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CA1C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CAA4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CB34.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CB74.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CB9C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CC0C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CC88.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216C794_cp14_0216CCBC.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CCE0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CD10.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CD28.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CD38.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CD90.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CDB4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CDD4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CDE4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CDF0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE58.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE68.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE6C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE74.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE80.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CE88.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CEB0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CEC8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CEF0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CF08.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CF1C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CF8C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216CF98.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D02C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D050.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D060.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D074.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D1E4.c": [
+    "-O1"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D564.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D56C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D8A0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216D9D4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216DA10.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216DA48.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216CCE0_cp14_0216DAA0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216DEE8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216DF50.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E07C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E0B4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E10C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E190.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E24C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E258.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E288.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E2B0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E2D8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E310.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E340.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E3F0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216E448.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EA30.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EA48.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EA84.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EA90.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EB00.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216DBDC_cp14_0216EB50.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216EC48.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216ECA8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216EDA4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216EE90.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216F16C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216F78C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216EB84_cp14_0216FB34.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216FB7C_cp14_0216FB7C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216FB7C_cp14_0216FFC4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216FB7C_cp14_0217073C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216FB7C_cp14_02170764.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0216FB7C_cp14_021707DC.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171078.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021710A4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021710D0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021710E8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171100.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171128.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171144.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171168.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021711AC.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171394.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021713A8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171494.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021714D0.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_0217159C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171694.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021716C4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021716D8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_021716F8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_0217170C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171738.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171750.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02170830_cp14_02171768.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov010_02225F60_part_02226BE8_cp14_02226C68.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov010_02225F60_part_02226BE8_cp14_02226D74.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02000000_cp14_02000AAC.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02000000_cp14_02000B98.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02000000_cp14_02000B9C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02071A64_cp14_02072A3C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_02224284_part_02224688_cp14_02224688.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_02224284_part_02224688_cp14_02224718.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001068.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_0200141C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_0200154C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001624.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001FB4.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001FC4.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001FD4.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02001068_cp14_02001FF8.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200FC58_part_0200FE94_cp14_02010164.c": [
+    "-O4,s"
+  ],
+  "src/auto/ov003_022056BC_part_022056BC_cp14_022059D0.c": [
+    "-O4,p",
+    "-pragma",
+    "opt_common_subs off"
+  ],
+  "src/auto/ov010_02228D1C_part_02229850_cp14_02229850.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0200FC58_part_020106DC_cp14_02010A28.c": [
+    "-O2,s"
+  ],
+  "src/auto/main_02040340_part_0204063C_cp14_0204063C.c": [
+    "-O4,p",
+    "-pragma",
+    "opt_dead_assignments off"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_022226B8.c": [
+    "-O1"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222748.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222790.c": [
+    "-O1"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_022227D4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_0222281C.c": [
+    "-O1"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_0222287C.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222910.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222958.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222A00.c": [
+    "-O1"
+  ],
+  "src/auto/main_02047B84_part_02047B84_cp14_02047B84.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02047B84_part_02047B84_cp14_02047DD4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov005_02211200_part_02211A8C_cp14_02211A8C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_STRINGTOLOWER_GHISETNONBLOCKING_part_02049584_cp14_02049584.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_0204FED0_part_0204FF08_cp14_0204FFF8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02175600_part_02175600_cp14_02175600.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_02184960_part_02184FF8_cp14_02184FF8.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov001_0218C228_part_0218C78C_cp14_0218C78C.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02003058_part_02003058_cp14_02003104.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02026164_part_020267CC_cp15_02026B70.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02058CA4_part_0205954C_cp15_0205954C.c": [
+    "-O2,p"
+  ],
+  "src/auto/main_020739F8_part_020741C4_part_020741C4_cp15_020741C4.c": [
+    "-O4,p"
+  ],
+  "src/auto/ov009_022222D0_part_02222638_cp14_02222638_cp15_02222638.c": [
+    "-O3,p"
+  ],
+  "src/auto/ov009_02224284_part_02224688_cp14_022246AC_cp15_022246AC.c": [
+    "-O3,p"
+  ],
+  "src/auto/ov010_02225F60_part_02226BE8_cp14_02226BE8_cp15_02226BE8.c": [
+    "-O3,p"
+  ],
+  "src/auto/ov010_02228D1C_part_02229850_cp14_022298A0_cp15_022298A0.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_020216CC_part_020216CC_cp15_020216CC.c": [
+    "-O4,p"
+  ],
+  "src/auto/main_02088044_part_02088774_cp15_02088774.c": [
+    "-O4,p",
+    "-pragma",
+    "opt_propagation off"
+  ],
+  "src/auto/main_02008EF0_part_020097BC_cp15_020097BC.c": [
+    "-O4,p"
+  ]
+}

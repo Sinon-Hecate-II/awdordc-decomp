@@ -1,6 +1,6 @@
 /* 1 function from 0x0203F45C to 0x02040340 (main), found by ds-decomp. */
 #include "common.h"
-u64 U64Divide(u64,u64);
+u64 _ll_udiv(u64,u64);
 extern u8 *gConnectionMgr;
 void *GetConnection(void);u64 GetSystemTick(void);
 
@@ -61,7 +61,7 @@ else if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==1)TryConnectToPeer(1,
 case 5:
 if(!M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_ADDRESS_VALID)||M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_MATCH_ADDRESS)!=peerId)break;
 if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==2&&M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PLAYER_COUNT)==1&&M2C_FIELD(GetConnection(),s32 *,248)==peerId)GT2NotifyConnectionClosed(M2C_FIELD(M2C_FIELD(GetConnection(),void * *,4),s32 *,0));
-if(!func_02040e1c(peerId))return 0;break;
+if(!AdvancePeerConnection(peerId))return 0;break;
 /* A member joined: record its player id and peer address. */
 case 6:
 i=payload[0];j=(u16)payload[1];
@@ -127,7 +127,7 @@ if(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_PEER_IDS)!=peerId)return 1;
 for(a=0;a<count;a++){i=FindPeerSlot(payload[a],0);if(i!=255)DisconnectPeerSlot(i);}break;
 /* Timer query: tell the peer whether the timer interval elapsed. */
 case 17:p=gConnectionMgr;
-if(p&&M2C_FIELD(p,u8 *,0)){ticks=GetSystemTick()-M2C_FIELD(p,u64 *,16);if(U64Divide((u64)ticks<<6,0x82ea)>=M2C_FIELD(p,u32 *,4)){packet[0]=1;goto timer_ready;}}
+if(p&&M2C_FIELD(p,u8 *,0)){ticks=GetSystemTick()-M2C_FIELD(p,u64 *,16);if(_ll_udiv((u64)ticks<<6,0x82ea)>=M2C_FIELD(p,u32 *,4)){packet[0]=1;goto timer_ready;}}
 packet[0]=0;
 timer_ready:SendConnectionCommand(18,peerId,a,b,packet,1);if(ReportConnectionCommandResult())return 0;break;
 /* Timer reply: record the peer's timer state. */

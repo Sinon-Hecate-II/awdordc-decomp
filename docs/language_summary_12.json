@@ -1,0 +1,16 @@
+{
+  "tracked_symbols": 10500,
+  "counts": {
+    "retain_asm": 54,
+    "c_candidate": 1222,
+    "matched_c": 9168,
+    "review_low_level": 11,
+    "review_compiler_thunk": 44,
+    "nonroutine_marker": 1
+  },
+  "c_target": 10445,
+  "c_remaining": 1277,
+  "assembly_linked_symbols": 1332,
+  "source_linked_objects": 2100,
+  "data_linked_bytes": 1035416
+}

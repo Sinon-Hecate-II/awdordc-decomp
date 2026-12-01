@@ -12,7 +12,7 @@ static inline void SetSpriteSizeE19(void *p,u16 x,u16 y){ M2C_FIELD(p,u32 *,0x40
 #pragma scheduling off
 void func_020e19e8(M2C_UNK arg0) {
     void *CreateSpriteObject(M2C_UNK *, M2C_UNK);
-    void *func_02082028(M2C_UNK);
+    void *MemAlloc(M2C_UNK);
     M2C_UNK SpriteCellListSetCellRect(void *, M2C_UNK, s16, s16, s32, s32);
     M2C_UNK Hide3DSprite(void *);
     M2C_UNK Set3DSpriteSlideTargetAndStart(void *, s16, s16, s16, s32);
@@ -20,7 +20,7 @@ void func_020e19e8(M2C_UNK arg0) {
     M2C_UNK SetSpriteText(void *, M2C_UNK *);
     void *CreateScrollingTextSprite(void *);
     M2C_UNK InitUnitSprite(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 GetUnitSpriteWidth(void *);
     s32 GetUnitSpriteHeight(void *);
     void *CreateUnitSprite(void *);
@@ -29,8 +29,8 @@ void func_020e19e8(M2C_UNK arg0) {
     extern M2C_UNK data_0212c6a8;
     extern M2C_UNK gPlayerLabelVTable;
     extern M2C_UNK gSpriteDesc64x32;
-    extern void *data_027e00c4;
-    extern void *data_027e00c8;
+    extern void *g3DSpriteEngineSub;
+    extern void *g3DSpriteEngineMain;
     extern void *gCur3DSpriteEngine;
     void *temp_r6;
     void *temp_r6_2;
@@ -89,7 +89,7 @@ void func_020e19e8(M2C_UNK arg0) {
     M2C_FIELD(temp_r0, void **, 0x5C) = NULL;
     M2C_FIELD(temp_r0, void **, 0x60) = NULL;
     M2C_FIELD(temp_r0, void **, 0x64) = NULL;
-    temp_r0_2 = func_02082028(0x12);
+    temp_r0_2 = MemAlloc(0x12);
     if (temp_r0_2 != NULL) {
         M2C_FIELD(temp_r0_2, s8 *, 0) = 4;
         M2C_FIELD(temp_r0_2, s8 *, 1) = 0;
@@ -105,7 +105,7 @@ void func_020e19e8(M2C_UNK arg0) {
     }
     M2C_FIELD(temp_r0, void **, 0x68) = temp_r0_2;
     temp_r5 = gCur3DSpriteEngine;
-    gCur3DSpriteEngine = data_027e00c8;
+    gCur3DSpriteEngine = g3DSpriteEngineMain;
     M2C_FIELD(temp_r0, void **, 0x50) = CreateUnitSprite(temp_r0);
     InitUnitSprite(M2C_FIELD(temp_r0, void **, 0x50), 0, 0x340, 3, 1);
     temp_r6 = M2C_FIELD(temp_r0, void **, 0x50);
@@ -124,7 +124,7 @@ void func_020e19e8(M2C_UNK arg0) {
     temp_r1 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x50));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x50));
     temp_r1_2 = M2C_FIELD(temp_r0, void **, 0x50);
     M2C_FIELD(temp_r1_2, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_2, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_2, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_2, s8 *, 0x5A) = 0;
@@ -146,7 +146,7 @@ void func_020e19e8(M2C_UNK arg0) {
     temp_r1_3 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_3, s16 *, 0x34) = 0xC0;
     M2C_FIELD(temp_r1_3, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x54));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x54));
     temp_r1_4 = M2C_FIELD(temp_r0, void **, 0x54);
     M2C_FIELD(temp_r1_4, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_4, s32 *, 0x40) & ~0x03FC0000) | ((u32) ((u16) (((u32) (M2C_FIELD(temp_r1_4, u8 *, 0x59) << 0x1C) >> 0x1C) + 2) << 0x18) >> 6));
     M2C_FIELD(temp_r1_4, s8 *, 0x5A) = 0;
@@ -168,7 +168,7 @@ void func_020e19e8(M2C_UNK arg0) {
     temp_r1_5 = M2C_FIELD(temp_r0, void **, 0x58);
     M2C_FIELD(temp_r1_5, s16 *, 0x34) = 0xE0;
     M2C_FIELD(temp_r1_5, s16 *, 0x36) = 0xC0;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x58));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x58));
     M2C_FIELD(temp_r0, void **, 0x5C) = CreateUnitSprite(temp_r0);
     InitUnitSprite(M2C_FIELD(temp_r0, void **, 0x5C), 0x2A, 0x370, 3, 0);
     temp_r6_4 = M2C_FIELD(temp_r0, void **, 0x5C);
@@ -187,7 +187,7 @@ void func_020e19e8(M2C_UNK arg0) {
     temp_r1_6 = M2C_FIELD(temp_r0, void **, 0x5C);
     M2C_FIELD(temp_r1_6, s16 *, 0x34) = -0x9F;
     M2C_FIELD(temp_r1_6, s16 *, 0x36) = 0xA4;
-    func_020aad18(M2C_FIELD(temp_r0, void **, 0x5C));
+    RefreshUnitSpriteCell(M2C_FIELD(temp_r0, void **, 0x5C));
     temp_r0_3 = (u8 *)Create3DSprite(temp_r0);
     M2C_FIELD(temp_r0, void **, 0x60) = temp_r0_3;
     M2C_FIELD(temp_r0_3, s16 *, 0x34) = 0x9C;
@@ -200,7 +200,7 @@ void func_020e19e8(M2C_UNK arg0) {
     M2C_FIELD(temp_r1_7, s32 *, 0x40) = (s32) ((M2C_FIELD(temp_r1_7, s32 *, 0x40) & ~0x03FC0000) | 0x180000);
     M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x60), s16 *, 0x3E) = 0x388;
     M2C_FIELD(M2C_FIELD(temp_r0, void **, 0x60), M2C_UNK **, 0x44) = &gSpriteDesc64x32;
-    gCur3DSpriteEngine = data_027e00c4;
+    gCur3DSpriteEngine = g3DSpriteEngineSub;
     temp_r0_4 = CreateScrollingTextSprite(temp_r0);
     M2C_FIELD(temp_r0, void **, 0x64) = temp_r0_4;
     M2C_FIELD(temp_r0_4, s16 *, 0x3E) = 0x140;
@@ -215,7 +215,7 @@ void func_020e19e8(M2C_UNK arg0) {
 void func_020e1f54(s32 arg0) {
 
     void *CreateSpriteObject(M2C_UNK *, M2C_UNK);
-    void *func_02082028(M2C_UNK);
+    void *MemAlloc(M2C_UNK);
     M2C_UNK SpriteCellListSetCellRect(void *, M2C_UNK, s16, s16, s32, s32);
     M2C_UNK Hide3DSprite(void *);
     M2C_UNK Set3DSpriteSlideTargetAndStart(void *, s16, s16, s16, s32);
@@ -223,7 +223,7 @@ void func_020e1f54(s32 arg0) {
     M2C_UNK SetSpriteText(void *, M2C_UNK *);
     void *CreateScrollingTextSprite(void *);
     M2C_UNK InitUnitSprite(void *, M2C_UNK, M2C_UNK, M2C_UNK, s32);
-    M2C_UNK func_020aad18(void *);
+    M2C_UNK RefreshUnitSpriteCell(void *);
     s32 GetUnitSpriteWidth(void *);
     s32 GetUnitSpriteHeight(void *);
     void *CreateUnitSprite(void *);
@@ -232,8 +232,8 @@ void func_020e1f54(s32 arg0) {
     extern M2C_UNK data_0212c6a8;
     extern M2C_UNK gPlayerLabelVTable;
     extern M2C_UNK gSpriteDesc64x32;
-    extern void *data_027e00c4;
-    extern void *data_027e00c8;
+    extern void *g3DSpriteEngineSub;
+    extern void *g3DSpriteEngineMain;
     extern void *gCur3DSpriteEngine;
 void *obj=CreateSpriteObject(&data_0212c6a8,arg0); void *saved; void *p; void *q;
 if(!obj)return;
@@ -245,7 +245,7 @@ M2C_FIELD(obj,void**,0x50)=0;M2C_FIELD(obj,void**,0x54)=0;M2C_FIELD(obj,void**,0
 q=MemAlloc(18);
 if(q){M2C_FIELD(q,u8*,0)=4;M2C_FIELD(q,u8*,1)=0;M2C_FIELD(q,u16*,2)=0;M2C_FIELD(q,u16*,4)=0;M2C_FIELD(q,u16*,6)=1;M2C_FIELD(q,u16*,8)=0;M2C_FIELD(q,u16*,10)=1;M2C_FIELD(q,u16*,12)=1;M2C_FIELD(q,u16*,14)=0;M2C_FIELD(q,u16*,16)=0;M2C_FIELD(q,u16*,2)=M2C_FIELD(q,u16*,4);}
 M2C_FIELD(obj,void**,0x68)=q;
-saved=gCur3DSpriteEngine;gCur3DSpriteEngine=data_027e00c8;
+saved=gCur3DSpriteEngine;gCur3DSpriteEngine=g3DSpriteEngineMain;
 
 {void *p,*q; s16 y,x; s32 w,v;
 M2C_FIELD(obj,void**,80)=CreateUnitSprite(obj);
@@ -254,7 +254,7 @@ p=M2C_FIELD(obj,void**,80);Set3DSpriteSlideTargetAndStart(p,192,160,192,192);
 if(M2C_FIELD(M2C_FIELD(p,void**,0x64),u8*,0x12))v=1;else v=0;
 if(v&255){ y=M2C_FIELD(p,s16*,0x52);x=M2C_FIELD(p,s16*,0x50);w=GetUnitSpriteWidth(p);SpriteCellListSetCellRect(M2C_FIELD(p,void**,0x64),1,x,y,(u16)w,(u16)GetUnitSpriteHeight(p));}
 q=M2C_FIELD(obj,void**,80);M2C_FIELD(q,s16*,0x34)=192;M2C_FIELD(q,s16*,0x36)=192;
-func_020aad18(M2C_FIELD(obj,void**,80));
+RefreshUnitSpriteCell(M2C_FIELD(obj,void**,80));
 q=M2C_FIELD(obj,void**,80);M2C_FIELD(q,u32*,0x40)=(M2C_FIELD(q,u32*,0x40)&~0x3fc0000)|((u32)((u16)(M2C_FIELD(q,MenuNibble*,0x59).low+2)<<24)>>6);M2C_FIELD(q,u8*,0x5a)=0;
 }
 {void *p,*q; s16 y,x; s32 w,v;
@@ -264,7 +264,7 @@ p=M2C_FIELD(obj,void**,84);Set3DSpriteSlideTargetAndStart(p,192,160,192,192);
 if(M2C_FIELD(M2C_FIELD(p,void**,0x64),u8*,0x12))v=1;else v=0;
 if(v&255){ y=M2C_FIELD(p,s16*,0x52);x=M2C_FIELD(p,s16*,0x50);w=GetUnitSpriteWidth(p);SpriteCellListSetCellRect(M2C_FIELD(p,void**,0x64),1,x,y,(u16)w,(u16)GetUnitSpriteHeight(p));}
 q=M2C_FIELD(obj,void**,84);M2C_FIELD(q,s16*,0x34)=192;M2C_FIELD(q,s16*,0x36)=192;
-func_020aad18(M2C_FIELD(obj,void**,84));
+RefreshUnitSpriteCell(M2C_FIELD(obj,void**,84));
 q=M2C_FIELD(obj,void**,84);M2C_FIELD(q,u32*,0x40)=(M2C_FIELD(q,u32*,0x40)&~0x3fc0000)|((u32)((u16)(M2C_FIELD(q,MenuNibble*,0x59).low+2)<<24)>>6);M2C_FIELD(q,u8*,0x5a)=0;
 }
 {void *p,*q; s16 y,x; s32 w,v;
@@ -274,7 +274,7 @@ p=M2C_FIELD(obj,void**,88);Set3DSpriteSlideTargetAndStart(p,224,160,224,192);
 if(M2C_FIELD(M2C_FIELD(p,void**,0x64),u8*,0x12))v=1;else v=0;
 if(v&255){ y=M2C_FIELD(p,s16*,0x52);x=M2C_FIELD(p,s16*,0x50);w=GetUnitSpriteWidth(p);SpriteCellListSetCellRect(M2C_FIELD(p,void**,0x64),1,x,y,(u16)w,(u16)GetUnitSpriteHeight(p));}
 q=M2C_FIELD(obj,void**,88);M2C_FIELD(q,s16*,0x34)=224;M2C_FIELD(q,s16*,0x36)=192;
-func_020aad18(M2C_FIELD(obj,void**,88));
+RefreshUnitSpriteCell(M2C_FIELD(obj,void**,88));
 
 }
 {void *p,*q; s16 y,x; s32 w,v;
@@ -284,7 +284,7 @@ p=M2C_FIELD(obj,void**,92);Set3DSpriteSlideTargetAndStart(p,96,164,-159,164);
 if(M2C_FIELD(M2C_FIELD(p,void**,0x64),u8*,0x12))v=1;else v=0;
 if(v&255){ y=M2C_FIELD(p,s16*,0x52);x=M2C_FIELD(p,s16*,0x50);w=GetUnitSpriteWidth(p);SpriteCellListSetCellRect(M2C_FIELD(p,void**,0x64),1,x,y,(u16)w,(u16)GetUnitSpriteHeight(p));}
 q=M2C_FIELD(obj,void**,92);M2C_FIELD(q,s16*,0x34)=-159;M2C_FIELD(q,s16*,0x36)=164;
-func_020aad18(M2C_FIELD(obj,void**,92));
+RefreshUnitSpriteCell(M2C_FIELD(obj,void**,92));
 
 }
 M2C_FIELD(obj,void**,0x60)=Create3DSprite(obj);p=M2C_FIELD(obj,void**,0x60);
@@ -295,7 +295,7 @@ Set3DSpriteSlideTargetAndStart(M2C_FIELD(obj,void**,0x60),156,160,156,192);
 M2C_FIELD(M2C_FIELD(obj,void**,0x60),u16*,0x3c)=0;
 q=M2C_FIELD(obj,void**,0x60);M2C_FIELD(q,MenuSpriteFlags*,0x40).layer=6;
 M2C_FIELD(M2C_FIELD(obj,void**,0x60),u16*,0x3e)=0x388;M2C_FIELD(M2C_FIELD(obj,void**,0x60),void**,0x44)=&gSpriteDesc64x32;
-gCur3DSpriteEngine=data_027e00c4;
+gCur3DSpriteEngine=g3DSpriteEngineSub;
 p=CreateScrollingTextSprite(obj);M2C_FIELD(obj,void**,0x64)=p;M2C_FIELD(p,u16*,0x3e)=0x140;
 q=M2C_FIELD(obj,void**,0x64);M2C_FIELD(q,u32*,0x40)=(M2C_FIELD(q,u32*,0x40)&~0x3fc0000)|0x180000;
 SetSpriteText(M2C_FIELD(obj,void**,0x64),&data_0212c5c4);Hide3DSprite(M2C_FIELD(obj,void**,0x64));

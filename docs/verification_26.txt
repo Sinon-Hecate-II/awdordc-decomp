@@ -1,0 +1,27 @@
+Checkpoint 26 — fresh Linux verification
+Command: ninja -j 12 rom verify_link
+Result: exit 0; 2369 build steps; symbol verification passed.
+[INFO ] Check ARM9 main: OK
+[INFO ] Check ITCM: OK
+[INFO ] Check DTCM: OK
+[INFO ] Check overlay 0: OK
+[INFO ] Check overlay 1: OK
+[INFO ] Check overlay 2: OK
+[INFO ] Check overlay 3: OK
+[INFO ] Check overlay 4: OK
+[INFO ] Check overlay 5: OK
+[INFO ] Check overlay 6: OK
+[INFO ] Check overlay 7: OK
+[INFO ] Check overlay 8: OK
+[INFO ] Check overlay 9: OK
+[INFO ] Check overlay 10: OK
+[INFO ] Check overlay 11: OK
+Strict ROM match: 67108864 bytes; SHA-256 aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Independent cmp: PASS (before and after inactive draft edits)
+SHA-256 original and rebuilt: aa17e43b468ef525e6e4e634eb02c66e9318a6d808c78107ff5a905900d0b2db
+Host test_gameplay_23.py: PASS
+Host test_battle_rule_data.py: PASS
+Host test_gameplay_26.py (UBSan): PASS
+CodeWarrior 2.0/sp1p5 compilation of changed inactive draft object: PASS
+Post-edit ninja rom verify_link: no work to do (active layout unchanged)
+Windows execution: not tested. Emulator gameplay: not tested. Fresh objdiff report: not generated.

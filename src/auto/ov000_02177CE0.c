@@ -100,6 +100,9 @@ s32 FindBestAdjacentTile(s32 originX, s32 originY, s16 *outBuf) {
     return 1;
 }
 
+/* Rank a legal destination for the cursor unit. Unreachable, occupied, and
+ * over-budget cells return -1. The large score bands intentionally give
+ * low-threat and capture targets precedence over ordinary movement/defence. */
 s32 ScoreMoveTile(s32 x,s32 y){
 extern void **gCurrentMap;extern void *gAiCommandState;extern s8 gTerrainPropertyType[];
 s32 IsAllyUnitAtCell(s16,s16);s32 IsTerrainOnUnitTeam(s32,s32,s32);

@@ -1,0 +1,4 @@
+base_address: 41811968
+code_size: 224
+bss_size: 5376
+kind: Dtcm

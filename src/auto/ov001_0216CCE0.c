@@ -98,15 +98,15 @@ void Ov001_RecvFromAddress(s32 socket, s32 buffer, s32 length, s32 flags, GhiSoc
 
 void func_ov001_0216ce04(M2C_UNK arg0, s32 *arg1, M2C_UNK arg2, M2C_UNK arg3, s32 *arg4) {
     M2C_UNK PollSockets(s32 *, s32, u64);
-    u64 func_020720d0(s64, s64);
+    u64 RuntimeMultiply64(s64, s64);
     s32 sp0;
     s32 sp4;
     u64 temp = 0;
 
     sp0 = arg1[0];
     sp4 = arg1[1];
-    temp += func_020720d0(arg4[0], 0x1FF6210) >> 6;
-    temp += func_020720d0(arg4[1], 0x1FF6210) >> 6;
+    temp += RuntimeMultiply64(arg4[0], 0x1FF6210) >> 6;
+    temp += RuntimeMultiply64(arg4[1], 0x1FF6210) >> 6;
     PollSockets(&sp0, 1, temp);
 }
 

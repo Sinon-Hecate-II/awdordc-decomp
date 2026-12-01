@@ -11,7 +11,7 @@
 s32 UpdateConnectionSyncWait(void) {
  void *GetConnection(void);
  u64 GetSystemTick(void);
- u64 U64Divide(u64,u64);
+ u64 _ll_udiv(u64,u64);
  s32 GetNetSessionState(void);
  s32 RestartConnection(s32);
  void SendConnectionPacket(s32,s32);
@@ -23,20 +23,20 @@ s32 UpdateConnectionSyncWait(void) {
  u64 now,elapsed;
  s32 i;
  void *conn;
- if(M2C_FIELD(GetConnection(),s32 *,0x1a0)==CONN_STATE_WAIT_SLOT ||
- M2C_FIELD(GetConnection(),s32 *,0x1a0)==CONN_STATE_WAIT_SYNC_ACK ||
- M2C_FIELD(GetConnection(),s32 *,0x1a0)==CONN_STATE_WAIT_SYNC_RTT) {
+ if(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_WAIT_SLOT ||
+ M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_WAIT_SYNC_ACK ||
+ M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_WAIT_SYNC_RTT) {
  now=GetSystemTick();
- elapsed=U64Divide((now-M2C_FIELD(GetConnection(),u64 *,0x1e0))<<6,0x82eaULL);
+ elapsed=_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,0x1e0))<<6,0x82eaULL);
  } else return 1;
- switch(M2C_FIELD(GetConnection(),s32 *,0x1a0)){
+ switch(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)){
  case CONN_STATE_WAIT_SLOT:
  if(elapsed>6000ULL){
- if(GetNetSessionState()==5 && M2C_FIELD(GetConnection(),u8 *,0x1ad)>=5){
- if(RestartConnection(M2C_FIELD(GetConnection(),s32 *,0xf4))==0) return 0;
+ if(GetNetSessionState()==5 && M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_SLOT_RETRY)>=5){
+ if(RestartConnection(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_PEER_IDS))==0) return 0;
  } else {
- M2C_FIELD(GetConnection(),u8 *,0x1ad)++;
- SendConnectionPacket(M2C_FIELD(GetConnection(),u8 *,0x2d0),CONN_NOTICE_SYNC_STATUS);
+ M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_SLOT_RETRY)++;
+ SendConnectionPacket(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PEER_SLOTS),CONN_NOTICE_SYNC_STATUS);
  }
  }
  break;
@@ -44,23 +44,23 @@ s32 UpdateConnectionSyncWait(void) {
  if(elapsed>6000ULL){
  M2C_FIELD(GetConnection(),u8 *,0x1ab)++;
  if(M2C_FIELD(GetConnection(),u8 *,0x1ab)>5){
- if(M2C_FIELD(GetConnection(),u8 *,0x15)==0 || M2C_FIELD(GetConnection(),u8 *,0x15)==1){
+ if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==0 || M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_MODE)==1){
  CloseGt2Connection();
  RefreshConnection(1);
  } else {
- if(PruneConnectionPeers(M2C_FIELD(GetConnection(),s32 *,0x1d4))==0) return 0;
- if(M2C_FIELD(GetConnection(),u8 *,0xd)!=0){
+ if(PruneConnectionPeers(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_READY_MASK))==0) return 0;
+ if(M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PLAYER_COUNT)!=0){
  M2C_FIELD(GetConnection(),u8 *,0x1ab)=0;
  M2C_FIELD(GetConnection(),u64 *,0x1e0)=GetSystemTick();
  } else {
- if(AdvancePeerConnection(M2C_FIELD(GetConnection(),s32 *,0x20c))==0) return 0;
+ if(AdvancePeerConnection(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_TARGET_ID))==0) return 0;
  }
  }
  } else {
- for(i=1;i<=M2C_FIELD(GetConnection(),u8 *,0xd);i++){
+ for(i=1;i<=M2C_FIELD(GetConnection(),u8 *,CONN_SESSION_PLAYER_COUNT);i++){
  conn=GetConnection();
- if((M2C_FIELD(conn,u32 *,0x1d4)&(1<<M2C_FIELD((u8 *)GetConnection()+i,u8 *,0x2d0)))==0){
- SendConnectionPacket(M2C_FIELD((u8 *)GetConnection()+i,u8 *,0x2d0),CONN_NOTICE_PLAYER_SLOT);
+ if((M2C_FIELD(conn,u32 *,CONN_SESSION_READY_MASK)&(1<<M2C_FIELD((u8 *)GetConnection()+i,u8 *,CONN_SESSION_PEER_SLOTS)))==0){
+ SendConnectionPacket(M2C_FIELD((u8 *)GetConnection()+i,u8 *,CONN_SESSION_PEER_SLOTS),CONN_NOTICE_PLAYER_SLOT);
  }
  }
  }
@@ -106,7 +106,7 @@ void SetConnectionState(s32);
 void ClosePeerConnection(s32);
 s32 SendPeerSyncNotice(s32,s32);
 u64 GetSystemTick(void);
-u64 U64Divide(u64,u64);
+u64 _ll_udiv(u64,u64);
 u8 FindPeerSlot(s32,s32);
 s32 GetConnectedPlayerMask(s32);
 void RefreshConnection(s32);
@@ -121,8 +121,8 @@ break;
 case PEER_SYNC_ACK:
 if(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)==CONN_STATE_SYNC_MEASURE){
 now=GetSystemTick();
-if((U64Divide((now-M2C_FIELD(GetConnection(),u64*,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL)>>1)>300ULL){
-excess=(U64Divide((now-M2C_FIELD(GetConnection(),u64*,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL)>>1)-300ULL;
+if((_ll_udiv((now-M2C_FIELD(GetConnection(),u64*,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL)>>1)>300ULL){
+excess=(_ll_udiv((now-M2C_FIELD(GetConnection(),u64*,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL)>>1)-300ULL;
 if(excess>M2C_FIELD(GetConnection(),u16*,CONN_SESSION_SYNC_EXCESS))M2C_FIELD(GetConnection(),u16*,CONN_SESSION_SYNC_EXCESS)=excess;
 }
 idx=FindPeerSlot(peerId,0);
@@ -153,7 +153,7 @@ return 1;
 s32 UpdateConnectionSyncTimers(void) {
  void *GetConnection(void);
  u64 GetSystemTick(void);
- u64 U64Divide(u64,u64);
+ u64 _ll_udiv(u64,u64);
  s32 SendPeerSyncNotice(s32,s32);
  s32 PruneConnectionPeers(s32);
  void RefreshConnection(s32);
@@ -164,7 +164,7 @@ s32 UpdateConnectionSyncTimers(void) {
  M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_SYNC_MEASURE ||
  M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)==CONN_STATE_SYNC_DONE) {
  now=GetSystemTick();
- elapsed=U64Divide((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL);
+ elapsed=_ll_udiv((now-M2C_FIELD(GetConnection(),u64 *,CONN_SESSION_SYNC_SENT))<<6,0x82eaULL);
  } else return 1;
  switch(M2C_FIELD(GetConnection(),s32 *,CONN_SESSION_STATE)){
  case CONN_STATE_SYNC_PREPARE:
@@ -257,32 +257,34 @@ if(sessionPlayerId>0&&sessionPlayerId==playerId)return 1;
 return 0;
 }
 
-s32 GetBrowsedServerPid(void *arg0) {
+/* Read the profile id out of a browsed QR2 server: every required matchmaking
+ * key must be present (numplayers, maxplayers, dwc_mtype, dwc_mresv, dwc_mver),
+ * and the server's dwc_pid is returned (0 when it is absent). */
+s32 GetBrowsedServerPid(void *server) {
     s32 SBServerGetIntValue(void *, void *, s32);
-    extern u8 data_020fca1c[];
-    extern u8 data_020fca28[];
+    extern u8 sDwcKeyNumPlayers[];
+    extern u8 sDwcKeyMaxPlayers[];
     extern u8 sDwcKeyMType[];
     extern u8 sDwcKeyMResv[];
     extern u8 sDwcKeyMVer[];
     extern u8 sDwcKeyPid[];
-    s32 r0;
+    s32 value;
 
-    // Checks several conditions using SBServerGetIntValue, returns 0 if any main check fails.
-    r0 = SBServerGetIntValue(arg0, data_020fca1c, -1);
-    if (r0 == -1) return 0;
-    r0 = SBServerGetIntValue(arg0, data_020fca28, -1);
-    if (r0 == -1) return 0;
-    r0 = SBServerGetIntValue(arg0, sDwcKeyMType, -1);
-    if (r0 == -1) return 0;
-    r0 = SBServerGetIntValue(arg0, sDwcKeyMResv, -1);
-    if (r0 == -1) {
-        r0 = SBServerGetIntValue(arg0, sDwcKeyMResv, 0);
-        if (r0 == 0) return 0;
+    value = SBServerGetIntValue(server, sDwcKeyNumPlayers, -1);
+    if (value == -1) return 0;
+    value = SBServerGetIntValue(server, sDwcKeyMaxPlayers, -1);
+    if (value == -1) return 0;
+    value = SBServerGetIntValue(server, sDwcKeyMType, -1);
+    if (value == -1) return 0;
+    value = SBServerGetIntValue(server, sDwcKeyMResv, -1);
+    if (value == -1) {
+        value = SBServerGetIntValue(server, sDwcKeyMResv, 0);
+        if (value == 0) return 0;
     }
-    r0 = SBServerGetIntValue(arg0, sDwcKeyMVer, -1);
-    if (r0 == -1) return 0;
-    r0 = SBServerGetIntValue(arg0, sDwcKeyPid, 0);
-    return r0;
+    value = SBServerGetIntValue(server, sDwcKeyMVer, -1);
+    if (value == -1) return 0;
+    value = SBServerGetIntValue(server, sDwcKeyPid, 0);
+    return value;
 }
 
 /* Slot id (an entry of CONN_SESSION_PEER_SLOTS) of the connected peer whose id is
@@ -370,63 +372,63 @@ void ResetConnectionSync(s32 keepStartTick) {
  * ready state (19) once all players agree. */
 void UpdateConnectionSync(void) {
 u64 GetSystemTick(void);
-u64 U64Divide(u64,u64);
+u64 _ll_udiv(u64,u64);
 void *GetConnection(void);
 extern void *gConnectionMgr;
 void *mgr,*conn,*connA,*connB;
 s32 i,n;
 u64 elapsed;
-if(!gConnectionMgr || !M2C_FIELD(gConnectionMgr,u8*,0)) return;
-if(M2C_FIELD(GetConnection(),u8*,0x15)==2) return;
-if(M2C_FIELD(GetConnection(),u8*,0x15)==3) return;
-if(M2C_FIELD(GetConnection(),s32*,0x1a0)==19) {
+if(!gConnectionMgr || !M2C_FIELD(gConnectionMgr,u8*,CONN_SYNC_ACTIVE)) return;
+if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==2) return;
+if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==3) return;
+if(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)==19) {
 n=GetConnectedPlayerMask(0); mgr=gConnectionMgr;
-if(M2C_FIELD(mgr,s32*,8)==n) {
-if(M2C_FIELD(mgr,s32*,12)==n) {
-conn=GetConnection(); M2C_FIELD(conn,u8*,0x16)=M2C_FIELD(GetConnection(),u8*,13);
-conn=GetConnection(); M2C_FIELD(conn,u8*,0x1a4)=M2C_FIELD(GetConnection(),u8*,13)-1;
+if(M2C_FIELD(mgr,s32*,CONN_SYNC_ANSWERED)==n) {
+if(M2C_FIELD(mgr,s32*,CONN_SYNC_READY)==n) {
+conn=GetConnection(); M2C_FIELD(conn,u8*,CONN_SESSION_CAPACITY)=M2C_FIELD(GetConnection(),u8*,CONN_SESSION_PLAYER_COUNT);
+conn=GetConnection(); M2C_FIELD(conn,u8*,CONN_SESSION_JOIN_SLOT)=M2C_FIELD(GetConnection(),u8*,CONN_SESSION_PLAYER_COUNT)-1;
 ProcessConnectionStateAction(0); return;
 }
-M2C_FIELD(mgr,u64*,24)=GetSystemTick(); M2C_FIELD(mgr,s32*,8)=0;
-if(M2C_FIELD(GetConnection(),u8*,0x15)==0) {
-SetConnectionState(3); M2C_FIELD(GetConnection(),s32*,0xe8)=2;
-conn=GetConnection(); M2C_FIELD(conn,u64*,0xec)=GetSystemTick(); return;
+M2C_FIELD(mgr,u64*,CONN_SYNC_SENT_TICK)=GetSystemTick(); M2C_FIELD(mgr,s32*,CONN_SYNC_ANSWERED)=0;
+if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_MODE)==0) {
+SetConnectionState(3); M2C_FIELD(GetConnection(),s32*,CONN_SESSION_BROWSE_RETRY)=2;
+conn=GetConnection(); M2C_FIELD(conn,u64*,CONN_SESSION_BROWSE_RETRY_TICK)=GetSystemTick(); return;
 }
 SetConnectionState(4); TryConnectToPeer(1,0,0); return;
 }
-n=M2C_FIELD(mgr,u8*,2);
-elapsed=U64Divide((GetSystemTick()-M2C_FIELD(mgr,u64*,24))<<6,0x82ea);
+n=M2C_FIELD(mgr,u8*,CONN_SYNC_RETRIES);
+elapsed=_ll_udiv((GetSystemTick()-M2C_FIELD(mgr,u64*,CONN_SYNC_SENT_TICK))<<6,0x82ea);
 if(elapsed<(u64)(s64)(n*6000)) return;
 if((u32)n>5) {ResetConnectionSync(1);CloseGt2Connection();RefreshConnection(1);return;}
-for(i=1;i<=M2C_FIELD(GetConnection(),u8*,13);i++) {
-if(!(M2C_FIELD(gConnectionMgr,u32*,8)&(1<<M2C_FIELD(GetConnection()+i,u8*,0x2d0)))) {
+for(i=1;i<=M2C_FIELD(GetConnection(),u8*,CONN_SESSION_PLAYER_COUNT);i++) {
+if(!(M2C_FIELD(gConnectionMgr,u32*,CONN_SYNC_ANSWERED)&(1<<M2C_FIELD(GetConnection()+i,u8*,CONN_SESSION_PEER_SLOTS)))) {
 connA=GetConnection(); connB=GetConnection(); conn=GetConnection();
-SendConnectionCommand(17,M2C_FIELD(connA+i*4,s32*,0xf4),M2C_FIELD(connB+i*4,s32*,0x24),M2C_FIELD(conn+i*2,u16*,0xa4),0,0);
+SendConnectionCommand(17,M2C_FIELD(connA+i*4,s32*,CONN_SESSION_PEER_IDS),M2C_FIELD(connB+i*4,s32*,CONN_SESSION_PEER_DATA),M2C_FIELD(conn+i*2,u16*,CONN_SESSION_PEER_DATA_PORT),0,0);
 if(ReportConnectionCommandResult()) return;
 }}
-M2C_FIELD(gConnectionMgr,u8*,2)++; return;
+M2C_FIELD(gConnectionMgr,u8*,CONN_SYNC_RETRIES)++; return;
 }
-if(M2C_FIELD(GetConnection(),s32*,0x1a0)!=4 && M2C_FIELD(GetConnection(),s32*,0x1a0)!=3) return;
+if(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)!=4 && M2C_FIELD(GetConnection(),s32*,CONN_SESSION_STATE)!=3) return;
 mgr=gConnectionMgr;
-if(M2C_FIELD(GetConnection(),u8*,13)<M2C_FIELD(mgr,u8*,1)-1) return;
-if(!M2C_FIELD(mgr,u8*,2)) {
+if(M2C_FIELD(GetConnection(),u8*,CONN_SESSION_PLAYER_COUNT)<M2C_FIELD(mgr,u8*,CONN_SYNC_PLAYER_COUNT)-1) return;
+if(!M2C_FIELD(mgr,u8*,CONN_SYNC_RETRIES)) {
 mgr=gConnectionMgr;
-if(U64Divide((GetSystemTick()-M2C_FIELD(mgr,u64*,16))<<6,0x82ea)>=M2C_FIELD(mgr,u32*,4)) goto send;
+if(_ll_udiv((GetSystemTick()-M2C_FIELD(mgr,u64*,CONN_SYNC_START_TICK))<<6,0x82ea)>=M2C_FIELD(mgr,u32*,CONN_SYNC_INTERVAL)) goto send;
 }
-if(!M2C_FIELD(mgr,u8*,2)) return;
+if(!M2C_FIELD(mgr,u8*,CONN_SYNC_RETRIES)) return;
 mgr=gConnectionMgr;
-if(((GetSystemTick()-M2C_FIELD(mgr,u64*,24))<<6)/0x82ea<(M2C_FIELD(mgr,u32*,4)>>2)) return;
+if(((GetSystemTick()-M2C_FIELD(mgr,u64*,CONN_SYNC_SENT_TICK))<<6)/0x82ea<(M2C_FIELD(mgr,u32*,CONN_SYNC_INTERVAL)>>2)) return;
 send:
-if(M2C_FIELD(GetConnection(),s32*,0x204)) {
-CancelJoinRequest(M2C_FIELD(GetConnection(),s32*,0x204)); if(ReportConnectionCommandResult()) return;
+if(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_JOIN_PEER)) {
+CancelJoinRequest(M2C_FIELD(GetConnection(),s32*,CONN_SESSION_JOIN_PEER)); if(ReportConnectionCommandResult()) return;
 }
 SetConnectionState(19);
-for(i=1;i<=M2C_FIELD(GetConnection(),u8*,13);i++) {
+for(i=1;i<=M2C_FIELD(GetConnection(),u8*,CONN_SESSION_PLAYER_COUNT);i++) {
 connA=GetConnection();connB=GetConnection();conn=GetConnection();
-SendConnectionCommand(17,M2C_FIELD(connA+i*4,s32*,0xf4),M2C_FIELD(connB+i*4,s32*,0x24),M2C_FIELD(conn+i*2,u16*,0xa4),0,0);
+SendConnectionCommand(17,M2C_FIELD(connA+i*4,s32*,CONN_SESSION_PEER_IDS),M2C_FIELD(connB+i*4,s32*,CONN_SESSION_PEER_DATA),M2C_FIELD(conn+i*2,u16*,CONN_SESSION_PEER_DATA_PORT),0,0);
 if(ReportConnectionCommandResult()) return;
 }
-mgr=gConnectionMgr;M2C_FIELD(mgr,u64*,24)=GetSystemTick();M2C_FIELD(mgr,u8*,2)=1;
+mgr=gConnectionMgr;M2C_FIELD(mgr,u64*,CONN_SYNC_SENT_TICK)=GetSystemTick();M2C_FIELD(mgr,u8*,CONN_SYNC_RETRIES)=1;
 }
 #pragma pop
 /* Reports a failed connection status and returns the original result. */

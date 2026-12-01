@@ -47,7 +47,7 @@ void UpdatePaletteFade(void *arg0) {
     s32 i;
     u8 a;
     if (!(fade->flags & DS3D_FADE_ACTIVE)) return;
-    dest = (u16 *)(M2C_FIELD(gCur3DSpriteEngine, s32 *, 0x30) + ((fade->palette << 5) & ~1));
+    dest = (u16 *)(M2C_FIELD(gCur3DSpriteEngine, s32 *, DS3D_ENGINE_PALETTES) + ((fade->palette << 5) & ~1));
     fade->timer++;
     if (fade->flags & DS3D_FADE_FORWARD)
         a = EaseInterpolate(0, 32, 0, fade->timer, fade->duration);
@@ -56,7 +56,7 @@ void UpdatePaletteFade(void *arg0) {
     for (i = 0; i < 15; i++) {
         dest[i + 1] = BlendRgb555_32(fade->from[i], fade->to[i], (u8)(32 - a), a);
     }
-    M2C_FIELD(gCur3DSpriteEngine, u8 *, 0x46) |= DS3D_DIRTY_PALETTE;
+    M2C_FIELD(gCur3DSpriteEngine, u8 *, DS3D_ENGINE_DIRTY) |= DS3D_DIRTY_PALETTE;
     if (fade->timer < fade->duration) return;
     fade->timer = 0;
     if (fade->flags & DS3D_FADE_PINGPONG) fade->flags ^= DS3D_FADE_FORWARD;

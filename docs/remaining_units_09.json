@@ -1,0 +1,310 @@
+[
+  {
+    "unit": "_dsd_gap@main_0",
+    "sections": {
+      ".init": 780
+    },
+    "code_bytes": 780
+  },
+  {
+    "unit": "src/auto/main_02000000.c",
+    "sections": {
+      ".text": 4200
+    },
+    "code_bytes": 4200
+  },
+  {
+    "unit": "src/auto/main_02001068.c",
+    "sections": {
+      ".text": 4040
+    },
+    "code_bytes": 4040
+  },
+  {
+    "unit": "src/auto/main_02004FF8_part_02005254.c",
+    "sections": {
+      ".text": 256
+    },
+    "code_bytes": 256
+  },
+  {
+    "unit": "src/auto/main_02005F80_part_02006D54.c",
+    "sections": {
+      ".text": 420
+    },
+    "code_bytes": 420
+  },
+  {
+    "unit": "src/auto/main_02007EF4_part_02007EF4.c",
+    "sections": {
+      ".text": 1720
+    },
+    "code_bytes": 1720
+  },
+  {
+    "unit": "src/auto/main_0200CD68.c",
+    "sections": {
+      ".text": 4056
+    },
+    "code_bytes": 4056
+  },
+  {
+    "unit": "src/auto/main_0200ED40_part_0200F9C4.c",
+    "sections": {
+      ".text": 660
+    },
+    "code_bytes": 660
+  },
+  {
+    "unit": "src/auto/main_02018FF0_part_02018FF0.c",
+    "sections": {
+      ".text": 500
+    },
+    "code_bytes": 500
+  },
+  {
+    "unit": "src/auto/main_0201E944_part_0201F350.c",
+    "sections": {
+      ".text": 176
+    },
+    "code_bytes": 176
+  },
+  {
+    "unit": "src/auto/main_02024260_part_02024B24.c",
+    "sections": {
+      ".text": 112
+    },
+    "code_bytes": 112
+  },
+  {
+    "unit": "src/auto/main_02028038_part_0202827C.c",
+    "sections": {
+      ".text": 52
+    },
+    "code_bytes": 52
+  },
+  {
+    "unit": "src/auto/main_02045D94_part_02046158.c",
+    "sections": {
+      ".text": 1276
+    },
+    "code_bytes": 1276
+  },
+  {
+    "unit": "src/auto/main_0206DF88_part_0206E350.c",
+    "sections": {
+      ".text": 76
+    },
+    "code_bytes": 76
+  },
+  {
+    "unit": "src/auto/main_0206EEB4_part_0206F994.c",
+    "sections": {
+      ".text": 64
+    },
+    "code_bytes": 64
+  },
+  {
+    "unit": "src/auto/main_0206FC18.c",
+    "sections": {
+      ".text": 3928
+    },
+    "code_bytes": 3928
+  },
+  {
+    "unit": "src/auto/main_02070B70.c",
+    "sections": {
+      ".text": 3828
+    },
+    "code_bytes": 3828
+  },
+  {
+    "unit": "src/auto/main_02071A64.c",
+    "sections": {
+      ".text": 4080
+    },
+    "code_bytes": 4080
+  },
+  {
+    "unit": "src/auto/main_0207D130_part_0207D820.c",
+    "sections": {
+      ".text": 316
+    },
+    "code_bytes": 316
+  },
+  {
+    "unit": "src/auto/main_0208EE90_part_0208EE90.c",
+    "sections": {
+      ".text": 1300
+    },
+    "code_bytes": 1300
+  },
+  {
+    "unit": "src/auto/main_02090E0C_part_02091A84.c",
+    "sections": {
+      ".text": 56
+    },
+    "code_bytes": 56
+  },
+  {
+    "unit": "src/auto/main_02090E0C_part_02091AC0.c",
+    "sections": {
+      ".text": 52
+    },
+    "code_bytes": 52
+  },
+  {
+    "unit": "src/auto/main_020A7738_part_020A8050.c",
+    "sections": {
+      ".text": 172
+    },
+    "code_bytes": 172
+  },
+  {
+    "unit": "_dsd_gap@ov000_0",
+    "sections": {
+      ".init": 44
+    },
+    "code_bytes": 44
+  },
+  {
+    "unit": "src/auto/ov000_02187F7C_part_02187F7C.c",
+    "sections": {
+      ".text": 840
+    },
+    "code_bytes": 840
+  },
+  {
+    "unit": "src/auto/ov000_021A2FE8_part_021A3854.c",
+    "sections": {
+      ".text": 1072
+    },
+    "code_bytes": 1072
+  },
+  {
+    "unit": "src/auto/ov000_021A3DAC_part_021A3DAC.c",
+    "sections": {
+      ".text": 1100
+    },
+    "code_bytes": 1100
+  },
+  {
+    "unit": "src/auto/ov000_021A58C8_part_021A66E8.c",
+    "sections": {
+      ".text": 264
+    },
+    "code_bytes": 264
+  },
+  {
+    "unit": "src/auto/ov001_02169020_part_0216939C.c",
+    "sections": {
+      ".text": 248
+    },
+    "code_bytes": 248
+  },
+  {
+    "unit": "src/auto/ov001_0216AD74.c",
+    "sections": {
+      ".text": 3988
+    },
+    "code_bytes": 3988
+  },
+  {
+    "unit": "src/auto/ov001_0216BD08.c",
+    "sections": {
+      ".text": 2480
+    },
+    "code_bytes": 2480
+  },
+  {
+    "unit": "src/auto/ov001_0216C794.c",
+    "sections": {
+      ".text": 1356
+    },
+    "code_bytes": 1356
+  },
+  {
+    "unit": "src/auto/ov001_0216CCE0.c",
+    "sections": {
+      ".text": 3836
+    },
+    "code_bytes": 3836
+  },
+  {
+    "unit": "src/auto/ov001_0216DBDC.c",
+    "sections": {
+      ".text": 4008
+    },
+    "code_bytes": 4008
+  },
+  {
+    "unit": "src/auto/ov001_0216EB84.c",
+    "sections": {
+      ".text": 4088
+    },
+    "code_bytes": 4088
+  },
+  {
+    "unit": "src/auto/ov001_0216FB7C.c",
+    "sections": {
+      ".text": 3252
+    },
+    "code_bytes": 3252
+  },
+  {
+    "unit": "src/auto/ov001_02170830.c",
+    "sections": {
+      ".text": 4044
+    },
+    "code_bytes": 4044
+  },
+  {
+    "unit": "src/auto/ov004_02216290.c",
+    "sections": {
+      ".text": 4592
+    },
+    "code_bytes": 4592
+  },
+  {
+    "unit": "_dsd_gap@ov009_0",
+    "sections": {
+      ".init": 180
+    },
+    "code_bytes": 180
+  },
+  {
+    "unit": "src/auto/ov009_022222D0_part_02222638.c",
+    "sections": {
+      ".text": 1000
+    },
+    "code_bytes": 1000
+  },
+  {
+    "unit": "src/auto/ov009_02224284_part_02224688.c",
+    "sections": {
+      ".text": 168
+    },
+    "code_bytes": 168
+  },
+  {
+    "unit": "_dsd_gap@ov010_0",
+    "sections": {
+      ".init": 140
+    },
+    "code_bytes": 140
+  },
+  {
+    "unit": "src/auto/ov010_02225F60_part_02226BE8.c",
+    "sections": {
+      ".text": 436
+    },
+    "code_bytes": 436
+  },
+  {
+    "unit": "src/auto/itcm_01FF8000_part_01FF8000.c",
+    "sections": {
+      ".text": 484
+    },
+    "code_bytes": 484
+  }
+]

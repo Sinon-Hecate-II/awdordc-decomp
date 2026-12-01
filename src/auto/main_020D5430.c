@@ -272,7 +272,7 @@ void MoveCursorTo(s32 x, s32 y) {
     M2C_UNK UpdateUnitMovePathForCursor();
     M2C_UNK ClearMapCommandPending();
     M2C_UNK BuildMovePathDirections();
-    M2C_UNK func_01ffb3d0();
+    M2C_UNK FillMapLayer();
     M2C_UNK CreateTargetSelectionSprite();
     extern void *gCurrentMap;
     extern u8 data_02168f24;
@@ -329,7 +329,7 @@ void MoveCursorTo(s32 x, s32 y) {
         M2C_FIELD(M2C_FIELD(gCurrentMap, void **, 0), u8 *, MAP_CURSOR_PATH) = 4;
     }
     if (occupied != 0) {
-        func_01ffb3d0(-1);
+        FillMapLayer(-1);
         {
             u8 **grid = (u8 **)((u8 *)M2C_FIELD(gCurrentMap, void **, 0) + MAP_GRID);
             s16 cy = M2C_FIELD(M2C_FIELD(gCurrentMap, void **, 0), s16 *, MAP_CURSOR_Y);
@@ -348,7 +348,7 @@ void MoveCursorTo(s32 x, s32 y) {
             }
         }
     } else {
-        func_01ffb3d0(-1);
+        FillMapLayer(-1);
         {
             u8 **grid = (u8 **)((u8 *)M2C_FIELD(gCurrentMap, void **, 0) + MAP_GRID);
             s16 cy = M2C_FIELD(M2C_FIELD(gCurrentMap, void **, 0), s16 *, MAP_CURSOR_Y);

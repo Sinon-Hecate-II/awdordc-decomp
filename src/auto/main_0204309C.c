@@ -314,7 +314,7 @@ s32 SelectMatchmakingSession(void) {
     s32 gpiPlayerSetInt(void *, void *, s32);
     s32 SBServerListSort(s32, s32, void *, s32);
     s32 RandomBelow(s32);
-    s32 RuntimeIntDivMod(s32, s32);
+    s32 _s32_div_f(s32, s32);
     extern s32 gMatchmakingSessionWeights[];
     extern char sDwcKeyEval[];
     u32 roll;
@@ -341,7 +341,7 @@ s32 SelectMatchmakingSession(void) {
     while (i < SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER))) {
         if (i == SBServerListGetCount(M2C_FIELD(GetConnection(), s32 *, CONN_SESSION_SERVER_BROWSER)) - 1) break;
         prev = (i > 0) ? cumulative[i - 1] : 0;
-        scaled = RuntimeIntDivMod(gMatchmakingSessionWeights[i] * 100, weightTotal);
+        scaled = _s32_div_f(gMatchmakingSessionWeights[i] * 100, weightTotal);
         cumulative[i] = scaled + prev;
         if (roll < (u32)cumulative[i]) break;
         i++;

@@ -13,6 +13,7 @@ original. Made by decompdecomp, modeled on the build of one of AetiasHax's DS de
 import argparse
 import json
 import os
+import shlex
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +36,7 @@ parser = argparse.ArgumentParser(description="Writes build.ninja")
 parser.add_argument("version", help="game version (a directory in config/)")
 parser.add_argument("--dsd", required=True, help="path to ds-decomp's dsd")
 parser.add_argument("--compilers", required=True, help="CodeWarrior for DS directory (holds 2.0/sp1p5/mwccarm.exe, ...)")
+parser.add_argument("--assembler", default="clang", help="Clang executable for ARM assembly sources")
 parser.add_argument("--wibo", default="", help="runs the Windows compilers on Linux and macOS")
 args = parser.parse_args()
 
@@ -44,6 +46,9 @@ BUILD = Path("build") / VERSION
 BASEROM = Path("extract") / "baserom.nds"
 EXTRACT = Path("extract") / VERSION
 FILE_COMPILERS = CONFIG.parent / "file_compilers.json"  # {"src/...c": "1.2/sp4"}: files a game built with another
+FILE_OPTIONS = CONFIG.parent / "file_options.json"  # per-source optimization flags (compiler version stays independent)
+FILE_SECTIONS = CONFIG.parent / "file_sections.json"  # explicit symbol to retain from a compiler-emitted section
+FILE_DATA_ALIASES = CONFIG.parent / "file_data_aliases.json"
 LD = str(Path(args.compilers) / MWCC_VERSION / "mwldarm.exe")
 WRAP = f'"{args.wibo}" ' if args.wibo and sys.platform != "win32" else ""
 # Windows: ninja starts commands without a shell, so a rule with && runs through cmd; and CodeWarrior's license check
@@ -58,12 +63,12 @@ _W = Path(sys.executable)
 PYTHON = str(_W.with_name("python.exe")) if _W.name.lower() == "pythonw.exe" and _W.with_name("python.exe").is_file() \
     else sys.executable
 DSD_COMMAND = [PYTHON, args.dsd] if Path(args.dsd).suffix.lower() == ".py" else [args.dsd]
-DSD = subprocess.list2cmdline(DSD_COMMAND)
+DSD = subprocess.list2cmdline(DSD_COMMAND) if sys.platform == "win32" else shlex.join(DSD_COMMAND)
 PY = f'"{PYTHON}"'
 
 
 def q(argv: list[str]) -> str:
-    return subprocess.list2cmdline(argv)
+    return subprocess.list2cmdline(argv) if sys.platform == "win32" else shlex.join(argv)
 
 
 def cc(version: str) -> str:
@@ -78,7 +83,7 @@ def file_compilers() -> dict[str, str]:
 
 
 def sources() -> list[Path]:
-    return sorted(p for p in Path("src").rglob("*") if p.suffix in (".c", ".cpp"))
+    return sorted(p for p in Path("src").rglob("*") if p.suffix in (".c", ".cpp", ".s"))
 
 
 def main() -> None:
@@ -91,16 +96,24 @@ def main() -> None:
         n = ninja_syntax.Writer(f)
         n.rule("extract", f"{DSD} rom extract --rom $in --output-path {EXTRACT}")
         n.rule("delink", f"{DSD} delink --config-path {CONFIG}")
-        n.rule("mwcc", f"{WRAP}\"$cc\" {q(CC_FLAGS)} -i include $cflags -MD -c $in -o $basedir"
+        n.rule("mwcc", f"{WRAP}\"$cc\"  $ccflags -i include $cflags -MD -c $in -o $basedir"
                + ("" if sys.platform == "win32" else f" && {PY} tools/transform_dep.py $basefile.d $basefile.d"),
                depfile="$basefile.d")
+        n.rule("mwcc_selected", f"{SH if not WRAP else ''}{WRAP}\"$cc\" $ccflags -i include $cflags -MD -c $in -o $basedir"
+               + ("" if sys.platform == "win32" else f" && {PY} tools/transform_dep.py $basefile.d $basefile.d")
+               + f" && {PY} tools/select_compiled_section.py $out $symbol", depfile="$basefile.d")
+        n.rule("mwcc_data_aliases", f"{SH if not WRAP else ''}{WRAP}\"$cc\" $ccflags -i include $cflags -MD -c $in -o $basedir"
+               + ("" if sys.platform == "win32" else f" && {PY} tools/transform_dep.py $basefile.d $basefile.d")
+               + f" && {PY} tools/export_data_aliases.py $out {FILE_DATA_ALIASES} $in", depfile="$basefile.d")
+        n.rule("armasm", f'{PY} tools/assemble_arm.py "{args.assembler}" $in $out')
         n.rule("lcf", f"{DSD} lcf -c {CONFIG}")
         n.rule("mwld", f"{WRAP}\"{LD}\" {q(LD_FLAGS)} -m Entry @$objects $lcf -o $out")
         n.rule("rom_config", f"{DSD} rom config --elf $in --config {CONFIG}")
         n.rule("rom_build", f"{SH}{DSD} rom build --config $in --rom $out && {PY} tools/same.py --header $out {BASEROM}")
-        n.rule("same", f"{PY} tools/same.py $in {BASEROM} $out")
+        n.rule("same", f"{PY} tools/same.py --strict $in {BASEROM} $out")
         n.rule("objdiff", f"{DSD} objdiff --config-path {CONFIG} --custom-make ninja")
         n.rule("check", f"{SH}{DSD} check modules --config-path {CONFIG} --fail && {PY} tools/same.py --touch $out")
+        n.rule("check_symbols", f"{SH}{DSD} check symbols --config-path {CONFIG} --elf-path $in --fail && {PY} tools/same.py --touch $out")
         n.rule("configure", f"{PY} tools/configure.py {q(sys.argv[1:])}", generator=True)
 
         n.build(str(EXTRACT / "config.yaml"), "extract", str(BASEROM))
@@ -108,11 +121,24 @@ def main() -> None:
         n.build(targets or ["delink"], "delink", [*dsd_configs, str(EXTRACT / "config.yaml")])
         objs = []
         versions = file_compilers()
+        options = json.loads(FILE_OPTIONS.read_text(encoding="utf-8")) if FILE_OPTIONS.exists() else {}
+        sections = json.loads(FILE_SECTIONS.read_text(encoding="utf-8")) if FILE_SECTIONS.exists() else {}
+        aliases = json.loads(FILE_DATA_ALIASES.read_text()) if FILE_DATA_ALIASES.exists() else {}
         for src in sources():
             obj = BUILD / src.with_suffix(".o")
+            if src.suffix == ".s":
+                n.build(str(obj), "armasm", str(src), implicit=["tools/assemble_arm.py"])
+                objs.append(str(obj))
+                continue
             lang = "-lang=c++" if src.suffix == ".cpp" else "-lang=c"
-            n.build(str(obj), "mwcc", str(src), variables={
-                "cflags": lang, "basefile": str(obj.with_suffix("")), "basedir": str(obj.parent),
+            section = sections.get(src.as_posix())
+            has_aliases = src.as_posix() in aliases
+            if section and has_aliases: raise ValueError("Cannot combine function selection and data alias export")
+            rule = "mwcc_data_aliases" if has_aliases else ("mwcc_selected" if section else "mwcc")
+            implicit = ["tools/export_data_aliases.py", str(FILE_DATA_ALIASES)] if has_aliases else (["tools/select_compiled_section.py"] if section else None)
+            n.build(str(obj), rule, str(src), implicit=implicit, variables={
+                "symbol": section or "",
+                "cflags": lang, "ccflags": q(options.get(src.as_posix(), CC_FLAGS[:1]) + CC_FLAGS[1:]), "basefile": str(obj.with_suffix("")), "basedir": str(obj.parent),
                 "cc": cc(versions.get(src.as_posix(), MWCC_VERSION))})
             objs.append(str(obj))
         lcf, objects = delinks["arm9_lcf_file"], delinks["arm9_objects_file"]
@@ -122,16 +148,21 @@ def main() -> None:
         rom_config = BUILD / "build" / "rom_config.yaml"
         n.build(str(rom_config), "rom_config", str(BUILD / "arm9.o"))
         n.build(str(rom), "rom_build", str(rom_config))
-        n.build(str(BUILD / "rom.ok"), "same", str(rom))
-        n.build(str(BUILD / "check.ok"), "check", str(BUILD / "arm9.o"))
+        n.build(str(BUILD / "rom.ok"), "same", str(rom), implicit=[str(BASEROM), "tools/same.py"])
+        n.build(str(BUILD / "check.ok"), "check", str(rom_config))
         n.build("objdiff.json", "objdiff", dsd_configs)
         n.build("rom", "phony", str(BUILD / "rom.ok"))
+        n.build(str(BUILD / "symbols.ok"), "check_symbols", str(BUILD / "arm9.o"))
+        n.build("verify_link", "phony", [str(BUILD / "rom.ok"), str(BUILD / "check.ok"), str(BUILD / "symbols.ok")])
         # what decompiling needs (each function is judged against its delinked original): `ninja prepare`; every
         # source file's object, keeping going past work in progress: `ninja -k 0 all_source`
         n.build("all_source", "phony", objs)
         n.build("prepare", "phony", ["objdiff.json", *targets, *objs])
-        n.build("build.ninja", "configure", [__file__, *dsd_configs, *[str(s) for s in sources()],
-                                             *([str(FILE_COMPILERS)] if FILE_COMPILERS.exists() else [])])
+        n.build("build.ninja", "configure", ["tools/configure.py", *dsd_configs, *[str(s) for s in sources()],
+                                             *([str(FILE_COMPILERS)] if FILE_COMPILERS.exists() else []),
+                                             *([str(FILE_OPTIONS)] if FILE_OPTIONS.exists() else []),
+                                             *([str(FILE_SECTIONS)] if FILE_SECTIONS.exists() else []),
+                                             *([str(FILE_DATA_ALIASES)] if FILE_DATA_ALIASES.exists() else [])])
         n.default(["objdiff.json", str(BUILD / "rom.ok"), *objs])
 
 

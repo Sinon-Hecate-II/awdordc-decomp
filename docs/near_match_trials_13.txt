@@ -1,0 +1,13 @@
+tasks 12
+OSi_UnlockWord 18 no match
+Arm7TransferWaitCompletion 27 no match
+RtcWaitCompletion 36 no match
+func_0200fe94 36 no match
+TlsProcessClientHelloSslV2 54 no match
+func_020316c4 36 no match
+func_02075938 27 no match
+func_ov000_02179b08 36 no match
+GetAiUnitRange 36 no match
+MoveSelectedAiUnitLast 36 no match
+HistoryMenu_SetRecordText 36 no match
+FillMapGridDiamondByRows 45 no match
