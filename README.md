@@ -3,6 +3,10 @@
 [![Progress](https://bytematch.dev/Sinon-Hecate-II/awdordc-decomp.svg)](https://bytematch.dev/Sinon-Hecate-II/awdordc-decomp)
 [![Functions](https://bytematch.dev/Sinon-Hecate-II/awdordc-decomp.svg?mode=shield&label=Functions&measure=matched_functions)](https://bytematch.dev/Sinon-Hecate-II/awdordc-decomp)
 
+I'm pausing work on doing the decomp right now as i'm working on Native port of Advance Wars: Days of Ruin / Dark Conflict as we have enough of the code decomped majority of the code is above 95% and its mainly registers left
+
+I'll keep the decomp open for anyone who wants to work on it they can do 
+
 A work-in-progress decompilation of **Advance Wars: Days of Ruin** (also known as **Advance Wars: Dark Conflict**) for the Nintendo DS.
 
 The aim is to understand the game's internal systems, reconstruct readable C/C++ source and provide a foundation for a future native port.
