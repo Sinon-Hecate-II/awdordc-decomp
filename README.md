@@ -68,8 +68,8 @@ All of the AI models have been free* I haven't spent a single bit of money on th
 - ChatGPT 6 (Instant)
 - MiniMax M3.1 Flash
 - MiniMax M2.7 Flash (Polishing Code)
-- Deepseek 4.1 4017 Flash
-- Deepseek 4.1 4017 Flash (Polishing Code)
+- Deepseek 4.1 1017 Flash
+- Deepseek 4.1 1017 Flash (Polishing Code)
 - Deepseek 4.1 Flash
 - Deepseek 4.1 Flash (Polishing Code)
 - Deepseek 4 Flash 0731-1
