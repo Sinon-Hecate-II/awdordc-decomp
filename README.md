@@ -52,7 +52,9 @@ Contributions that improve readability, identify functions, document game struct
 
 ## AI-assisted development
 
-This decompilation was predominantly AI-assisted (an estimated 90–95%). I want to be transparent about that rather than claim the work was entirely done by hand. I used free trials and limited/free API access, and have not spent money on the decompilation. I intend to share the ChatGPT token count once the work is finished.
+Nearly 90-95% of this Decomp was done by AI, i'm not inherently proud of that as i'm usually the type of guy who is pretty against AI But i knew when i saw with all these decomps going out people were just gonna use it to flex saying "They did this" when in reality its just AI i'm not gonna claim i did this as its nearly all AI i'm not gonna go into a whole rant on decomps and AI here seems pointless in Github readme but i'll list down below the models that were used in this decomp and how many tokens were used
+
+All of the AI models have been free* I haven't spent a single bit of money on this decomp, all of ChatGPT/Codex were through a free trial they had on Plus sub and the team were constantly doing resets every day which has allowed me to progress way quicker this must likely would have taken another month or two using this method considering the weekly resets. All the other models were through some sort of free API or Limited API but tldr i haven't spend a single bit of money
 
 <details>
 <summary>Models and tools used</summary>
@@ -60,10 +62,18 @@ This decompilation was predominantly AI-assisted (an estimated 90–95%). I want
 - Gemini 3.8 Flash
 - Gemini 3.5 Flash Lite
 - ChatGPT Codex (GPT-6.1 Sol Light/Medium)
-- ChatGPT 6 Luna High
+- ChatGPT-6.2 Sol Light/Medium
+- ChatGPT 6 Luna
+- ChatGPT 6 Luna (Polishing Code)
 - ChatGPT 6 (Instant)
+- MiniMax M3.1 Flash
+- MiniMax M2.7 Flash (Polishing Code)
+- Deepseek 4.1 4017 Flash
+- Deepseek 4.1 4017 Flash (Polishing Code)
 - Deepseek 4.1 Flash
+- Deepseek 4.1 Flash (Polishing Code)
 - Deepseek 4 Flash 0731-1
+- DeepSeek-V4-Flash-0731 (Polishing Code)
 - Qwen 3.8 27B
 - Nemotron 3 Ultra 550b
 - Beam 1.0
